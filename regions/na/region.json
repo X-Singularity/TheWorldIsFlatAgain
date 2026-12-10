@@ -1,0 +1,12 @@
+{
+  "id": "na",
+  "title": "North America",
+  "native": "North America",
+  "description": "North America (United States, Canada, Mexico) as a 4X map.",
+  "public": true,
+  "scripts": {
+    "build": "build_na.py",
+    "fetch": "fetch_na.py",
+    "landcover": "fetch_landcover_na.py"
+  }
+}

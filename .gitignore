@@ -1,18 +1,28 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Other files and folders
-.settings/
+# Large downloads, caches and build intermediates (recreate with the fetch/build commands).
+# No trailing slash on raw: it may be a symlink to an existing download cache.
+data/raw
+data/interim
+*.part
+dist/
+*.zip
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Assembled static sites for local preview and GitHub Pages (built in CI)
+_site/
+sites/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# China: the generated map data embeds DataV-derived geometry that is licensed for
+# local prototypes only, and the map is not map-reviewed (审图号). Keep it local.
+regions/china/web/data/
+regions/china/sites/
+
+# OS
+.DS_Store

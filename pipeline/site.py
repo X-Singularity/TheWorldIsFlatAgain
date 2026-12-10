@@ -1,0 +1,238 @@
+"""Assemble the static sites: one shared engine, one first-level path per region.
+
+The browser engine lives once, in web/ for the US (data included) and in engine/ for
+the regional sites. Every other region is that engine plus its own generated data and
+a small set of override files, so we do not commit ten copies of the JavaScript:
+
+  web/                                  US site: the upstream usaciv engine + US data
+  engine/                               shared engine for the regional sites (no data)
+  regions/<id>/web/data/                generated JSON for the region
+  regions/<id>/web/overrides/           files that replace the engine's, by same path
+  _site/                                output: landing page + <id>/ per region
+
+Only regions marked "public": true in region.json are assembled when no names are
+given, so the China site (local-only, see NOTICE.md) never reaches a public deploy.
+"""
+
+from __future__ import annotations
+
+import functools
+import html
+import http.server
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from .core.paths import ROOT, WEB
+
+REGIONS = ROOT / "regions"
+ENGINE = ROOT / "engine"  # shared regional engine; web/ is the US engine + data
+DEFAULT_OUT = ROOT / "_site"
+
+# Absolute base for canonical / og:url / og:image. Crawlers need absolute URLs, so this is
+# configurable for forks:  SITE_BASE_URL=https://example.github.io/MyFork  (no trailing slash).
+SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://x-singularity.github.io/TheWorldIsFlatAgain").rstrip("/")
+
+# Never published: generated data is per region, dev pages are for local work only.
+SKIP_ENGINE_TOP = {"data", "dev"}
+
+
+def load_meta(rid: str) -> dict:
+    path = REGIONS / rid / "region.json"
+    if not path.exists():
+        sys.exit(f"unknown region: {rid}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def all_meta() -> dict[str, dict]:
+    metas = {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in REGIONS.glob("*/region.json")}
+    return dict(sorted(metas.items(), key=lambda kv: (kv[0] != "us", kv[0])))
+
+
+def copy_tree(src: Path, dest: Path) -> int:
+    n = 0
+    for f in sorted(src.rglob("*")):
+        if f.is_file() and f.suffix not in {".pyc"} and "__pycache__" not in f.relative_to(src).parts:
+            dst = dest / f.relative_to(src)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dst)
+            n += 1
+    return n
+
+
+def copy_engine(dest: Path, source: Path = WEB, include_data: bool = False) -> int:
+    n = 0
+    for f in sorted(source.rglob("*")):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(source)
+        if rel.parts[0] in SKIP_ENGINE_TOP and not (include_data and rel.parts[0] == "data"):
+            continue
+        if "__pycache__" in rel.parts or f.suffix == ".pyc":
+            continue
+        dst = dest / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst)
+        n += 1
+    return n
+
+
+def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
+    """Write one region's site to <out>/<id>/ and return that directory."""
+    rid = meta["id"]
+    dest = out / rid
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+
+    if rid == "us":
+        copy_engine(dest, WEB, include_data=True)
+    else:
+        if not ENGINE.exists():
+            sys.exit(f"missing shared regional engine at {ENGINE.relative_to(ROOT)}")
+        copy_engine(dest, ENGINE)
+        overrides = REGIONS / rid / "web" / "overrides"
+        if overrides.exists():
+            copy_tree(overrides, dest)
+        data = REGIONS / rid / "web" / "data"
+        if not data.exists() or not any(data.glob("*.json")):
+            sys.exit(f"{rid}: no generated data at {data.relative_to(ROOT)} — run `python -m pipeline region build {rid}`")
+        copy_tree(data, dest / "data")
+
+    rewrite_social(dest, rid)
+
+    if not meta.get("public", False):
+        # Local-only region (China): keep it out of search engines even if someone
+        # serves _site/ by hand.
+        (dest / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    return dest
+
+
+def rewrite_social(dest: Path, rid: str) -> None:
+    """Point canonical / og:url / og:image at this repository's published base URL.
+
+    The imported regional pages carry whatever absolute URL they were built with
+    (a private host, or karpathy.ai/usaciv). Crawlers need absolute URLs, so replace
+    them at assembly time; forks set SITE_BASE_URL to their own address.
+    """
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    base = f"{SITE_BASE_URL}/{rid}/"
+    image = f"{base}og-image.png"
+    doc = page.read_text(encoding="utf-8")
+    doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
+    doc = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
+    doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
+    doc = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
+    page.write_text(doc, encoding="utf-8")
+
+
+LANDING_CSS = """
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 48px 24px; background: #10161c; color: #e7edf3;
+       font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; }
+h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: -1px; }
+p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid #26333f;
+        border-radius: 12px; background: #17212b; color: inherit; text-decoration: none; transition: .15s; }
+.card:hover { border-color: #4b8fd1; background: #1b2835; transform: translateY(-2px); }
+.card .t { font-size: 19px; font-weight: 650; }
+.card .n { color: #8fa4b8; font-size: 13px; }
+.card .d { margin-top: 8px; color: #c3d0dc; font-size: 14px; }
+footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
+footer a { color: #7fb6e6; }
+"""
+
+
+def write_landing(out: Path, metas: list[dict]) -> None:
+    cards = []
+    for m in metas:
+        if not m.get("public", False):
+            continue
+        cards.append(
+            '<a class="card" href="./{id}/">'
+            '<span class="t">{title}</span>'
+            '<span class="n">{native}</span>'
+            '<span class="d">{desc}</span>'
+            "</a>".format(
+                id=html.escape(m["id"]),
+                title=html.escape(m.get("title", m["id"])),
+                native=html.escape(m.get("native", "")),
+                desc=html.escape(m.get("description", "")),
+            )
+        )
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheWorldIsFlatAgain</title>
+<style>{LANDING_CSS}</style>
+</head>
+<body>
+<main>
+<h1>TheWorldIsFlatAgain</h1>
+<p class="lede">Civilization-style visualizers of the real world, drawn from public data.
+Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors,
+with every number attributed in the in-app Almanac.</p>
+<div class="grid">
+{''.join(cards)}
+</div>
+<footer>
+<p>Code: MIT. Data keeps each publisher's licence — see
+<a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a>.
+Built on <a href="https://karpathy.ai/usaciv/">usaciv</a> by Andrej Karpathy.</p>
+<p>The China map is a local-only prototype and is not deployed here.</p>
+</footer>
+</main>
+</body>
+</html>
+"""
+    (out / "index.html").write_text(doc, encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+
+
+def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
+    metas = all_meta()
+    if names:
+        unknown = [n for n in names if n not in metas]
+        if unknown:
+            sys.exit(f"unknown region: {', '.join(unknown)}  (known: {', '.join(metas)})")
+        chosen = [metas[n] for n in names]
+    else:
+        chosen = [m for m in metas.values() if m.get("public", False)]
+    out.mkdir(parents=True, exist_ok=True)
+    for meta in chosen:
+        dest = assemble(meta, out)
+        size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+        flag = "" if meta.get("public", False) else "  (local-only, robots-disallowed)"
+        print(f"[site] {meta['id']:8} {size / 1e6:6.1f} MB → {dest.relative_to(ROOT)}{flag}")
+    # The landing page always lists every public region, even when a named (possibly
+    # local-only) region is being previewed.
+    write_landing(out, [m for m in metas.values() if m.get("public", False)])
+    print(f"[site] landing page → {(out / 'index.html').relative_to(ROOT)}")
+
+
+def serve_dir(directory: Path, port: int = 8765) -> None:
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(directory))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as srv:
+        print(f"serving {directory.relative_to(ROOT)} at http://127.0.0.1:{port}")
+        srv.serve_forever()
+
+
+def cmd_site(argv: list[str], out: Path | None = None, port: int = 8765) -> None:
+    out = out or DEFAULT_OUT
+    if not argv or argv[0] == "build":
+        cmd_build(argv[1:] if argv else [], out)
+    elif argv[0] == "serve":
+        cmd_build(argv[1:] if len(argv) > 1 else [], out)
+        serve_dir(out, port)
+    else:
+        sys.exit("site: expected build or serve")

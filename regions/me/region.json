@@ -1,0 +1,12 @@
+{
+  "id": "me",
+  "title": "Middle East",
+  "native": "Middle East",
+  "description": "The Middle East (17 countries, Egypt and Turkey to Iran and Yemen) as a 4X map.",
+  "public": true,
+  "scripts": {
+    "build": "build_me.py",
+    "fetch": "fetch_me.py",
+    "landcover": "fetch_landcover_me.py"
+  }
+}

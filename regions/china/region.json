@@ -1,0 +1,11 @@
+{
+  "id": "china",
+  "title": "China",
+  "native": "中国",
+  "description": "A local-only prototype: provinces, prefectures, terrain and population lenses. Not deployed.",
+  "public": false,
+  "scripts": {
+    "build": "build_china.py",
+    "landcover": "fetch_landcover.py"
+  }
+}

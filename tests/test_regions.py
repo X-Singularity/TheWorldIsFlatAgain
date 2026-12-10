@@ -1,0 +1,59 @@
+"""The regional manifests and the site assembler's contracts."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGIONS = ROOT / "regions"
+
+
+def manifests() -> dict[str, dict]:
+    return {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in REGIONS.glob("*/region.json")}
+
+
+class RegionManifestTest(unittest.TestCase):
+    def test_every_region_has_a_manifest(self):
+        ids = {m["id"] for m in manifests().values()}
+        self.assertIn("us", ids)
+        self.assertEqual(len(ids), 11)
+
+    def test_manifest_matches_directory_and_scripts_exist(self):
+        for rid, m in manifests().items():
+            self.assertEqual(m["id"], rid)
+            for key in ("title", "native", "description", "public", "scripts"):
+                self.assertIn(key, m)
+            self.assertIsInstance(m["public"], bool)
+            for name in m["scripts"].values():
+                self.assertTrue((REGIONS / rid / name).exists(), f"{rid}: missing {name}")
+
+    def test_china_is_local_only(self):
+        self.assertFalse(manifests()["china"]["public"])
+
+    def test_public_regions_have_data_and_overrides(self):
+        for rid, m in manifests().items():
+            if not m["public"] or rid == "us":
+                continue
+            self.assertTrue(any((REGIONS / rid / "web" / "data").glob("*.json")), f"{rid}: no data")
+            self.assertTrue((REGIONS / rid / "web" / "overrides" / "index.html").exists(), f"{rid}: no index override")
+
+
+class SiteAssemblyTest(unittest.TestCase):
+    def test_engine_exists_and_has_no_data(self):
+        engine = ROOT / "engine"
+        self.assertTrue((engine / "index.html").exists())
+        self.assertFalse((engine / "data").exists())
+
+    def test_landing_lists_public_regions_only(self):
+        from pipeline.site import write_landing
+
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            write_landing(out, list(manifests().values()))
+            doc = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="./us/"', doc)
+            self.assertIn('href="./uk/"', doc)
+            self.assertNotIn('href="./china/"', doc)

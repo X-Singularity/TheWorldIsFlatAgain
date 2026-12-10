@@ -1,0 +1,12 @@
+{
+  "id": "eu",
+  "title": "Europe",
+  "native": "Europe",
+  "description": "Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) as a 4X map.",
+  "public": true,
+  "scripts": {
+    "build": "build_eu.py",
+    "fetch": "fetch_eu.py",
+    "landcover": "fetch_landcover_eu.py"
+  }
+}

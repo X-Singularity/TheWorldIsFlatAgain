@@ -1,0 +1,12 @@
+{
+  "id": "anz",
+  "title": "Australia & New Zealand",
+  "native": "Australia & New Zealand",
+  "description": "Australia and New Zealand as a 4X map: terrain, cities, resources and lenses.",
+  "public": true,
+  "scripts": {
+    "build": "build_anz.py",
+    "fetch": "fetch_anz.py",
+    "landcover": "fetch_landcover_anz.py"
+  }
+}

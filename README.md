@@ -1,2 +1,131 @@
 # TheWorldIsFlatAgain
-THE WORLD IS FLAT AGAIN
+
+**The world as a strategy game, built from real data.**
+
+A family of static visualizers (not games) that draw real countries and regions like a
+turn-based 4X map: painted hex terrain from elevation and land cover, cities with yield
+banners, resources, infrastructure, lenses, a City View and a council of Advisors. Every
+number traces back to a public source in the in-app **Almanac**.
+
+One shared browser engine, one Python pipeline per region. The browser is plain ES modules
+and Canvas 2D — no framework, no npm, no build step. The data is built by Python pipelines
+that download from public sources and cache what they fetch.
+
+> **China is a local-only prototype.** Its generated map data is not committed and its site is
+> not deployed: it uses prefecture geometry that is licensed for local prototypes only and has
+> not gone through map review (审图号). See [`NOTICE.md`](NOTICE.md). The other regions are
+> deployed publicly.
+
+## Regions
+
+| id | Region | Status | Site |
+|---|---|---|---|
+| `us` | United States | public | built from `pipeline/` → `web/` |
+| `uk` | United Kingdom | public | `regions/uk/` |
+| `eu` | Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) | public | `regions/eu/` |
+| `na` | North America (US / Canada / Mexico) | public | `regions/na/` |
+| `me` | Middle East | public | `regions/me/` |
+| `sea` | Southeast Asia (11 countries, ASEAN plus Timor-Leste) | public | `regions/sea/` |
+| `jpkr` | Japan & Korea | public | `regions/jpkr/` |
+| `lac` | Latin America & the Caribbean | public | `regions/lac/` |
+| `anz` | Australia & New Zealand | public | `regions/anz/` |
+| `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
+| `china` | China | **local-only** | `regions/china/` (data not committed) |
+
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/); it fetches a suitable Python (3.11+) for you.
+
+```bash
+git clone https://github.com/X-Singularity/TheWorldIsFlatAgain.git
+cd TheWorldIsFlatAgain
+
+# The US site (the committed data is all you need):
+uv run python -m pipeline serve                 # http://127.0.0.1:8765
+
+# One landing page with a path per public region:
+uv run python -m pipeline site build            # → _site/
+uv run python -m pipeline site serve            # http://127.0.0.1:8765
+```
+
+`web/` and every assembled `_site/<region>/` are self-contained static sites: upload them to
+any static host, or let the included GitHub Pages workflow do it on every push to `main`.
+
+## Commands
+
+```bash
+# US pipeline (standard library only)
+uv run python -m pipeline list
+uv run python -m pipeline all                   # fetch → process → build → check
+uv run python -m pipeline check                 # data-quality gate; exits 1 on FAIL
+uv run python -m pipeline serve                 # serve web/
+
+# Regional pipelines (need pandas/numpy/shapely/h3/pypinyin)
+uv run --group regions python -m pipeline region list
+uv run --group regions python -m pipeline region build uk
+uv run --group regions python -m pipeline region all   uk eu   # fetch + build
+uv run --group regions python -m pipeline region serve uk
+
+# Sites
+uv run python -m pipeline site build            # all public regions → _site/
+uv run python -m pipeline site build uk china   # named regions, for local preview
+uv run python -m pipeline site serve --port 8765
+```
+
+## Layout
+
+```
+pipeline/            shared engine + the US pipeline
+  core/              cached downloads, projection, hex grid, atomic JSON, source base
+  sources/           one module per US data source (fetch → interim)
+  build/             builders that put US data on the hex grid → web/data
+  check.py           validates web/data against docs/DATA_CONTRACTS.md
+  region.py          dispatcher for regions/*/ scripts
+  site.py            assembles the shared engine + each region into _site/
+web/                 the US site: the upstream usaciv engine + US data
+engine/              the shared browser engine for the regional sites (no data)
+regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
+docs/                DATA_CONTRACTS.md, region notes
+tests/               standard-library unittest suite
+tools/               one-time import/import helpers (not needed at runtime)
+.github/workflows/   GitHub Pages build + deploy
+```
+
+The regional sites are assembled from one shared `engine/`: each region contributes only its
+generated `web/data/` and the files that differ from the engine (`web/overrides/`, such as
+`index.html`, `js/i18n.js` and `js/format.js`). That keeps ten copies of the JavaScript out
+of the repository.
+
+The flow is always **source → interim → builder → web/data**. Sources know nothing about
+hexes or the UI; builders put their output on a shared Albers equal-area hex grid; `check`
+is the gate. The browser side has a small app API that City View, Advisors and map layers
+are built on — the same API regional overrides use. See
+[`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md).
+
+## Rebuilding data
+
+Raw downloads live in the shared `data/raw/` cache (not committed). The US pipeline and the
+regional pipelines use the same cache and the same `sources → build` idea, though the
+regional scripts are standalone for now (see [`regions/README.md`](regions/README.md)).
+
+```bash
+uv run python -m pipeline all                                  # US, ~500 MB of downloads
+uv run --group regions python -m pipeline region all uk        # UK
+```
+
+The generated JSON is committed for every public region, so a fresh clone can serve and
+deploy without downloading anything.
+
+## Licensing
+
+- **Code:** MIT. See [`LICENSE`](LICENSE); upstream notices and the usaciv licence are in
+  [`NOTICE.md`](NOTICE.md) and [`LICENSES/`](LICENSES/).
+- **Data:** each publisher's licence. Many require attribution; some compilations are
+  CC BY-SA. The full table is in [`NOTICE.md`](NOTICE.md).
+- **China:** local-only; no map review, no DataV redistribution. See [`NOTICE.md`](NOTICE.md).
+
+## Credits
+
+Built on [**usaciv**](https://karpathy.ai/usaciv/) by Andrej Karpathy (MIT). The regional
+pipelines grew out of a local `chinaciv` prototype by XSingularity. Data credits are listed
+per source in [`NOTICE.md`](NOTICE.md) and in each site's Almanac.
