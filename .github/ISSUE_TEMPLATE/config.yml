@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live site
+    url: https://x-singularity.github.io/TheWorldIsFlatAgain/
+    about: Try the deployed visualizers first.
+  - name: Documentation translations
+    url: https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/docs/i18n/README.md
+    about: README and CONTRIBUTING in ten languages.

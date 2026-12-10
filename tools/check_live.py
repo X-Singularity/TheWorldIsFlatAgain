@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Smoke-check a deployed site: the landing page, every public region, and its data.
+
+    uv run python tools/check_live.py
+    uv run python tools/check_live.py --base https://example.github.io/MyFork
+
+Pure standard library. The scheduled `live-check` workflow runs it weekly; run it
+manually after a deploy to catch a broken or missing region.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+
+PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus"]
+LOCAL_ONLY = ["china"]
+
+
+def fetch(base: str, path: str, timeout: float, problems: list[str]) -> tuple[int | None, bytes]:
+    url = base.rstrip("/") + path
+    req = urllib.request.Request(url, headers={"User-Agent": "theworldisflatagain-live-check"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, b""
+    except Exception as exc:  # noqa: BLE001 - report and keep checking the rest
+        problems.append(f"{path}: {exc}")
+        return None, b""
+
+
+def check(base: str, timeout: float) -> list[str]:
+    problems: list[str] = []
+
+    status, body = fetch(base, "/", timeout, problems)
+    if status != 200:
+        problems.append(f"/: HTTP {status}")
+    else:
+        landing = body.decode("utf-8", "replace")
+        for rid in PUBLIC:
+            if f'href="./{rid}/"' not in landing:
+                problems.append(f"/: missing region link {rid}")
+        if 'href="./china/"' in landing:
+            problems.append("/: China must not be linked")
+
+    for rid in PUBLIC:
+        status, _ = fetch(base, f"/{rid}/", timeout, problems)
+        if status != 200:
+            problems.append(f"/{rid}/: HTTP {status}")
+
+        status, body = fetch(base, f"/{rid}/data/world.json", timeout, problems)
+        if status != 200:
+            problems.append(f"/{rid}/data/world.json: HTTP {status}")
+            continue
+        try:
+            world = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/{rid}/data/world.json: invalid JSON ({exc})")
+            continue
+
+        owner, water = world.get("owner"), world.get("water")
+        if not owner or not water or len(owner) != len(water):
+            problems.append(f"/{rid}/data/world.json: bad owner/water arrays")
+            continue
+        owned = [water[i] for i, o in enumerate(owner) if o >= 0]
+        if owned:
+            land = sum(1 for w in owned if w == 0) / len(owned)
+            if land <= 0.5:
+                problems.append(f"/{rid}: only {land:.0%} of owned hexes are land")
+
+    for rid in LOCAL_ONLY:
+        status, _ = fetch(base, f"/{rid}/", timeout, problems)
+        if status != 404:
+            problems.append(f"/{rid}/: expected 404 (local-only), got {status}")
+
+    return problems
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--base", default="https://x-singularity.github.io/TheWorldIsFlatAgain")
+    ap.add_argument("--timeout", type=float, default=20.0)
+    args = ap.parse_args(argv[1:])
+
+    problems = check(args.base, args.timeout)
+    if problems:
+        print("\n".join(problems))
+        return 1
+    print(f"ok: landing + {len(PUBLIC)} public regions; China absent ({args.base})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

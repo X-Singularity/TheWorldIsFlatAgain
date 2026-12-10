@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a new region, interface feature, or data source.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data sources and licences
+      description: |
+        For new data, name the publisher, the licence and whether it can be redistributed.
+        China data stays local-only (see NOTICE.md).
