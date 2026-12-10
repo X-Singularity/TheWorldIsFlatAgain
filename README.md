@@ -2,6 +2,9 @@
 
 **The world as a strategy game, built from real data.**
 
+[![Pages](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml)
+[![Live check](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml)
+
 **Languages:** [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Português](docs/i18n/README.pt.md) · [العربية](docs/i18n/README.ar.md) · [हिन्दी](docs/i18n/README.hi.md) · [all translations](docs/i18n/README.md)
 
 A family of static visualizers (not games) that draw real countries and regions like a

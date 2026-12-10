@@ -1,0 +1,54 @@
+name: Bug report
+description: Something is wrong on a site, in the data, or in a pipeline.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Check the in-app Almanac for data sources, and do not paste
+        private data, keys or tokens.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - us
+        - uk
+        - eu
+        - na
+        - me
+        - sea
+        - jpkr
+        - lac
+        - anz
+        - rus
+        - china (local-only)
+        - engine / site assembler
+        - pipeline / data build
+        - documentation
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: URL or command
+      placeholder: https://x-singularity.github.io/TheWorldIsFlatAgain/uk/
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: A screenshot, console error or traceback helps.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit / version
+      placeholder: Output of `git log -1 --oneline`

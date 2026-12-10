@@ -4,7 +4,8 @@
 
 Thanks for helping. TheWorldIsFlatAgain is a family of static visualizers built from public
 data: the browser is plain ES modules and Canvas 2D, the pipelines are Python. There is no
-npm and no browser build step.
+npm and no browser build step. By participating you agree to the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 
