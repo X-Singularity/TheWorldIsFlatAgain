@@ -1,0 +1,59 @@
+# Contributing
+
+Thanks for helping. TheWorldIsFlatAgain is a family of static visualizers built from public
+data: the browser is plain ES modules and Canvas 2D, the pipelines are Python. There is no
+npm and no browser build step.
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/); it fetches a suitable Python (3.11+).
+
+```bash
+uv sync                                  # engine + US pipeline: standard library only
+uv run --group regions …                 # regional pipelines (pandas, numpy, shapely, h3, pypinyin, rasterio)
+uv run --group regions --group landcover …   # optional land-cover fetch/resample
+```
+
+## Run and test
+
+```bash
+uv run python -m unittest discover -s tests   # 180+ tests, standard library
+uv run python -m pipeline check               # US data-quality gate (exits 1 on FAIL)
+uv run python -m pipeline serve               # the US site
+uv run python -m pipeline site build          # every public region → _site/
+uv run python -m pipeline site serve          # the landing page + all public regions
+```
+
+## Data rules
+
+- `data/raw/` is one shared download cache for every region. **Never commit it.** To reuse an
+  existing cache without downloading again, symlink it: `ln -s /path/to/raw data/raw`.
+- Public regions commit their generated `regions/<id>/web/data/*.json`.
+- **China is local-only.** Do not commit its generated data and do not deploy its site. See
+  [`NOTICE.md`](NOTICE.md) for the DataV and map-review reasons.
+- Keep each source's attribution in the site's `NOTICE.md` and the in-app Almanac. CC BY
+  material needs attribution; CC BY-SA compilations stay share-alike. Code is MIT; data is not.
+- Builds should be deterministic: running a builder twice on the same cache must give identical
+  files. Avoid unordered set/dict iteration that changes output.
+
+## Adding a region
+
+See [`regions/README.md`](regions/README.md) for the contract. In short: create `regions/<id>/`
+with a standalone `build_<id>.py`, a `region.json`, generated data under `web/data/`, and the
+files that differ from the shared engine under `web/overrides/`. Then:
+
+```bash
+uv run --group regions python -m pipeline region build <id>
+uv run python -m pipeline site build <id>      # local preview, no deploy
+uv run python -m unittest discover -s tests
+```
+
+## Pull requests
+
+- One concern per PR; a new region can be one PR.
+- Run the tests and `site build`, and include a screenshot for visible changes.
+- Do not change the default `SITE_BASE_URL`; forks override it at assembly time.
+- Call out data-source or licence changes explicitly.
+
+By contributing code you agree to license it under the MIT licence; data contributions must
+keep their publisher's licence.

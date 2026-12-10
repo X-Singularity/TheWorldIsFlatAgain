@@ -25,6 +25,7 @@ SOURCE_ZIP = f"{NAME}-source.zip"
 # left out: anyone can recreate them with the fetch/build commands.
 SOURCE_ITEMS = [
     "README.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "NOTICE.md",
     "LICENSES",

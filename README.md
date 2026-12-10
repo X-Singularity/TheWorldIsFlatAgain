@@ -134,6 +134,18 @@ deploy without downloading anything.
   CC BY-SA. The full table is in [`NOTICE.md`](NOTICE.md).
 - **China:** local-only; no map review, no DataV redistribution. See [`NOTICE.md`](NOTICE.md).
 
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, data rules and pull-request expectations,
+and [`regions/README.md`](regions/README.md) for the region contract. Before opening a PR:
+
+```bash
+uv run python -m unittest discover -s tests
+uv run python -m pipeline site build
+```
+
+China contributions stay local-only.
+
 ## Credits
 
 Built on [**usaciv**](https://karpathy.ai/usaciv/) by Andrej Karpathy (MIT). The regional

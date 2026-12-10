@@ -37,3 +37,31 @@ and it has no region scripts. `region build us` delegates to `pipeline build`.
 Raw downloads (`data/raw/`, shared by every region) and built sites (`_site/`,
 `sites/`) are not committed. Generated China data is deliberately not committed
 either — see `NOTICE.md`.
+
+## Adding a region
+
+1. Create `regions/<id>/`.
+2. Add `build_<id>.py`, standalone. Use the monorepo paths:
+
+   ```python
+   ROOT = Path(__file__).resolve().parents[2]      # repository root
+   RAW = ROOT / "data" / "raw"                     # shared download cache
+   OUT = ROOT / "regions" / "<id>" / "web" / "data"
+   ```
+
+3. Add optional downloaders (`fetch_<id>.py`, `fetch_landcover_<id>.py`); they write `RAW`.
+4. Write `regions/<id>/region.json` with `id`, `title`, `native`, `description`, `public`
+   and `scripts` (see any existing region). Set `"public": false` if the data may not be
+   redistributed or deployed.
+5. Put the files that differ from the shared engine in `web/overrides/`, keeping their
+   relative paths — typically `index.html`, `js/i18n.js`, `js/format.js`, `og-image.png`,
+   `LICENSE`, `NOTICE.md`. If a file is identical to `engine/`, leave it out.
+6. Build and assemble:
+
+   ```bash
+   uv run --group regions python -m pipeline region build <id>
+   uv run python -m pipeline site build <id>
+   uv run python -m unittest discover -s tests
+   ```
+
+7. Commit `web/data/` (public regions only) and the overrides, not `data/raw/`.
