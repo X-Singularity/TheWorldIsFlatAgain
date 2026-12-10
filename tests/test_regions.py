@@ -24,14 +24,21 @@ class RegionManifestTest(unittest.TestCase):
     def test_manifest_matches_directory_and_scripts_exist(self):
         for rid, m in manifests().items():
             self.assertEqual(m["id"], rid)
-            for key in ("title", "native", "description", "public", "scripts"):
+            for key in ("title", "native", "description", "site_title", "default_lang", "public", "scripts"):
                 self.assertIn(key, m)
             self.assertIsInstance(m["public"], bool)
+            self.assertIn(m["default_lang"], {"en", "zh"}, rid)
             for name in m["scripts"].values():
                 self.assertTrue((REGIONS / rid / name).exists(), f"{rid}: missing {name}")
 
     def test_china_is_local_only(self):
         self.assertFalse(manifests()["china"]["public"])
+
+    def test_default_language_follows_the_region(self):
+        m = manifests()
+        self.assertEqual(m["china"]["default_lang"], "zh")
+        self.assertEqual(m["uk"]["default_lang"], "en")
+        self.assertEqual(m["lac"]["default_lang"], "en")
 
     def test_public_regions_have_data_and_overrides(self):
         for rid, m in manifests().items():

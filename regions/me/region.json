@@ -3,6 +3,8 @@
   "title": "Middle East",
   "native": "Middle East",
   "description": "The Middle East (17 countries, Egypt and Turkey to Iran and Yemen) as a 4X map.",
+  "site_title": "Middle East — TheWorldIsFlatAgain",
+  "default_lang": "en",
   "public": true,
   "scripts": {
     "build": "build_me.py",

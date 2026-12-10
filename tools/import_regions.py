@@ -265,6 +265,8 @@ def main() -> None:
             "title": meta["title"],
             "native": meta["native"],
             "description": meta["description"],
+            "site_title": "中国战略地图 — 真实数据" if rid == "china" else f"{meta['title']} — TheWorldIsFlatAgain",
+            "default_lang": "zh" if rid == "china" else "en",
             "public": meta["public"],
             "scripts": {
                 k: v

@@ -39,8 +39,9 @@ uv run python -m pipeline site serve          # the landing page + all public re
 ## Adding a region
 
 See [`regions/README.md`](regions/README.md) for the contract. In short: create `regions/<id>/`
-with a standalone `build_<id>.py`, a `region.json`, generated data under `web/data/`, and the
-files that differ from the shared engine under `web/overrides/`. Then:
+with a standalone `build_<id>.py`, a `region.json` (`site_title` and `default_lang` drive the
+page title and UI language), generated data under `web/data/`, and the files that differ from
+the shared engine under `web/overrides/`. Then:
 
 ```bash
 uv run --group regions python -m pipeline region build <id>

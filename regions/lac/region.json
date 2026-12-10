@@ -3,6 +3,8 @@
   "title": "Latin America & the Caribbean",
   "native": "América Latina y el Caribe",
   "description": "Latin America and the Caribbean (33 countries, Mexico and Cuba to Brazil and Argentina) as a 4X map.",
+  "site_title": "Latin America & the Caribbean — TheWorldIsFlatAgain",
+  "default_lang": "en",
   "public": true,
   "scripts": {
     "build": "build_lac.py",

@@ -7,7 +7,7 @@ in `web/`; these directories hold only data work and branding.
 
 | Path | Meaning |
 |---|---|
-| `region.json` | identity and metadata: `id`, `title`, `native`, `description`, `public`, `scripts` |
+| `region.json` | identity and metadata: `id`, `title`, `native`, `description`, `site_title`, `default_lang`, `public`, `scripts` |
 | `build_<id>.py` | standalone builder; reads `data/raw/` and writes `web/data/*.json` |
 | `fetch_*.py` | optional downloaders; write the shared `data/raw/` cache |
 | `web/data/` | generated JSON the browser loads (committed for public regions) |
@@ -50,9 +50,11 @@ either — see `NOTICE.md`.
    ```
 
 3. Add optional downloaders (`fetch_<id>.py`, `fetch_landcover_<id>.py`); they write `RAW`.
-4. Write `regions/<id>/region.json` with `id`, `title`, `native`, `description`, `public`
-   and `scripts` (see any existing region). Set `"public": false` if the data may not be
-   redistributed or deployed.
+4. Write `regions/<id>/region.json` with `id`, `title`, `native`, `description`,
+   `site_title` (the `<title>`/social title), `default_lang` (`"en"` or `"zh"`),
+   `public` and `scripts` (see any existing region). Set `"public": false` if the data
+   may not be redistributed or deployed. The assembler writes the title, description,
+   `<html lang>` and the UI's default language from these fields.
 5. Put the files that differ from the shared engine in `web/overrides/`, keeping their
    relative paths — typically `index.html`, `js/i18n.js`, `js/format.js`, `og-image.png`,
    `LICENSE`, `NOTICE.md`. If a file is identical to `engine/`, leave it out.

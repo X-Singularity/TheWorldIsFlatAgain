@@ -3,6 +3,8 @@
   "title": "United Kingdom",
   "native": "United Kingdom",
   "description": "The United Kingdom as a 4X map: terrain, cities, resources and lenses from public data.",
+  "site_title": "United Kingdom — TheWorldIsFlatAgain",
+  "default_lang": "en",
   "public": true,
   "scripts": {
     "build": "build_uk.py",

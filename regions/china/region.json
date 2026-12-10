@@ -3,6 +3,8 @@
   "title": "China",
   "native": "中国",
   "description": "A local-only prototype: provinces, prefectures, terrain and population lenses. Not deployed.",
+  "site_title": "中国战略地图 — 真实数据",
+  "default_lang": "zh",
   "public": false,
   "scripts": {
     "build": "build_china.py",

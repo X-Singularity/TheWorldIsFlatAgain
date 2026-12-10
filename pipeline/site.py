@@ -112,7 +112,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
             sys.exit(f"{rid}: no generated data at {data.relative_to(ROOT)} — run `python -m pipeline region build {rid}`")
         copy_tree(data, dest / "data")
 
-    rewrite_social(dest, rid)
+    rewrite_head(dest, meta)
 
     if not meta.get("public", False):
         # Local-only region (China): keep it out of search engines even if someone
@@ -121,24 +121,54 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     return dest
 
 
-def rewrite_social(dest: Path, rid: str) -> None:
-    """Point canonical / og:url / og:image at this repository's published base URL.
+def _set_meta(doc: str, attr: str, key: str, value: str) -> str:
+    pattern = rf'(<meta {attr}="{re.escape(key)}" content=")[^"]*(")'
+    return re.sub(
+        pattern,
+        lambda m: m.group(1) + html.escape(value, quote=True) + m.group(2),
+        doc,
+        count=1,
+    )
 
-    The imported regional pages carry whatever absolute URL they were built with
-    (a private host, or karpathy.ai/usaciv). Crawlers need absolute URLs, so replace
-    them at assembly time; forks set SITE_BASE_URL to their own address.
+
+def rewrite_head(dest: Path, meta: dict) -> None:
+    """Set canonical/social URLs, titles, descriptions and the default UI language.
+
+    The imported pages carry whatever absolute URL, title and language they were built
+    with. Keep the identity in region.json and apply it here, so a fork changes only
+    SITE_BASE_URL and the manifest.
     """
+    rid = meta["id"]
+    lang = meta.get("default_lang", "en")
+    title = meta.get("site_title") or f"{meta.get('title', rid)} — TheWorldIsFlatAgain"
+    desc = meta.get("description", "")
+
     page = dest / "index.html"
-    if not page.exists():
-        return
-    base = f"{SITE_BASE_URL}/{rid}/"
-    image = f"{base}og-image.png"
-    doc = page.read_text(encoding="utf-8")
-    doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
-    doc = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
-    doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
-    doc = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
-    page.write_text(doc, encoding="utf-8")
+    if page.exists():
+        base = f"{SITE_BASE_URL}/{rid}/"
+        image = f"{base}og-image.png"
+        doc = page.read_text(encoding="utf-8")
+        doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
+        doc = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + base + m.group(2), doc)
+        doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
+        doc = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + image + m.group(2), doc)
+        doc = re.sub(r"<title>.*?</title>", lambda m: "<title>" + html.escape(title) + "</title>", doc, count=1, flags=re.S)
+        doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', doc, count=1)
+        doc = _set_meta(doc, "name", "description", desc)
+        doc = _set_meta(doc, "property", "og:title", title)
+        doc = _set_meta(doc, "property", "og:description", desc)
+        doc = _set_meta(doc, "property", "og:image:alt", title)
+        doc = _set_meta(doc, "name", "twitter:title", title)
+        doc = _set_meta(doc, "name", "twitter:description", desc)
+        doc = _set_meta(doc, "name", "twitter:image:alt", title)
+        page.write_text(doc, encoding="utf-8")
+
+    i18n = dest / "js" / "i18n.js"
+    if i18n.exists() and meta.get("default_lang"):
+        text = i18n.read_text(encoding="utf-8")
+        patched = text.replace('? stored : "zh";', f'? stored : "{lang}";')
+        if patched != text:
+            i18n.write_text(patched, encoding="utf-8")
 
 
 LANDING_CSS = """
