@@ -4,7 +4,7 @@
   "native": "日本・韓国",
   "description": "Japan and Korea as a 4X map: terrain, cities, resources and lenses from public data.",
   "site_title": "Japan & Korea — TheWorldIsFlatAgain",
-  "default_lang": "en",
+  "default_lang": "zh",
   "public": true,
   "scripts": {
     "build": "build_jpkr.py",

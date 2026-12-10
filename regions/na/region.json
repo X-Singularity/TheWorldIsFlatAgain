@@ -4,7 +4,7 @@
   "native": "North America",
   "description": "North America (United States, Canada, Mexico) as a 4X map.",
   "site_title": "North America — TheWorldIsFlatAgain",
-  "default_lang": "en",
+  "default_lang": "zh",
   "public": true,
   "scripts": {
     "build": "build_na.py",
