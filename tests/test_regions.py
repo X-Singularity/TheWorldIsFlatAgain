@@ -57,3 +57,9 @@ class SiteAssemblyTest(unittest.TestCase):
             self.assertIn('href="./us/"', doc)
             self.assertIn('href="./uk/"', doc)
             self.assertNotIn('href="./china/"', doc)
+
+    def test_label_handles_paths_outside_the_repo(self):
+        from pipeline.site import label
+
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(label(Path(d)), str(Path(d).resolve()))

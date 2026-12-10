@@ -52,6 +52,15 @@ def all_meta() -> dict[str, dict]:
     return dict(sorted(metas.items(), key=lambda kv: (kv[0] != "us", kv[0])))
 
 
+def label(path: Path) -> str:
+    """A path for display: repo-relative when inside the repo, absolute otherwise."""
+    path = Path(path).resolve()
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def copy_tree(src: Path, dest: Path) -> int:
     n = 0
     for f in sorted(src.rglob("*")):
@@ -83,6 +92,7 @@ def copy_engine(dest: Path, source: Path = WEB, include_data: bool = False) -> i
 def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     """Write one region's site to <out>/<id>/ and return that directory."""
     rid = meta["id"]
+    out = Path(out).resolve()
     dest = out / rid
     if dest.exists():
         shutil.rmtree(dest)
@@ -200,6 +210,8 @@ Built on <a href="https://karpathy.ai/usaciv/">usaciv</a> by Andrej Karpathy.</p
 
 
 def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
+    out = Path(out).resolve()
+    # A named region is often a local-only preview; the landing page is written below.
     metas = all_meta()
     if names:
         unknown = [n for n in names if n not in metas]
@@ -213,17 +225,18 @@ def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
         dest = assemble(meta, out)
         size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
         flag = "" if meta.get("public", False) else "  (local-only, robots-disallowed)"
-        print(f"[site] {meta['id']:8} {size / 1e6:6.1f} MB → {dest.relative_to(ROOT)}{flag}")
+        print(f"[site] {meta['id']:8} {size / 1e6:6.1f} MB → {label(dest)}{flag}")
     # The landing page always lists every public region, even when a named (possibly
     # local-only) region is being previewed.
     write_landing(out, [m for m in metas.values() if m.get("public", False)])
-    print(f"[site] landing page → {(out / 'index.html').relative_to(ROOT)}")
+    print(f"[site] landing page → {label(out / 'index.html')}")
 
 
 def serve_dir(directory: Path, port: int = 8765) -> None:
+    directory = Path(directory).resolve()
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(directory))
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as srv:
-        print(f"serving {directory.relative_to(ROOT)} at http://127.0.0.1:{port}")
+        print(f"serving {label(directory)} at http://127.0.0.1:{port}")
         srv.serve_forever()
 
 
