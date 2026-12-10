@@ -16,10 +16,11 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 **Ao vivo:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — implantado a partir de
 `main` pelo fluxo de trabalho do GitHub Pages incluído.
 
-> **A China é um protótipo somente local.** Os dados cartográficos gerados não são versionados e
-> o site não é implantado: ele usa geometria de prefeituras licenciada apenas para protótipos
-> locais e não passou pela revisão cartográfica (审图号). Consulte
-> [`NOTICE.md`](../../NOTICE.md). As demais regiões são implantadas publicamente.
+> **A China é implantada como protótipo.** Os dados cartográficos gerados são versionados e
+> servidos, mas incluem geometria de prefeituras do Aliyun DataV (licenciada apenas para protótipos
+> locais) e não passaram pela revisão cartográfica (审图号); as fronteiras não seguem a
+> representação oficial. Trate como uma demo técnica, não como um mapa oficial. Veja
+> [`NOTICE.md`](../../NOTICE.md).
 
 > Esta é uma tradução do README em inglês. Em caso de divergência, prevalece a versão em inglês.
 
@@ -37,7 +38,7 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 | `lac` | América Latina e Caribe | público | `regions/lac/` |
 | `anz` | Austrália e Nova Zelândia | público | `regions/anz/` |
 | `rus` | Rússia, Bielorrússia e Ucrânia | público | `regions/rus/` |
-| `china` | China | **somente local** | `regions/china/` (dados não versionados) |
+| `china` | China | público (protótipo) | `regions/china/` |
 
 ## Início rápido
 
@@ -138,8 +139,8 @@ sem baixar nada.
   estão em [`NOTICE.md`](../../NOTICE.md) e [`LICENSES/`](../../LICENSES/).
 - **Dados:** a licença de cada publicador. Muitos exigem atribuição; algumas compilações são
   CC BY-SA. A tabela completa está em [`NOTICE.md`](../../NOTICE.md).
-- **China:** somente local; sem revisão cartográfica, sem redistribuição de DataV. Veja
-  [`NOTICE.md`](../../NOTICE.md).
+- **China:** implantada como protótipo; sem revisão cartográfica, geometria derivada do DataV
+  incluída por conta e risco do mantenedor. Veja [`NOTICE.md`](../../NOTICE.md).
 
 ## Contribuir
 
@@ -152,7 +153,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-Contribuições sobre a China permanecem locais.
+Mudanças sobre a China devem ser revisadas conforme [`NOTICE.md`](../../NOTICE.md) antes da implantação.
 
 ## Créditos
 

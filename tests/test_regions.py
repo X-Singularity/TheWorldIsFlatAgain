@@ -31,8 +31,9 @@ class RegionManifestTest(unittest.TestCase):
             for name in m["scripts"].values():
                 self.assertTrue((REGIONS / rid / name).exists(), f"{rid}: missing {name}")
 
-    def test_china_is_local_only(self):
-        self.assertFalse(manifests()["china"]["public"])
+    def test_china_is_deployed_as_a_prototype(self):
+        self.assertTrue(manifests()["china"]["public"])
+        self.assertTrue(any((REGIONS / "china" / "web" / "data").glob("*.json")), "china: no committed data")
 
     def test_default_language_is_chinese_until_the_overlay_is_complete(self):
         # The engine's static strings are Chinese; the i18n overlay translates them to
@@ -47,7 +48,8 @@ class RegionManifestTest(unittest.TestCase):
             if not m["public"] or rid == "us":
                 continue
             self.assertTrue(any((REGIONS / rid / "web" / "data").glob("*.json")), f"{rid}: no data")
-            self.assertTrue((REGIONS / rid / "web" / "overrides" / "index.html").exists(), f"{rid}: no index override")
+            if rid != "china":  # China uses the shared engine's index; it has no overrides
+                self.assertTrue((REGIONS / rid / "web" / "overrides" / "index.html").exists(), f"{rid}: no index override")
 
     def test_public_regions_are_mostly_land(self):
         """A wrong land-cover grid origin turns every owned hex into water (see the UK fix)."""
@@ -55,8 +57,7 @@ class RegionManifestTest(unittest.TestCase):
             if not m["public"] or rid == "us":
                 continue
             data = REGIONS / rid / "web" / "data" / "world.json"
-            if not data.exists():
-                continue  # China is local-only, so its data may be absent in a fresh clone
+            self.assertTrue(data.exists(), f"{rid}: world.json missing")
             world = json.loads(data.read_text(encoding="utf-8"))
             water = world["water"]
             owned = [water[i] for i, owner in enumerate(world["owner"]) if owner >= 0]
@@ -72,7 +73,7 @@ class SiteAssemblyTest(unittest.TestCase):
         self.assertTrue((engine / "index.html").exists())
         self.assertFalse((engine / "data").exists())
 
-    def test_landing_lists_public_regions_only(self):
+    def test_landing_lists_public_regions(self):
         from pipeline.site import write_landing
 
         with tempfile.TemporaryDirectory() as d:
@@ -81,7 +82,7 @@ class SiteAssemblyTest(unittest.TestCase):
             doc = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./us/"', doc)
             self.assertIn('href="./uk/"', doc)
-            self.assertNotIn('href="./china/"', doc)
+            self.assertIn('href="./china/"', doc)
 
     def test_label_handles_paths_outside_the_repo(self):
         from pipeline.site import label

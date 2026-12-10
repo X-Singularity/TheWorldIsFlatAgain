@@ -35,8 +35,8 @@ The US is the built-in region: its pipeline is `pipeline/`, its site is `web/`,
 and it has no region scripts. `region build us` delegates to `pipeline build`.
 
 Raw downloads (`data/raw/`, shared by every region) and built sites (`_site/`,
-`sites/`) are not committed. Generated China data is deliberately not committed
-either — see `NOTICE.md`.
+`sites/`) are not committed. China is deployed as a prototype, so its generated data
+is committed; read `NOTICE.md` before changing it.
 
 ## Adding a region
 

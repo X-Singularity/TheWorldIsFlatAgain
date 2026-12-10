@@ -16,8 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus"]
-LOCAL_ONLY = ["china"]
+PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "china"]
 
 
 def fetch(base: str, path: str, timeout: float, problems: list[str]) -> tuple[int | None, bytes]:
@@ -44,8 +43,6 @@ def check(base: str, timeout: float) -> list[str]:
         for rid in PUBLIC:
             if f'href="./{rid}/"' not in landing:
                 problems.append(f"/: missing region link {rid}")
-        if 'href="./china/"' in landing:
-            problems.append("/: China must not be linked")
 
     for rid in PUBLIC:
         status, _ = fetch(base, f"/{rid}/", timeout, problems)
@@ -72,11 +69,6 @@ def check(base: str, timeout: float) -> list[str]:
             if land <= 0.5:
                 problems.append(f"/{rid}: only {land:.0%} of owned hexes are land")
 
-    for rid in LOCAL_ONLY:
-        status, _ = fetch(base, f"/{rid}/", timeout, problems)
-        if status != 404:
-            problems.append(f"/{rid}/: expected 404 (local-only), got {status}")
-
     return problems
 
 
@@ -90,7 +82,7 @@ def main(argv: list[str]) -> int:
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"ok: landing + {len(PUBLIC)} public regions; China absent ({args.base})")
+    print(f"ok: landing + {len(PUBLIC)} public regions ({args.base})")
     return 0
 
 

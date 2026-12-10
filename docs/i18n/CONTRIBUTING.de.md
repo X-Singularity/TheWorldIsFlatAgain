@@ -35,8 +35,9 @@ uv run python -m pipeline site serve          # Startseite + alle öffentlichen 
   einen vorhandenen Cache ohne erneuten Download zu nutzen, einen Symlink anlegen:
   `ln -s /path/to/raw data/raw`.
 - Öffentliche Regionen versionieren ihr erzeugtes `regions/<id>/web/data/*.json`.
-- **China ist nur lokal.** Erzeugte Daten nicht versionieren und die Seite nicht bereitstellen.
-  Die Gründe zu DataV und Kartenprüfung stehen in [`NOTICE.md`](../../NOTICE.md).
+- **China wird als Prototyp bereitgestellt.** Die erzeugten Daten sind versioniert. Vor Änderungen
+  an Daten oder Deployment [`NOTICE.md`](../../NOTICE.md) lesen: Sie enthalten DataV-abgeleitete
+  Geometrie und wurden nicht kartografisch geprüft.
 - Die Namensnennung jeder Quelle im `NOTICE.md` der Seite und im integrierten Almanach
   beibehalten. CC-BY-Material braucht Namensnennung; CC-BY-SA-Zusammenstellungen bleiben
   share-alike. Code ist MIT; Daten nicht.

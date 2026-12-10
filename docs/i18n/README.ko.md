@@ -15,10 +15,10 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 **라이브:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — 포함된 GitHub Pages
 워크플로가 `main`에서 배포합니다.
 
-> **중국은 로컬 전용 프로토타입입니다.** 생성된 지도 데이터는 커밋되지 않고 사이트도 배포되지
-> 않습니다. 로컬 프로토타입에만 허용된 지급시(地級市) 형상을 사용하며 지도 심의(审图号)를 거치지
-> 않았습니다. 자세한 내용은 [`NOTICE.md`](../../NOTICE.md)를 참조하세요. 나머지 지역은 공개
-> 배포됩니다.
+> **중국은 프로토타입으로 공개 배포됩니다.** 생성된 지도 데이터가 커밋되어 제공되지만, 로컬
+> 프로토타입에만 허용된 Aliyun DataV 지급시 형상을 포함하며 지도 심의(审图号)를 거치지 않았습니다.
+> 경계는 공식 표현이 아닙니다. 공식 지도가 아닌 기술 데모로 취급하세요. 자세한 내용은
+> [`NOTICE.md`](../../NOTICE.md)를 참조하세요.
 
 > 이 문서는 영어 README의 번역본입니다. 내용이 다를 경우 영어 원문이 우선합니다.
 
@@ -36,7 +36,7 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 | `lac` | 라틴 아메리카·카리브 | 공개 | `regions/lac/` |
 | `anz` | 호주·뉴질랜드 | 공개 | `regions/anz/` |
 | `rus` | 러시아·벨라루스·우크라이나 | 공개 | `regions/rus/` |
-| `china` | 중국 | **로컬 전용** | `regions/china/`(데이터 미커밋) |
+| `china` | 중국 | 공개(프로토타입) | `regions/china/` |
 
 ## 빠른 시작
 
@@ -133,8 +133,8 @@ uv run --group regions python -m pipeline region all uk        # 영국
   [`NOTICE.md`](../../NOTICE.md)와 [`LICENSES/`](../../LICENSES/)에 있습니다.
 - **데이터:** 각 발행처의 라이선스를 따릅니다. 대부분 출처 표시가 필요하고 일부 집계는
   CC BY-SA입니다. 전체 표는 [`NOTICE.md`](../../NOTICE.md)에 있습니다.
-- **중국:** 로컬 전용. 지도 심의 없음, DataV 데이터 재배포 없음.
-  [`NOTICE.md`](../../NOTICE.md) 참조.
+- **중국:** 프로토타입으로 배포. 지도 심의 없음. DataV 파생 형상은 유지관리자 책임으로
+  포함됩니다. [`NOTICE.md`](../../NOTICE.md) 참조.
 
 ## 기여
 
@@ -147,7 +147,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-중국 관련 기여는 로컬 전용으로 유지합니다.
+중국 관련 변경은 배포 전에 [`NOTICE.md`](../../NOTICE.md)를 기준으로 검토해야 합니다.
 
 ## 크레딧
 

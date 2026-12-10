@@ -36,7 +36,7 @@ jobs:
         run: uv run python -m pipeline check
 
       - name: Assemble the public sites
-        # China is skipped on purpose: its map data is local-only (see NOTICE.md).
+        # Builds every region marked public, including the China prototype (see NOTICE.md).
         run: uv run python -m pipeline site build --out _site
 
       - name: Check assembled sites

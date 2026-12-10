@@ -17,10 +17,10 @@ obtienen.
 **En vivo:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — desplegado desde `main`
 por el flujo de trabajo de GitHub Pages incluido.
 
-> **China es un prototipo solo local.** Sus datos cartográficos generados no se versionan y su
-> sitio no se despliega: usa geometría de prefecturas con licencia solo para prototipos locales
-> y no ha pasado la revisión cartográfica (审图号). Consulta [`NOTICE.md`](../../NOTICE.md). Las
-> demás regiones sí se despliegan públicamente.
+> **China se despliega como prototipo.** Sus datos cartográficos generados se versionan y se sirven,
+> pero incluyen geometría de prefecturas de Aliyun DataV (concedida solo para prototipos locales) y
+> no han pasado la revisión cartográfica (审图号); las fronteras no siguen la representación oficial.
+> Trátalo como una demo técnica, no como un mapa oficial. Consulta [`NOTICE.md`](../../NOTICE.md).
 
 > Esta es una traducción del README en inglés. En caso de discrepancia, prevalece la versión
 > inglesa.
@@ -39,7 +39,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 | `lac` | América Latina y el Caribe | público | `regions/lac/` |
 | `anz` | Australia y Nueva Zelanda | público | `regions/anz/` |
 | `rus` | Rusia, Bielorrusia y Ucrania | público | `regions/rus/` |
-| `china` | China | **solo local** | `regions/china/` (datos no versionados) |
+| `china` | China | público (prototipo) | `regions/china/` |
 
 ## Inicio rápido
 
@@ -142,8 +142,8 @@ desplegar sin descargar nada.
   usaciv están en [`NOTICE.md`](../../NOTICE.md) y [`LICENSES/`](../../LICENSES/).
 - **Datos:** la licencia de cada editor. Muchos exigen atribución; algunas recopilaciones son
   CC BY-SA. La tabla completa está en [`NOTICE.md`](../../NOTICE.md).
-- **China:** solo local; sin revisión cartográfica, sin redistribución de DataV. Consulta
-  [`NOTICE.md`](../../NOTICE.md).
+- **China:** desplegada como prototipo; sin revisión cartográfica, geometría derivada de DataV
+  incluida bajo responsabilidad del mantenedor. Consulta [`NOTICE.md`](../../NOTICE.md).
 
 ## Contribuir
 
@@ -156,7 +156,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-Las contribuciones sobre China se quedan en local.
+Los cambios sobre China deben revisarse contra [`NOTICE.md`](../../NOTICE.md) antes de desplegar.
 
 ## Créditos
 

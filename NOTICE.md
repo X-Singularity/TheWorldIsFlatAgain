@@ -7,7 +7,7 @@ from public data. It combines two codebases:
   The shared browser engine (`web/`), the Python pipeline (`pipeline/`), the tests (`tests/`)
   and `docs/DATA_CONTRACTS.md` come from usaciv. The upstream MIT licence is reproduced in
   [`LICENSES/usaciv-MIT.txt`](LICENSES/usaciv-MIT.txt) and its copyright notice is retained.
-- **chinaciv** — a local prototype that adapted the usaciv engine to China and then to nine
+- **chinaciv** — a prototype project that adapted the usaciv engine to China and then to nine
   further regions (UK, EU, North America, Middle East, Southeast Asia, Japan/Korea, Latin
   America & the Caribbean, Australia/New Zealand, Russia). Its region pipelines and generated
   datasets were imported into `regions/` and `regions/*/web/data/`. The latest region commit in
@@ -30,7 +30,7 @@ in-app Almanac. The **code** is MIT; the **data** is not, and is used under the 
 | Data | Source | Licence | Notes |
 |---|---|---|---|
 | Province / county boundaries (China) | geoBoundaries CHN ADM1/ADM2 | Public domain / PDDL 1.0 | ADM1 province attribution; ADM2 county lookup |
-| Prefecture outlines / centres (China) | Aliyun DataV areas_v3 | Terms of service — **local prototype only** | GCJ-02, ~100 m offset; **not redistributed or deployed publicly** |
+| Prefecture outlines / centres (China) | Aliyun DataV areas_v3 | Terms of service — **prototype use** | GCJ-02, ~100 m offset; included in the deployed China prototype; Aliyun's terms may not permit redistribution |
 | Terrain | ETOPO1 via NOAA ERDDAP | Public domain | ~37 km sampling (`fetch_landcover` can densify) |
 | Land cover | ESA CCI Land Cover 300 m (2020) | Free with attribution | Read via Planetary Computer, downsampled |
 | Hex / county population | Kontur Population 22 km H3 (2023-11) | CC BY | Coarse global raster, area-apportioned |
@@ -47,17 +47,17 @@ same licence. The MIT licence of the code does not cover any of this data.
 
 ## China scope
 
-The China map is **local-only** in this repository:
+The China map is **deployed as a prototype** at the maintainer's decision:
 
-- The China build code and its documentation are public, but the generated China map data is
-  **not committed** and the China site is **not deployed** by the GitHub Pages workflow.
-- Aliyun DataV prefecture geometry is used only to place cities in a local prototype; it is not
-  redistributed. The open boundary files (geoBoundaries, Natural Earth) are prototype data and
-  do **not** follow the official Chinese boundary depiction.
-- Publicly publishing a map of China requires standard-map review (审图号). This project does not
-  go through that process. Do not present a generated China map as an official or map-approved
-  map, and do not deploy it publicly without replacing the base data with a compliant source
-  (for example 天地图) and obtaining review.
+- The generated China map data is committed and served by the GitHub Pages workflow.
+- Aliyun DataV prefecture geometry is included. Its terms limit it to local prototypes; the
+  maintainer has accepted that the deployed prototype may not be permitted to redistribute it.
+  Replace it with a compliant source before mirroring or commercial use.
+- The open boundary files (geoBoundaries, Natural Earth) are prototype data and do **not** follow
+  the official Chinese boundary depiction.
+- Publicly publishing a map of China requires standard-map review (审图号). This project has not
+  gone through that process. Do not present the site as an official or map-approved map. For a
+  compliant public deployment, replace the base data (for example 天地图) and obtain review.
 - No military, religious, ethnic or county-microdata layers are included; `military.json`,
   `wonders.json` and `trade.json` are intentionally empty placeholders for China.
 

@@ -35,9 +35,9 @@ uv run python -m pipeline site serve          # la page d'accueil + toutes les r
   jamais.** Pour réutiliser un cache existant sans retélécharger, créez un lien symbolique :
   `ln -s /path/to/raw data/raw`.
 - Les régions publiques versionnent leur `regions/<id>/web/data/*.json` généré.
-- **La Chine est locale uniquement.** Ne versionnez pas ses données générées et ne déployez pas
-  son site. Voir [`NOTICE.md`](../../NOTICE.md) pour les raisons liées à DataV et à la revue
-  cartographique.
+- **La Chine est déployée comme prototype.** Ses données générées sont versionnées. Avant de
+  modifier les données ou le déploiement, lisez [`NOTICE.md`](../../NOTICE.md) : elles incluent une
+  géométrie dérivée de DataV et n'ont pas été soumises à la revue cartographique.
 - Conservez l'attribution de chaque source dans le `NOTICE.md` du site et dans l'Almanach
   intégré. Les contenus CC BY exigent une attribution ; les compilations CC BY-SA restent
   partagées sous la même licence. Le code est MIT ; les données ne le sont pas.

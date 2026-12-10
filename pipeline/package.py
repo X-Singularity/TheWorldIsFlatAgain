@@ -45,8 +45,9 @@ SOURCE_ITEMS = [
 ]
 SKIP_NAMES = {"__pycache__", ".DS_Store", ".venv"}
 SKIP_SUFFIXES = {".pyc", ".part"}
-# Local-only material that must never leave the machine in a package.
-SKIP_PATHS = {("regions", "china", "web", "data"), ("regions", "china", "sites")}
+# Optional per-prefix exclusions for material that must not be packaged. Empty today:
+# every public region, including the China prototype, is packageable.
+SKIP_PATHS: set[tuple[str, ...]] = set()
 
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
@@ -80,8 +81,8 @@ def _zip(path: Path, files, base: Path, prefix: str) -> int:
 
 
 def cmd_package() -> None:
-    # Assemble the same public sites the Pages workflow publishes (China stays local).
-    # Start from a clean output so a local China preview can never leak into the package.
+    # Assemble the same public sites the Pages workflow publishes, including China.
+    # Start from a clean output so a stale local preview cannot leak into the package.
     if DEFAULT_OUT.exists():
         shutil.rmtree(DEFAULT_OUT)
     cmd_build([], DEFAULT_OUT)
