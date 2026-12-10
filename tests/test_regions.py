@@ -34,11 +34,13 @@ class RegionManifestTest(unittest.TestCase):
     def test_china_is_local_only(self):
         self.assertFalse(manifests()["china"]["public"])
 
-    def test_default_language_follows_the_region(self):
+    def test_default_language_is_chinese_until_the_overlay_is_complete(self):
+        # The engine's static strings are Chinese; the i18n overlay translates them to
+        # English, so defaulting to "en" leaves a mixed UI. Keep "zh" until it is complete.
         m = manifests()
         self.assertEqual(m["china"]["default_lang"], "zh")
-        self.assertEqual(m["uk"]["default_lang"], "en")
-        self.assertEqual(m["lac"]["default_lang"], "en")
+        self.assertEqual(m["uk"]["default_lang"], "zh")
+        self.assertEqual(m["lac"]["default_lang"], "zh")
 
     def test_public_regions_have_data_and_overrides(self):
         for rid, m in manifests().items():
@@ -46,6 +48,22 @@ class RegionManifestTest(unittest.TestCase):
                 continue
             self.assertTrue(any((REGIONS / rid / "web" / "data").glob("*.json")), f"{rid}: no data")
             self.assertTrue((REGIONS / rid / "web" / "overrides" / "index.html").exists(), f"{rid}: no index override")
+
+    def test_public_regions_are_mostly_land(self):
+        """A wrong land-cover grid origin turns every owned hex into water (see the UK fix)."""
+        for rid, m in manifests().items():
+            if not m["public"] or rid == "us":
+                continue
+            data = REGIONS / rid / "web" / "data" / "world.json"
+            if not data.exists():
+                continue  # China is local-only, so its data may be absent in a fresh clone
+            world = json.loads(data.read_text(encoding="utf-8"))
+            water = world["water"]
+            owned = [water[i] for i, owner in enumerate(world["owner"]) if owner >= 0]
+            if not owned:
+                continue
+            land = sum(1 for w in owned if w == 0) / len(owned)
+            self.assertGreater(land, 0.5, f"{rid}: only {land:.0%} of owned hexes are land")
 
 
 class SiteAssemblyTest(unittest.TestCase):

@@ -270,7 +270,9 @@ ne_lakes = [g if g.is_valid else g.buffer(0) for g in ne_lakes]
 lake_tree = STRtree(ne_lakes)
 
 LC_GRID = np.load(RAW / "landcover_eu_0p02.npy")
-LC_LON0, LC_LAT1, LC_RES = -12.0, 72.0, 0.02
+# The EU grid covers lon -25…45, lat 34…72 at 0.02° (see fetch_landcover_eu.py). Using a
+# UK-only origin here (-12) samples the Atlantic and turns every British hex into "lake".
+LC_LON0, LC_LAT1, LC_RES = -25.0, 72.0, 0.02
 LC_GROUP = {
     10: "crop", 11: "crop", 12: "crop", 20: "crop", 30: "crop", 40: "crop",
     50: "forest", 60: "forest", 61: "forest", 62: "forest", 70: "forest",

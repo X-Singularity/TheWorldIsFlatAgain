@@ -4,7 +4,7 @@
   "native": "Europe",
   "description": "Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) as a 4X map.",
   "site_title": "Europe — TheWorldIsFlatAgain",
-  "default_lang": "en",
+  "default_lang": "zh",
   "public": true,
   "scripts": {
     "build": "build_eu.py",

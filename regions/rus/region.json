@@ -4,7 +4,7 @@
   "native": "Россия · Беларусь · Украина",
   "description": "Russia, Belarus and Ukraine (117 first-level regions, Kaliningrad to Chukotka) as a 4X map.",
   "site_title": "Russia, Belarus & Ukraine — TheWorldIsFlatAgain",
-  "default_lang": "en",
+  "default_lang": "zh",
   "public": true,
   "scripts": {
     "build": "build_rus.py",
