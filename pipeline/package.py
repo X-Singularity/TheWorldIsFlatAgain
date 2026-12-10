@@ -33,6 +33,8 @@ SOURCE_ITEMS = [
     "pyproject.toml",
     "uv.lock",
     ".gitignore",
+    ".gitmessage",
+    ".githooks",
     ".github",
     "docs",
     "pipeline",
