@@ -1,5 +1,7 @@
 # Contributing
 
+**Languages:** [简体中文](docs/i18n/CONTRIBUTING.zh-Hans.md) · [繁體中文](docs/i18n/CONTRIBUTING.zh-Hant.md) · [日本語](docs/i18n/CONTRIBUTING.ja.md) · [한국어](docs/i18n/CONTRIBUTING.ko.md) · [Français](docs/i18n/CONTRIBUTING.fr.md) · [Deutsch](docs/i18n/CONTRIBUTING.de.md) · [Español](docs/i18n/CONTRIBUTING.es.md) · [Português](docs/i18n/CONTRIBUTING.pt.md) · [العربية](docs/i18n/CONTRIBUTING.ar.md) · [हिन्दी](docs/i18n/CONTRIBUTING.hi.md) · [all translations](docs/i18n/README.md)
+
 Thanks for helping. TheWorldIsFlatAgain is a family of static visualizers built from public
 data: the browser is plain ES modules and Canvas 2D, the pipelines are Python. There is no
 npm and no browser build step.

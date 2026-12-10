@@ -1,0 +1,158 @@
+[सभी भाषाएँ / All languages](README.md) · [English README](../../README.md)
+
+# TheWorldIsFlatAgain
+
+**असली दुनिया को रणनीति खेल की तरह।**
+
+स्थिर दृश्यावलोकनों का एक परिवार (खेल नहीं) जो असली देशों और क्षेत्रों को बारी-आधारित 4X नक्शे
+की तरह चित्रित करता है: ऊँचाई और भूमि आवरण से रंगे षट्कोणीय भूभाग, उपज बैनर वाले शहर,
+संसाधन, अवसंरचना, लेंस, शहर दृश्य और सलाहकारों की परिषद। हर संख्या ऐप के भीतर **अल्मनैक**
+में किसी सार्वजनिक स्रोत तक ले जाती है।
+
+एक साझा ब्राउज़र इंजन, प्रत्येक क्षेत्र के लिए एक Python पाइपलाइन। ब्राउज़र सादे ES Modules
+और Canvas 2D से बना है — कोई फ्रेमवर्क नहीं, कोई npm नहीं, कोई बिल्ड चरण नहीं। डेटा Python
+पाइपलाइनें बनाती हैं जो सार्वजनिक स्रोतों से डाउनलोड करती हैं और जो लाती हैं उसे कैश करती हैं।
+
+**लाइव:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — शामिल GitHub Pages
+वर्कफ़्लो द्वारा `main` से परिनियोजित।
+
+> **चीन केवल-स्थानीय प्रोटोटाइप है।** इसका बनाया गया नक्शा डेटा कमिट नहीं होता और इसकी साइट
+> परिनियोजित नहीं होती: यह ऐसी प्रीफ़ेक्चर ज्यामिति का उपयोग करता है जो केवल स्थानीय
+> प्रोटोटाइप के लिए लाइसेंस प्राप्त है और नक्शा समीक्षा (审图号) से नहीं गुज़रा। देखें
+> [`NOTICE.md`](../../NOTICE.md)। बाकी क्षेत्र सार्वजनिक रूप से परिनियोजित हैं।
+
+> यह अंग्रेज़ी README का अनुवाद है। किसी भी अंतर की स्थिति में अंग्रेज़ी संस्करण ही मान्य होगा।
+
+## क्षेत्र
+
+| id | क्षेत्र | स्थिति | साइट |
+|---|---|---|---|
+| `us` | संयुक्त राज्य अमेरिका | सार्वजनिक | `pipeline/` → `web/` से बनता है |
+| `uk` | यूनाइटेड किंगडम | सार्वजनिक | `regions/uk/` |
+| `eu` | यूरोप (EU27, EFTA, यूके, पश्चिमी बाल्कन, मोल्दोवा/यूक्रेन/बेलारूस) | सार्वजनिक | `regions/eu/` |
+| `na` | उत्तरी अमेरिका (अमेरिका / कनाडा / मैक्सिको) | सार्वजनिक | `regions/na/` |
+| `me` | मध्य पूर्व | सार्वजनिक | `regions/me/` |
+| `sea` | दक्षिण-पूर्व एशिया (11 देश, ASEAN और तिमोर-लेस्ते) | सार्वजनिक | `regions/sea/` |
+| `jpkr` | जापान और कोरिया | सार्वजनिक | `regions/jpkr/` |
+| `lac` | लैटिन अमेरिका और कैरिबियन | सार्वजनिक | `regions/lac/` |
+| `anz` | ऑस्ट्रेलिया और न्यूज़ीलैंड | सार्वजनिक | `regions/anz/` |
+| `rus` | रूस, बेलारूस और यूक्रेन | सार्वजनिक | `regions/rus/` |
+| `china` | चीन | **केवल स्थानीय** | `regions/china/` (डेटा कमिट नहीं) |
+
+## त्वरित शुरुआत
+
+आपको [uv](https://docs.astral.sh/uv/) चाहिए; यह उपयुक्त Python (3.11+) ले आता है।
+
+```bash
+git clone https://github.com/X-Singularity/TheWorldIsFlatAgain.git
+cd TheWorldIsFlatAgain
+
+# अमेरिका साइट (कमिट किया गया डेटा ही पर्याप्त है):
+uv run python -m pipeline serve                 # http://127.0.0.1:8765
+
+# प्रत्येक सार्वजनिक क्षेत्र के लिए एक उपपथ वाला लैंडिंग पेज:
+uv run python -m pipeline site build            # → _site/
+uv run python -m pipeline site serve            # http://127.0.0.1:8765
+```
+
+`web/` और हर जोड़ी गई `_site/<region>/` आत्म-निर्भर स्थिर साइट हैं: इन्हें किसी भी स्थिर होस्ट
+पर अपलोड करें, या `main` पर हर पुश पर शामिल GitHub Pages वर्कफ़्लो को यह करने दें।
+
+## कमांड
+
+```bash
+# अमेरिका पाइपलाइन (केवल मानक लाइब्रेरी)
+uv run python -m pipeline list
+uv run python -m pipeline all                   # fetch → process → build → check
+uv run python -m pipeline check                 # डेटा-गुणवत्ता गेट; FAIL पर 1 लौटाता है
+uv run python -m pipeline serve                 # web/ परोसता है
+
+# क्षेत्रीय पाइपलाइनें (pandas/numpy/shapely/h3/pypinyin चाहिए)
+uv run --group regions python -m pipeline region list
+uv run --group regions python -m pipeline region build uk
+uv run --group regions python -m pipeline region all   uk eu   # fetch + build
+uv run --group regions python -m pipeline region serve uk
+
+# साइटें
+uv run python -m pipeline site build            # सभी सार्वजनिक क्षेत्र → _site/
+uv run python -m pipeline site build uk china   # नामित क्षेत्र, स्थानीय पूर्वावलोकन के लिए
+uv run python -m pipeline site serve --port 8765
+```
+
+जोड़ते समय हर पेज के canonical / `og:url` / `og:image` को `SITE_BASE_URL` से फिर लिखा जाता है
+(डिफ़ॉल्ट: इस रिपॉज़िटरी का Pages पता)। फ़ोर्क प्रकाशित करते समय इसे सेट करें:
+
+```bash
+SITE_BASE_URL=https://example.github.io/MyFork uv run python -m pipeline site build
+```
+
+## संरचना
+
+```
+pipeline/            साझा इंजन + अमेरिका पाइपलाइन
+  core/              कैश डाउनलोड, प्रोजेक्शन, षट्कोण ग्रिड, परमाणु JSON, स्रोत आधार
+  sources/           प्रत्येक अमेरिकी डेटा स्रोत के लिए एक मॉड्यूल (fetch → interim)
+  build/             अमेरिकी डेटा को षट्कोण ग्रिड पर रखने वाले बिल्डर → web/data
+  check.py           docs/DATA_CONTRACTS.md के अनुसार web/data सत्यापित करता है
+  region.py          regions/*/ स्क्रिप्ट का डिस्पैचर
+  site.py            साझा इंजन + हर क्षेत्र को _site/ में जोड़ता है
+web/                 अमेरिका साइट: मूल usaciv इंजन + अमेरिकी डेटा
+engine/              क्षेत्रीय साइटों के लिए साझा ब्राउज़र इंजन (बिना डेटा)
+regions/<id>/        एक क्षेत्र: build/fetch स्क्रिप्ट, web/data, web/overrides, README
+docs/                DATA_CONTRACTS.md, क्षेत्रीय नोट्स
+tests/               केवल मानक लाइब्रेरी वाला unittest सूट
+tools/               एकबारगी आयात/सहायक स्क्रिप्ट (रनटाइम पर आवश्यक नहीं)
+.github/workflows/   GitHub Pages बिल्ड + परिनियोजन
+```
+
+क्षेत्रीय साइटें एक साझा `engine/` से जोड़ी जाती हैं: हर क्षेत्र केवल अपना बनाया `web/data/`
+और इंजन से भिन्न फ़ाइलें (`web/overrides/`, जैसे `index.html`, `js/i18n.js`, `js/format.js`)
+देता है। इससे रिपॉज़िटरी में JavaScript की दस प्रतियाँ नहीं रहतीं।
+
+प्रवाह हमेशा **source → interim → builder → web/data** है। स्रोतों को षट्कोण या UI का कोई
+ज्ञान नहीं; बिल्डर अपना आउटपुट साझा Albers सम-क्षेत्र षट्कोण ग्रिड पर रखते हैं; `check` गेट है।
+ब्राउज़र पक्ष में एक छोटा ऐप API है जिस पर शहर दृश्य, सलाहकार और मैप लेयर बने हैं — क्षेत्रीय
+ओवरराइड भी वही API उपयोग करते हैं। देखें
+[`docs/DATA_CONTRACTS.md`](../../docs/DATA_CONTRACTS.md)。
+
+## डेटा फिर से बनाना
+
+कच्चे डाउनलोड साझा `data/raw/` कैश में रहते हैं (कमिट नहीं)। अमेरिका पाइपलाइन और क्षेत्रीय
+पाइपलाइनें वही कैश और वही `sources → build` विचार उपयोग करती हैं, हालाँकि क्षेत्रीय स्क्रिप्ट
+अभी स्वतंत्र हैं (देखें [`regions/README.md`](../../regions/README.md))।
+
+```bash
+uv run python -m pipeline all                                  # अमेरिका, लगभग 500 MB डाउनलोड
+uv run --group regions python -m pipeline region all uk        # यूनाइटेड किंगडम
+```
+
+हर सार्वजनिक क्षेत्र का बनाया गया JSON कमिट है, इसलिए नया क्लोन बिना कुछ डाउनलोड किए परोस और
+परिनियोजित कर सकता है।
+
+## लाइसेंस
+
+- **कोड:** MIT। देखें [`LICENSE`](../../LICENSE); अपस्ट्रीम सूचनाएँ और usaciv लाइसेंस
+  [`NOTICE.md`](../../NOTICE.md) और [`LICENSES/`](../../LICENSES/) में हैं।
+- **डेटा:** प्रत्येक प्रकाशक का लाइसेंस। कई में श्रेय आवश्यक है; कुछ संकलन CC BY-SA हैं।
+  पूरी तालिका [`NOTICE.md`](../../NOTICE.md) में है।
+- **चीन:** केवल स्थानीय; कोई नक्शा समीक्षा नहीं, DataV का पुनर्वितरण नहीं। देखें
+  [`NOTICE.md`](../../NOTICE.md)।
+
+## योगदान
+
+सेटअप, डेटा नियम और PR अपेक्षाओं के लिए [`CONTRIBUTING.md`](../../CONTRIBUTING.md)
+([हिन्दी](CONTRIBUTING.hi.md)) और क्षेत्र अनुबंध के लिए
+[`regions/README.md`](../../regions/README.md) देखें। PR खोलने से पहले:
+
+```bash
+uv run python -m unittest discover -s tests
+uv run python -m pipeline site build
+```
+
+चीन से जुड़े योगदान केवल स्थानीय रहते हैं।
+
+## श्रेय
+
+Andrej Karpathy के [**usaciv**](https://karpathy.ai/usaciv/) (MIT) पर आधारित। क्षेत्रीय
+पाइपलाइनें XSingularity के स्थानीय `chinaciv` प्रोटोटाइप से विकसित हुईं। डेटा श्रेय स्रोत के
+अनुसार [`NOTICE.md`](../../NOTICE.md) और प्रत्येक साइट के अल्मनैक में सूचीबद्ध हैं।
