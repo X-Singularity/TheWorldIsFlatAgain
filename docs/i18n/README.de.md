@@ -16,10 +16,11 @@ Python-Pipelines aufgebaut, die aus öffentlichen Quellen herunterladen und das 
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — aus `main` über den
 mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 
-> **China ist ein reiner Lokal-Prototyp.** Seine erzeugten Kartendaten werden nicht versioniert
-> und seine Seite wird nicht bereitgestellt: Sie nutzt Präfekturgeometrie, die nur für lokale
-> Prototypen lizenziert ist, und wurde nicht kartografisch geprüft (审图号). Siehe
-> [`NOTICE.md`](../../NOTICE.md). Die übrigen Regionen werden öffentlich bereitgestellt.
+> **China wird als Prototyp bereitgestellt.** Die erzeugten Kartendaten sind versioniert und werden
+> ausgeliefert, enthalten aber Präfekturgeometrie von Aliyun DataV (nur für lokale Prototypen
+> lizenziert) und wurden nicht kartografisch geprüft (审图号); die Grenzen entsprechen nicht der
+> offiziellen Darstellung. Behandle es als technische Demo, nicht als offizielle Karte. Siehe
+> [`NOTICE.md`](../../NOTICE.md).
 
 > Dies ist eine Übersetzung der englischen README. Bei Abweichungen ist die englische Fassung
 > maßgeblich.
@@ -38,7 +39,7 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 | `lac` | Lateinamerika und Karibik | öffentlich | `regions/lac/` |
 | `anz` | Australien und Neuseeland | öffentlich | `regions/anz/` |
 | `rus` | Russland, Belarus und Ukraine | öffentlich | `regions/rus/` |
-| `china` | China | **nur lokal** | `regions/china/` (Daten nicht versioniert) |
+| `china` | China | öffentlich (Prototyp) | `regions/china/` |
 
 ## Schnellstart
 
@@ -140,8 +141,8 @@ ohne Downloads ausliefern und deployen.
 - **Daten:** Lizenz des jeweiligen Herausgebers. Viele verlangen Namensnennung; manche
   Zusammenstellungen sind CC BY-SA. Die vollständige Tabelle steht in
   [`NOTICE.md`](../../NOTICE.md).
-- **China:** nur lokal; keine Kartenprüfung, keine Weitergabe von DataV-Daten. Siehe
-  [`NOTICE.md`](../../NOTICE.md).
+- **China:** als Prototyp bereitgestellt; keine Kartenprüfung, DataV-abgeleitete Geometrie auf
+  Risiko der Maintainer. Siehe [`NOTICE.md`](../../NOTICE.md).
 
 ## Mitmachen
 
@@ -154,7 +155,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-Beiträge zu China bleiben nur lokal.
+Änderungen zu China müssen vor dem Deployment anhand von [`NOTICE.md`](../../NOTICE.md) geprüft werden.
 
 ## Danksagung
 

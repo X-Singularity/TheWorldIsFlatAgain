@@ -19,10 +19,10 @@ that download from public sources and cache what they fetch.
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
 included GitHub Pages workflow.
 
-> **China is a local-only prototype.** Its generated map data is not committed and its site is
-> not deployed: it uses prefecture geometry that is licensed for local prototypes only and has
-> not gone through map review (审图号). See [`NOTICE.md`](NOTICE.md). The other regions are
-> deployed publicly.
+> **China is deployed as a prototype.** Its generated map data is committed and served, but it
+> embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
+> gone through map review (审图号); its boundaries are not the official depiction. Treat it as a
+> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md).
 
 ## Regions
 
@@ -38,7 +38,7 @@ included GitHub Pages workflow.
 | `lac` | Latin America & the Caribbean | public | `regions/lac/` |
 | `anz` | Australia & New Zealand | public | `regions/anz/` |
 | `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
-| `china` | China | **local-only** | `regions/china/` (data not committed) |
+| `china` | China | public (prototype) | `regions/china/` |
 
 ## Quick start
 
@@ -137,7 +137,8 @@ deploy without downloading anything.
   [`NOTICE.md`](NOTICE.md) and [`LICENSES/`](LICENSES/).
 - **Data:** each publisher's licence. Many require attribution; some compilations are
   CC BY-SA. The full table is in [`NOTICE.md`](NOTICE.md).
-- **China:** local-only; no map review, no DataV redistribution. See [`NOTICE.md`](NOTICE.md).
+- **China:** deployed as a prototype; no map review, and DataV-derived geometry is included at
+  the maintainer's risk. See [`NOTICE.md`](NOTICE.md).
 
 ## Contributing
 
@@ -149,7 +150,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-China contributions stay local-only.
+China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deployment.
 
 ## Credits
 

@@ -8,7 +8,7 @@
 - [ ] `uv run python -m pipeline site build`
 - [ ] `uv run python tools/check_site.py _site`
 - [ ] Visible changes include a screenshot
-- [ ] China data and its site stay local-only (see `NOTICE.md`)
+- [ ] China data/deployment changes are checked against `NOTICE.md`
 
 ## Data and licences
 

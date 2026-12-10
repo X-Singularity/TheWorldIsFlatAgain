@@ -11,7 +11,7 @@ a small set of override files, so we do not commit ten copies of the JavaScript:
   _site/                                output: landing page + <id>/ per region
 
 Only regions marked "public": true in region.json are assembled when no names are
-given, so the China site (local-only, see NOTICE.md) never reaches a public deploy.
+given; a region marked non-public (none today) stays out of the public deploy.
 """
 
 from __future__ import annotations
@@ -115,7 +115,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     rewrite_head(dest, meta)
 
     if not meta.get("public", False):
-        # Local-only region (China): keep it out of search engines even if someone
+        # Non-public region (none today): keep it out of search engines even if someone
         # serves _site/ by hand.
         (dest / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     return dest
@@ -229,7 +229,7 @@ with every number attributed in the in-app Almanac.</p>
 <p>Code: MIT. Data keeps each publisher's licence — see
 <a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a>.
 Built on <a href="https://karpathy.ai/usaciv/">usaciv</a> by Andrej Karpathy.</p>
-<p>The China map is a local-only prototype and is not deployed here.</p>
+<p>The China map is a prototype; see NOTICE.md for its data and map-review caveats.</p>
 </footer>
 </main>
 </body>
@@ -241,7 +241,7 @@ Built on <a href="https://karpathy.ai/usaciv/">usaciv</a> by Andrej Karpathy.</p
 
 def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
     out = Path(out).resolve()
-    # A named region is often a local-only preview; the landing page is written below.
+    # A named region is often a preview; the landing page is written below.
     metas = all_meta()
     if names:
         unknown = [n for n in names if n not in metas]
@@ -254,10 +254,10 @@ def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
     for meta in chosen:
         dest = assemble(meta, out)
         size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
-        flag = "" if meta.get("public", False) else "  (local-only, robots-disallowed)"
+        flag = "" if meta.get("public", False) else "  (non-public, robots-disallowed)"
         print(f"[site] {meta['id']:8} {size / 1e6:6.1f} MB → {label(dest)}{flag}")
     # The landing page always lists every public region, even when a named (possibly
-    # local-only) region is being previewed.
+    # non-public) region is being previewed.
     write_landing(out, [m for m in metas.values() if m.get("public", False)])
     print(f"[site] landing page → {label(out / 'index.html')}")
 

@@ -32,8 +32,8 @@ uv run python -m pipeline site serve          # 落地页 + 所有公开区域
 - `data/raw/` 是所有区域共享的下载缓存。**不要提交它。** 想复用已有缓存而不重新下载，
   可以做软链：`ln -s /path/to/raw data/raw`。
 - 公开区域提交生成的 `regions/<id>/web/data/*.json`。
-- **中国仅本地。** 不要提交其生成数据，也不要部署其站点。DataV 与审图相关原因见
-  [`NOTICE.md`](../../NOTICE.md)。
+- **中国以原型方式部署。** 其生成数据已提交。修改数据或部署前请阅读
+  [`NOTICE.md`](../../NOTICE.md)：其中包含 DataV 派生几何，且未审图。
 - 在站点的 `NOTICE.md` 与应用内年鉴中保留每个来源的署名。CC BY 材料需要署名；CC BY-SA
   汇编保持同协议共享。代码是 MIT；数据不是。
 - 构建应当确定性：同一份缓存跑两次必须得到完全相同文件。避免会改变输出的无序 set/dict 迭代。

@@ -1,6 +1,7 @@
 # China
 
-A local-only prototype: provinces, prefectures, terrain and population lenses. Not deployed.
+A deployed prototype: provinces, prefectures, terrain and population lenses. See the repository
+`NOTICE.md` for data and map-review caveats.
 
 ## Build
 
@@ -21,6 +22,8 @@ Fetcher: `fetch_landcover.py`.
 
 ## Scope
 
-**Local-only.** The generated data is not committed and the site is not deployed:
-it embeds DataV-derived geometry licensed for local prototypes and the map has not
-gone through standard-map review (审图号). See the repository `NOTICE.md`.
+**Deployed as a prototype.** The generated data is committed and the site is deployed. It embeds
+DataV-derived geometry licensed for local prototypes and has not gone through standard-map review
+(审图号); its boundaries are not the official depiction. Treat it as a technical demo, not an
+official map. The page carries a visible banner saying so. See the repository `NOTICE.md` before
+changing the data or deployment.

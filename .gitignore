@@ -19,10 +19,5 @@ dist/
 _site/
 sites/
 
-# China: the generated map data embeds DataV-derived geometry that is licensed for
-# local prototypes only, and the map is not map-reviewed (审图号). Keep it local.
-regions/china/web/data/
-regions/china/sites/
-
 # OS
 .DS_Store

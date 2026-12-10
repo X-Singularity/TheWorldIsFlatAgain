@@ -18,11 +18,11 @@ cache ce qu'ils récupèrent.
 **En ligne :** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — déployé depuis `main`
 par le workflow GitHub Pages inclus.
 
-> **La Chine est un prototype local uniquement.** Ses données cartographiques générées ne sont
-> pas versionnées et son site n'est pas déployé : il utilise une géométrie de préfectures
-> concédée uniquement pour des prototypes locaux et n'a pas fait l'objet de la revue
-> cartographique (审图号). Voir [`NOTICE.md`](../../NOTICE.md). Les autres régions sont déployées
-> publiquement.
+> **La Chine est déployée comme prototype.** Ses données cartographiques générées sont versionnées
+> et servies, mais elles intègrent la géométrie de préfectures d'Aliyun DataV (concédée aux
+> prototypes locaux) et n'ont pas fait l'objet de la revue cartographique (审图号) ; les frontières
+> ne suivent pas la représentation officielle. Traitez-la comme une démo technique, pas comme une
+> carte officielle. Voir [`NOTICE.md`](../../NOTICE.md).
 
 > Cette page est une traduction du README anglais. En cas de divergence, la version anglaise
 > fait foi.
@@ -41,7 +41,7 @@ par le workflow GitHub Pages inclus.
 | `lac` | Amérique latine et Caraïbes | public | `regions/lac/` |
 | `anz` | Australie et Nouvelle-Zélande | public | `regions/anz/` |
 | `rus` | Russie, Biélorussie et Ukraine | public | `regions/rus/` |
-| `china` | Chine | **local uniquement** | `regions/china/` (données non versionnées) |
+| `china` | Chine | public (prototype) | `regions/china/` |
 
 ## Démarrage rapide
 
@@ -143,8 +143,8 @@ déployer sans rien télécharger.
   dans [`NOTICE.md`](../../NOTICE.md) et [`LICENSES/`](../../LICENSES/).
 - **Données :** la licence de chaque éditeur. Beaucoup exigent une attribution ; certaines
   compilations sont en CC BY-SA. Le tableau complet est dans [`NOTICE.md`](../../NOTICE.md).
-- **Chine :** local uniquement ; pas de revue cartographique, pas de redistribution DataV. Voir
-  [`NOTICE.md`](../../NOTICE.md).
+- **Chine :** déployée comme prototype ; pas de revue cartographique, géométrie dérivée de DataV
+  incluse aux risques du mainteneur. Voir [`NOTICE.md`](../../NOTICE.md).
 
 ## Contribuer
 
@@ -157,7 +157,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-Les contributions concernant la Chine restent locales.
+Les modifications concernant la Chine doivent être vérifiées au regard de [`NOTICE.md`](../../NOTICE.md) avant déploiement.
 
 ## Crédits
 

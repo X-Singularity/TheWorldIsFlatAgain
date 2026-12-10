@@ -14,8 +14,9 @@
 **線上：** <https://x-singularity.github.io/TheWorldIsFlatAgain/> —— 由內建的 GitHub Pages
 工作流程從 `main` 部署。
 
-> **中國是僅本機原型。** 產生的地圖資料不納入版本庫、網站不部署：它使用了僅授權本機原型使用的
-> 地級市幾何，且未經過審圖（審圖號）。見 [`NOTICE.md`](../../NOTICE.md)。其他區域公開部署。
+> **中國以原型方式公開部署。** 產生的地圖資料已納入版本庫並提供存取，但包含阿里雲 DataV 的
+> 地級市幾何（僅授權本機原型使用），且未經過審圖（審圖號）；邊界不是官方畫法。請把它當作
+> 技術示範，而非官方地圖。見 [`NOTICE.md`](../../NOTICE.md)。
 
 > 本文是英文 README 的譯本。如有出入，以英文版為準。
 
@@ -33,7 +34,7 @@
 | `lac` | 拉丁美洲與加勒比 | 公開 | `regions/lac/` |
 | `anz` | 澳洲與紐西蘭 | 公開 | `regions/anz/` |
 | `rus` | 俄羅斯、白俄羅斯與烏克蘭 | 公開 | `regions/rus/` |
-| `china` | 中國 | **僅本機** | `regions/china/`（資料不納入版本庫） |
+| `china` | 中國 | 公開（原型） | `regions/china/` |
 
 ## 快速開始
 
@@ -128,7 +129,8 @@ uv run --group regions python -m pipeline region all uk        # 英國
   [`NOTICE.md`](../../NOTICE.md) 與 [`LICENSES/`](../../LICENSES/)。
 - **資料：** 各發佈者自己的授權。許多要求署名；部分彙編為 CC BY-SA。完整表格見
   [`NOTICE.md`](../../NOTICE.md)。
-- **中國：** 僅本機；不走審圖，不再散布 DataV 資料。見 [`NOTICE.md`](../../NOTICE.md)。
+- **中國：** 以原型方式部署；未審圖，DataV 衍生幾何由維護者自擔風險納入。見
+  [`NOTICE.md`](../../NOTICE.md)。
 
 ## 貢獻
 
@@ -140,7 +142,7 @@ uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-中國相關貢獻保持僅本機。
+中國相關變更在部署前須對照 [`NOTICE.md`](../../NOTICE.md) 審核。
 
 ## 致謝
 

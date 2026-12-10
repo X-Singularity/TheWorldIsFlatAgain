@@ -32,8 +32,8 @@ uv run python -m pipeline site serve          # 入口頁 + 所有公開區域
 - `data/raw/` 是所有區域共用的下載快取。**不要提交它。** 想重用既有快取而不重新下載，
   可以建立符號連結：`ln -s /path/to/raw data/raw`。
 - 公開區域提交產生的 `regions/<id>/web/data/*.json`。
-- **中國僅本機。** 不要提交其產生資料，也不要部署其網站。DataV 與審圖相關原因見
-  [`NOTICE.md`](../../NOTICE.md)。
+- **中國以原型方式部署。** 其產生資料已納入版本庫。修改資料或部署前請閱讀
+  [`NOTICE.md`](../../NOTICE.md)：其中包含 DataV 衍生幾何，且未審圖。
 - 在網站的 `NOTICE.md` 與應用內年鑑中保留每個來源的署名。CC BY 素材需要署名；CC BY-SA
   彙編保持同授權分享。程式碼是 MIT；資料不是。
 - 建置應當具確定性：同一份快取跑兩次必須得到完全相同的檔案。避免會改變輸出的無序 set/dict 迭代。

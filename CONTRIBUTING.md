@@ -32,8 +32,9 @@ uv run python -m pipeline site serve          # the landing page + all public re
 - `data/raw/` is one shared download cache for every region. **Never commit it.** To reuse an
   existing cache without downloading again, symlink it: `ln -s /path/to/raw data/raw`.
 - Public regions commit their generated `regions/<id>/web/data/*.json`.
-- **China is local-only.** Do not commit its generated data and do not deploy its site. See
-  [`NOTICE.md`](NOTICE.md) for the DataV and map-review reasons.
+- **China is deployed as a prototype.** Its generated data is committed. Before changing it or
+  its deployment, read [`NOTICE.md`](NOTICE.md): it embeds DataV-derived geometry and has not been
+  map-reviewed.
 - Keep each source's attribution in the site's `NOTICE.md` and the in-app Almanac. CC BY
   material needs attribution; CC BY-SA compilations stay share-alike. Code is MIT; data is not.
 - Builds should be deterministic: running a builder twice on the same cache must give identical
