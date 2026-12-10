@@ -1,0 +1,14 @@
+{
+  "id": "jpkr",
+  "title": "Japan & Korea",
+  "native": "日本・韓国",
+  "description": "Japan and Korea as a 4X map: terrain, cities, resources and lenses from public data.",
+  "site_title": "Japan & Korea — TheWorldIsFlatAgain",
+  "default_lang": "en",
+  "public": true,
+  "scripts": {
+    "build": "build_jpkr.py",
+    "fetch": "fetch_jpkr.py",
+    "landcover": "fetch_landcover_jpkr.py"
+  }
+}

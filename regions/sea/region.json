@@ -1,0 +1,14 @@
+{
+  "id": "sea",
+  "title": "Southeast Asia",
+  "native": "Southeast Asia",
+  "description": "Southeast Asia (11 countries, ASEAN ten plus Timor-Leste) as a 4X map.",
+  "site_title": "Southeast Asia — TheWorldIsFlatAgain",
+  "default_lang": "en",
+  "public": true,
+  "scripts": {
+    "build": "build_sea.py",
+    "fetch": "fetch_sea.py",
+    "landcover": "fetch_landcover_sea.py"
+  }
+}
