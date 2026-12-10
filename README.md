@@ -11,6 +11,9 @@ One shared browser engine, one Python pipeline per region. The browser is plain 
 and Canvas 2D — no framework, no npm, no build step. The data is built by Python pipelines
 that download from public sources and cache what they fetch.
 
+**Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
+included GitHub Pages workflow.
+
 > **China is a local-only prototype.** Its generated map data is not committed and its site is
 > not deployed: it uses prefecture geometry that is licensed for local prototypes only and has
 > not gone through map review (审图号). See [`NOTICE.md`](NOTICE.md). The other regions are
@@ -70,6 +73,13 @@ uv run --group regions python -m pipeline region serve uk
 uv run python -m pipeline site build            # all public regions → _site/
 uv run python -m pipeline site build uk china   # named regions, for local preview
 uv run python -m pipeline site serve --port 8765
+```
+
+Assembling rewrites each page's canonical / `og:url` / `og:image` from `SITE_BASE_URL`
+(default: this repository's Pages address). Set it if you publish a fork:
+
+```bash
+SITE_BASE_URL=https://example.github.io/MyFork uv run python -m pipeline site build
 ```
 
 ## Layout
