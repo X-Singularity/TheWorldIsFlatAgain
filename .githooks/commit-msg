@@ -1,0 +1,7 @@
+#!/bin/sh
+# Normalize and validate the commit message (subject <= 72, blank line, body <= 72).
+# Enable once per clone:  uv run python tools/setup_git.py
+
+set -e
+root=$(git rev-parse --show-toplevel)
+exec python3 "$root/tools/commit_msg.py" --format "$1"

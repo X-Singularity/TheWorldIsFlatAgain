@@ -53,6 +53,21 @@ uv run python -m pipeline site build <id>      # local preview, no deploy
 uv run python -m unittest discover -s tests
 ```
 
+## Commit messages
+
+Use an imperative subject of at most 72 characters, then a blank line, then a body
+wrapped at 72 columns. Keep trailers such as `Co-Authored-By:` on their own line at the
+end.
+
+Enable the formatter once per clone:
+
+```bash
+uv run python tools/setup_git.py
+```
+
+The `commit-msg` hook rewrites the body to 72 columns and aborts if the subject is too
+long. It never rewrites existing history.
+
 ## Pull requests
 
 - One concern per PR; a new region can be one PR.

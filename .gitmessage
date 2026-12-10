@@ -1,0 +1,7 @@
+# <type>: <short summary, at most 72 characters, imperative mood>
+#
+# Why is this change needed? What does it do? Wrap the body at 72 columns.
+# Leave one blank line between the subject and the body, and put trailers
+# such as Co-Authored-By: on their own line at the end.
+#
+# Types: feat, fix, docs, test, refactor, chore, ci, build, perf
