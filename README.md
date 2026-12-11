@@ -47,13 +47,20 @@ included GitHub Pages workflow.
 
 ## Screenshots
 
-| United Kingdom | Europe |
+| United Kingdom (EN) | Europe (ZH) |
 |---|---|
 | ![The United Kingdom as a hex map](docs/images/screens/uk.jpg) | ![Europe as a hex map](docs/images/screens/eu.jpg) |
 
-| Africa | China (prototype) |
+| Africa (EN) | China (prototype, ZH) |
 |---|---|
 | ![Africa as a hex map](docs/images/screens/afr.jpg) | ![China as a hex map](docs/images/screens/china.jpg) |
+
+## Bilingual names
+
+The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
+switches region, city and lens names, the top-bar region name, and K/M/B/T number units;
+`?lang=zh` keeps the Chinese names and 万/亿/万亿 units. Long-form Almanac notes remain in
+their source language.
 
 ## Quick start
 

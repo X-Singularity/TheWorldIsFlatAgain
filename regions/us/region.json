@@ -2,6 +2,7 @@
   "id": "us",
   "title": "United States",
   "native": "United States",
+  "title_zh": "美国",
   "description": "The lower 48 as a 4X map: counties, cities, resources, infrastructure, lenses and advisors.",
   "site_title": "United States — TheWorldIsFlatAgain",
   "default_lang": "zh",

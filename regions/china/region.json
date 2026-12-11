@@ -2,6 +2,7 @@
   "id": "china",
   "title": "China",
   "native": "中国",
+  "title_zh": "中国",
   "description": "A deployed prototype: provinces, prefectures, terrain and population lenses. See NOTICE.md for data and map-review caveats.",
   "site_title": "中国战略地图 — 真实数据",
   "default_lang": "zh",

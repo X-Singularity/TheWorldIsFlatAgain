@@ -7,10 +7,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Large downloads, caches and build intermediates (recreate with the fetch/build commands).
-# No trailing slash on raw: it may be a symlink to an existing download cache.
-data/raw
-data/interim
+# Downloads, caches and build artifacts (recreate with the fetch/build commands).
+# The whole directory is ignored; `data/raw` may be a symlink to an existing cache.
+/data/
 *.part
 dist/
 *.zip
