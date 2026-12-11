@@ -15,6 +15,13 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn("star-history.com/?repos=X-Singularity%2FTheWorldIsFlatAgain", readme)
         self.assertIn("api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain", readme)
 
+    def test_license_index_exists(self):
+        path = ROOT / "LICENSES" / "README.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("usaciv-MIT.txt", text)
+        self.assertIn("MIT", text)
+        self.assertIn("Data is not covered", text)
+
     def test_screenshots_exist(self):
         names = ["hero.jpg", "screens/uk.jpg", "screens/eu.jpg", "screens/afr.jpg", "screens/china.jpg"]
         for name in names:

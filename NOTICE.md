@@ -6,7 +6,8 @@ from public data. It combines two codebases:
 - **usaciv** — the United States visualizer by Andrej Karpathy (MIT), <https://karpathy.ai/usaciv/>.
   The shared browser engine (`web/`), the Python pipeline (`pipeline/`), the tests (`tests/`)
   and `docs/DATA_CONTRACTS.md` come from usaciv. The upstream MIT licence is reproduced in
-  [`LICENSES/usaciv-MIT.txt`](LICENSES/usaciv-MIT.txt) and its copyright notice is retained.
+  [`LICENSES/usaciv-MIT.txt`](LICENSES/usaciv-MIT.txt); see the
+  [`LICENSES/README.md`](LICENSES/README.md) index for scope. Its copyright notice is retained.
 - **chinaciv** — a prototype project that adapted the usaciv engine to China and then to twelve
   further regions (UK, EU, North America, Middle East, Southeast Asia, Japan/Korea, Latin
   America & the Caribbean, Australia/New Zealand, Russia, South Asia, Africa, Central Asia).
