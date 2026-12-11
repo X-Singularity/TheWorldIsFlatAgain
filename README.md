@@ -58,9 +58,9 @@ included GitHub Pages workflow.
 ## Bilingual names
 
 The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
-switches region, city and lens names, the top-bar region name, and K/M/B/T number units;
-`?lang=zh` keeps the Chinese names and 万/亿/万亿 units. Long-form Almanac notes remain in
-their source language.
+switches region, city and lens names, the top-bar region name, K/M/B/T number units and the
+Almanac's nation/source notes. `?lang=zh` keeps the Chinese names and 万/亿/万亿 units; the
+long terrain/cover rule tables stay in English in both languages.
 
 ## Quick start
 
