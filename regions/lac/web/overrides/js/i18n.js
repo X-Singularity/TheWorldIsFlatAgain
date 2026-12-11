@@ -518,7 +518,7 @@
 
   function addToggle() {
     const bar = document.querySelector("#topbar .tb-buttons");
-    if (!bar || bar.querySelector(".btn-lang")) return;
+    if (!bar || document.querySelector(".btn-lang")) return;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn btn-lang";
@@ -533,7 +533,9 @@
       url.searchParams.set("lang", next);
       location.replace(url.toString());
     });
-    bar.prepend(button);
+    const search = document.querySelector("#topbar .search");
+    if (matchMedia("(max-width: 700px)").matches && search) search.after(button);
+    else bar.prepend(button);
   }
 
   // Diagnostics for the test harness: what English is still visible?
