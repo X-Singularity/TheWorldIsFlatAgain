@@ -7,6 +7,8 @@
 
 **Languages:** [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Português](docs/i18n/README.pt.md) · [العربية](docs/i18n/README.ar.md) · [हिन्दी](docs/i18n/README.hi.md) · [all translations](docs/i18n/README.md)
 
+![The United States drawn as a hex strategy map, with city banners, state names and terrain](docs/images/hero.jpg)
+
 A family of static visualizers (not games) that draw real countries and regions like a
 turn-based 4X map: painted hex terrain from elevation and land cover, cities with yield
 banners, resources, infrastructure, lenses, a City View and a council of Advisors. Every
@@ -42,6 +44,16 @@ included GitHub Pages workflow.
 | `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
 | `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
 | `china` | China | public (prototype) | `regions/china/` |
+
+## Screenshots
+
+| United Kingdom | Europe |
+|---|---|
+| ![The United Kingdom as a hex map](docs/images/screens/uk.jpg) | ![Europe as a hex map](docs/images/screens/eu.jpg) |
+
+| Africa | China (prototype) |
+|---|---|
+| ![Africa as a hex map](docs/images/screens/afr.jpg) | ![China as a hex map](docs/images/screens/china.jpg) |
 
 ## Quick start
 
@@ -154,6 +166,10 @@ uv run python -m pipeline site build
 ```
 
 China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deployment.
+
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md) for the v0.1.0 milestone and later changes.
 
 ## Credits
 
