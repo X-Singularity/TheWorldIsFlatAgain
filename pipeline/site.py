@@ -30,6 +30,7 @@ from .core.paths import ROOT, WEB
 
 REGIONS = ROOT / "regions"
 ENGINE = ROOT / "engine"  # shared regional engine; web/ is the US engine + data
+WORLD = ROOT / "world"  # standalone world overview (pre-projected SVG paths)
 DEFAULT_OUT = ROOT / "_site"
 
 # Absolute base for canonical / og:url / og:image. Crawlers need absolute URLs, so this is
@@ -136,6 +137,19 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
         # Non-public region (none today): keep it out of search engines even if someone
         # serves _site/ by hand.
         (dest / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    return dest
+
+
+def assemble_world(out: Path = DEFAULT_OUT) -> Path:
+    """Copy the standalone world overview (HTML/CSS/JS + committed data)."""
+    out = Path(out).resolve()
+    dest = out / "world"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    for name in ("index.html", "world.css", "world.js"):
+        shutil.copy2(WORLD / name, dest / name)
+    copy_tree(WORLD / "data", dest / "data")
     return dest
 
 
@@ -274,6 +288,9 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .card .t { font-size: 19px; font-weight: 650; }
 .card .n { color: #8fa4b8; font-size: 13px; }
 .card .d { margin-top: 8px; color: #c3d0dc; font-size: 14px; }
+.card.world { grid-column: 1 / -1; border-color: #3a5368;
+              background: linear-gradient(120deg, #1a2c3b, #15222c 60%, #201f18); }
+.card.world .t { font-size: 23px; }
 .compliance { margin: 18px 0 0; color: #9fb0c0; font-size: 14px; }
 .compliance a { color: #7fb6e6; }
 footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
@@ -298,6 +315,13 @@ def write_landing(out: Path, metas: list[dict]) -> None:
                 desc=html.escape(m.get("description", "")),
             )
         )
+    world_card = (
+        '<a class="card world" href="./world/">'
+        '<span class="t">World overview</span>'
+        '<span class="n">世界总图</span>'
+        '<span class="d">175 countries, 14 regions, one map — click through to each '
+        'visualizer.</span></a>'
+    )
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -313,7 +337,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors,
 with every number attributed in the in-app Almanac.</p>
 <div class="grid">
-{''.join(cards)}
+{world_card}{''.join(cards)}
 </div>
 <p class="compliance">China compliance view:
 <a href="./china/official/">official Tianditu basemap</a> (no custom boundaries).
@@ -349,6 +373,10 @@ def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
         size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
         flag = "" if meta.get("public", False) else "  (non-public, robots-disallowed)"
         print(f"[site] {meta['id']:8} {size / 1e6:6.1f} MB → {label(dest)}{flag}")
+    if WORLD.exists():
+        dest = assemble_world(out)
+        size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+        print(f"[site] {'world':8} {size / 1e6:6.1f} MB → {label(dest)}")
     # The landing page always lists every public region, even when a named (possibly
     # non-public) region is being previewed.
     write_landing(out, [m for m in metas.values() if m.get("public", False)])

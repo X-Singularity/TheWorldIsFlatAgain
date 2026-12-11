@@ -37,6 +37,7 @@ in-app Almanac. The **code** is MIT; the **data** is not, and is used under the 
 | Hex / county population | Kontur Population 22 km H3 (2023-11) | CC BY | Coarse global raster, area-apportioned |
 | Province population calibration | National Bureau of Statistics compilations | CC BY-SA | Scaled to the national total; an estimate, not a census |
 | Rivers / lakes / neighbours | Natural Earth 1:50m | Public domain | |
+| World overview boundaries | Natural Earth 1:110m Admin 0 Countries | Public domain | `world/data/world.json`; projected to Equal Earth by `tools/build_world.py` |
 | Province GDP / population | NBS / provincial bulletins (Wikipedia compilations) | CC BY-SA | 2024 vintage, spread uniformly over province hexes |
 | Prefecture GDP | City statistical yearbooks (Wikipedia compilations) | CC BY-SA | 2021 vintage |
 | Power plants | WRI Global Power Plant Database | CC BY 4.0 | Sites above a size threshold |

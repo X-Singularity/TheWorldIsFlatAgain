@@ -22,6 +22,9 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 
 > 이 문서는 영어 README의 번역본입니다. 내용이 다를 경우 영어 원문이 우선합니다.
 
+
+**세계 지도:** [지도 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175개국과 14개 지역 시각화를 하나의 등적 투영 지도에 담았습니다. 소스: [`world/`](../../world/), 재생성: `uv run python tools/build_world.py`.
+
 ## 지역
 
 | id | 지역 | 상태 | 사이트 |

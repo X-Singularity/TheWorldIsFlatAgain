@@ -25,6 +25,9 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 > Dies ist eine Übersetzung der englischen README. Bei Abweichungen ist die englische Fassung
 > maßgeblich.
 
+
+**Weltübersicht:** [Karte öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 Länder und die 14 Regional-Visualisierungen auf einer flächentreuen Karte. Quelle: [`world/`](../../world/); neu bauen mit `uv run python tools/build_world.py`.
+
 ## Regionen
 
 | id | Region | Status | Seite |

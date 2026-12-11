@@ -1,0 +1,38 @@
+{
+  "note": "One region per country so the overview can link somewhere unambiguous. Several sources overlap: Mexico is also in the North America build, Egypt in Africa, the UK in Europe, Belarus/Ukraine in Europe, and Cyprus in the Middle East. Countries with no dedicated regional build are drawn as 'other'.",
+  "exclude": ["ATA", "ATF"],
+  "regions": {
+    "us": ["USA"],
+    "na": ["CAN"],
+    "lac": [
+      "MEX", "GTM", "BLZ", "SLV", "HND", "NIC", "CRI", "PAN",
+      "CUB", "DOM", "HTI", "JAM", "TTO", "PRI", "BHS",
+      "ARG", "BOL", "BRA", "CHL", "COL", "ECU", "GUY", "PRY", "PER", "SUR", "URY", "VEN"
+    ],
+    "eu": [
+      "ALB", "AUT", "BEL", "BGR", "BIH", "CHE", "CZE", "DEU", "DNK", "ESP",
+      "EST", "FIN", "FRA", "GRC", "HRV", "HUN", "IRL", "ISL", "ITA", "KOS",
+      "LTU", "LUX", "LVA", "MDA", "MKD", "MNE", "NLD", "NOR", "POL", "PRT",
+      "ROU", "SRB", "SVK", "SVN", "SWE", "CYP"
+    ],
+    "uk": ["GBR"],
+    "me": [
+      "ARE", "EGY", "IRN", "IRQ", "ISR", "JOR", "KWT",
+      "LBN", "OMN", "PSX", "QAT", "SAU", "SYR", "TUR", "YEM"
+    ],
+    "sea": ["BRN", "IDN", "KHM", "LAO", "MMR", "MYS", "PHL", "THA", "TLS", "VNM"],
+    "jpkr": ["JPN", "KOR", "PRK"],
+    "anz": ["AUS", "NZL"],
+    "rus": ["BLR", "RUS", "UKR"],
+    "sas": ["AFG", "BGD", "BTN", "IND", "LKA", "NPL", "PAK"],
+    "afr": [
+      "AGO", "BDI", "BEN", "BFA", "BWA", "CAF", "CIV", "CMR", "COD", "COG",
+      "DJI", "DZA", "ERI", "ETH", "GAB", "GHA", "GIN", "GMB", "GNB", "GNQ",
+      "KEN", "LBR", "LBY", "LSO", "MAR", "MDG", "MLI", "MOZ", "MRT", "MWI",
+      "NAM", "NER", "NGA", "RWA", "SAH", "SDN", "SDS", "SEN", "SLE", "SOL",
+      "SOM", "SWZ", "TCD", "TGO", "TUN", "TZA", "UGA", "ZAF", "ZMB", "ZWE"
+    ],
+    "cas": ["KAZ", "KGZ", "TJK", "TKM", "UZB"],
+    "china": ["CHN", "TWN"]
+  }
+}

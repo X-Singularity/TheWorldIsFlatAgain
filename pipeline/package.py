@@ -43,6 +43,7 @@ SOURCE_ITEMS = [
     "regions",
     "engine",
     "web",
+    "world",
     "tools",
     "tables.json",
 ]
