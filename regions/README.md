@@ -27,15 +27,17 @@ uv run --group regions python -m pipeline region list
 uv run --group regions python -m pipeline region build uk
 uv run --group regions python -m pipeline region all uk
 uv run --group regions python -m pipeline region serve uk
-uv run python regions/_locale/apply_zh.py       # re-apply Chinese names after a rebuild
+uv run python regions/_locale/apply_zh.py       # re-apply Chinese region names
+uv run python regions/_locale/apply_city_zh.py  # re-apply Chinese city names
 uv run python -m pipeline site build            # all public regions → _site/
 uv run python -m pipeline site build uk china   # named regions, for local preview
 ```
 
 The US is the built-in region: its pipeline is `pipeline/`, its site is `web/`,
 and it has no region scripts. `region build us` delegates to `pipeline build`.
-A regional build regenerates the English first-level names; run
-`regions/_locale/apply_zh.py` afterwards to restore the Simplified-Chinese names.
+A regional build regenerates the English names; run `regions/_locale/apply_zh.py` and
+`regions/_locale/apply_city_zh.py` afterwards to restore the Simplified-Chinese region and
+city names.
 
 Raw downloads (`data/raw/`, shared by every region) and built sites (`_site/`,
 `sites/`) are not committed. China is deployed as a prototype, so its generated data

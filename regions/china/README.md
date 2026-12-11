@@ -26,10 +26,11 @@ It embeds DataV-derived geometry licensed for local prototypes and has not gone 
 standard-map review (审图号); its boundaries are not the official depiction. See the
 repository `NOTICE.md` before changing the data or deployment.
 
-## Region names
+## Chinese names
 
-After a rebuild, re-apply the Simplified-Chinese first-level names:
+After a rebuild, re-apply the Simplified-Chinese region and city names:
 
 ```bash
 uv run python regions/_locale/apply_zh.py
+uv run python regions/_locale/apply_city_zh.py
 ```

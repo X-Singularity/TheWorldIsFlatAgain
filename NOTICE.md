@@ -7,12 +7,11 @@ from public data. It combines two codebases:
   The shared browser engine (`web/`), the Python pipeline (`pipeline/`), the tests (`tests/`)
   and `docs/DATA_CONTRACTS.md` come from usaciv. The upstream MIT licence is reproduced in
   [`LICENSES/usaciv-MIT.txt`](LICENSES/usaciv-MIT.txt) and its copyright notice is retained.
-- **chinaciv** — a prototype project that adapted the usaciv engine to China and then to eleven
+- **chinaciv** — a prototype project that adapted the usaciv engine to China and then to twelve
   further regions (UK, EU, North America, Middle East, Southeast Asia, Japan/Korea, Latin
-  America & the Caribbean, Australia/New Zealand, Russia, South Asia, Africa). Its region
-  pipelines and generated datasets were imported into `regions/` and `regions/*/web/data/`.
-  The import was refreshed from the source prototype at `5ba08c5`; Central Asia (`cas`) is still
-  in progress there and is not imported yet.
+  America & the Caribbean, Australia/New Zealand, Russia, South Asia, Africa, Central Asia).
+  Its region pipelines and generated datasets were imported into `regions/` and
+  `regions/*/web/data/`. The import was refreshed from the source prototype at `0b2884e`.
 
 Nothing here is a game. It is a visualizer: every number traces back to a public source in the
 in-app Almanac. The **code** is MIT; the **data** is not, and is used under the licences below.
@@ -42,8 +41,8 @@ in-app Almanac. The **code** is MIT; the **data** is not, and is used under the 
 | Power plants | WRI Global Power Plant Database | CC BY 4.0 | Sites above a size threshold |
 | Airports | OurAirports | Public domain | Large / medium airports |
 | US data | See `docs/DATA_CONTRACTS.md` and the in-app Almanac | Public / per-source | The US pipeline keeps usaciv's original provenance |
-| Chinese region names | English Wikipedia + Wikidata `zh-hans` / `zh` labels | CC BY-SA | `regions/_locale/zh.json`; re-apply after builds |
-| South Asia / Africa data | geoBoundaries, Natural Earth, ETOPO1, Kontur, WRI, OurAirports | Per source | See `regions/sas/NOTICE.md` and `regions/afr/NOTICE.md` |
+| Chinese region and city names | English Wikipedia + Wikidata (`zh-hans` / `zh`, `P1566`) | CC BY-SA | `regions/_locale/{zh,cities_zh}.json`; re-apply after builds |
+| South Asia / Africa / Central Asia data | geoBoundaries, Natural Earth, ETOPO1, Kontur, WRI, OurAirports | Per source | See the per-region `NOTICE.md` files |
 
 CC BY and CC BY-SA material requires attribution; CC BY-SA compilations are shared under the
 same licence. The MIT licence of the code does not cover any of this data.

@@ -39,8 +39,9 @@ uv run python -m pipeline site serve          # the landing page + all public re
   material needs attribution; CC BY-SA compilations stay share-alike. Code is MIT; data is not.
 - Builds should be deterministic: running a builder twice on the same cache must give identical
   files. Avoid unordered set/dict iteration that changes output.
-- After rebuilding a region, re-apply the Simplified-Chinese first-level names:
-  `uv run python regions/_locale/apply_zh.py`.
+- After rebuilding a region, re-apply the Simplified-Chinese region and city names:
+  `uv run python regions/_locale/apply_zh.py` and
+  `uv run python regions/_locale/apply_city_zh.py`.
 
 ## Adding a region
 

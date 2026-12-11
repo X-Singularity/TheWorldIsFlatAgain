@@ -27,10 +27,11 @@ uv run --group regions --group landcover python -m pipeline region landcover eu
 
 Fetcher: `fetch_landcover_eu.py`.
 
-## Region names
+## Chinese names
 
-After a rebuild, re-apply the Simplified-Chinese first-level names:
+After a rebuild, re-apply the Simplified-Chinese region and city names:
 
 ```bash
 uv run python regions/_locale/apply_zh.py
+uv run python regions/_locale/apply_city_zh.py
 ```

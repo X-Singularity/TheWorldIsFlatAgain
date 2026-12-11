@@ -41,6 +41,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 | `rus` | Rusia, Bielorrusia y Ucrania | público | `regions/rus/` |
 | `sas` | Asia meridional (8 países, 142 regiones) | público | `regions/sas/` |
 | `afr` | África (54 países, 774 regiones) | público | `regions/afr/` |
+| `cas` | Asia Central (5 países, 47 regiones) | público | `regions/cas/` |
 | `china` | China | público (prototipo) | `regions/china/` |
 
 ## Inicio rápido

@@ -36,6 +36,7 @@
 | `rus` | 俄罗斯、白俄罗斯与乌克兰 | 公开 | `regions/rus/` |
 | `sas` | 南亚（8 国，142 个一级区域） | 公开 | `regions/sas/` |
 | `afr` | 非洲（54 国，774 个一级区域） | 公开 | `regions/afr/` |
+| `cas` | 中亚（5 国，47 个一级区域） | 公开 | `regions/cas/` |
 | `china` | 中国 | 公开（原型） | `regions/china/` |
 
 ## 快速开始
