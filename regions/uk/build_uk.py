@@ -270,8 +270,6 @@ ne_lakes = [g if g.is_valid else g.buffer(0) for g in ne_lakes]
 lake_tree = STRtree(ne_lakes)
 
 LC_GRID = np.load(RAW / "landcover_eu_0p02.npy")
-# The EU grid covers lon -25…45, lat 34…72 at 0.02° (see fetch_landcover_eu.py). Using a
-# UK-only origin here (-12) samples the Atlantic and turns every British hex into "lake".
 LC_LON0, LC_LAT1, LC_RES = -25.0, 72.0, 0.02
 LC_GROUP = {
     10: "crop", 11: "crop", 12: "crop", 20: "crop", 30: "crop", 40: "crop",
@@ -391,6 +389,9 @@ for row in range(grid.rows):
                 if vals:
                     depth = [v for v in vals if v <= 0] or vals
                     elev[ci] = int(round(np.mean(depth)))
+                else:
+                    # Beyond the ETOPO window: deep ocean, not a flat shelf.
+                    elev[ci] = -4000
 
 for row in range(grid.rows):
     for col in range(grid.cols):

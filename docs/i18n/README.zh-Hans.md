@@ -34,6 +34,8 @@
 | `lac` | 拉丁美洲与加勒比 | 公开 | `regions/lac/` |
 | `anz` | 澳大利亚与新西兰 | 公开 | `regions/anz/` |
 | `rus` | 俄罗斯、白俄罗斯与乌克兰 | 公开 | `regions/rus/` |
+| `sas` | 南亚（8 国，142 个一级区域） | 公开 | `regions/sas/` |
+| `afr` | 非洲（54 国，774 个一级区域） | 公开 | `regions/afr/` |
 | `china` | 中国 | 公开（原型） | `regions/china/` |
 
 ## 快速开始

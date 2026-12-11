@@ -37,6 +37,8 @@
 | `lac` | ラテンアメリカ・カリブ | 公開 | `regions/lac/` |
 | `anz` | オーストラリア・ニュージーランド | 公開 | `regions/anz/` |
 | `rus` | ロシア・ベラルーシ・ウクライナ | 公開 | `regions/rus/` |
+| `sas` | 南アジア（8 か国、142 地域） | 公開 | `regions/sas/` |
+| `afr` | アフリカ（54 か国、774 地域） | 公開 | `regions/afr/` |
 | `china` | 中国 | 公開（プロトタイプ） | `regions/china/` |
 
 ## クイックスタート

@@ -26,3 +26,11 @@ uv run --group regions --group landcover python -m pipeline region landcover anz
 ```
 
 Fetcher: `fetch_landcover_anz.py`.
+
+## Region names
+
+After a rebuild, re-apply the Simplified-Chinese first-level names:
+
+```bash
+uv run python regions/_locale/apply_zh.py
+```

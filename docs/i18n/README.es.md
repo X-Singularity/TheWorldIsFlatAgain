@@ -39,6 +39,8 @@ por el flujo de trabajo de GitHub Pages incluido.
 | `lac` | América Latina y el Caribe | público | `regions/lac/` |
 | `anz` | Australia y Nueva Zelanda | público | `regions/anz/` |
 | `rus` | Rusia, Bielorrusia y Ucrania | público | `regions/rus/` |
+| `sas` | Asia meridional (8 países, 142 regiones) | público | `regions/sas/` |
+| `afr` | África (54 países, 774 regiones) | público | `regions/afr/` |
 | `china` | China | público (prototipo) | `regions/china/` |
 
 ## Inicio rápido
