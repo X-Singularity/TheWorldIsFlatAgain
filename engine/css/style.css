@@ -547,3 +547,26 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   .yr-total > b { font-size: 30px; }
   .yr-row { padding: 7px 8px; }
 }
+
+/* Loading spinner for the static map data. */
+#loading::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: twifa-spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+.loading-slow { opacity: 0.7; }
+@keyframes twifa-spin { to { transform: rotate(360deg); } }
+
+/* Phones: keep the language toggle visible and let the lens dock scroll. */
+@media (max-width: 700px) {
+  .btn-lang { order: -1; }
+  .lens-dock { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .lens-dock::-webkit-scrollbar { display: none; }
+}

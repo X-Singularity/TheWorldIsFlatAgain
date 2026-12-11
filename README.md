@@ -28,7 +28,9 @@ rebuild with `uv run python tools/build_world.py`.
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
 > gone through map review (审图号); its boundaries are not the official depiction. Treat it as a
-> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md).
+> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md). The compliance-oriented
+> view at `/china/official/` shows only the official 天地图 basemap (no custom boundaries) and
+> needs a browser key in the `TIANDITU_KEY` secret.
 
 ## Regions
 
@@ -62,9 +64,9 @@ rebuild with `uv run python tools/build_world.py`.
 ## Bilingual names
 
 The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
-switches region, city and lens names, the top-bar region name, and K/M/B/T number units;
-`?lang=zh` keeps the Chinese names and 万/亿/万亿 units. Long-form Almanac notes remain in
-their source language.
+switches region, city and lens names, the top-bar region name, K/M/B/T number units and the
+Almanac's nation/source notes. `?lang=zh` keeps the Chinese names and 万/亿/万亿 units; the
+long terrain/cover rule tables stay in English in both languages.
 
 ## Quick start
 

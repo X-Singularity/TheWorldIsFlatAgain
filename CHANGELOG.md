@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.1 — 2026-12-11
+
+English text for the Almanac and nation panels.
+
+- Nation vintage/GDP vintage, yield descriptions, source descriptions and used-for tags now
+  carry English text; `?lang=en` swaps them in, `?lang=zh` keeps the Chinese.
+- `regions/_locale/apply_names.py` is now idempotent and also fills the long descriptions.
+- 205 tests pass.
+
 ## v0.2.0 — 2026-12-11
 
 Complete bilingual names and number units on the regional sites.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国 · 官方天地图底图 — TheWorldIsFlatAgain</title>
+<meta name="description" content="Official Tianditu basemap of China with no custom boundaries. 中国官方天地图底图，不添加自定义边界或项目几何数据。">
+<meta property="og:title" content="中国 · 官方天地图底图 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Official Tianditu basemap of China with no custom boundaries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/china/official/">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/china/official/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <div class="bar-actions">
+    <a class="proto" href="../"
+       data-zh="原型六边形地图" data-en="Prototype hex map">原型六边形地图</a>
+    <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="官方底图 · 不含自定义边界" data-en="Official basemap · no custom boundaries">官方底图 · 不含自定义边界</p>
+    <h1 data-zh="中国 · 天地图官方底图" data-en="China · official Tianditu basemap">中国 · 天地图官方底图</h1>
+    <p class="lede"
+       data-zh="本页只加载天地图官方底图与注记，不绘制任何自定义边界、六边形或项目几何数据。底图与注记由天地图提供。"
+       data-en="This page loads only the official Tianditu basemap and labels. It draws no custom boundaries, hexes or project geometry. The basemap and labels are provided by Tianditu.">
+      本页只加载天地图官方底图与注记，不绘制任何自定义边界、六边形或项目几何数据。底图与注记由天地图提供。
+    </p>
+  </section>
+
+  <section class="map-card" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title" data-zh="天地图 · 中国" data-en="Tianditu · China">天地图 · 中国</h2>
+      <span class="badge" data-zh="官方服务" data-en="Official service">官方服务</span>
+    </div>
+    <div class="map-wrap">
+      <div id="map" class="map" role="application" aria-label="Official Tianditu map of China"></div>
+      <p id="status" class="status" role="status" data-zh="正在加载天地图官方底图…" data-en="Loading the official Tianditu basemap…">正在加载天地图官方底图…</p>
+      <div id="fallback" class="fallback" hidden>
+        <h3 id="fallback-title" data-zh="未配置天地图浏览器 Key" data-en="Tianditu browser key not configured">未配置天地图浏览器 Key</h3>
+        <p id="fallback-hint"
+           data-zh="维护者需在 GitHub Actions Secret 中设置 TIANDITU_KEY（浏览器端 Key，限制来源为 x-singularity.github.io），重新构建后此页会加载官方底图。"
+           data-en="Maintainers must set TIANDITU_KEY in a GitHub Actions secret (a browser key restricted to x-singularity.github.io), then rebuild to load the official basemap.">
+          维护者需在 GitHub Actions Secret 中设置 TIANDITU_KEY（浏览器端 Key，限制来源为 x-singularity.github.io），重新构建后此页会加载官方底图。
+        </p>
+        <p><a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener"
+              data-zh="在天地图官网查看" data-en="Open the official Tianditu site">在天地图官网查看</a></p>
+      </div>
+    </div>
+    <p class="map-note"
+       data-zh="底图与注记 © 天地图（tianditu.gov.cn）。本页未添加自定义边界；地图内容以天地图官方服务为准。"
+       data-en="Basemap and labels © Tianditu (tianditu.gov.cn). This page adds no custom boundaries; the official Tianditu service is authoritative.">
+      底图与注记 © 天地图（tianditu.gov.cn）。本页未添加自定义边界；地图内容以天地图官方服务为准。
+    </p>
+  </section>
+
+  <section class="notes">
+    <h2 data-zh="说明" data-en="Notes">说明</h2>
+    <ul>
+      <li data-zh="这是合规优先的官方底图页：不显示 DataV 边界、六边形地形或任何项目生成的数据。"
+          data-en="This is the compliance-oriented official basemap view: it shows no DataV boundaries, hex terrain or other generated project data.">
+        这是合规优先的官方底图页：不显示 DataV 边界、六边形地形或任何项目生成的数据。
+      </li>
+      <li data-zh="原型六边形地图仍在原地址提供，并明确标注为未审图原型；两页互不混淆。"
+          data-en="The prototype hex map remains at its original URL, clearly marked as an unreviewed prototype; the two pages are kept separate.">
+        原型六边形地图仍在原地址提供，并明确标注为未审图原型；两页互不混淆。
+      </li>
+      <li data-zh="地图注记语言由天地图服务决定；本页默认使用中文注记，英文注记需单独授权。"
+          data-en="Label language is determined by Tianditu; this page uses the Chinese labels by default. English labels require separate authorization.">
+        地图注记语言由天地图服务决定；本页默认使用中文注记，英文注记需单独授权。
+      </li>
+      <li>
+        <a href="https://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener"
+           data-zh="自然资源部标准地图服务" data-en="Standard map service (Ministry of Natural Resources)">自然资源部标准地图服务</a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><a href="../../">TheWorldIsFlatAgain</a> ·
+     <a href="../" data-zh="原型地图" data-en="Prototype map">原型地图</a> ·
+     <a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a></p>
+  <p data-zh="代码 MIT；底图与注记归天地图。" data-en="Code MIT; basemap and labels belong to Tianditu.">代码 MIT；底图与注记归天地图。</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

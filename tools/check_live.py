@@ -45,6 +45,8 @@ def check(base: str, timeout: float) -> list[str]:
                 problems.append(f"/: missing region link {rid}")
         if 'href="./world/"' not in landing:
             problems.append("/: missing world overview link")
+        if 'href="./china/official/"' not in landing:
+            problems.append("/: missing China official-basemap link")
 
     for rid in PUBLIC:
         status, _ = fetch(base, f"/{rid}/", timeout, problems)
@@ -91,6 +93,16 @@ def check(base: str, timeout: float) -> list[str]:
             if len(world.get("countries", [])) < 150:
                 problems.append("/world/data/world.json: too few countries")
 
+    status, body = fetch(base, "/china/official/", timeout, problems)
+    if status != 200:
+        problems.append(f"/china/official/: HTTP {status}")
+    elif "天地图" not in body.decode("utf-8", "replace"):
+        problems.append("/china/official/: missing Tianditu attribution")
+
+    status, _ = fetch(base, "/china/official/config.js", timeout, problems)
+    if status != 200:
+        problems.append(f"/china/official/config.js: HTTP {status}")
+
     return problems
 
 
@@ -104,7 +116,10 @@ def main(argv: list[str]) -> int:
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"ok: landing + {len(PUBLIC)} public regions + world overview ({args.base})")
+    print(
+        f"ok: landing + {len(PUBLIC)} public regions + world overview "
+        f"+ China official basemap ({args.base})"
+    )
     return 0
 
 
