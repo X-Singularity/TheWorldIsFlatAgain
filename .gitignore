@@ -18,5 +18,8 @@ dist/
 _site/
 sites/
 
+# Generated at build time from the TIANDITU_KEY secret; never commit a key
+/regions/china/web/overrides/official/config.js
+
 # OS
 .DS_Store

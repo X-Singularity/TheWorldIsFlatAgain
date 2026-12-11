@@ -89,6 +89,20 @@ def copy_engine(dest: Path, source: Path = WEB, include_data: bool = False) -> i
     return n
 
 
+def write_tianditu_config(dest: Path) -> None:
+    """Write the browser key for the China official-basemap page.
+
+    ``TIANDITU_KEY`` is a referer-restricted browser key supplied at build time.
+    An empty value is fine: the page shows setup instructions instead of the map.
+    The key is written only into the assembled output, never the source tree.
+    """
+    page = dest / "official" / "config.js"
+    if not page.parent.is_dir():
+        return
+    key = os.environ.get("TIANDITU_KEY", "").strip()
+    page.write_text(f"window.TIANDITU_KEY = {json.dumps(key)};\n", encoding="utf-8")
+
+
 def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     """Write one region's site to <out>/<id>/ and return that directory."""
     rid = meta["id"]
@@ -112,9 +126,11 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
             sys.exit(f"{rid}: no generated data at {data.relative_to(ROOT)} — run `python -m pipeline region build {rid}`")
         copy_tree(data, dest / "data")
 
+    write_tianditu_config(dest)
     rewrite_head(dest, meta)
     if rid != "us":
         rewrite_brand(dest, meta)
+    rewrite_compliance(dest, meta)
 
     if not meta.get("public", False):
         # Non-public region (none today): keep it out of search engines even if someone
@@ -151,6 +167,45 @@ def rewrite_brand(dest: Path, meta: dict) -> None:
             doc = doc.replace(marker, '<script src="js/region-names.js"></script>\n  ' + marker, 1)
         else:
             doc = doc.replace("</body>", '  <script src="js/region-names.js"></script>\n</body>')
+    page.write_text(doc, encoding="utf-8")
+
+
+COMPLIANCE_FIELDS = ("review_number", "attribution")
+
+
+def rewrite_compliance(dest: Path, meta: dict) -> None:
+    """Swap the prototype banner for an approved map-review notice.
+
+    Enabling ``compliance`` in region.json does not make a map compliant by itself:
+    the data must come from an approved source and the map must have passed review.
+    This only makes the required notice part of the build, and refuses to render a
+    half-configured notice.
+    """
+    compliance = meta.get("compliance") or {}
+    if not compliance.get("enabled", False):
+        return
+    missing = [key for key in COMPLIANCE_FIELDS if not str(compliance.get(key, "")).strip()]
+    if missing:
+        sys.exit(f"{meta['id']}: compliance.enabled needs {', '.join(missing)} in region.json")
+
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    review = str(compliance["review_number"]).strip()
+    attribution = str(compliance["attribution"]).strip()
+    text = f"审图号：{review} · {attribution} · Map review no. {review}"
+    doc = page.read_text(encoding="utf-8")
+    pattern = re.compile(r'(<div id="map-notice"[^>]*>).*?(</div>)', re.S)
+    if pattern.search(doc):
+        doc = pattern.sub(lambda m: m.group(1) + html.escape(text) + m.group(2), doc, count=1)
+    else:
+        banner = (
+            '<div id="map-notice" role="note" style="position:fixed;left:12px;bottom:12px;'
+            "z-index:9999;max-width:360px;padding:8px 12px;border-radius:8px;"
+            "background:rgba(20,30,40,.88);color:#e8eef4;font:12px/1.45 system-ui,sans-serif;"
+            'border:1px solid #4b5f72;pointer-events:none">' + html.escape(text) + "</div>\n  "
+        )
+        doc = doc.replace('<div id="loading">', banner + '<div id="loading">', 1)
     page.write_text(doc, encoding="utf-8")
 
 
@@ -219,6 +274,8 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .card .t { font-size: 19px; font-weight: 650; }
 .card .n { color: #8fa4b8; font-size: 13px; }
 .card .d { margin-top: 8px; color: #c3d0dc; font-size: 14px; }
+.compliance { margin: 18px 0 0; color: #9fb0c0; font-size: 14px; }
+.compliance a { color: #7fb6e6; }
 footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
 footer a { color: #7fb6e6; }
 """
@@ -258,6 +315,9 @@ with every number attributed in the in-app Almanac.</p>
 <div class="grid">
 {''.join(cards)}
 </div>
+<p class="compliance">China compliance view:
+<a href="./china/official/">official Tianditu basemap</a> (no custom boundaries).
+The hex map remains a prototype.</p>
 <footer>
 <p>Code: MIT. Data keeps each publisher's licence — see
 <a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a>.

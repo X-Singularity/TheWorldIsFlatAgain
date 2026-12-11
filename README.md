@@ -24,7 +24,9 @@ included GitHub Pages workflow.
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
 > gone through map review (审图号); its boundaries are not the official depiction. Treat it as a
-> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md).
+> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md). The compliance-oriented
+> view at `/china/official/` shows only the official 天地图 basemap (no custom boundaries) and
+> needs a browser key in the `TIANDITU_KEY` secret.
 
 ## Regions
 
