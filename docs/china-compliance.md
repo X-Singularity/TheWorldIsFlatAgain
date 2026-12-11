@@ -7,7 +7,33 @@ depiction, and it has **no 审图号 (map review number)**. See `NOTICE.md`.
 Making the map compliant is a **data and review** change, not a config flag.
 The code can only display the required notice and refuse an incomplete one.
 
-## Required inputs (not included in this repository)
+## Accepted compliance route: the official basemap page
+
+`/china/official/` is the compliance-oriented view. It loads **only** the
+official 天地图 (Tianditu) basemap and labels, and draws **no** custom
+boundaries, hexes or project geometry. The 4X prototype remains at `/china/`,
+clearly marked as unreviewed; `compliance.enabled` stays `false`.
+
+The page needs a **browser** key:
+
+1. Apply for a 天地图 browser key and restrict its referer to the deployment
+   origin (for example `x-singularity.github.io`).
+2. Store it as the GitHub Actions secret `TIANDITU_KEY`. The Pages workflow
+   passes it to the site build, which writes the ignored
+   `official/config.js`. The key is never committed.
+3. Rebuild. Without a key the page shows setup instructions and a link to the
+   official 天地图 site; the rest of the site still builds.
+
+This route relies on the official service's own map content and display terms.
+It does not claim a 审图号 for the project's hex map, and it does not replace
+the need to confirm that the published form and the key's licence are
+acceptable.
+
+## If the hex map itself must be reviewed
+
+The sections below apply to the custom 4X map, not to `/china/official/`.
+
+### Required inputs (not included in this repository)
 
 1. **Approved geometry.** Replace the DataV prefecture geometry with a source
    whose licence permits redistribution and whose boundaries follow the
@@ -20,7 +46,7 @@ The code can only display the required notice and refuse an incomplete one.
 3. **Attribution and licence.** The source's required attribution and any
    conditions on redistribution and derivative maps.
 
-## Switch it on
+### Switch it on
 
 After replacing the data and completing review, set the metadata in
 `regions/china/region.json`:
@@ -51,7 +77,7 @@ build exits with an error instead of publishing a half-configured notice.
 `python -m pipeline site build` applies the switch to every assembled region;
 regions without a `compliance` block are unaffected.
 
-## What the switch does not do
+### What the switch does not do
 
 - It does not verify that the geometry is approved — that is a review and
   data-provenance task.
@@ -63,7 +89,11 @@ prototype banner, or unpublish the China site.
 
 ## Current status
 
-- `enabled`: `false`
-- Geometry: Aliyun DataV areas_v3 (prototype use; see `NOTICE.md`)
+- Compliance-oriented view: `/china/official/` — official 天地图 basemap only,
+  no custom boundaries. A browser key is injected from `TIANDITU_KEY` at build
+  time; without it the page shows setup instructions.
+- Prototype `compliance.enabled`: `false`
+- Prototype geometry: Aliyun DataV areas_v3 (prototype use; see `NOTICE.md`)
 - 审图号: none
-- The prototype banner remains visible in the map UI.
+- The prototype banner remains visible in the hex-map UI and links to the
+  official basemap page.

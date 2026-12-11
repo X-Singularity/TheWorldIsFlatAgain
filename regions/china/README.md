@@ -35,6 +35,18 @@ site build fail unless `review_number` and `attribution` are filled in. Do not
 enable it until the DataV geometry has been replaced and review is complete.
 Required inputs and the full checklist: [`docs/china-compliance.md`](../../docs/china-compliance.md).
 
+## Official basemap page
+
+`web/overrides/official/` is assembled to `/china/official/`: the compliance-oriented
+view that loads only the official 天地图 basemap and labels, with no custom boundaries
+or project geometry. It is linked from the prototype banner and the landing page.
+
+The page reads a browser key from `official/config.js`, which `pipeline site build`
+generates from the `TIANDITU_KEY` environment variable (the Pages workflow reads it
+from a repository secret). The source tree never contains a key. Without a key the
+page shows setup instructions and links to the official 天地图 site. See
+[`docs/china-compliance.md`](../../docs/china-compliance.md).
+
 ## Bilingual names
 
 After a rebuild, re-apply the bilingual region and city names:

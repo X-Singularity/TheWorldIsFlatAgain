@@ -64,6 +64,10 @@ The China map is **deployed as a prototype** at the maintainer's decision:
 - A compliance switch exists in `regions/china/region.json`; it is off for the prototype.
   Enabling it requires replacing the data and a real 审图号, and the site build refuses a
   half-configured notice. See `docs/china-compliance.md`.
+- `/china/official/` is the compliance-oriented view: it displays only the official 天地图
+  basemap and labels and adds no custom boundaries or project geometry. It requires a
+  referer-restricted browser key, injected at build time from the `TIANDITU_KEY` secret and
+  never committed. The 4X hex map remains a prototype.
 - No military, religious, ethnic or county-microdata layers are included; `military.json`,
   `wonders.json` and `trade.json` are intentionally empty placeholders for China.
 

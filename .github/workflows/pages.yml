@@ -37,6 +37,10 @@ jobs:
 
       - name: Assemble the public sites
         # Builds every region marked public, including the China prototype (see NOTICE.md).
+        # TIANDITU_KEY is a browser key restricted to the Pages origin; it is injected
+        # into the China official-basemap page, never committed.
+        env:
+          TIANDITU_KEY: ${{ secrets.TIANDITU_KEY }}
         run: uv run python -m pipeline site build --out _site
 
       - name: Check assembled sites

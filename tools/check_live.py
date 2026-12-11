@@ -43,6 +43,8 @@ def check(base: str, timeout: float) -> list[str]:
         for rid in PUBLIC:
             if f'href="./{rid}/"' not in landing:
                 problems.append(f"/: missing region link {rid}")
+        if 'href="./china/official/"' not in landing:
+            problems.append("/: missing China official-basemap link")
 
     for rid in PUBLIC:
         status, _ = fetch(base, f"/{rid}/", timeout, problems)
@@ -69,6 +71,16 @@ def check(base: str, timeout: float) -> list[str]:
             if land <= 0.5:
                 problems.append(f"/{rid}: only {land:.0%} of owned hexes are land")
 
+    status, body = fetch(base, "/china/official/", timeout, problems)
+    if status != 200:
+        problems.append(f"/china/official/: HTTP {status}")
+    elif "天地图" not in body.decode("utf-8", "replace"):
+        problems.append("/china/official/: missing Tianditu attribution")
+
+    status, _ = fetch(base, "/china/official/config.js", timeout, problems)
+    if status != 200:
+        problems.append(f"/china/official/config.js: HTTP {status}")
+
     return problems
 
 
@@ -82,7 +94,7 @@ def main(argv: list[str]) -> int:
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"ok: landing + {len(PUBLIC)} public regions ({args.base})")
+    print(f"ok: landing + {len(PUBLIC)} public regions + China official basemap ({args.base})")
     return 0
 
 
