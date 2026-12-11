@@ -1,7 +1,6 @@
 # China
 
-A deployed prototype: provinces, prefectures, terrain and population lenses. See the repository
-`NOTICE.md` for data and map-review caveats.
+A deployed prototype: provinces, prefectures, terrain and population lenses. See NOTICE.md for data and map-review caveats.
 
 ## Build
 
@@ -22,8 +21,15 @@ Fetcher: `fetch_landcover.py`.
 
 ## Scope
 
-**Deployed as a prototype.** The generated data is committed and the site is deployed. It embeds
-DataV-derived geometry licensed for local prototypes and has not gone through standard-map review
-(审图号); its boundaries are not the official depiction. Treat it as a technical demo, not an
-official map. The page carries a visible banner saying so. See the repository `NOTICE.md` before
-changing the data or deployment.
+**Deployed as a prototype.** The generated data is committed and the site is deployed.
+It embeds DataV-derived geometry licensed for local prototypes and has not gone through
+standard-map review (审图号); its boundaries are not the official depiction. See the
+repository `NOTICE.md` before changing the data or deployment.
+
+## Region names
+
+After a rebuild, re-apply the Simplified-Chinese first-level names:
+
+```bash
+uv run python regions/_locale/apply_zh.py
+```

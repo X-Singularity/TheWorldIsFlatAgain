@@ -38,6 +38,8 @@ included GitHub Pages workflow.
 | `lac` | Latin America & the Caribbean | public | `regions/lac/` |
 | `anz` | Australia & New Zealand | public | `regions/anz/` |
 | `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
+| `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
+| `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
 | `china` | China | public (prototype) | `regions/china/` |
 
 ## Quick start

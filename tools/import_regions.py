@@ -23,8 +23,8 @@ META: dict[str, dict] = {
     "china": dict(
         title="China",
         native="中国",
-        description="A local-only prototype: provinces, prefectures, terrain and population lenses. Not deployed.",
-        public=False,
+        description="A deployed prototype: provinces, prefectures, terrain and population lenses. See NOTICE.md for data and map-review caveats.",
+        public=True,
         build="build_china.py",
         fetch=None,
         landcover="fetch_landcover.py",
@@ -109,6 +109,24 @@ META: dict[str, dict] = {
         build="build_rus.py",
         fetch="fetch_rus.py",
         landcover="fetch_landcover_rus.py",
+    ),
+    "sas": dict(
+        title="South Asia",
+        native="南亚",
+        description="South Asia (8 countries, 142 first-level regions) as a 4X map: terrain, cities, resources and lenses.",
+        public=True,
+        build="build_sas.py",
+        fetch="fetch_sas.py",
+        landcover="fetch_landcover_sas.py",
+    ),
+    "afr": dict(
+        title="Africa",
+        native="非洲",
+        description="Africa (54 countries, 774 first-level regions) as a 4X map: terrain, cities, resources and lenses.",
+        public=True,
+        build="build_afr.py",
+        fetch="fetch_afr.py",
+        landcover="fetch_landcover_afr.py",
     ),
 }
 
@@ -219,11 +237,22 @@ def write_readme(rid: str, meta: dict) -> None:
         lines += [
             "## Scope",
             "",
-            "**Local-only.** The generated data is not committed and the site is not deployed:",
-            "it embeds DataV-derived geometry licensed for local prototypes and the map has not",
-            "gone through standard-map review (审图号). See the repository `NOTICE.md`.",
+            "**Deployed as a prototype.** The generated data is committed and the site is deployed.",
+            "It embeds DataV-derived geometry licensed for local prototypes and has not gone through",
+            "standard-map review (审图号); its boundaries are not the official depiction. See the",
+            "repository `NOTICE.md` before changing the data or deployment.",
             "",
         ]
+    lines += [
+        "## Region names",
+        "",
+        "After a rebuild, re-apply the Simplified-Chinese first-level names:",
+        "",
+        "```bash",
+        "uv run python regions/_locale/apply_zh.py",
+        "```",
+        "",
+    ]
     (REGIONS / rid / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -242,7 +271,7 @@ def main() -> None:
         (rdir / "web" / "data").mkdir(parents=True, exist_ok=True)
         rweb = region_web_dir(source, rid)
 
-        # Generated data (China's copy stays on disk but is git-ignored).
+        # Generated data (committed for every public region).
         if (rweb / "data").exists():
             shutil.copytree(rweb / "data", rdir / "web" / "data", dirs_exist_ok=True)
 

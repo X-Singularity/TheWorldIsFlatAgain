@@ -36,6 +36,8 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 | `lac` | 라틴 아메리카·카리브 | 공개 | `regions/lac/` |
 | `anz` | 호주·뉴질랜드 | 공개 | `regions/anz/` |
 | `rus` | 러시아·벨라루스·우크라이나 | 공개 | `regions/rus/` |
+| `sas` | 남아시아(8개국, 142개 지역) | 공개 | `regions/sas/` |
+| `afr` | 아프리카(54개국, 774개 지역) | 공개 | `regions/afr/` |
 | `china` | 중국 | 공개(프로토타입) | `regions/china/` |
 
 ## 빠른 시작

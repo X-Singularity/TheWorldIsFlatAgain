@@ -1,0 +1,14 @@
+{
+  "id": "sas",
+  "title": "South Asia",
+  "native": "南亚",
+  "description": "South Asia (8 countries, 142 first-level regions) as a 4X map: terrain, cities, resources and lenses.",
+  "site_title": "South Asia — TheWorldIsFlatAgain",
+  "default_lang": "zh",
+  "public": true,
+  "scripts": {
+    "build": "build_sas.py",
+    "fetch": "fetch_sas.py",
+    "landcover": "fetch_landcover_sas.py"
+  }
+}

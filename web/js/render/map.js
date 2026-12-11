@@ -294,7 +294,9 @@ export function warmSprites(ctx, vp, w, opts = {}) {
 }
 
 function drawEdgeFog(ctx, vp, W, H) {
-  const band = 260;
+  // Phones are only ~360 CSS px wide: a fixed 260 px fog band would cover
+  // nearly the whole map and wash the terrain blue. Scale it down.
+  const band = Math.min(260, Math.max(40, Math.round(W * 0.12)));
   const v = vp;
   if (v.x0 > band && v.y0 > band && v.x1 < W - band && v.y1 < H - band) return;
   // Beyond the map: misty deep ocean (not grey), so tall/portrait screens read as open sea.

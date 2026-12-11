@@ -38,6 +38,8 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 | `lac` | América Latina e Caribe | público | `regions/lac/` |
 | `anz` | Austrália e Nova Zelândia | público | `regions/anz/` |
 | `rus` | Rússia, Bielorrússia e Ucrânia | público | `regions/rus/` |
+| `sas` | Sul da Ásia (8 países, 142 regiões) | público | `regions/sas/` |
+| `afr` | África (54 países, 774 regiões) | público | `regions/afr/` |
 | `china` | China | público (protótipo) | `regions/china/` |
 
 ## Início rápido
