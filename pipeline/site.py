@@ -115,6 +115,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     rewrite_head(dest, meta)
     if rid != "us":
         rewrite_brand(dest, meta)
+    rewrite_compliance(dest, meta)
 
     if not meta.get("public", False):
         # Non-public region (none today): keep it out of search engines even if someone
@@ -151,6 +152,45 @@ def rewrite_brand(dest: Path, meta: dict) -> None:
             doc = doc.replace(marker, '<script src="js/region-names.js"></script>\n  ' + marker, 1)
         else:
             doc = doc.replace("</body>", '  <script src="js/region-names.js"></script>\n</body>')
+    page.write_text(doc, encoding="utf-8")
+
+
+COMPLIANCE_FIELDS = ("review_number", "attribution")
+
+
+def rewrite_compliance(dest: Path, meta: dict) -> None:
+    """Swap the prototype banner for an approved map-review notice.
+
+    Enabling ``compliance`` in region.json does not make a map compliant by itself:
+    the data must come from an approved source and the map must have passed review.
+    This only makes the required notice part of the build, and refuses to render a
+    half-configured notice.
+    """
+    compliance = meta.get("compliance") or {}
+    if not compliance.get("enabled", False):
+        return
+    missing = [key for key in COMPLIANCE_FIELDS if not str(compliance.get(key, "")).strip()]
+    if missing:
+        sys.exit(f"{meta['id']}: compliance.enabled needs {', '.join(missing)} in region.json")
+
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    review = str(compliance["review_number"]).strip()
+    attribution = str(compliance["attribution"]).strip()
+    text = f"审图号：{review} · {attribution} · Map review no. {review}"
+    doc = page.read_text(encoding="utf-8")
+    pattern = re.compile(r'(<div id="map-notice"[^>]*>).*?(</div>)', re.S)
+    if pattern.search(doc):
+        doc = pattern.sub(lambda m: m.group(1) + html.escape(text) + m.group(2), doc, count=1)
+    else:
+        banner = (
+            '<div id="map-notice" role="note" style="position:fixed;left:12px;bottom:12px;'
+            "z-index:9999;max-width:360px;padding:8px 12px;border-radius:8px;"
+            "background:rgba(20,30,40,.88);color:#e8eef4;font:12px/1.45 system-ui,sans-serif;"
+            'border:1px solid #4b5f72;pointer-events:none">' + html.escape(text) + "</div>\n  "
+        )
+        doc = doc.replace('<div id="loading">', banner + '<div id="loading">', 1)
     page.write_text(doc, encoding="utf-8")
 
 

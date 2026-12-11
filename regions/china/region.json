@@ -7,6 +7,12 @@
   "site_title": "中国战略地图 — 真实数据",
   "default_lang": "zh",
   "public": true,
+  "compliance": {
+    "enabled": false,
+    "review_number": "",
+    "attribution": "",
+    "note": "Set enabled only after replacing the prototype data and completing map review (审图号). See docs/china-compliance.md."
+  },
   "scripts": {
     "build": "build_china.py",
     "landcover": "fetch_landcover.py"

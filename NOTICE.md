@@ -61,6 +61,9 @@ The China map is **deployed as a prototype** at the maintainer's decision:
 - Publicly publishing a map of China requires standard-map review (审图号). This project has not
   gone through that process. Do not present the site as an official or map-approved map. For a
   compliant public deployment, replace the base data (for example 天地图) and obtain review.
+- A compliance switch exists in `regions/china/region.json`; it is off for the prototype.
+  Enabling it requires replacing the data and a real 审图号, and the site build refuses a
+  half-configured notice. See `docs/china-compliance.md`.
 - No military, religious, ethnic or county-microdata layers are included; `military.json`,
   `wonders.json` and `trade.json` are intentionally empty placeholders for China.
 
