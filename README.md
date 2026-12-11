@@ -157,3 +157,14 @@ China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deploymen
 Built on [**usaciv**](https://karpathy.ai/usaciv/) by Andrej Karpathy (MIT). The regional
 pipelines grew out of a local `chinaciv` prototype by XSingularity. Data credits are listed
 per source in [`NOTICE.md`](NOTICE.md) and in each site's Almanac.
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/?repos=X-Singularity%2FTheWorldIsFlatAgain&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain&type=date&legend=top-left" />
+  </picture>
+</a>
+
