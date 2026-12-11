@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -39,6 +40,25 @@ class LocaleTest(unittest.TestCase):
             self.assertTrue(lenses.get("lenses"), rid)
             for lens in lenses["lenses"]:
                 self.assertIn("name_en", lens, rid)
+
+    def test_nation_and_sources_have_english_text(self):
+        cjk = re.compile(r"[一-鿿]")
+        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas"]:
+            data = REGIONS / rid / "web" / "data"
+            nation = json.loads((data / "nation.json").read_text(encoding="utf-8"))
+            for key in ("vintage_en", "gdp_vintage_en"):
+                self.assertIn(key, nation, rid)
+                self.assertFalse(cjk.search(nation[key]), (rid, key, nation[key]))
+            for item in nation.get("yields", []):
+                self.assertIn("description_en", item, rid)
+                self.assertFalse(cjk.search(item["description_en"]), (rid, item["description_en"]))
+
+            sources = json.loads((data / "sources.json").read_text(encoding="utf-8"))
+            for source in sources:
+                self.assertIn("description_en", source, rid)
+                self.assertIn("used_for_en", source, rid)
+                for text in [source["description_en"], *source["used_for_en"]]:
+                    self.assertFalse(cjk.search(text), (rid, text))
 
 
 if __name__ == "__main__":

@@ -32,7 +32,11 @@
     if (value.name_en !== undefined) value.name = value.name_en;
     if (value.full_en !== undefined) value.full = value.full_en;
     if (value.description_en !== undefined) value.description = value.description_en;
-    for (const key of ["states", "lenses", "groups", "cities", "countries"]) {
+    if (value.label_en !== undefined) value.label = value.label_en;
+    if (value.vintage_en !== undefined) value.vintage = value.vintage_en;
+    if (value.gdp_vintage_en !== undefined) value.gdp_vintage = value.gdp_vintage_en;
+    if (value.used_for_en !== undefined) value.used_for = value.used_for_en;
+    for (const key of ["states", "lenses", "groups", "cities", "countries", "yields", "industries"]) {
       const child = value[key];
       if (child && typeof child === "object") apply(child);
     }
