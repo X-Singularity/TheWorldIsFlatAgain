@@ -18,6 +18,7 @@
     sas: "#d6b45a",
     afr: "#b07f52",
     cas: "#a6a45f",
+    mng: "#8e9f5b",
     china: "#c56b4a",
     other: "#3c4d5c",
   };

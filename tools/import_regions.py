@@ -33,6 +33,7 @@ ZH_TITLES = {
     "sas": "南亚",
     "afr": "非洲",
     "cas": "中亚",
+    "mng": "蒙古",
 }
 
 META: dict[str, dict] = {
@@ -152,6 +153,15 @@ META: dict[str, dict] = {
         build="build_cas.py",
         fetch="fetch_cas.py",
         landcover="fetch_landcover_cas.py",
+    ),
+    "mng": dict(
+        title="Mongolia",
+        native="Монгол улс",
+        description="Mongolia (22 first-level regions) as a 4X map: terrain, cities, resources and lenses from public data.",
+        public=True,
+        build="build_mng.py",
+        fetch="fetch_mng.py",
+        landcover="fetch_landcover_mng.py",
     ),
 }
 
@@ -284,14 +294,25 @@ def write_readme(rid: str, meta: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", type=Path, required=True, help="path to the chinaciv checkout")
+    ap.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="import only these regions (repeatable); default is all",
+    )
     args = ap.parse_args()
     source: Path = args.source.resolve()
     base_web = source / "web"
+    unknown = [rid for rid in args.only if rid not in META]
+    if unknown:
+        raise SystemExit(f"unknown region(s): {', '.join(unknown)}")
+    selected = {rid: META[rid] for rid in args.only} if args.only else META
 
     REGIONS.mkdir(exist_ok=True)
     shutil.copy2(source / "tables.json", ROOT / "tables.json")
 
-    for rid, meta in META.items():
+    for rid, meta in selected.items():
         rdir = REGIONS / rid
         (rdir / "web" / "data").mkdir(parents=True, exist_ok=True)
         rweb = region_web_dir(source, rid)

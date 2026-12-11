@@ -26,7 +26,7 @@ class LocaleTest(unittest.TestCase):
         self.assertGreater(len(mapping), 1000)
 
     def test_committed_data_is_bilingual(self):
-        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas"]:
+        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas", "mng"]:
             data = REGIONS / rid / "web" / "data"
             states = json.loads((data / "states.json").read_text(encoding="utf-8"))
             self.assertIn("name_zh", states[0], rid)
@@ -43,7 +43,7 @@ class LocaleTest(unittest.TestCase):
 
     def test_nation_and_sources_have_english_text(self):
         cjk = re.compile(r"[一-鿿]")
-        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas"]:
+        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas", "mng"]:
             data = REGIONS / rid / "web" / "data"
             nation = json.loads((data / "nation.json").read_text(encoding="utf-8"))
             for key in ("vintage_en", "gdp_vintage_en"):

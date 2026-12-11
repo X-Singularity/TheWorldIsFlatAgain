@@ -1,0 +1,15 @@
+{
+  "id": "mng",
+  "title": "Mongolia",
+  "native": "Монгол улс",
+  "title_zh": "蒙古",
+  "description": "Mongolia (22 first-level regions) as a 4X map: terrain, cities, resources and lenses from public data.",
+  "site_title": "Mongolia — TheWorldIsFlatAgain",
+  "default_lang": "zh",
+  "public": true,
+  "scripts": {
+    "build": "build_mng.py",
+    "fetch": "fetch_mng.py",
+    "landcover": "fetch_landcover_mng.py"
+  }
+}

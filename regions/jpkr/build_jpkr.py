@@ -13,7 +13,9 @@ infrastructure,sources}.json from data/raw/:
 
 Statistics are country-level (Japan 124.0M / $4.10T, Korea 51.7M / $1.88T,
 2024 nominal, World Bank/IMF), allocated to prefectures by Kontur population.
-Prefecture GDP is therefore a proxy, not a published regional account.
+North Korea uses an estimated ~26.2M population and ~$28B nominal GDP (2023,
+external estimate; not an official series), shown with that caveat. Regional
+GDP is therefore a proxy, not a published regional account.
 """
 from __future__ import annotations
 
@@ -136,6 +138,13 @@ KR_ZH = {
     "South Chungcheong": "忠南", "North Jeolla": "全北", "South Jeolla": "全南",
     "North Gyeongsang": "庆北", "South Gyeongsang": "庆南", "Jeju": "济州",
 }
+PRK_ZH = {
+    "Jagang": "慈江道", "Kangwon": "江原道", "Nampo": "南浦市",
+    "North Hamgyong": "咸镜北道", "North Hwanghae": "黄海北道",
+    "North Pyongan": "平安北道", "Pyongyang": "平壤市", "Ryanggang": "两江道",
+    "South Hamgyong": "咸镜南道", "South Hwanghae": "黄海南道",
+    "South Pyongan": "平安南道",
+}
 CITY_ZH = {
     "Tokyo": "东京", "Yokohama": "横滨", "Osaka": "大阪", "Nagoya": "名古屋",
     "Sapporo": "札幌", "Fukuoka": "福冈", "Kobe": "神户", "Kyoto": "京都",
@@ -171,10 +180,23 @@ CITY_ZH = {
     "Yangsan": "梁山", "Geoje": "巨济", "Jinju": "晋州", "Sacheon": "泗川",
     "Tongyeong": "统营", "Gimcheon": "金泉", "Yeongju": "荣州", "Sangju": "尚州",
     "Muan": "务安", "Naju": "罗州", "Gwangyang": "光阳",
+    "Pyongyang": "平壤", "Hamhung": "咸兴", "Chongjin": "清津", "Nampo": "南浦",
+    "Wonsan": "元山", "Sinuiju": "新义州", "Kaesong": "开城", "Sariwon": "沙里院",
+    "Kanggye": "江界", "Hyesan": "惠山", "Haeju": "海州", "Rason": "罗先",
+    "Manpo": "满浦", "Kimchaek": "金策", "Songnim": "松林", "Tanchon": "端川",
+    "Sunchon": "顺川", "Anju": "安州", "Tokchon": "德川", "Hoeryong": "会宁",
+    "Sinpo": "新浦", "Kusong": "龟城", "Ryongchon": "龙川", "Kaechon": "价川",
+    "Hamhŭng": "咸兴", "Namp’o": "南浦", "Sunch’ŏn": "顺川", "Hŭngnam": "兴南",
+    "Kaesŏng": "开城", "Wŏnsan": "元山", "Man’gyŏngdae-ri": "万景台",
+    "Kaech’ŏn": "价川", "Sariwŏn-si": "沙里院",
 }
 COUNTRY = {
-    "JPN": {"name": "日本", "pop": 124_000_000, "gdp": 4.10e12},
-    "KOR": {"name": "韩国", "pop": 51_700_000, "gdp": 1.88e12},
+    "JPN": {"name": "日本", "pop": 124_000_000, "gdp": 4.10e12, "gdp_year": 2024},
+    "KOR": {"name": "韩国", "pop": 51_700_000, "gdp": 1.88e12, "gdp_year": 2024},
+    # DPRK has no official nominal GDP series in the World Bank/IMF data used
+    # here. The value is an external estimate, shown with that caveat in the
+    # nation note and sources; population is the UN/World Bank estimate.
+    "PRK": {"name": "朝鲜", "pop": 26_200_000, "gdp": 2.8e10, "gdp_year": 2023},
 }
 
 
@@ -191,8 +213,9 @@ def canon(name: str) -> str:
 
 
 # ── boundaries ───────────────────────────────────────────────────────────────
+NAMES_ZH = {"JPN": JP_ZH, "KOR": KR_ZH, "PRK": PRK_ZH}
 states = []
-for iso, slug in (("JPN", "jpn"), ("KOR", "kor")):
+for iso, slug in (("JPN", "jpn"), ("KOR", "kor"), ("PRK", "prk")):
     adm = json.loads((RAW / f"{slug}-adm1.geojson").read_text())
     for f in adm["features"]:
         p = f["properties"]
@@ -203,7 +226,7 @@ for iso, slug in (("JPN", "jpn"), ("KOR", "kor")):
         abbr = (p.get("shapeISO") or f"{iso}-{len(states)}").replace(" ", "")
         states.append({
             "index": len(states), "name": name,
-            "zh": (JP_ZH if iso == "JPN" else KR_ZH).get(name, name),
+            "zh": NAMES_ZH[iso].get(name, name),
             "abbr": abbr, "country": iso,
             "geom": g, "prep": prep(g), "cells": [],
         })
@@ -492,7 +515,7 @@ for r in city_rows:
         "population": pop, "employed": None,
         "yields": {"gold": gdp}, "jobs": {}, "median_income": None,
         "median_rent": None, "home_value": None, "unemployment": None,
-        "rent_burden": None, "gdp": gdp, "gdp_year": 2024, "growth": None,
+        "rent_burden": None, "gdp": gdp, "gdp_year": meta["gdp_year"], "growth": None,
         "growth_years": None, "counties": [], "footprint": footprint,
     })
 cities.sort(key=lambda c: c["population"], reverse=True)
@@ -629,7 +652,7 @@ resources = {
 airports = []
 with (RAW / "airports.csv").open(newline="", encoding="utf-8") as fh:
     for r in csv.DictReader(fh):
-        if r.get("iso_country") not in ("JP", "KR"):
+        if r.get("iso_country") not in ("JP", "KR", "KP"):
             continue
         if r.get("type") not in ("large_airport", "medium_airport"):
             continue
@@ -679,12 +702,12 @@ for st in states:
     cx = round(np.mean([cell_xy[c][0] for c in cell_list]), 1) if cell_list else None
     cy = round(np.mean([cell_xy[c][1] for c in cell_list]), 1) if cell_list else None
     states_out.append({
-        "fips": st["abbr"], "abbr": st["abbr"], "name": st["zh"],
+        "fips": st["abbr"], "abbr": st["abbr"], "name": st["name"],
         "population": round(pop), "employed": None,
         "yields": {"gold": gdp} if gdp else {},
         "jobs": {}, "median_income": None, "median_rent": None, "home_value": None,
         "unemployment": None, "rent_burden": None,
-        "gdp": gdp, "gdp_year": 2024, "growth": None,
+        "gdp": gdp, "gdp_year": COUNTRY[st["country"]]["gdp_year"], "growth": None,
         "growth_years": None, "ranks": {}, "land": None, "energy": None,
         "label": ({"x": cx, "y": cy, "angle": 0, "size": 60} if cx is not None else None),
     })
@@ -699,8 +722,9 @@ for key in ("gold", "population"):
 nation_gdp = sum(s["gdp"] for s in states_out if s["gdp"])
 nation_pop = sum(s["population"] for s in states_out if s["population"])
 nation = {
-    "vintage": "国家 2024（World Bank / IMF）", "year": 2024,
-    "gdp_vintage": "2024 年名义 GDP",
+    "vintage": "日本/韩国 2024（World Bank / IMF）；朝鲜人口与 GDP 为外部估算",
+    "year": 2024,
+    "gdp_vintage": "日本/韩国 2024 年名义 GDP；朝鲜 2023 年估算（非官方）",
     "nation": {
         "population": nation_pop, "employed": None,
         "yields": {"gold": nation_gdp}, "jobs": {},
@@ -709,19 +733,19 @@ nation = {
     "yields": [{
         "key": "gold", "icon": "y-gold", "emoji": "🪙", "label": "GDP",
         "color": "#e0b54c", "unit": "usd",
-        "description": "日本与韩国 2024 年名义 GDP（美元，World Bank/IMF）。",
+        "description": "日本与韩国 2024 年名义 GDP（World Bank/IMF）；朝鲜 GDP 为 2023 年外部估算，非官方数据。",
     }],
     "industries": {},
 }
 
 sources = [
-    {"id": "geoboundaries", "title": "geoBoundaries JPN/KOR ADM1",
+    {"id": "geoboundaries", "title": "geoBoundaries JPN/KOR/PRK ADM1",
      "publisher": "geoBoundaries (William & Mary)", "homepage": "https://www.geoboundaries.org/",
-     "license": "Public domain / ODbL", "description": "日本 47 都道府县、韩国 17 个一级行政区边界。",
+     "license": "Public domain / ODbL", "description": "日本 47 都道府县、韩国 17 个一级行政区、朝鲜 11 个一级行政区边界。",
      "used_for": ["行政区边界", "州/县归属"]},
     {"id": "etopo", "title": "ETOPO1 global relief", "publisher": "NOAA NCEI (via ERDDAP)",
      "homepage": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
-     "license": "Public domain", "description": "日本/韩国范围约 5 km 采样，用于地形起伏。",
+     "license": "Public domain", "description": "日本/韩国/朝鲜范围约 5 km 采样，用于地形起伏。",
      "used_for": ["地形起伏", "海拔"]},
     {"id": "esa_cci_lc", "title": "ESA CCI Land Cover 300m (2020)",
      "publisher": "ESA Climate Change Initiative", "homepage": "https://www.esa-landcover-cci.org/",
@@ -730,9 +754,9 @@ sources = [
     {"id": "natural_earth", "title": "Natural Earth 1:50m", "publisher": "Natural Earth",
      "homepage": "https://www.naturalearthdata.com/", "license": "Public domain",
      "description": "邻国陆地、湖泊与主要河流。", "used_for": ["水陆边界", "湖泊", "河流"]},
-    {"id": "country_stats", "title": "国家人口与 GDP", "publisher": "World Bank / IMF（2024）",
+    {"id": "country_stats", "title": "国家人口与 GDP", "publisher": "World Bank / IMF；朝鲜为外部估算",
      "homepage": "https://data.worldbank.org/", "license": "CC BY 4.0",
-     "description": "日本 1.24 亿人 / 4.10 万亿美元；韩国 5,170 万人 / 1.88 万亿美元；按人口分摊到一级行政区。",
+     "description": "日本 1.24 亿人 / 4.10 万亿美元、韩国 5,170 万人 / 1.88 万亿美元（2024）；朝鲜约 2,620 万人，GDP 约 280 亿美元为 2023 年外部估算（非官方）；按人口分摊到一级行政区。",
      "used_for": ["人口", "省级 GDP"]},
     {"id": "kontur_pop", "title": "Kontur Population (22 km H3, 2023-11)", "publisher": "Kontur / HDX",
      "homepage": "https://data.humdata.org/dataset/kontur-population-dataset-22km",
@@ -740,14 +764,14 @@ sources = [
      "used_for": ["六边形人口", "人口密度"]},
     {"id": "geonames", "title": "GeoNames cities15000", "publisher": "GeoNames",
      "homepage": "https://www.geonames.org/", "license": "CC BY 4.0",
-     "description": "日本/韩国人口 ≥1.5 万的城市点位；地图取 ≥50 万或一级行政区首府。",
+     "description": "日本/韩国/朝鲜人口 ≥1.5 万的城市点位；地图取 ≥50 万或一级行政区首府。",
      "used_for": ["城市"]},
     {"id": "wri_gppd", "title": "Global Power Plant Database v1.3.0", "publisher": "World Resources Institute",
      "homepage": "https://datasets.wri.org/dataset/globalpowerplantdatabase", "license": "CC BY 4.0",
-     "description": "日本/韩国电厂点位与装机容量，只绘制达到阈值的站点。", "used_for": ["能源资源"]},
+     "description": "日本/韩国/朝鲜电厂点位与装机容量，只绘制达到阈值的站点。", "used_for": ["能源资源"]},
     {"id": "ourairports", "title": "OurAirports", "publisher": "OurAirports",
      "homepage": "https://ourairports.com/data/", "license": "Public domain",
-     "description": "日本/韩国大型与中型机场。", "used_for": ["机场"]},
+     "description": "日本/韩国/朝鲜大型与中型机场。", "used_for": ["机场"]},
 ]
 
 OUT.mkdir(parents=True, exist_ok=True)

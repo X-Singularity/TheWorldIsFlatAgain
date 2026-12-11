@@ -33,6 +33,7 @@
       "SOM", "SWZ", "TCD", "TGO", "TUN", "TZA", "UGA", "ZAF", "ZMB", "ZWE"
     ],
     "cas": ["KAZ", "KGZ", "TJK", "TKM", "UZB"],
+    "mng": ["MNG"],
     "china": ["CHN", "TWN"]
   }
 }

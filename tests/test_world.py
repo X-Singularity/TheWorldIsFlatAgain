@@ -14,7 +14,7 @@ REGIONS = json.loads((WORLD / "region-map.json").read_text(encoding="utf-8"))
 
 class WorldDataTests(unittest.TestCase):
     def test_every_region_is_present_and_counted(self):
-        self.assertEqual(len(DATA["regions"]), 14)
+        self.assertEqual(len(DATA["regions"]), 15)
         self.assertEqual(
             {r["id"] for r in DATA["regions"]},
             {m["id"] for m in site.all_meta().values()},
@@ -48,6 +48,8 @@ class WorldDataTests(unittest.TestCase):
         self.assertEqual(by_iso["RUS"], "rus")
         self.assertEqual(by_iso["EGY"], "me")
         self.assertEqual(by_iso["MEX"], "lac")
+        self.assertEqual(by_iso["MNG"], "mng")
+        self.assertEqual(by_iso["PRK"], "jpkr")
 
     def test_region_map_has_no_duplicate_country(self):
         seen: dict[str, str] = {}

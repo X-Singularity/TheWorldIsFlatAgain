@@ -35,8 +35,9 @@ REGIONS = ROOT / "regions"
 RAW = ROOT / "data" / "raw"
 ZH = json.loads((HERE / "zh.json").read_text(encoding="utf-8"))
 CITY_ZH = json.loads((HERE / "cities_zh.json").read_text(encoding="utf-8"))
-MAPS = ["eu", "uk", "jpkr", "sea", "na", "anz", "me", "lac", "rus", "sas", "afr", "cas"]
+MAPS = ["eu", "uk", "jpkr", "sea", "na", "anz", "me", "lac", "rus", "sas", "afr", "cas", "mng"]
 MOJIBAKE = re.compile(r"Ã|Â|â€")
+CJK = re.compile(r"[一-鿿]")
 
 GROUPS_EN = {"people": "People", "prosperity": "Economy", "land": "Land"}
 LENSES_EN = {
@@ -51,10 +52,16 @@ LENSES_EN = {
 VINTAGE_EN = {
     "国家 2019（Natural Earth）；人口 2019": "Country data 2019 (Natural Earth); population 2019",
     "国家 2024（World Bank / IMF）": "Country data 2024 (World Bank / IMF)",
+    "日本/韩国 2024（World Bank / IMF）；朝鲜人口与 GDP 为外部估算": (
+        "Japan/South Korea 2024 (World Bank/IMF); North Korea population and GDP are external estimates"
+    ),
 }
 GDP_VINTAGE_EN = {
     "2019 年名义 GDP": "2019 nominal GDP",
     "2024 年名义 GDP": "2024 nominal GDP",
+    "日本/韩国 2024 年名义 GDP；朝鲜 2023 年估算（非官方）": (
+        "Japan/South Korea 2024 nominal GDP; North Korea 2023 estimate (not official)"
+    ),
 }
 YIELD_DESC_EN = {
     "uk": "United Kingdom nominal GDP, 2024 (USD, World Bank/IMF).",
@@ -62,13 +69,14 @@ YIELD_DESC_EN = {
     "na": "North America: total GDP of 3 countries (2019, Natural Earth).",
     "me": "Middle East: total GDP of 17 countries (2019, Natural Earth).",
     "sea": "Southeast Asia: total GDP of 11 countries (2019, Natural Earth).",
-    "jpkr": "Japan and Korea: nominal GDP, 2024 (USD, World Bank/IMF).",
+    "jpkr": "Japan/South Korea nominal GDP, 2024 (USD, World Bank/IMF), plus an external North Korea estimate.",
     "lac": "Latin America and the Caribbean: total GDP of 33 countries (2019, Natural Earth).",
     "anz": "Australia and New Zealand: total GDP (2019, Natural Earth).",
     "rus": "Russia, Belarus and Ukraine: total GDP (2019, Natural Earth).",
     "sas": "South Asia: total GDP of 8 countries (2019, Natural Earth).",
     "afr": "Africa: total GDP of 54 countries (2019, Natural Earth; five island states added separately).",
     "cas": "Central Asia: total GDP of 5 countries (2019, Natural Earth).",
+    "mng": "Mongolia: nominal GDP, 2019 (Natural Earth).",
 }
 SOURCES_EN = {
     "country_stats": "National population and GDP from public statistics, apportioned to first-level regions.",
@@ -223,25 +231,36 @@ def main() -> int:
         if nation_path.exists():
             nation = json.loads(nation_path.read_text(encoding="utf-8"))
             vintage = nation.get("vintage", "")
-            nation["vintage_en"] = nation.get("vintage_en") or VINTAGE_EN.get(vintage, vintage)
+            current = nation.get("vintage_en")
+            nation["vintage_en"] = VINTAGE_EN.get(vintage) or (
+                current if current and not CJK.search(current) else vintage
+            )
             gdp_vintage = nation.get("gdp_vintage", "")
-            nation["gdp_vintage_en"] = nation.get("gdp_vintage_en") or GDP_VINTAGE_EN.get(gdp_vintage, gdp_vintage)
+            current = nation.get("gdp_vintage_en")
+            nation["gdp_vintage_en"] = GDP_VINTAGE_EN.get(gdp_vintage) or (
+                current if current and not CJK.search(current) else gdp_vintage
+            )
             for item in nation.get("yields", []):
                 item["label_en"] = item.get("label_en") or item.get("label", "")
-                item["description_en"] = item.get("description_en") or YIELD_DESC_EN.get(rid, item.get("description", ""))
+                current = item.get("description_en")
+                item["description_en"] = YIELD_DESC_EN.get(rid) or (
+                    current if current and not CJK.search(current) else item.get("description", "")
+                )
             write(nation_path, nation)
 
         sources_path = data / "sources.json"
         if sources_path.exists():
             sources = json.loads(sources_path.read_text(encoding="utf-8"))
             for source in sources:
-                source["description_en"] = source.get("description_en") or SOURCES_EN.get(
-                    source.get("id"), source.get("description", "")
+                mapped = SOURCES_EN.get(source.get("id"))
+                current = source.get("description_en")
+                source["description_en"] = mapped or (
+                    current if current and not CJK.search(current) else source.get("description", "")
                 )
                 used = source.get("used_for") or []
-                source["used_for_en"] = source.get("used_for_en") or [
-                    USED_FOR_EN.get(value, value) for value in used
-                ]
+                existing = source.get("used_for_en")
+                if not existing or any(CJK.search(value) for value in existing):
+                    source["used_for_en"] = [USED_FOR_EN.get(value, value) for value in used]
             write(sources_path, sources)
 
         print(f"{rid:5} states {len(states)} cities {cities}")

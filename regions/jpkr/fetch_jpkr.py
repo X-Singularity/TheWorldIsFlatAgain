@@ -8,6 +8,7 @@ Outputs:
 """
 from __future__ import annotations
 
+import csv
 import json
 import time
 import urllib.request
@@ -40,8 +41,12 @@ def get(url: str, attempts: int = 5) -> bytes:
 
 
 def main() -> None:
-    for iso, slug in (("JPN", "jpn"), ("KOR", "kor")):
-        for level in ("ADM1", "ADM2"):
+    for iso, slug, levels in (
+        ("JPN", "jpn", ("ADM1", "ADM2")),
+        ("KOR", "kor", ("ADM1", "ADM2")),
+        ("PRK", "prk", ("ADM1",)),
+    ):
+        for level in levels:
             dest = RAW / f"{slug}-{level.lower()}.geojson"
             if dest.exists() and dest.stat().st_size > 10_000:
                 print("skip", dest.name)
@@ -51,6 +56,22 @@ def main() -> None:
             data = get(url)
             dest.write_bytes(data)
             print("wrote", dest.name, len(data) // 1024, "KB", meta.get("admUnitCount"))
+
+    cities_dest = RAW / "cities_jpkr.csv"
+    cities_src = RAW / "cities15000.txt"
+    if cities_src.exists():
+        rows = []
+        with cities_src.open(encoding="utf-8") as fh:
+            for line in fh:
+                c = line.rstrip("\n").split("\t")
+                if len(c) < 15 or c[8] not in ("JP", "KR", "KP"):
+                    continue
+                rows.append((c[0], c[1], c[4], c[5], c[8], c[10] if len(c) > 10 else "", c[14]))
+        with cities_dest.open("w", newline="", encoding="utf-8") as fh:
+            writer = csv.writer(fh)
+            writer.writerow(["geonameid", "name", "lat", "lon", "country", "admin1", "population"])
+            writer.writerows(rows)
+        print("wrote", cities_dest.name, len(rows), "rows")
 
     dest = RAW / "etopo_jpkr.csv"
     if not dest.exists() or dest.stat().st_size < 100_000:

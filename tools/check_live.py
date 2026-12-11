@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "china", "sas", "afr", "cas"]
+PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "china", "sas", "afr", "cas", "mng"]
 
 
 def fetch(base: str, path: str, timeout: float, problems: list[str]) -> tuple[int | None, bytes]:
