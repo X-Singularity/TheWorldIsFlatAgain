@@ -15,6 +15,13 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn("star-history.com/?repos=X-Singularity%2FTheWorldIsFlatAgain", readme)
         self.assertIn("api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain", readme)
 
+    def test_screenshots_exist(self):
+        names = ["hero.jpg", "screens/uk.jpg", "screens/eu.jpg", "screens/afr.jpg", "screens/china.jpg"]
+        for name in names:
+            path = ROOT / "docs" / "images" / name
+            self.assertTrue(path.exists(), path)
+            self.assertGreater(path.stat().st_size, 50_000, path)
+
 
 if __name__ == "__main__":
     unittest.main()

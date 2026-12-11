@@ -26,6 +26,7 @@ SOURCE_ZIP = f"{NAME}-source.zip"
 SOURCE_ITEMS = [
     "README.md",
     "CONTRIBUTING.md",
+    "CHANGELOG.md",
     "CODE_OF_CONDUCT.md",
     "LICENSE",
     "NOTICE.md",
