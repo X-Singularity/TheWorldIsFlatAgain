@@ -21,6 +21,10 @@ that download from public sources and cache what they fetch.
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
 included GitHub Pages workflow.
 
+**World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
+175 countries and the 14 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
+rebuild with `uv run python tools/build_world.py`.
+
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
 > gone through map review (审图号); its boundaries are not the official depiction. Treat it as a

@@ -43,6 +43,8 @@ def check(base: str, timeout: float) -> list[str]:
         for rid in PUBLIC:
             if f'href="./{rid}/"' not in landing:
                 problems.append(f"/: missing region link {rid}")
+        if 'href="./world/"' not in landing:
+            problems.append("/: missing world overview link")
 
     for rid in PUBLIC:
         status, _ = fetch(base, f"/{rid}/", timeout, problems)
@@ -69,6 +71,26 @@ def check(base: str, timeout: float) -> list[str]:
             if land <= 0.5:
                 problems.append(f"/{rid}: only {land:.0%} of owned hexes are land")
 
+    status, _ = fetch(base, "/world/", timeout, problems)
+    if status != 200:
+        problems.append(f"/world/: HTTP {status}")
+
+    status, body = fetch(base, "/world/data/world.json", timeout, problems)
+    if status != 200:
+        problems.append(f"/world/data/world.json: HTTP {status}")
+    else:
+        try:
+            world = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/world/data/world.json: invalid JSON ({exc})")
+        else:
+            ids = {region.get("id") for region in world.get("regions", [])}
+            missing = [rid for rid in PUBLIC if rid not in ids]
+            if missing:
+                problems.append(f"/world/data/world.json: missing regions {', '.join(missing)}")
+            if len(world.get("countries", [])) < 150:
+                problems.append("/world/data/world.json: too few countries")
+
     return problems
 
 
@@ -82,7 +104,7 @@ def main(argv: list[str]) -> int:
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"ok: landing + {len(PUBLIC)} public regions ({args.base})")
+    print(f"ok: landing + {len(PUBLIC)} public regions + world overview ({args.base})")
     return 0
 
 

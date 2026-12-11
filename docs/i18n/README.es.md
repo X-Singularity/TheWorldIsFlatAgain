@@ -25,6 +25,9 @@ por el flujo de trabajo de GitHub Pages incluido.
 > Esta es una traducción del README en inglés. En caso de discrepancia, prevalece la versión
 > inglesa.
 
+
+**Vista mundial:** [abrir el mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países y los 14 visualizadores regionales en un solo mapa de proyección equivalente. Código: [`world/`](../../world/); reconstruir con `uv run python tools/build_world.py`.
+
 ## Regiones
 
 | id | Región | Estado | Sitio |

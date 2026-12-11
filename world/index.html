@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界总图 · World overview — TheWorldIsFlatAgain</title>
+<meta name="description" content="A world overview of the regional visualizers: 175 countries, 14 regions, one map. 世界总图：175 个国家、14 个区域可视化站点。">
+<meta property="og:title" content="世界总图 · World overview — TheWorldIsFlatAgain">
+<meta property="og:description" content="A world overview of the regional visualizers: 175 countries, 14 regions, one map.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/world/">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/world/">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="世界总图" data-en="World overview">世界总图</p>
+    <h1 data-zh="十四张地图，一个世界" data-en="Fourteen maps, one world">十四张地图，一个世界</h1>
+    <p class="lede"
+       data-zh="每个国家按其所在的区域上色。点击国家或右侧图例进入对应的 4X 可视化站点；灰色国家暂时还没有区域站点。"
+       data-en="Each country is colored by its regional visualizer. Click a country or a legend entry to open that 4X site; gray countries do not have one yet.">
+      每个国家按其所在的区域上色。点击国家或右侧图例进入对应的 4X 可视化站点；灰色国家暂时还没有区域站点。
+    </p>
+  </section>
+
+  <section class="map-card" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title" data-zh="区域总览" data-en="Regional overview">区域总览</h2>
+      <p id="count" class="count"></p>
+    </div>
+    <div class="map-wrap" id="map-wrap">
+      <svg id="world" viewBox="0 0 1000 520" role="img" aria-labelledby="world-title">
+        <title id="world-title">World overview map</title>
+        <g id="countries"></g>
+      </svg>
+      <div id="tip" class="tip" hidden></div>
+      <p id="status" class="status" role="status">Loading…</p>
+    </div>
+    <p class="map-note"
+       data-zh="边界由 Natural Earth 1:110m（公有领域）绘制，仅为区域索引；中国区域仍是未审图的原型，详见 NOTICE。"
+       data-en="Boundaries from Natural Earth 1:110m (public domain), used as a regional index only. The China region is a prototype that has not been map-reviewed; see NOTICE.">
+      边界由 Natural Earth 1:110m（公有领域）绘制，仅为区域索引；中国区域仍是未审图的原型，详见 NOTICE。
+    </p>
+  </section>
+
+  <section class="legend-wrap" aria-labelledby="legend-title">
+    <h2 id="legend-title" data-zh="区域图例" data-en="Regions">区域图例</h2>
+    <div id="legend" class="legend"></div>
+  </section>
+</main>
+
+<footer>
+  <p data-zh="代码 MIT；边界数据 Natural Earth 1:110m（公有领域）；人口为 Natural Earth 2019 年估算值。" data-en="Code MIT; boundary data from Natural Earth 1:110m (public domain); population figures are Natural Earth 2019 estimates.">代码 MIT；边界数据 Natural Earth 1:110m（公有领域）；人口为 Natural Earth 2019 年估算值。</p>
+  <p><a href="https://github.com/X-Singularity/TheWorldIsFlatAgain">GitHub</a> ·
+     <a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a> ·
+     <a href="../">All regions</a></p>
+</footer>
+
+<script src="world.js"></script>
+</body>
+</html>

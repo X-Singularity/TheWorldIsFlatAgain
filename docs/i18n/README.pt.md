@@ -24,6 +24,9 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 
 > Esta é uma tradução do README em inglês. Em caso de divergência, prevalece a versão em inglês.
 
+
+**Visão mundial:** [abrir o mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países e os 14 visualizadores regionais em um único mapa de projeção equivalente. Fonte: [`world/`](../../world/); reconstruir com `uv run python tools/build_world.py`.
+
 ## Regiões
 
 | id | Região | Estado | Site |
