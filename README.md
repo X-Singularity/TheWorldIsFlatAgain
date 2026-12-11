@@ -149,7 +149,7 @@ deploy without downloading anything.
 ## Licensing
 
 - **Code:** MIT. See [`LICENSE`](LICENSE); upstream notices and the usaciv licence are in
-  [`NOTICE.md`](NOTICE.md) and [`LICENSES/`](LICENSES/).
+  [`NOTICE.md`](NOTICE.md) and the [`LICENSES/`](LICENSES/README.md) index.
 - **Data:** each publisher's licence. Many require attribution; some compilations are
   CC BY-SA. The full table is in [`NOTICE.md`](NOTICE.md).
 - **China:** deployed as a prototype; no map review, and DataV-derived geometry is included at
