@@ -128,6 +128,15 @@ META: dict[str, dict] = {
         fetch="fetch_afr.py",
         landcover="fetch_landcover_afr.py",
     ),
+    "cas": dict(
+        title="Central Asia",
+        native="中亚",
+        description="Central Asia (5 countries, 47 first-level regions) as a 4X map: terrain, cities, resources and lenses.",
+        public=True,
+        build="build_cas.py",
+        fetch="fetch_cas.py",
+        landcover="fetch_landcover_cas.py",
+    ),
 }
 
 
@@ -244,12 +253,13 @@ def write_readme(rid: str, meta: dict) -> None:
             "",
         ]
     lines += [
-        "## Region names",
+        "## Chinese names",
         "",
-        "After a rebuild, re-apply the Simplified-Chinese first-level names:",
+        "After a rebuild, re-apply the Simplified-Chinese region and city names:",
         "",
         "```bash",
         "uv run python regions/_locale/apply_zh.py",
+        "uv run python regions/_locale/apply_city_zh.py",
         "```",
         "",
     ]

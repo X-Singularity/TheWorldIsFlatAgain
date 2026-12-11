@@ -40,6 +40,7 @@ included GitHub Pages workflow.
 | `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
 | `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
 | `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
+| `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
 | `china` | China | public (prototype) | `regions/china/` |
 
 ## Quick start

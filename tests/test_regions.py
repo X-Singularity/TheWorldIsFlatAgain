@@ -19,7 +19,7 @@ class RegionManifestTest(unittest.TestCase):
     def test_every_region_has_a_manifest(self):
         ids = {m["id"] for m in manifests().values()}
         self.assertIn("us", ids)
-        self.assertEqual(len(ids), 13)
+        self.assertEqual(len(ids), 14)
 
     def test_manifest_matches_directory_and_scripts_exist(self):
         for rid, m in manifests().items():

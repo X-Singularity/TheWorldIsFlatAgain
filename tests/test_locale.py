@@ -20,6 +20,10 @@ class LocaleTest(unittest.TestCase):
             states = json.loads(data.read_text(encoding="utf-8"))
             self.assertEqual(len(names), len(states), f"{rid}: zh names vs states")
 
+    def test_city_name_mapping_is_populated(self):
+        mapping = json.loads((REGIONS / "_locale" / "cities_zh.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(mapping), 1000)
+
 
 if __name__ == "__main__":
     unittest.main()
