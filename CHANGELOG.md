@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.0 — 2026-12-11
+
+Complete bilingual names and number units on the regional sites.
+
+- `?lang=en` (or the in-app toggle) now shows English region and city names, English
+  lens/group names and descriptions, the English top-bar region name, and K/M/B/T number
+  units; `?lang=zh` keeps the Chinese names and 万/亿/万亿 units.
+- The committed data adds `name_zh`/`name_en` and `full_zh`/`full_en` for first-level regions
+  and cities, plus English lens and group names. Re-apply after a rebuild with
+  `regions/_locale/apply_names.py`.
+- Added `engine/js/region-names.js` (top-bar name and an English-name interceptor for the data
+  the app fetches) and made `format.js` language-aware.
+- Remaining: long-form Almanac and nation descriptions, and a few source labels, stay in the
+  source language.
+
 ## v0.1.0 — 2026-12-11
 
 The first public milestone: one monorepo of static, Civilization-style visualizers built from

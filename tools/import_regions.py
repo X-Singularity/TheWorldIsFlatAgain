@@ -19,6 +19,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGIONS = ROOT / "regions"
 
+ZH_TITLES = {
+    "china": "中国",
+    "uk": "英国",
+    "eu": "欧洲",
+    "na": "北美",
+    "me": "中东",
+    "sea": "东南亚",
+    "jpkr": "日本-韩国",
+    "lac": "拉美",
+    "anz": "澳新",
+    "rus": "俄白乌",
+    "sas": "南亚",
+    "afr": "非洲",
+    "cas": "中亚",
+}
+
 META: dict[str, dict] = {
     "china": dict(
         title="China",
@@ -253,13 +269,12 @@ def write_readme(rid: str, meta: dict) -> None:
             "",
         ]
     lines += [
-        "## Chinese names",
+        "## Bilingual names",
         "",
-        "After a rebuild, re-apply the Simplified-Chinese region and city names:",
+        "After a rebuild, re-apply the bilingual region and city names:",
         "",
         "```bash",
-        "uv run python regions/_locale/apply_zh.py",
-        "uv run python regions/_locale/apply_city_zh.py",
+        "uv run python regions/_locale/apply_names.py",
         "```",
         "",
     ]
@@ -303,6 +318,7 @@ def main() -> None:
             "id": rid,
             "title": meta["title"],
             "native": meta["native"],
+            "title_zh": ZH_TITLES.get(rid, meta["title"]),
             "description": meta["description"],
             "site_title": "中国战略地图 — 真实数据" if rid == "china" else f"{meta['title']} — TheWorldIsFlatAgain",
             # The engine's static strings are Chinese; default to it until the overlay is complete.

@@ -113,12 +113,45 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
         copy_tree(data, dest / "data")
 
     rewrite_head(dest, meta)
+    if rid != "us":
+        rewrite_brand(dest, meta)
 
     if not meta.get("public", False):
         # Non-public region (none today): keep it out of search engines even if someone
         # serves _site/ by hand.
         (dest / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     return dest
+
+
+def rewrite_brand(dest: Path, meta: dict) -> None:
+    """Make the top-bar region name bilingual.
+
+    The regional pages carry a Chinese `.brand-text`; add data-zh/data-en from
+    region.json and load the shared script that picks one for the current language.
+    """
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    doc = page.read_text(encoding="utf-8")
+    zh = meta.get("title_zh") or meta.get("native") or meta.get("title", "")
+    en = meta.get("title", "")
+    if 'class="brand-text"' in doc and "data-zh=" not in doc:
+        doc = re.sub(
+            r'<span class="brand-text">([^<]*)</span>',
+            lambda m: (
+                f'<span class="brand-text" data-zh="{html.escape(zh, quote=True)}" '
+                f'data-en="{html.escape(en, quote=True)}">{m.group(1)}</span>'
+            ),
+            doc,
+            count=1,
+        )
+    if "js/region-names.js" not in doc:
+        marker = '<script type="module"'
+        if marker in doc:
+            doc = doc.replace(marker, '<script src="js/region-names.js"></script>\n  ' + marker, 1)
+        else:
+            doc = doc.replace("</body>", '  <script src="js/region-names.js"></script>\n</body>')
+    page.write_text(doc, encoding="utf-8")
 
 
 def _set_meta(doc: str, attr: str, key: str, value: str) -> str:

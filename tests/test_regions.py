@@ -24,7 +24,7 @@ class RegionManifestTest(unittest.TestCase):
     def test_manifest_matches_directory_and_scripts_exist(self):
         for rid, m in manifests().items():
             self.assertEqual(m["id"], rid)
-            for key in ("title", "native", "description", "site_title", "default_lang", "public", "scripts"):
+            for key in ("title", "native", "title_zh", "description", "site_title", "default_lang", "public", "scripts"):
                 self.assertIn(key, m)
             self.assertIsInstance(m["public"], bool)
             self.assertIn(m["default_lang"], {"en", "zh"}, rid)
@@ -83,6 +83,24 @@ class SiteAssemblyTest(unittest.TestCase):
             self.assertIn('href="./us/"', doc)
             self.assertIn('href="./uk/"', doc)
             self.assertIn('href="./china/"', doc)
+
+    def test_rewrite_brand_adds_language_attributes(self):
+        from pipeline.site import rewrite_brand
+
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "uk"
+            dest.mkdir()
+            page = dest / "index.html"
+            page.write_text(
+                '<span class="brand-text">英国</span>\n<script type="module" src="js/main.js"></script>',
+                encoding="utf-8",
+            )
+            rewrite_brand(dest, {"id": "uk", "title": "United Kingdom", "title_zh": "英国"})
+            doc = page.read_text(encoding="utf-8")
+            self.assertIn('data-zh="英国"', doc)
+            self.assertIn('data-en="United Kingdom"', doc)
+            self.assertIn("js/region-names.js", doc)
+            self.assertLess(doc.index("js/region-names.js"), doc.index('type="module"'))
 
     def test_label_handles_paths_outside_the_repo(self):
         from pipeline.site import label

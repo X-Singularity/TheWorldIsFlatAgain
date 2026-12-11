@@ -24,6 +24,22 @@ class LocaleTest(unittest.TestCase):
         mapping = json.loads((REGIONS / "_locale" / "cities_zh.json").read_text(encoding="utf-8"))
         self.assertGreater(len(mapping), 1000)
 
+    def test_committed_data_is_bilingual(self):
+        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas"]:
+            data = REGIONS / rid / "web" / "data"
+            states = json.loads((data / "states.json").read_text(encoding="utf-8"))
+            self.assertIn("name_zh", states[0], rid)
+            self.assertIn("name_en", states[0], rid)
+
+            cities = json.loads((data / "cities.json").read_text(encoding="utf-8"))
+            for key in ("name_zh", "name_en", "full_zh", "full_en"):
+                self.assertIn(key, cities[0], rid)
+
+            lenses = json.loads((data / "lenses.json").read_text(encoding="utf-8"))
+            self.assertTrue(lenses.get("lenses"), rid)
+            for lens in lenses["lenses"]:
+                self.assertIn("name_en", lens, rid)
+
 
 if __name__ == "__main__":
     unittest.main()
