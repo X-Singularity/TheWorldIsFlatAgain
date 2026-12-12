@@ -103,6 +103,37 @@ def check(base: str, timeout: float) -> list[str]:
     if status != 200:
         problems.append(f"/china/official/config.js: HTTP {status}")
 
+    # Guard against the state-order/name misalignment that shipped in v0.3.0.
+    state_spots = {
+        "anz": ("AUS", "New South Wales", "新南威尔士州"),
+        "na": ("USA", "California", "加利福尼亚州"),
+        "lac": ("BOL", "La Paz", "拉巴斯省"),
+        "me": ("IRN", "Tehran", "德黑兰省"),
+    }
+    for rid, (country, name_en, name_zh) in state_spots.items():
+        status, body = fetch(base, f"/{rid}/data/states.json", timeout, problems)
+        if status != 200:
+            problems.append(f"/{rid}/data/states.json: HTTP {status}")
+            continue
+        try:
+            states = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/{rid}/data/states.json: invalid JSON ({exc})")
+            continue
+        matches = [
+            state for state in states
+            if state.get("country") == country and state.get("name_en") == name_en
+        ]
+        if not matches:
+            problems.append(f"/{rid}/data/states.json: missing {country}/{name_en}")
+        elif matches[0].get("name_zh") != name_zh:
+            problems.append(
+                f"/{rid}/data/states.json: {name_en} → {matches[0].get('name_zh')} "
+                f"(expected {name_zh})"
+            )
+        if any(not state.get("name_zh") for state in states):
+            problems.append(f"/{rid}/data/states.json: empty name_zh")
+
     return problems
 
 
