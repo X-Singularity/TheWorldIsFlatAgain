@@ -1,5 +1,46 @@
 # Changelog
 
+## v0.3.0 — 2026-12-12
+
+World overview, full country coverage, mobile performance, and the China official-basemap
+view.
+
+### World overview
+
+- New `/world/` page: 175 countries and all 15 regional visualizers on one Equal Earth map,
+  built by `tools/build_world.py` from Natural Earth 1:110m. Every mapped country now links
+  to a regional site; there are no gray “no regional map” entries.
+- Added a Mongolia region (`mng`, 22 first-level units) and North Korea to `jpkr`
+  (now 75 first-level units; labelled external population/GDP estimates).
+- Covered the remaining small countries and territories in neighbouring sites: Armenia,
+  Azerbaijan, Georgia and Northern Cyprus in `me`; Fiji, New Caledonia, Papua New Guinea,
+  Solomon Islands and Vanuatu in `anz`; Greenland in `na`; and the Falkland Islands in
+  `lac`, using Natural Earth 1:10m admin-1 first-level units with Chinese names.
+
+### Mobile and performance
+
+- Service-worker caching for data, scripts, styles and images, with
+  stale-while-revalidate and offline fallback.
+- Loading spinner, a 15-second slow-load hint, and a bilingual retry panel.
+- Phone language toggle now sits next to the search box; the phone lens dock scrolls
+  horizontally instead of clipping.
+
+### China
+
+- New `/china/official/` compliance-oriented view: official 天地图 basemap and labels only,
+  with no custom boundaries or project geometry. The browser key is injected at build time
+  from the `TIANDITU_KEY` secret; without it the page shows setup instructions.
+- Added the `compliance` switch that swaps the prototype banner for a 审图号 notice and
+  refuses a half-configured notice. It remains off for the prototype.
+
+### Data and docs
+
+- 235 tests pass; the Pages workflow builds 15 regional sites, `/world/` and the China
+  official page.
+- README and 10 translated READMEs cover the new regions and the world overview;
+  `NOTICE.md` records the new sources, estimates and the disputed-territory caveat.
+- Includes the v0.2.1 Almanac and nation-description English work.
+
 ## v0.2.1 — 2026-12-11
 
 English text for the Almanac and nation panels.
