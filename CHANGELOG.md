@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.1 — 2026-12-12
+
+Fix Chinese state names in the extended regional sites.
+
+- `anz`, `na`, `lac` and `me` now iterate countries in a deterministic order;
+  rebuilds no longer reorder states while the Chinese name list stays positional.
+- State records carry their ISO3 country; the Chinese names are regenerated from
+  Natural Earth 1:10m admin-1 `name_zh`, with aliases for official-name variants.
+- Added a regression test for known state pairs (New South Wales, California,
+  La Paz, Tehran) and for complete Chinese names in these four regions.
+- 236 tests pass.
+
 ## v0.3.0 — 2026-12-12
 
 World overview, full country coverage, mobile performance, and the China official-basemap

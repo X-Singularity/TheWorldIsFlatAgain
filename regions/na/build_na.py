@@ -163,7 +163,7 @@ for f in ne["features"]:
         "cells": [],
     }
 
-REGION_LEVEL = {iso: "ADM1" for iso in NA}
+REGION_LEVEL = {iso: "ADM1" for iso in sorted(NA)}  # stable order across processes
 SINGLE: list[str] = []
 FORCE_LAND = set(NA_EXTRA)
 
@@ -891,6 +891,7 @@ for st in states:
         cx, cy = (round(st["proj_centroid"][0], 1), round(st["proj_centroid"][1], 1))
     states_out.append({
         "fips": st["abbr"], "abbr": st["abbr"], "name": st["zh"],
+        "country": st["country"],
         "population": round(st["pop"]), "employed": None,
         "yields": {"gold": st["gdp"]} if st["gdp"] else {},
         "jobs": {}, "median_income": None, "median_rent": None, "home_value": None,

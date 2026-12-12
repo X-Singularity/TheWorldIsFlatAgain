@@ -21,6 +21,25 @@ class LocaleTest(unittest.TestCase):
             states = json.loads(data.read_text(encoding="utf-8"))
             self.assertEqual(len(names), len(states), f"{rid}: zh names vs states")
 
+    def test_extended_regions_keep_state_names_aligned(self):
+        checks = {
+            "anz": ("AUS", "New South Wales", "新南威尔士州"),
+            "na": ("USA", "California", "加利福尼亚州"),
+            "lac": ("BOL", "La Paz", "拉巴斯省"),
+            "me": ("IRN", "Tehran", "德黑兰省"),
+        }
+        cjk = re.compile(r"[一-鿿]")
+        for rid, (country, name_en, name_zh) in checks.items():
+            states = json.loads((REGIONS / rid / "web" / "data" / "states.json").read_text())
+            matches = [
+                s for s in states
+                if s.get("country") == country and s.get("name_en") == name_en
+            ]
+            self.assertTrue(matches, f"{rid}: missing {country}/{name_en}")
+            self.assertEqual(matches[0].get("name_zh"), name_zh, rid)
+            for state in states:
+                self.assertTrue(cjk.search(state.get("name_zh") or ""), (rid, state.get("name_en")))
+
     def test_city_name_mapping_is_populated(self):
         mapping = json.loads((REGIONS / "_locale" / "cities_zh.json").read_text(encoding="utf-8"))
         self.assertGreater(len(mapping), 1000)
