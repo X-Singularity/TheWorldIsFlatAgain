@@ -42,7 +42,7 @@ HEX_R = 18.0
 HEX_AREA = 1.5 * SQRT3 * HEX_R * HEX_R
 BBOX = box(108, -48.5, 180, 1)
 CORE = box(110, -47.5, 179, 0.5)
-ANZ = {"AUS", "NZL"}
+ANZ = ("AUS", "NZL")  # ordered: set iteration is not stable across processes
 # Pacific countries/territories without a dedicated regional build are added as
 # country-level units. They extend the frame north of the old -8° edge.
 ANZ_EXTRA = ("FJI", "NCL", "PNG", "SLB", "VUT")
@@ -871,6 +871,7 @@ for st in states:
         cx, cy = (round(st["proj_centroid"][0], 1), round(st["proj_centroid"][1], 1))
     states_out.append({
         "fips": st["abbr"], "abbr": st["abbr"], "name": st["zh"],
+        "country": st["country"],
         "population": round(st["pop"]), "employed": None,
         "yields": {"gold": st["gdp"]} if st["gdp"] else {},
         "jobs": {}, "median_income": None, "median_rent": None, "home_value": None,

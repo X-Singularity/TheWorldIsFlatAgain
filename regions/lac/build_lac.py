@@ -189,7 +189,7 @@ for iso, (slug, name, zh, pop, gdp) in ADM0_FALLBACK.items():
     country[iso] = {"name": name, "zh": zh, "geom": g, "pop": pop, "gdp": gdp,
                     "gdp_year": 2019, "cells": []}
 
-REGION_LEVEL = {iso: "ADM1" for iso in LAC}
+REGION_LEVEL = {iso: "ADM1" for iso in sorted(LAC)}  # stable order across processes
 SINGLE: list[str] = []
 FORCE_LAND = set(LAC_EXTRA)
 
@@ -945,6 +945,7 @@ for st in states:
         cx, cy = (round(st["proj_centroid"][0], 1), round(st["proj_centroid"][1], 1))
     states_out.append({
         "fips": st["abbr"], "abbr": st["abbr"], "name": st["zh"],
+        "country": st["country"],
         "population": round(st["pop"]), "employed": None,
         "yields": {"gold": st["gdp"]} if st["gdp"] else {},
         "jobs": {}, "median_income": None, "median_rent": None, "home_value": None,

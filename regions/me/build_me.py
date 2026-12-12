@@ -174,7 +174,7 @@ if "BHR" not in country:
                       "pop": 1_641_172, "gdp": 38.6e9, "gdp_year": 2019,
                       "cells": []}
 
-REGION_LEVEL = {iso: "ADM1" for iso in ME}
+REGION_LEVEL = {iso: "ADM1" for iso in sorted(ME)}  # stable order across processes
 SINGLE: list[str] = []
 FORCE_LAND = set(ME_EXTRA)
 
@@ -923,6 +923,7 @@ for st in states:
         cx, cy = (round(st["proj_centroid"][0], 1), round(st["proj_centroid"][1], 1))
     states_out.append({
         "fips": st["abbr"], "abbr": st["abbr"], "name": st["zh"],
+        "country": st["country"],
         "population": round(st["pop"]), "employed": None,
         "yields": {"gold": st["gdp"]} if st["gdp"] else {},
         "jobs": {}, "median_income": None, "median_rent": None, "home_value": None,
