@@ -27,6 +27,8 @@
 
 **विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 15 क्षेत्रीय विज़ुअलाइज़र एक समान-क्षेत्र प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
 
+**नवीनतम रिलीज़:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.3.x: विश्व अवलोकन, 175 देश, मोबाइल अनुकूलन और चीन का आधिकारिक 天地图 आधार-मानचित्र। रिलीज़ में साइट और स्रोत zip शामिल हैं।
+
 ## क्षेत्र
 
 | id | क्षेत्र | स्थिति | साइट |
