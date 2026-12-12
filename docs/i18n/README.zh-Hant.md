@@ -21,7 +21,7 @@
 > 本文是英文 README 的譯本。如有出入，以英文版為準。
 
 
-**世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 14 個區域站點匯聚在一張等積投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
+**世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 15 個區域站點匯聚在一張等積投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
 
 ## 區域
 
@@ -40,6 +40,7 @@
 | `sas` | 南亞（8 國，142 個一級區域） | 公開 | `regions/sas/` |
 | `afr` | 非洲（54 國，774 個一級區域） | 公開 | `regions/afr/` |
 | `cas` | 中亞（5 國，47 個一級區域） | 公開 | `regions/cas/` |
+| `mng` | 蒙古（22 個一級區域） | 公開 | `regions/mng/` |
 | `china` | 中國 | 公開（原型） | `regions/china/` |
 
 ## 快速開始

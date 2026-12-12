@@ -26,7 +26,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 > inglesa.
 
 
-**Vista mundial:** [abrir el mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países y los 14 visualizadores regionales en un solo mapa de proyección equivalente. Código: [`world/`](../../world/); reconstruir con `uv run python tools/build_world.py`.
+**Vista mundial:** [abrir el mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países y los 15 visualizadores regionales en un solo mapa de proyección equivalente. Código: [`world/`](../../world/); reconstruir con `uv run python tools/build_world.py`.
 
 ## Regiones
 
@@ -45,6 +45,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 | `sas` | Asia meridional (8 países, 142 regiones) | público | `regions/sas/` |
 | `afr` | África (54 países, 774 regiones) | público | `regions/afr/` |
 | `cas` | Asia Central (5 países, 47 regiones) | público | `regions/cas/` |
+| `mng` | Mongolia (22 regiones) | público | `regions/mng/` |
 | `china` | China | público (prototipo) | `regions/china/` |
 
 ## Inicio rápido

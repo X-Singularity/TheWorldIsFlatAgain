@@ -1,6 +1,11 @@
-# Japan & Korea
+# Japan & the Koreas
 
-Japan and Korea as a 4X map: terrain, cities, resources and lenses from public data.
+Japan, South Korea and North Korea as a 4X map: terrain, cities, resources and lenses
+from public data. The committed build has 75 first-level regions: 47 Japanese
+prefectures, 17 South Korean regions and 11 North Korean provinces/municipalities.
+
+North Korea's population and nominal GDP are external estimates (no official
+World Bank/IMF series); both are labelled as estimates in the in-app sources.
 
 ## Build
 

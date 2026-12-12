@@ -22,7 +22,7 @@ that download from public sources and cache what they fetch.
 included GitHub Pages workflow.
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
-175 countries and the 14 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
+175 countries and the 15 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
 rebuild with `uv run python tools/build_world.py`.
 
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
@@ -49,6 +49,7 @@ rebuild with `uv run python tools/build_world.py`.
 | `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
 | `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
 | `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
+| `mng` | Mongolia (22 regions) | public | `regions/mng/` |
 | `china` | China | public (prototype) | `regions/china/` |
 
 ## Screenshots

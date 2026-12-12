@@ -28,7 +28,7 @@ par le workflow GitHub Pages inclus.
 > fait foi.
 
 
-**Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 14 visualiseurs régionaux sur une seule carte en projection équivalente. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
+**Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 15 visualiseurs régionaux sur une seule carte en projection équivalente. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
 
 ## Régions
 
@@ -47,6 +47,7 @@ par le workflow GitHub Pages inclus.
 | `sas` | Asie du Sud (8 pays, 142 régions) | public | `regions/sas/` |
 | `afr` | Afrique (54 pays, 774 régions) | public | `regions/afr/` |
 | `cas` | Asie centrale (5 pays, 47 régions) | public | `regions/cas/` |
+| `mng` | Mongolie (22 régions) | public | `regions/mng/` |
 | `china` | Chine | public (prototype) | `regions/china/` |
 
 ## Démarrage rapide

@@ -474,7 +474,7 @@
   function translateAll() {
     if (lang !== "zh") return;
     if (document.body) translateElement(document.body);
-    document.title = "日本-韩国战略地图 — 真实数据";
+    document.title = "日本·韩国·朝鲜战略地图 — 真实数据";
   }
 
   let queued = false;

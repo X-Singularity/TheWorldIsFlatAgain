@@ -1,10 +1,10 @@
 {
   "id": "jpkr",
-  "title": "Japan & Korea",
-  "native": "日本・韓国",
-  "title_zh": "日本-韩国",
-  "description": "Japan and Korea as a 4X map: terrain, cities, resources and lenses from public data.",
-  "site_title": "Japan & Korea — TheWorldIsFlatAgain",
+  "title": "Japan & the Koreas",
+  "native": "日本・韓国・朝鮮",
+  "title_zh": "日本·韩国·朝鲜",
+  "description": "Japan, South Korea and North Korea as a 4X map: terrain, cities, resources and lenses from public data.",
+  "site_title": "Japan & the Koreas — TheWorldIsFlatAgain",
   "default_lang": "zh",
   "public": true,
   "scripts": {

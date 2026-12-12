@@ -319,7 +319,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         '<a class="card world" href="./world/">'
         '<span class="t">World overview</span>'
         '<span class="n">世界总图</span>'
-        '<span class="d">175 countries, 14 regions, one map — click through to each '
+        '<span class="d">175 countries, 15 regions, one map — click through to each '
         'visualizer.</span></a>'
     )
     doc = f"""<!doctype html>

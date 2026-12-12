@@ -24,7 +24,7 @@
 > これは英語版 README の翻訳です。内容が異なる場合は英語版が優先されます。
 
 
-**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 14 の地域ビジュアライザーを1枚の正積投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
+**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 15 の地域ビジュアライザーを1枚の正積投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
 
 ## 地域
 
@@ -43,6 +43,7 @@
 | `sas` | 南アジア（8 か国、142 地域） | 公開 | `regions/sas/` |
 | `afr` | アフリカ（54 か国、774 地域） | 公開 | `regions/afr/` |
 | `cas` | 中央アジア（5 か国、47 地域） | 公開 | `regions/cas/` |
+| `mng` | モンゴル（22 地域） | 公開 | `regions/mng/` |
 | `china` | 中国 | 公開（プロトタイプ） | `regions/china/` |
 
 ## クイックスタート

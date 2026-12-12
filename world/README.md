@@ -1,7 +1,7 @@
 # World overview / 世界总图
 
 A standalone static page at `/world/`: one Equal Earth map of 175 countries,
-colored by the 14 regional visualizers. Clicking a country or a legend entry
+colored by the 15 regional visualizers. Clicking a country or a legend entry
 opens that region's site. It shares the project's dark palette but not the
 browser engine.
 

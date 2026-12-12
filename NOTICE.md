@@ -45,6 +45,10 @@ in-app Almanac. The **code** is MIT; the **data** is not, and is used under the 
 | US data | See `docs/DATA_CONTRACTS.md` and the in-app Almanac | Public / per-source | The US pipeline keeps usaciv's original provenance |
 | Chinese region and city names | English Wikipedia + Wikidata (`zh-hans` / `zh`, `P1566`) | CC BY-SA | `regions/_locale/{zh,cities_zh}.json`; re-apply after builds |
 | South Asia / Africa / Central Asia data | geoBoundaries, Natural Earth, ETOPO1, Kontur, WRI, OurAirports | Per source | See the per-region `NOTICE.md` files |
+| Mongolia boundaries | geoBoundaries MNG ADM1 | Public domain / ODbL | 21 aimags + Ulaanbaatar (`regions/mng/`) |
+| Mongolia population | WorldPop 1 km (2020); Natural Earth 2019 country totals | CC BY 4.0 / public domain | Allocated to aimags; see the in-app Almanac |
+| North Korea boundaries | geoBoundaries PRK ADM1 | Public domain / ODbL | 11 first-level regions in `regions/jpkr/` |
+| North Korea population / GDP | UN/World Bank population estimate; external 2023 nominal-GDP estimate | Estimate | No official GDP series; labelled as an estimate in the Almanac |
 
 CC BY and CC BY-SA material requires attribution; CC BY-SA compilations are shared under the
 same licence. The MIT licence of the code does not cover any of this data.
