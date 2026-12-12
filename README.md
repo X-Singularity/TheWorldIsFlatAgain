@@ -76,6 +76,10 @@ rebuild with `uv run python tools/build_world.py`.
 |---|---|
 | ![Japan, South Korea and North Korea as a hex map](docs/images/screens/jpkr.jpg) | ![Middle East and Caucasus as a hex map](docs/images/screens/me.jpg) |
 
+| Australia, New Zealand & the Pacific (ZH) | North America + Greenland (ZH) | Latin America + Falklands (ZH) |
+|---|---|---|
+| ![Australia, New Zealand and the Pacific as a hex map](docs/images/screens/anz.jpg) | ![North America and Greenland as a hex map](docs/images/screens/na.jpg) | ![Latin America and the Falkland Islands as a hex map](docs/images/screens/lac.jpg) |
+
 ## Bilingual names
 
 The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
