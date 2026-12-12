@@ -46,6 +46,7 @@ CORE = box(-119, -56, -33, 33)
 LAC = {"MEX", "BLZ", "CRI", "SLV", "GTM", "HND", "NIC", "PAN",
        "ARG", "BOL", "BRA", "CHL", "COL", "ECU", "GUY", "PRY", "PER", "SUR", "URY", "VEN",
        "CUB", "DOM", "HTI", "JAM", "BHS", "TTO", "BRB", "LCA", "GRD", "ATG", "DMA", "VCT", "KNA"}
+LAC_EXTRA = ("FLK",)
 # Natural Earth 110m omits these tiny island states.
 ADM0_FALLBACK = {
     "BRB": ("brb", "Barbados", "巴巴多斯", 287_025, 5.209e9),
@@ -159,7 +160,7 @@ for f in ne["features"]:
     iso = p.get("ISO_A3")
     if iso in (None, "", "-99"):
         iso = p.get("ADM0_A3") or p.get("SU_A3")
-    if iso not in LAC or iso in country:
+    if (iso not in LAC and iso not in LAC_EXTRA) or iso in country:
         continue
     g = shape(f["geometry"])
     if not g.is_valid:
@@ -189,7 +190,8 @@ for iso, (slug, name, zh, pop, gdp) in ADM0_FALLBACK.items():
                     "gdp_year": 2019, "cells": []}
 
 REGION_LEVEL = {iso: "ADM1" for iso in LAC}
-SINGLE: list[str] = []
+SINGLE: list[str] = list(LAC_EXTRA)
+FORCE_LAND = set(LAC_EXTRA)
 
 
 def short_code(name: str, used: set) -> str:
@@ -435,6 +437,10 @@ for row in range(grid.rows):
                             cover[ci] = 1
                     cover[ci] = {"forest": cover[ci], "shrub": 4, "grass": 5, "crop": 7,
                                  "wetland": 8, "urban": 9, "barren": 10, "ice": 11}.get(top, 5)
+            if st["country"] in FORCE_LAND and not in_lake:
+                water[ci] = 0
+                if not cover[ci]:
+                    cover[ci] = 10
         else:
             if in_lake:
                 water[ci] = 3
@@ -603,9 +609,11 @@ ISO2 = {
     "GUY": "GY", "PRY": "PY", "PER": "PE", "SUR": "SR", "URY": "UY", "VEN": "VE",
     "CUB": "CU", "DOM": "DO", "HTI": "HT", "JAM": "JM", "BHS": "BS", "TTO": "TT",
     "BRB": "BB", "LCA": "LC", "GRD": "GD", "ATG": "AG", "DMA": "DM", "VCT": "VC", "KNA": "KN",
+    "FLK": "FK",
 }
 BY_ISO2 = {v: k for k, v in ISO2.items()}
 CITY_ZH = {
+    "Stanley": "斯坦利",
     "Mexico City": "墨西哥城", "São Paulo": "圣保罗", "Sao Paulo": "圣保罗",
     "Rio de Janeiro": "里约热内卢", "Buenos Aires": "布宜诺斯艾利斯",
     "Lima": "利马", "Bogotá": "波哥大", "Bogota": "波哥大",

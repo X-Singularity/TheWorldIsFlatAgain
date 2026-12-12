@@ -1,10 +1,10 @@
 {
   "id": "anz",
-  "title": "Australia & New Zealand",
-  "native": "Australia & New Zealand",
-  "title_zh": "澳新",
-  "description": "Australia and New Zealand as a 4X map: terrain, cities, resources and lenses.",
-  "site_title": "Australia & New Zealand — TheWorldIsFlatAgain",
+  "title": "Australia, New Zealand & the Pacific",
+  "native": "Australia, Aotearoa & the Pacific",
+  "title_zh": "澳新·太平洋",
+  "description": "Australia, New Zealand and the Pacific island countries as a 4X map: terrain, cities, resources and lenses.",
+  "site_title": "Australia, New Zealand & the Pacific — TheWorldIsFlatAgain",
   "default_lang": "zh",
   "public": true,
   "scripts": {

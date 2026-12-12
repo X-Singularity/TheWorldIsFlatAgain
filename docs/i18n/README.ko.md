@@ -32,12 +32,12 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 | `us` | 미국 | 공개 | `pipeline/` → `web/`에서 구축 |
 | `uk` | 영국 | 공개 | `regions/uk/` |
 | `eu` | 유럽(EU27, EFTA, 영국, 서발칸, 몰도바/우크라이나/벨라루스) | 공개 | `regions/eu/` |
-| `na` | 북미(미국 / 캐나다 / 멕시코) | 공개 | `regions/na/` |
-| `me` | 중동 | 공개 | `regions/me/` |
+| `na` | 북미(미국·캐나다·멕시코·그린란드) | 공개 | `regions/na/` |
+| `me` | 중동·코카서스 | 공개 | `regions/me/` |
 | `sea` | 동남아시아(11개국, ASEAN 10개국 + 동티모르) | 공개 | `regions/sea/` |
-| `jpkr` | 일본·한국 | 공개 | `regions/jpkr/` |
-| `lac` | 라틴 아메리카·카리브 | 공개 | `regions/lac/` |
-| `anz` | 호주·뉴질랜드 | 공개 | `regions/anz/` |
+| `jpkr` | 일본·한국·조선 | 공개 | `regions/jpkr/` |
+| `lac` | 라틴아메리카·카리브(포클랜드 제도 포함) | 공개 | `regions/lac/` |
+| `anz` | 오스트레일리아·뉴질랜드·태평양 | 공개 | `regions/anz/` |
 | `rus` | 러시아·벨라루스·우크라이나 | 공개 | `regions/rus/` |
 | `sas` | 남아시아(8개국, 142개 지역) | 공개 | `regions/sas/` |
 | `afr` | 아프리카(54개국, 774개 지역) | 공개 | `regions/afr/` |

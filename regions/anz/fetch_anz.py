@@ -28,6 +28,7 @@ ETOPO = (
 )
 
 ANZ = ["AUS", "NZL"]
+CITY_CODES = {"AU", "NZ", "FJ", "NC", "PG", "SB", "VU"}
 
 
 def get(url: str, attempts: int = 5) -> bytes:
@@ -97,13 +98,12 @@ def main() -> None:
 
     dest = RAW / "cities_anz.csv"
     src = RAW / "cities15000.txt"
-    if not dest.exists() and src.exists():
-        codes = {"AU", "NZ"}
+    if src.exists():
         rows = []
         with src.open(encoding="utf-8") as fh:
             for line in fh:
                 c = line.rstrip("\n").split("\t")
-                if len(c) < 15 or c[8] not in codes:
+                if len(c) < 15 or c[8] not in CITY_CODES:
                     continue
                 rows.append((c[0], c[1], c[4], c[5], c[8], c[10] if len(c) > 10 else "", c[14]))
         with dest.open("w", newline="", encoding="utf-8") as fh:

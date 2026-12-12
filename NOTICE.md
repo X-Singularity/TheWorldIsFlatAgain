@@ -78,3 +78,10 @@ The China map is **deployed as a prototype** at the maintainer's decision:
 
 The other regions use open data and are deployed publicly. Their per-region notes live in
 `regions/<region>/README.md`.
+
+Some small countries and territories are included as **country-level units** in a neighbouring
+regional build rather than as separate sites: Armenia, Azerbaijan, Georgia and Northern Cyprus
+in `me`; Fiji, New Caledonia, Papua New Guinea, Solomon Islands and Vanuatu in `anz`; Greenland
+in `na`; and the Falkland Islands in `lac`. They use Natural Earth country geometry and 2019
+population/GDP estimates, not full ADM1 subdivisions. Northern Cyprus is a disputed entity and
+is labelled as such in the Almanac; this is not a political endorsement.

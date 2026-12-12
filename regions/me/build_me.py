@@ -44,6 +44,10 @@ BBOX = box(24, 11, 64, 44)
 CORE = box(25, 12, 63, 43)
 ME = {"BHR", "CYP", "EGY", "IRN", "IRQ", "ISR", "JOR", "KWT", "LBN", "OMN",
       "PSE", "QAT", "SAU", "SYR", "TUR", "ARE", "YEM"}
+# Countries without a dedicated regional build: the Caucasus as country-level
+# units plus Northern Cyprus as a country-level unit (disputed status noted in
+# the sources).
+ME_EXTRA = ("ARM", "AZE", "GEO", "CYN")
 
 
 class AlbersME:
@@ -141,7 +145,7 @@ for f in ne["features"]:
     iso = p.get("ISO_A3")
     if iso in (None, "", "-99"):
         iso = p.get("ADM0_A3") or p.get("SU_A3")
-    if iso not in ME or iso in country:
+    if (iso not in ME and iso not in ME_EXTRA) or iso in country:
         continue
     g = shape(f["geometry"])
     if not g.is_valid:
@@ -171,7 +175,8 @@ if "BHR" not in country:
                       "cells": []}
 
 REGION_LEVEL = {iso: "ADM1" for iso in ME}
-SINGLE: list[str] = []
+SINGLE: list[str] = list(ME_EXTRA)
+FORCE_LAND = set(ME_EXTRA)
 
 
 def short_code(name: str, used: set) -> str:
@@ -416,6 +421,10 @@ for row in range(grid.rows):
                             cover[ci] = 1
                     cover[ci] = {"forest": cover[ci], "shrub": 4, "grass": 5, "crop": 7,
                                  "wetland": 8, "urban": 9, "barren": 10, "ice": 11}.get(top, 10)
+            if st["country"] in FORCE_LAND and not in_lake:
+                water[ci] = 0
+                if not cover[ci]:
+                    cover[ci] = 10
         else:
             if in_lake:
                 water[ci] = 3
@@ -582,9 +591,12 @@ ISO2 = {
     "BHR": "BH", "CYP": "CY", "EGY": "EG", "IRN": "IR", "IRQ": "IQ", "ISR": "IL",
     "JOR": "JO", "KWT": "KW", "LBN": "LB", "OMN": "OM", "PSE": "PS", "QAT": "QA",
     "SAU": "SA", "SYR": "SY", "TUR": "TR", "ARE": "AE", "YEM": "YE",
+    "ARM": "AM", "AZE": "AZ", "GEO": "GE",
 }
 BY_ISO2 = {v: k for k, v in ISO2.items()}
 CITY_ZH = {
+    "Yerevan": "埃里温", "Baku": "巴库", "Tbilisi": "第比利斯",
+
     "Cairo": "开罗", "Alexandria": "亚历山大", "Giza": "吉萨", "Port Said": "塞得港",
     "Suez": "苏伊士", "Luxor": "卢克索", "Mansoura": "曼苏拉", "Tanta": "坦塔",
     "Asyut": "艾斯尤特", "Ismailia": "伊斯梅利亚", "Faiyum": "法尤姆",

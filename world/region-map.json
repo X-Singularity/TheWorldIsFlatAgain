@@ -3,10 +3,10 @@
   "exclude": ["ATA", "ATF"],
   "regions": {
     "us": ["USA"],
-    "na": ["CAN"],
+    "na": ["CAN", "GRL"],
     "lac": [
       "MEX", "GTM", "BLZ", "SLV", "HND", "NIC", "CRI", "PAN",
-      "CUB", "DOM", "HTI", "JAM", "TTO", "PRI", "BHS",
+      "CUB", "DOM", "HTI", "JAM", "TTO", "PRI", "BHS", "FLK",
       "ARG", "BOL", "BRA", "CHL", "COL", "ECU", "GUY", "PRY", "PER", "SUR", "URY", "VEN"
     ],
     "eu": [
@@ -18,11 +18,12 @@
     "uk": ["GBR"],
     "me": [
       "ARE", "EGY", "IRN", "IRQ", "ISR", "JOR", "KWT",
-      "LBN", "OMN", "PSX", "QAT", "SAU", "SYR", "TUR", "YEM"
+      "LBN", "OMN", "PSX", "QAT", "SAU", "SYR", "TUR", "YEM",
+      "ARM", "AZE", "GEO", "CYN"
     ],
     "sea": ["BRN", "IDN", "KHM", "LAO", "MMR", "MYS", "PHL", "THA", "TLS", "VNM"],
     "jpkr": ["JPN", "KOR", "PRK"],
-    "anz": ["AUS", "NZL"],
+    "anz": ["AUS", "NZL", "FJI", "NCL", "PNG", "SLB", "VUT"],
     "rus": ["BLR", "RUS", "UKR"],
     "sas": ["AFG", "BGD", "BTN", "IND", "LKA", "NPL", "PAK"],
     "afr": [
