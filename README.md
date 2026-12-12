@@ -39,12 +39,12 @@ rebuild with `uv run python tools/build_world.py`.
 | `us` | United States | public | built from `pipeline/` → `web/` |
 | `uk` | United Kingdom | public | `regions/uk/` |
 | `eu` | Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) | public | `regions/eu/` |
-| `na` | North America (US / Canada / Mexico) | public | `regions/na/` |
-| `me` | Middle East | public | `regions/me/` |
+| `na` | North America (US / Canada / Mexico / Greenland) | public | `regions/na/` |
+| `me` | Middle East & Caucasus | public | `regions/me/` |
 | `sea` | Southeast Asia (11 countries, ASEAN plus Timor-Leste) | public | `regions/sea/` |
-| `jpkr` | Japan & Korea | public | `regions/jpkr/` |
-| `lac` | Latin America & the Caribbean | public | `regions/lac/` |
-| `anz` | Australia & New Zealand | public | `regions/anz/` |
+| `jpkr` | Japan & the Koreas | public | `regions/jpkr/` |
+| `lac` | Latin America & the Caribbean (incl. Falkland Islands) | public | `regions/lac/` |
+| `anz` | Australia, New Zealand & the Pacific | public | `regions/anz/` |
 | `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
 | `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
 | `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |

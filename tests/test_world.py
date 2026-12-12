@@ -50,6 +50,13 @@ class WorldDataTests(unittest.TestCase):
         self.assertEqual(by_iso["MEX"], "lac")
         self.assertEqual(by_iso["MNG"], "mng")
         self.assertEqual(by_iso["PRK"], "jpkr")
+        self.assertEqual(by_iso["ARM"], "me")
+        self.assertEqual(by_iso["GEO"], "me")
+        self.assertEqual(by_iso["CYN"], "me")
+        self.assertEqual(by_iso["PNG"], "anz")
+        self.assertEqual(by_iso["GRL"], "na")
+        self.assertEqual(by_iso["FLK"], "lac")
+        self.assertEqual(DATA["other"], 0)
 
     def test_region_map_has_no_duplicate_country(self):
         seen: dict[str, str] = {}

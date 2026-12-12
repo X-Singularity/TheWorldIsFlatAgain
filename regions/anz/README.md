@@ -1,6 +1,6 @@
-# Australia & New Zealand
+# Australia, New Zealand & the Pacific
 
-Australia and New Zealand as a 4X map: terrain, cities, resources and lenses.
+Australia, New Zealand and the Pacific island countries as a 4X map.
 
 ## Build
 

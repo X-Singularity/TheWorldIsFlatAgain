@@ -33,12 +33,12 @@
 | `us` | アメリカ合衆国 | 公開 | `pipeline/` → `web/` で構築 |
 | `uk` | イギリス | 公開 | `regions/uk/` |
 | `eu` | ヨーロッパ（EU27、EFTA、イギリス、西バルカン、モルドバ/ウクライナ/ベラルーシ） | 公開 | `regions/eu/` |
-| `na` | 北アメリカ（アメリカ / カナダ / メキシコ） | 公開 | `regions/na/` |
-| `me` | 中東 | 公開 | `regions/me/` |
+| `na` | 北米（アメリカ・カナダ・メキシコ・グリーンランド） | 公開 | `regions/na/` |
+| `me` | 中東・コーカサス | 公開 | `regions/me/` |
 | `sea` | 東南アジア（11 か国、ASEAN 10 か国＋東ティモール） | 公開 | `regions/sea/` |
-| `jpkr` | 日本・韓国 | 公開 | `regions/jpkr/` |
-| `lac` | ラテンアメリカ・カリブ | 公開 | `regions/lac/` |
-| `anz` | オーストラリア・ニュージーランド | 公開 | `regions/anz/` |
+| `jpkr` | 日本・韓国・朝鮮 | 公開 | `regions/jpkr/` |
+| `lac` | ラテンアメリカ・カリブ（フォークランド諸島を含む） | 公開 | `regions/lac/` |
+| `anz` | オーストラリア・ニュージーランド・太平洋 | 公開 | `regions/anz/` |
 | `rus` | ロシア・ベラルーシ・ウクライナ | 公開 | `regions/rus/` |
 | `sas` | 南アジア（8 か国、142 地域） | 公開 | `regions/sas/` |
 | `afr` | アフリカ（54 か国、774 地域） | 公開 | `regions/afr/` |

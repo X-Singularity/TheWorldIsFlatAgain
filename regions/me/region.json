@@ -1,10 +1,10 @@
 {
   "id": "me",
-  "title": "Middle East",
-  "native": "Middle East",
-  "title_zh": "中东",
-  "description": "The Middle East (17 countries, Egypt and Turkey to Iran and Yemen) as a 4X map.",
-  "site_title": "Middle East — TheWorldIsFlatAgain",
+  "title": "Middle East & Caucasus",
+  "native": "الشرق الأوسط والقوقاز",
+  "title_zh": "中东·高加索",
+  "description": "The Middle East and Caucasus as a 4X map: terrain, cities, resources and lenses. Includes Northern Cyprus as a country-level unit.",
+  "site_title": "Middle East & Caucasus — TheWorldIsFlatAgain",
   "default_lang": "zh",
   "public": true,
   "scripts": {

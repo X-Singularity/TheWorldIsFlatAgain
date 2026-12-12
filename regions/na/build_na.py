@@ -43,9 +43,11 @@ HEX_R = 18.0
 HEX_AREA = 1.5 * SQRT3 * HEX_R * HEX_R
 # Alaska and Hawaii are deliberately outside the frame (the U.S. map at
 # /usaciv covers them); the frame runs from the Yukon to Newfoundland.
-BBOX = box(-140.5, 8, -52, 74)
-CORE = box(-139, 9, -52, 74)
+BBOX = box(-140.5, 8, -10, 84.5)
+CORE = box(-139, 9, -11, 84.0)
 NA = {"USA", "CAN", "MEX"}
+# Greenland has no dedicated regional build; add it as a country-level unit.
+NA_EXTRA = ("GRL",)
 
 
 class AlbersNA:
@@ -143,7 +145,7 @@ for f in ne["features"]:
     iso = p.get("ISO_A3")
     if iso in (None, "", "-99"):
         iso = p.get("ADM0_A3") or p.get("SU_A3")
-    if iso not in NA or iso in country:
+    if (iso not in NA and iso not in NA_EXTRA) or iso in country:
         continue
     g = shape(f["geometry"])
     if not g.is_valid:
@@ -162,7 +164,8 @@ for f in ne["features"]:
     }
 
 REGION_LEVEL = {iso: "ADM1" for iso in NA}
-SINGLE: list[str] = []
+SINGLE: list[str] = list(NA_EXTRA)
+FORCE_LAND = set(NA_EXTRA)
 
 
 def short_code(name: str, used: set) -> str:
@@ -411,6 +414,10 @@ for row in range(grid.rows):
                             cover[ci] = 1
                     cover[ci] = {"forest": cover[ci], "shrub": 4, "grass": 5, "crop": 7,
                                  "wetland": 8, "urban": 9, "barren": 10, "ice": 11}.get(top, 5)
+            if st["country"] in FORCE_LAND and not in_lake:
+                water[ci] = 0
+                if not cover[ci]:
+                    cover[ci] = 11 if st["country"] == "GRL" else 10
         else:
             if in_lake:
                 water[ci] = 3
@@ -575,9 +582,11 @@ for s in states:
 print("population", int(sum(hex_pop)), "regions", len(states))
 
 # ── cities ──────────────────────────────────────────────────────────────────
-ISO2 = {"USA": "US", "CAN": "CA", "MEX": "MX"}
+ISO2 = {"USA": "US", "CAN": "CA", "MEX": "MX", "GRL": "GL"}
 BY_ISO2 = {v: k for k, v in ISO2.items()}
 CITY_ZH = {
+    "Nuuk": "努克",
+
     "New York": "纽约", "New York City": "纽约", "Brooklyn": "布鲁克林",
     "Queens": "皇后区", "Manhattan": "曼哈顿", "The Bronx": "布朗克斯",
     "Staten Island": "斯塔滕岛", "Los Angeles": "洛杉矶", "Chicago": "芝加哥",

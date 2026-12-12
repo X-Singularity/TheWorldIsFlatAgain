@@ -1,6 +1,6 @@
 # Latin America & the Caribbean
 
-Latin America and the Caribbean (33 countries, Mexico and Cuba to Brazil and Argentina) as a 4X map.
+Latin America and the Caribbean (33 countries plus the Falkland Islands) as a 4X map.
 
 ## Build
 

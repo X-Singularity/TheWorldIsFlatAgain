@@ -474,7 +474,7 @@
   function translateAll() {
     if (lang !== "zh") return;
     if (document.body) translateElement(document.body);
-    document.title = "中东战略地图 — 真实数据";
+    document.title = "中东·高加索战略地图 — 真实数据";
   }
 
   let queued = false;

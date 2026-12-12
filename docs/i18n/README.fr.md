@@ -37,12 +37,12 @@ par le workflow GitHub Pages inclus.
 | `us` | États-Unis | public | construit depuis `pipeline/` → `web/` |
 | `uk` | Royaume-Uni | public | `regions/uk/` |
 | `eu` | Europe (UE27, AELE, Royaume-Uni, Balkans occidentaux, Moldavie/Ukraine/Biélorussie) | public | `regions/eu/` |
-| `na` | Amérique du Nord (États-Unis / Canada / Mexique) | public | `regions/na/` |
-| `me` | Moyen-Orient | public | `regions/me/` |
+| `na` | Amérique du Nord (États-Unis, Canada, Mexique, Groenland) | public | `regions/na/` |
+| `me` | Moyen-Orient et Caucase | public | `regions/me/` |
 | `sea` | Asie du Sud-Est (11 pays, ASEAN plus Timor oriental) | public | `regions/sea/` |
-| `jpkr` | Japon et Corée | public | `regions/jpkr/` |
-| `lac` | Amérique latine et Caraïbes | public | `regions/lac/` |
-| `anz` | Australie et Nouvelle-Zélande | public | `regions/anz/` |
+| `jpkr` | Japon et les deux Corées | public | `regions/jpkr/` |
+| `lac` | Amérique latine et Caraïbes (îles Malouines incluses) | public | `regions/lac/` |
+| `anz` | Australie, Nouvelle-Zélande et Pacifique | public | `regions/anz/` |
 | `rus` | Russie, Biélorussie et Ukraine | public | `regions/rus/` |
 | `sas` | Asie du Sud (8 pays, 142 régions) | public | `regions/sas/` |
 | `afr` | Afrique (54 pays, 774 régions) | public | `regions/afr/` |

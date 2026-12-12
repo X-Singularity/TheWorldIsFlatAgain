@@ -30,12 +30,12 @@
 | `us` | 美国 | 公开 | 由 `pipeline/` → `web/` 构建 |
 | `uk` | 英国 | 公开 | `regions/uk/` |
 | `eu` | 欧洲（EU27、EFTA、英国、西巴尔干、摩尔多瓦/乌克兰/白俄罗斯） | 公开 | `regions/eu/` |
-| `na` | 北美（美国 / 加拿大 / 墨西哥） | 公开 | `regions/na/` |
-| `me` | 中东 | 公开 | `regions/me/` |
+| `na` | 北美（美国 / 加拿大 / 墨西哥 / 格陵兰） | 公开 | `regions/na/` |
+| `me` | 中东与高加索 | 公开 | `regions/me/` |
 | `sea` | 东南亚（11 国，东盟十国加东帝汶） | 公开 | `regions/sea/` |
-| `jpkr` | 日本与韩国 | 公开 | `regions/jpkr/` |
-| `lac` | 拉丁美洲与加勒比 | 公开 | `regions/lac/` |
-| `anz` | 澳大利亚与新西兰 | 公开 | `regions/anz/` |
+| `jpkr` | 日本与朝鲜半岛 | 公开 | `regions/jpkr/` |
+| `lac` | 拉美与加勒比（含福克兰群岛） | 公开 | `regions/lac/` |
+| `anz` | 澳新与太平洋 | 公开 | `regions/anz/` |
 | `rus` | 俄罗斯、白俄罗斯与乌克兰 | 公开 | `regions/rus/` |
 | `sas` | 南亚（8 国，142 个一级区域） | 公开 | `regions/sas/` |
 | `afr` | 非洲（54 国，774 个一级区域） | 公开 | `regions/afr/` |

@@ -474,7 +474,7 @@
   function translateAll() {
     if (lang !== "zh") return;
     if (document.body) translateElement(document.body);
-    document.title = "澳大利亚-新西兰战略地图 — 真实数据";
+    document.title = "澳新·太平洋战略地图 — 真实数据";
   }
 
   let queued = false;

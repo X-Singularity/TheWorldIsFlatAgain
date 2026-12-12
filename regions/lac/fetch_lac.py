@@ -112,10 +112,10 @@ def main() -> None:
 
     dest = RAW / "cities_lac.csv"
     src = RAW / "cities15000.txt"
-    if not dest.exists() and src.exists():
+    if src.exists():
         codes = {"MX", "BZ", "CR", "SV", "GT", "HN", "NI", "PA",
                  "AR", "BO", "BR", "CL", "CO", "EC", "GY", "PY", "PE", "SR", "UY", "VE",
-                 "CU", "DO", "HT", "JM", "BS", "TT", "BB", "LC", "GD", "AG", "DM", "VC", "KN"}
+                 "CU", "DO", "HT", "JM", "BS", "TT", "BB", "LC", "GD", "AG", "DM", "VC", "KN", "FK"}
         rows = []
         with src.open(encoding="utf-8") as fh:
             for line in fh:

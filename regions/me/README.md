@@ -1,6 +1,6 @@
-# Middle East
+# Middle East & Caucasus
 
-The Middle East (17 countries, Egypt and Turkey to Iran and Yemen) as a 4X map.
+The Middle East and Caucasus as a 4X map, including Armenia, Azerbaijan, Georgia and Northern Cyprus.
 
 ## Build
 

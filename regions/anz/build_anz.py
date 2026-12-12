@@ -40,9 +40,12 @@ R_EARTH = 6371.0088
 SQRT3 = math.sqrt(3)
 HEX_R = 18.0
 HEX_AREA = 1.5 * SQRT3 * HEX_R * HEX_R
-BBOX = box(108, -48.5, 180, -8)
-CORE = box(110, -47.5, 179, -9)
+BBOX = box(108, -48.5, 180, 1)
+CORE = box(110, -47.5, 179, 0.5)
 ANZ = {"AUS", "NZL"}
+# Pacific countries/territories without a dedicated regional build are added as
+# country-level units. They extend the frame north of the old -8° edge.
+ANZ_EXTRA = ("FJI", "NCL", "PNG", "SLB", "VUT")
 
 
 class AlbersANZ:
@@ -147,7 +150,7 @@ for f in ne["features"]:
     iso = p.get("ISO_A3")
     if iso in (None, "", "-99"):
         iso = p.get("ADM0_A3") or p.get("SU_A3")
-    if iso not in ANZ or iso in country:
+    if (iso not in ANZ and iso not in ANZ_EXTRA) or iso in country:
         continue
     g = shape(f["geometry"])
     if not g.is_valid:
@@ -166,7 +169,8 @@ for f in ne["features"]:
     }
 
 REGION_LEVEL = {iso: "ADM1" for iso in ANZ}
-SINGLE: list[str] = []
+SINGLE: list[str] = list(ANZ_EXTRA)
+FORCE_LAND = set(ANZ_EXTRA)
 
 
 def short_code(name: str, used: set) -> str:
@@ -414,6 +418,10 @@ for row in range(grid.rows):
                             cover[ci] = 1
                     cover[ci] = {"forest": cover[ci], "shrub": 4, "grass": 5, "crop": 7,
                                  "wetland": 8, "urban": 9, "barren": 10, "ice": 11}.get(top, 5)
+            if st["country"] in FORCE_LAND and not in_lake:
+                water[ci] = 0
+                if not cover[ci]:
+                    cover[ci] = 10
         else:
             if in_lake:
                 water[ci] = 3
@@ -577,7 +585,10 @@ for s in states:
 print("population", int(sum(hex_pop)), "regions", len(states))
 
 # ── cities ──────────────────────────────────────────────────────────────────
-ISO2 = {"AUS": "AU", "NZL": "NZ"}
+ISO2 = {
+    "AUS": "AU", "NZL": "NZ",
+    "FJI": "FJ", "NCL": "NC", "PNG": "PG", "SLB": "SB", "VUT": "VU",
+}
 BY_ISO2 = {v: k for k, v in ISO2.items()}
 CITY_ZH = {
     "Sydney": "悉尼", "Melbourne": "墨尔本", "Brisbane": "布里斯班",
@@ -592,6 +603,9 @@ CITY_ZH = {
     "Palmerston North": "北帕默斯顿", "Napier": "内皮尔", "Nelson": "尼尔森",
     "Queenstown": "皇后镇", "Rotorua": "罗托鲁瓦", "New Plymouth": "新普利茅斯",
     "Invercargill": "因弗卡吉尔", "Whangarei": "旺阿雷", "Gisborne": "吉斯伯恩",
+    "Suva": "苏瓦", "Nadi": "楠迪", "Lautoka": "劳托卡", "Port Moresby": "莫尔兹比港",
+    "Lae": "莱城", "Honiara": "霍尼亚拉", "Port Vila": "维拉港", "Nouméa": "努美阿",
+    "Mount Hagen": "芒特哈根", "Madang": "马当", "Wewak": "韦瓦克",
 }
 city_rows = list(csv.DictReader((RAW / "cities_anz.csv").open(encoding="utf-8")))
 city_rows.sort(key=lambda r: int(r["population"] or 0), reverse=True)

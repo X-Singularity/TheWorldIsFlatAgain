@@ -107,9 +107,9 @@ def main() -> None:
 
     dest = RAW / "cities_me.csv"
     src = RAW / "cities15000.txt"
-    if not dest.exists() and src.exists():
+    if src.exists():
         codes = {"BH", "CY", "EG", "IR", "IQ", "IL", "JO", "KW", "LB", "OM",
-                 "PS", "QA", "SA", "SY", "TR", "AE", "YE"}
+                 "PS", "QA", "SA", "SY", "TR", "AE", "YE", "AM", "AZ", "GE"}
         rows = []
         with src.open(encoding="utf-8") as fh:
             for line in fh:

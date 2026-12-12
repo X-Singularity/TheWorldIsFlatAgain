@@ -34,12 +34,12 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 | `us` | Estados Unidos | público | construído a partir de `pipeline/` → `web/` |
 | `uk` | Reino Unido | público | `regions/uk/` |
 | `eu` | Europa (UE27, EFTA, Reino Unido, Bálcãs Ocidentais, Moldávia/Ucrânia/Bielorrússia) | público | `regions/eu/` |
-| `na` | América do Norte (EUA / Canadá / México) | público | `regions/na/` |
-| `me` | Oriente Médio | público | `regions/me/` |
+| `na` | América do Norte (EUA, Canadá, México, Groenlândia) | público | `regions/na/` |
+| `me` | Oriente Médio e Cáucaso | público | `regions/me/` |
 | `sea` | Sudeste Asiático (11 países, ASEAN mais Timor-Leste) | público | `regions/sea/` |
-| `jpkr` | Japão e Coreia | público | `regions/jpkr/` |
-| `lac` | América Latina e Caribe | público | `regions/lac/` |
-| `anz` | Austrália e Nova Zelândia | público | `regions/anz/` |
+| `jpkr` | Japão e as duas Coreias | público | `regions/jpkr/` |
+| `lac` | América Latina e Caribe (incl. Ilhas Malvinas) | público | `regions/lac/` |
+| `anz` | Austrália, Nova Zelândia e Pacífico | público | `regions/anz/` |
 | `rus` | Rússia, Bielorrússia e Ucrânia | público | `regions/rus/` |
 | `sas` | Sul da Ásia (8 países, 142 regiões) | público | `regions/sas/` |
 | `afr` | África (54 países, 774 regiões) | público | `regions/afr/` |

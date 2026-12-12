@@ -1,6 +1,6 @@
 # North America
 
-North America (United States, Canada, Mexico) as a 4X map.
+North America (United States, Canada, Mexico and Greenland) as a 4X map.
 
 ## Build
 

@@ -35,12 +35,12 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 | `us` | Vereinigte Staaten | öffentlich | aus `pipeline/` → `web/` gebaut |
 | `uk` | Vereinigtes Königreich | öffentlich | `regions/uk/` |
 | `eu` | Europa (EU27, EFTA, UK, Westbalkan, Moldau/Ukraine/Belarus) | öffentlich | `regions/eu/` |
-| `na` | Nordamerika (USA / Kanada / Mexiko) | öffentlich | `regions/na/` |
-| `me` | Naher Osten | öffentlich | `regions/me/` |
+| `na` | Nordamerika (USA, Kanada, Mexiko, Grönland) | öffentlich | `regions/na/` |
+| `me` | Naher Osten & Kaukasus | öffentlich | `regions/me/` |
 | `sea` | Südostasien (11 Länder, ASEAN plus Timor-Leste) | öffentlich | `regions/sea/` |
-| `jpkr` | Japan und Korea | öffentlich | `regions/jpkr/` |
-| `lac` | Lateinamerika und Karibik | öffentlich | `regions/lac/` |
-| `anz` | Australien und Neuseeland | öffentlich | `regions/anz/` |
+| `jpkr` | Japan und die beiden Koreas | öffentlich | `regions/jpkr/` |
+| `lac` | Lateinamerika & Karibik (inkl. Falklandinseln) | öffentlich | `regions/lac/` |
+| `anz` | Australien, Neuseeland & Pazifik | öffentlich | `regions/anz/` |
 | `rus` | Russland, Belarus und Ukraine | öffentlich | `regions/rus/` |
 | `sas` | Südasien (8 Länder, 142 Regionen) | öffentlich | `regions/sas/` |
 | `afr` | Afrika (54 Länder, 774 Regionen) | öffentlich | `regions/afr/` |
