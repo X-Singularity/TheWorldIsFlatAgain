@@ -4,6 +4,7 @@
 
 [![Pages](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml)
 [![Live check](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml)
+[![Release](https://img.shields.io/github/v/release/X-Singularity/TheWorldIsFlatAgain?label=release)](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 
 **Languages:** [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Português](docs/i18n/README.pt.md) · [العربية](docs/i18n/README.ar.md) · [हिन्दी](docs/i18n/README.hi.md) · [all translations](docs/i18n/README.md)
 
@@ -16,10 +17,15 @@ number traces back to a public source in the in-app **Almanac**.
 
 One shared browser engine, one Python pipeline per region. The browser is plain ES modules
 and Canvas 2D — no framework, no npm, no build step. The data is built by Python pipelines
-that download from public sources and cache what they fetch.
+that download from public sources and cache what they fetch. The current build covers 175
+countries across 15 regional sites, plus the `/world/` overview index.
 
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
 included GitHub Pages workflow.
+
+**Latest release:** [v0.3.0](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/tag/v0.3.0)
+— world overview, 175-country coverage, mobile performance and the China official-basemap
+view. The release includes a `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
 175 countries and the 15 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
@@ -88,7 +94,7 @@ cd TheWorldIsFlatAgain
 # The US site (the committed data is all you need):
 uv run python -m pipeline serve                 # http://127.0.0.1:8765
 
-# One landing page with a path per public region:
+# One landing page per public region, plus /world/ and /china/official/:
 uv run python -m pipeline site build            # → _site/
 uv run python -m pipeline site serve            # http://127.0.0.1:8765
 ```
@@ -115,6 +121,10 @@ uv run --group regions python -m pipeline region serve uk
 uv run python -m pipeline site build            # all public regions → _site/
 uv run python -m pipeline site build uk china   # named regions, for local preview
 uv run python -m pipeline site serve --port 8765
+
+# World overview data and the release zip
+uv run python tools/build_world.py
+uv run python -m pipeline package
 ```
 
 Assembling rewrites each page's canonical / `og:url` / `og:image` from `SITE_BASE_URL`
@@ -137,16 +147,17 @@ pipeline/            shared engine + the US pipeline
 web/                 the US site: the upstream usaciv engine + US data
 engine/              the shared browser engine for the regional sites (no data)
 regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
-docs/                DATA_CONTRACTS.md, region notes
+world/               standalone world overview page + committed Equal Earth SVG data
+docs/                DATA_CONTRACTS.md, china-compliance.md, region notes
 tests/               standard-library unittest suite
-tools/               one-time import/import helpers (not needed at runtime)
+tools/               import/build/fetch helpers (world, admin-1, packaging; not runtime)
 .github/workflows/   GitHub Pages build + deploy
 ```
 
 The regional sites are assembled from one shared `engine/`: each region contributes only its
 generated `web/data/` and the files that differ from the engine (`web/overrides/`, such as
-`index.html`, `js/i18n.js` and `js/format.js`). That keeps ten copies of the JavaScript out
-of the repository.
+`index.html`, `js/i18n.js` and `js/format.js`). That keeps one copy of the JavaScript in the
+repository instead of one per region.
 
 The flow is always **source → interim → builder → web/data**. Sources know nothing about
 hexes or the UI; builders put their output on a shared Albers equal-area hex grid; `check`
@@ -163,10 +174,13 @@ regional scripts are standalone for now (see [`regions/README.md`](regions/READM
 ```bash
 uv run python -m pipeline all                                  # US, ~500 MB of downloads
 uv run --group regions python -m pipeline region all uk        # UK
+uv run python regions/_locale/apply_names.py                   # fill zh/en names
+uv run python tools/build_world.py                             # world overview data
+uv run python tools/fetch_admin1_10m.py                        # shared admin-1 source
 ```
 
-The generated JSON is committed for every public region, so a fresh clone can serve and
-deploy without downloading anything.
+The generated JSON is committed for every public region (and for `world/`), so a fresh clone
+can serve and deploy without downloading anything.
 
 ## Licensing
 
@@ -191,7 +205,9 @@ China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deploymen
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md) for the v0.1.0 milestone and later changes.
+See [`CHANGELOG.md`](CHANGELOG.md) for v0.3.0 (world overview, full country coverage,
+mobile performance and the China official-basemap view) and earlier milestones. Release
+artifacts are on the [releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
 
 ## Credits
 
