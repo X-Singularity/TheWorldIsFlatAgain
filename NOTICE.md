@@ -38,6 +38,7 @@ in-app Almanac. The **code** is MIT; the **data** is not, and is used under the 
 | Province population calibration | National Bureau of Statistics compilations | CC BY-SA | Scaled to the national total; an estimate, not a census |
 | Rivers / lakes / neighbours | Natural Earth 1:50m | Public domain | |
 | World overview boundaries | Natural Earth 1:110m Admin 0 Countries | Public domain | `world/data/world.json`; projected to Equal Earth by `tools/build_world.py` |
+| Caucasus / Pacific / Greenland first-level units | Natural Earth 1:10m Admin 1 States/Provinces | Public domain | `tools/fetch_admin1_10m.py`; Chinese names from `name_zh` |
 | Province GDP / population | NBS / provincial bulletins (Wikipedia compilations) | CC BY-SA | 2024 vintage, spread uniformly over province hexes |
 | Prefecture GDP | City statistical yearbooks (Wikipedia compilations) | CC BY-SA | 2021 vintage |
 | Power plants | WRI Global Power Plant Database | CC BY 4.0 | Sites above a size threshold |
@@ -79,9 +80,11 @@ The China map is **deployed as a prototype** at the maintainer's decision:
 The other regions use open data and are deployed publicly. Their per-region notes live in
 `regions/<region>/README.md`.
 
-Some small countries and territories are included as **country-level units** in a neighbouring
-regional build rather than as separate sites: Armenia, Azerbaijan, Georgia and Northern Cyprus
-in `me`; Fiji, New Caledonia, Papua New Guinea, Solomon Islands and Vanuatu in `anz`; Greenland
-in `na`; and the Falkland Islands in `lac`. They use Natural Earth country geometry and 2019
-population/GDP estimates, not full ADM1 subdivisions. Northern Cyprus is a disputed entity and
-is labelled as such in the Almanac; this is not a political endorsement.
+Some small countries and territories are included in a neighbouring regional build rather than
+as separate sites: Armenia, Azerbaijan, Georgia and Northern Cyprus in `me`; Fiji, New
+Caledonia, Papua New Guinea, Solomon Islands and Vanuatu in `anz`; Greenland in `na`; and the
+Falkland Islands in `lac`. Their first-level units come from Natural Earth 1:10m admin-1 (11
+Armenian, 78 Azerbaijani, 12 Georgian, 5 Fijian, 3 New Caledonian, 20 PNG, 10 Solomon, 6
+Vanuatu and 6 Greenlandic units; Northern Cyprus and the Falklands are single units). Population
+and GDP are country-level 2019 estimates allocated to those units. Northern Cyprus is a disputed
+entity and is labelled as such in the Almanac; this is not a political endorsement.

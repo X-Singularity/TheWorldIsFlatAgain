@@ -169,7 +169,7 @@ for f in ne["features"]:
     }
 
 REGION_LEVEL = {iso: "ADM1" for iso in ANZ}
-SINGLE: list[str] = list(ANZ_EXTRA)
+SINGLE: list[str] = []
 FORCE_LAND = set(ANZ_EXTRA)
 
 
@@ -205,12 +205,12 @@ def clean_region_name(name: str) -> str:
     return name.strip()
 
 
-def add_region(iso: str, name: str, geom) -> None:
+def add_region(iso: str, name: str, geom, check_core: bool = True) -> None:
     name = clean_region_name(name)
     if not geom.is_valid:
         geom = geom.buffer(0)
     c = geom.representative_point()
-    if not CORE.contains(c):
+    if check_core and not CORE.contains(c):
         return
     geom = geom.intersection(BBOX)
     if geom.is_empty:
@@ -228,8 +228,20 @@ for iso, level in REGION_LEVEL.items():
     for j, f in enumerate(adm["features"]):
         nm = (f["properties"].get("shapeName") or "").strip() or f"{iso}-{j + 1}"
         add_region(iso, nm, shape(f["geometry"]))
-for iso in SINGLE:
-    add_region(iso, country[iso]["name"], country[iso]["geom"])
+NE_ADM1 = json.loads((RAW / "ne_admin1_10m.geojson").read_text())["features"]
+for iso in ANZ_EXTRA:
+    rows = [f for f in NE_ADM1 if f["properties"].get("adm0_a3") == iso]
+    rows.sort(key=lambda f: (f["properties"].get("name") or ""))
+    if not rows:
+        add_region(iso, country[iso]["name"], country[iso]["geom"], check_core=False)
+    else:
+        for f in rows:
+            add_region(
+                iso,
+                f["properties"].get("name") or country[iso]["name"],
+                shape(f["geometry"]),
+                check_core=False,
+            )
 
 print("countries", len(country), "regions", len(states), "single", SINGLE)
 

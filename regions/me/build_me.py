@@ -175,7 +175,7 @@ if "BHR" not in country:
                       "cells": []}
 
 REGION_LEVEL = {iso: "ADM1" for iso in ME}
-SINGLE: list[str] = list(ME_EXTRA)
+SINGLE: list[str] = []
 FORCE_LAND = set(ME_EXTRA)
 
 
@@ -234,8 +234,19 @@ for iso, level in REGION_LEVEL.items():
     for j, f in enumerate(adm["features"]):
         nm = (f["properties"].get("shapeName") or "").strip() or f"{iso}-{j + 1}"
         add_region(iso, nm, shape(f["geometry"]))
-for iso in SINGLE:
-    add_region(iso, country[iso]["name"], country[iso]["geom"])
+NE_ADM1 = json.loads((RAW / "ne_admin1_10m.geojson").read_text())["features"]
+for iso in ME_EXTRA:
+    rows = [f for f in NE_ADM1 if f["properties"].get("adm0_a3") == iso]
+    rows.sort(key=lambda f: (f["properties"].get("name") or ""))
+    if not rows:
+        add_region(iso, country[iso]["name"], country[iso]["geom"])
+    else:
+        for f in rows:
+            add_region(
+                iso,
+                f["properties"].get("name") or country[iso]["name"],
+                shape(f["geometry"]),
+            )
 
 print("countries", len(country), "regions", len(states), "single", SINGLE)
 
