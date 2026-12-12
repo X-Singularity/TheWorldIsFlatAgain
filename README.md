@@ -62,6 +62,14 @@ rebuild with `uv run python tools/build_world.py`.
 |---|---|
 | ![Africa as a hex map](docs/images/screens/afr.jpg) | ![China as a hex map](docs/images/screens/china.jpg) |
 
+| World overview (ZH) | Mongolia (ZH) |
+|---|---|
+| ![World overview of 15 regional maps](docs/images/screens/world.jpg) | ![Mongolia as a hex map](docs/images/screens/mng.jpg) |
+
+| Japan & the Koreas (ZH) | Middle East & Caucasus (ZH) |
+|---|---|
+| ![Japan, South Korea and North Korea as a hex map](docs/images/screens/jpkr.jpg) | ![Middle East and Caucasus as a hex map](docs/images/screens/me.jpg) |
+
 ## Bilingual names
 
 The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
