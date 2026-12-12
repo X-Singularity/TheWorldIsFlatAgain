@@ -1,6 +1,6 @@
 [project]
 name = "theworldisflatagain"
-version = "0.1.0"
+version = "0.3.0"
 description = "Civilization-style visualizers of real countries and regions, built from open data"
 readme = "README.md"
 requires-python = ">=3.11"
