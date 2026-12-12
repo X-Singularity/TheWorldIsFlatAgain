@@ -23,9 +23,9 @@ countries across 15 regional sites, plus the `/world/` overview index.
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
 included GitHub Pages workflow.
 
-**Latest release:** [v0.3.0](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/tag/v0.3.0)
-— world overview, 175-country coverage, mobile performance and the China official-basemap
-view. The release includes a `theworldisflatagain.zip` bundle (site + source).
+**Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
+— v0.3.x: world overview, 175-country coverage, mobile performance and the China
+official-basemap view. Releases include a `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
 175 countries and the 15 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
@@ -209,9 +209,10 @@ China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deploymen
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md) for v0.3.0 (world overview, full country coverage,
-mobile performance and the China official-basemap view) and earlier milestones. Release
-artifacts are on the [releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
+See [`CHANGELOG.md`](CHANGELOG.md) for v0.3.x (world overview, full country coverage,
+mobile performance, the China official-basemap view, and the state-name alignment fix)
+and earlier milestones. Release artifacts are on the
+[releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
 
 ## Credits
 
