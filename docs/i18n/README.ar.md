@@ -26,6 +26,8 @@ Python تنزّل من مصادر عامة وتخزّن ما تنزّله مؤق
 
 **نظرة عالمية:** [افتح الخريطة](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 دولة و15 مصورًا إقليميًا على خريطة واحدة بإسقاط متساوي المساحة. المصدر: [`world/`](../../world/)؛ أعد البناء باستخدام `uv run python tools/build_world.py`.
 
+**أحدث إصدار:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.3.x: نظرة عالمية، 175 دولة، تحسين الجوال، وخريطة 天地图 الرسمية للصين. يتضمن الإصدار الموقع والشيفرة المصدرية بصيغة zip.
+
 ## المناطق
 
 | id | المنطقة | الحالة | الموقع |

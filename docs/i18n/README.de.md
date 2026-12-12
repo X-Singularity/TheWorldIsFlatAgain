@@ -28,6 +28,8 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 
 **Weltübersicht:** [Karte öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 Länder und die 15 Regional-Visualisierungen auf einer flächentreuen Karte. Quelle: [`world/`](../../world/); neu bauen mit `uv run python tools/build_world.py`.
 
+**Neueste Version:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.3.x: Weltübersicht, 175 Länder, Mobile-Optimierung und die offizielle 天地图-China-Basiskarte. Das Release enthält Site und Quellcode als ZIP.
+
 ## Regionen
 
 | id | Region | Status | Seite |

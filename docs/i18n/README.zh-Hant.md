@@ -23,6 +23,8 @@
 
 **世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 15 個區域站點匯聚在一張等積投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
 
+**最新發佈：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.3.x：世界總圖、175 國覆蓋、行動版優化與 China 官方天地圖底圖；發佈附件包含整站與原始碼 zip。
+
 ## 區域
 
 | id | 區域 | 狀態 | 網站 |
