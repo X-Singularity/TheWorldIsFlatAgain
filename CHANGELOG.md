@@ -1,9 +1,18 @@
 # Changelog
 
-## Unreleased
+## v0.4.0 — 2026-12-12
 
-- World overview v2: zoom/pan (wheel, drag, pinch, buttons), country/region search,
-  legend highlighting, mobile selection links and refreshed screenshots.
+World overview v2.
+
+- Zoom and pan: wheel, drag, pinch, double-click, and +/−/reset buttons, clamped
+  to the map bounds.
+- Search all 175 countries and 15 regions in Chinese or English; keyboard
+  navigation; selecting a result zooms to the country, highlights it, and offers
+  a link to its regional site.
+- Hover or focus a legend entry to highlight that region and dim the rest.
+- Mobile gestures and compact search/zoom controls; accessible listbox/options,
+  labels, and a live selection status.
+- Refreshed screenshots and README/world documentation. No `world/data` changes.
 
 ## v0.3.1 — 2026-12-12
 
