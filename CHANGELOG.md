@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- World overview v2: zoom/pan (wheel, drag, pinch, buttons), country/region search,
+  legend highlighting, mobile selection links and refreshed screenshots.
+
 ## v0.3.1 — 2026-12-12
 
 Fix Chinese state names in the extended regional sites.

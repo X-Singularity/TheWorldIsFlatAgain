@@ -28,7 +28,8 @@ included GitHub Pages workflow.
 official-basemap view. Releases include a `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
-175 countries and the 15 regional visualizers on one Equal Earth map. Source: [`world/`](world/);
+175 countries and the 15 regional visualizers on one Equal Earth map. Scroll or pinch to zoom,
+drag to pan, search a country or region, and click through to its site. Source: [`world/`](world/);
 rebuild with `uv run python tools/build_world.py`.
 
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it

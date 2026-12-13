@@ -5,6 +5,15 @@ colored by the 15 regional visualizers. Clicking a country or a legend entry
 opens that region's site. It shares the project's dark palette but not the
 browser engine.
 
+## Interaction
+
+- Wheel or pinch to zoom; drag to pan; double-click to zoom in.
+- Search countries and regions in Chinese or English. Selecting a result zooms to
+  the country, highlights it, and offers a link to its regional site.
+- Hover or keyboard-focus a legend entry to highlight that region and dim the rest.
+- Zoom in/out/reset buttons; reset returns to the full Equal Earth view and clears
+  the selection/search.
+
 ## Files
 
 - `index.html`, `world.css`, `world.js` — the page; no build step or framework.
