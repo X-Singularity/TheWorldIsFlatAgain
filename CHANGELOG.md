@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.1 — 2026-12-13
+
+Make the Almanac describe any region, not the United States.
+
+- The shared Almanac intro is now region-neutral, and its build paragraph reads
+  the hex grid from each region's data instead of naming the lower 48 and 117×90.
+- The brand title and canvas ARIA label are filled from `region.json` (for
+  example "Hex map of United Kingdom"); the runtime label follows the brand.
+- Fixed the Chinese dictionary mapping `"United States"` to `"中国"` and the
+  `Share` label translating as `占比` inside the Almanac.
+- National comparison rows and the Economy advisor say "Overall" and "regions";
+  the Almanac page is "Regions" rather than "States".
+- Added a regression test over the shared engine and every region override.
+- 237 tests and 113 subtests pass; the assembled site passes `check_site`.
+
 ## v0.4.0 — 2026-12-12
 
 World overview v2.

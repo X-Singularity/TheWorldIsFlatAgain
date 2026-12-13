@@ -28,7 +28,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 
 **Vista mundial:** [abrir el mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países y los 15 visualizadores regionales en un solo mapa de proyección equivalente. Código: [`world/`](../../world/); reconstruir con `uv run python tools/build_world.py`.
 
-**Última versión:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.3.x: vista mundial, 175 países, optimización móvil y el mapa base oficial 天地图 de China. La versión incluye el sitio y el código fuente en un zip.
+**Última versión:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: vista mundial, 175 países, optimización móvil y el mapa base oficial 天地图 de China. La versión incluye el sitio y el código fuente en un zip.
 
 ## Regiones
 
