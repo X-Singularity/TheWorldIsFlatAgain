@@ -32,13 +32,37 @@
   <section class="map-card" aria-labelledby="map-title">
     <div class="map-head">
       <h2 id="map-title" data-zh="区域总览" data-en="Regional overview">区域总览</h2>
-      <p id="count" class="count"></p>
+      <div class="map-head-right">
+        <div class="search" role="search">
+          <label class="sr-only" for="country-search"
+                 data-zh="搜索国家或区域" data-en="Search country or region">搜索国家或区域</label>
+          <input id="country-search" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="搜索国家或区域"
+                 data-zh-placeholder="搜索国家或区域"
+                 data-en-placeholder="Search country or region"
+                 aria-controls="search-results" aria-expanded="false">
+          <div id="search-results" class="search-results" role="listbox" hidden></div>
+        </div>
+        <p id="count" class="count"></p>
+      </div>
     </div>
     <div class="map-wrap" id="map-wrap">
       <svg id="world" viewBox="0 0 1000 520" role="img" aria-labelledby="world-title">
         <title id="world-title">World overview map</title>
         <g id="countries"></g>
       </svg>
+      <div class="map-controls" role="group"
+           data-zh-aria="地图缩放" data-en-aria="Map zoom" aria-label="Map zoom">
+        <button id="zoom-in" type="button" data-zh-title="放大" data-en-title="Zoom in" title="Zoom in">+</button>
+        <button id="zoom-out" type="button" data-zh-title="缩小" data-en-title="Zoom out" title="Zoom out">−</button>
+        <button id="zoom-reset" type="button" data-zh-title="重置视图" data-en-title="Reset view" title="Reset view">⟲</button>
+      </div>
+      <p class="map-hint"
+         data-zh="滚轮/双指缩放 · 拖动平移 · 点击国家打开区域"
+         data-en="Scroll/pinch to zoom · drag to pan · click a country to open its region">
+        滚轮/双指缩放 · 拖动平移 · 点击国家打开区域
+      </p>
+      <p id="selection" class="selection" aria-live="polite" hidden></p>
       <div id="tip" class="tip" hidden></div>
       <p id="status" class="status" role="status">Loading…</p>
     </div>

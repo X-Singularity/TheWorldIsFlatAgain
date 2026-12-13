@@ -82,6 +82,26 @@ class WorldPageTests(unittest.TestCase):
         self.assertIn('setAttribute("class", "country")', script)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("<script src=\"http", page)
+        for needle in (
+            'id="country-search"',
+            'id="search-results"',
+            'id="selection"',
+            'id="zoom-in"',
+            'id="zoom-out"',
+            'id="zoom-reset"',
+        ):
+            self.assertIn(needle, page)
+        for needle in (
+            "getBBox",
+            "pointerdown",
+            "wheel",
+            "search-result",
+            "aria-expanded",
+        ):
+            self.assertIn(needle, script)
+        css = (WORLD / "world.css").read_text(encoding="utf-8")
+        for needle in (".search-results", ".map-controls", ".country.dim"):
+            self.assertIn(needle, css)
 
     def test_landing_links_to_the_world(self):
         with tempfile.TemporaryDirectory() as tmp:
