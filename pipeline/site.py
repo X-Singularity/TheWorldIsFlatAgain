@@ -165,6 +165,21 @@ def rewrite_brand(dest: Path, meta: dict) -> None:
     doc = page.read_text(encoding="utf-8")
     zh = meta.get("title_zh") or meta.get("native") or meta.get("title", "")
     en = meta.get("title", "")
+    # The shared engine's placeholder title/ARIA are generic; fill them from the
+    # region manifest so a screen reader (and hover text) names the right place.
+    en_attr = html.escape(en, quote=True)
+    doc = re.sub(
+        r'(<div class="brand" title=")[^"]*(")',
+        lambda m: m.group(1) + en_attr + m.group(2),
+        doc,
+        count=1,
+    )
+    doc = re.sub(
+        r'(<canvas id="map" role="img" aria-label=")[^"]*(")',
+        lambda m: m.group(1) + f"Hex map of {en_attr}" + m.group(2),
+        doc,
+        count=1,
+    )
     if 'class="brand-text"' in doc and "data-zh=" not in doc:
         doc = re.sub(
             r'<span class="brand-text">([^<]*)</span>',

@@ -302,8 +302,10 @@
     "Circle area = GDP (at the home zoom)": "圆面积 = GDP（默认缩放）",
     "Almanac": "年鉴",
     "About this map": "关于此地图",
-    "United States": "中国",
+    "United States": "美国",
+    "Overall": "整体",
     "States": "省份",
+    "Regions": "一级区域",
     "Choose a lens": "选择镜头",
     "Prosperity": "繁荣",
     "Daily life": "日常",
@@ -319,13 +321,11 @@
     "Map layers": "地图图层",
     "Every number traces back to public data: open the Almanac for sources. The link in the address bar always reopens this exact view. Based on usaciv by Andrej Karpathy (MIT).":
       "所有数字都可追溯到公开数据：在年鉴中查看来源。地址栏链接始终可重新打开当前视图。基于 Andrej Karpathy 的 usaciv（MIT）。",
-    "This is the real United States, drawn like a strategy game. Nothing is invented: every tile, city and number comes from public data, listed under":
-      "这是真实的美国，像策略游戏一样绘制。没有虚构：每一块地块、城市和数字都来自公开数据，来源列于",
+    "This is a real-world map, drawn like a strategy game. Nothing is invented: every tile, city and number comes from public data, listed under":
+      "这是一张真实世界的地图，像策略游戏一样绘制。没有虚构：每一块地块、城市和数字都来自公开数据，来源列于",
     "How it's built": "如何构建",
-    "The lower 48 states are projected (Albers equal-area) and cut into 117×90 hexes, each 50 km corner to corner. Each hex belongs to the state and county under its centre. Terrain comes from elevation samples inside each hex.":
-      "美国本土 48 州采用 Albers 等面积投影，切成 117×90 个六边形，每个对角线约 50 公里。每个六边形以其中心所在的州和县归属。地形来自六边形内部的高程采样。",
-    "Drag or arrow keys / WASD to pan · scroll, +/– or double-click to zoom · click a city or a state to open it · / or ⌘K to search · L to cycle lenses · R to show or hide resources · ? for all shortcuts · Esc to close.":
-      "拖动或方向键 / WASD 平移 · 滚轮、+/– 或双击缩放 · 点击城市或州查看详情 · / 或 ⌘K 搜索 · L 切换镜头 · R 显示/隐藏资源 · ? 查看全部快捷键 · Esc 关闭。",
+    "Drag or arrow keys / WASD to pan · scroll, +/– or double-click to zoom · click a city or a first-level region to open it · / or ⌘K to search · L to cycle lenses · R to show or hide resources · ? for all shortcuts · Esc to close.":
+      "拖动或方向键 / WASD 平移 · 滚轮、+/– 或双击缩放 · 点击城市或一级区域查看详情 · / 或 ⌘K 搜索 · L 切换镜头 · R 显示/隐藏资源 · ? 查看全部快捷键 · Esc 关闭。",
     "The address bar always holds a link to what you're looking at (lens, selection and view); use":
       "地址栏始终保存当前视图（镜头、选择与视角）的链接；使用",
     "to copy it or to download a picture.": "复制链接或下载图片。",
@@ -437,7 +437,7 @@
     let hit = lookup(core);
     if (hit == null) return;
     // "Share" is the top-bar button, but also a table column ("占比").
-    if (core === "Share") hit = node.parentElement?.closest("#btn-share") ? "分享" : "占比";
+    if (core === "Share") hit = node.parentElement?.closest("#btn-share, #pedia") ? "分享" : "占比";
     const lead = value.match(/^\s*/)[0];
     const trail = value.match(/\s*$/)[0];
     const next = lead + hit + trail;

@@ -92,15 +92,46 @@ class SiteAssemblyTest(unittest.TestCase):
             dest.mkdir()
             page = dest / "index.html"
             page.write_text(
-                '<span class="brand-text">英国</span>\n<script type="module" src="js/main.js"></script>',
+                '<div class="brand" title="United States"><span class="brand-text">英国</span></div>\n'
+                '<canvas id="map" role="img" aria-label="Hex map of the contiguous United States"></canvas>\n'
+                '<script type="module" src="js/main.js"></script>',
                 encoding="utf-8",
             )
             rewrite_brand(dest, {"id": "uk", "title": "United Kingdom", "title_zh": "英国"})
             doc = page.read_text(encoding="utf-8")
             self.assertIn('data-zh="英国"', doc)
             self.assertIn('data-en="United Kingdom"', doc)
+            self.assertIn('class="brand" title="United Kingdom"', doc)
+            self.assertIn('aria-label="Hex map of United Kingdom"', doc)
+            self.assertNotIn("contiguous United States", doc)
             self.assertIn("js/region-names.js", doc)
             self.assertLess(doc.index("js/region-names.js"), doc.index('type="module"'))
+
+    def test_shared_engine_has_no_country_specific_almanac_copy(self):
+        """The regional engine is one copy for every place: it must not claim to be the U.S.
+
+        A region's data supplies the names and numbers; shared copy that hard-codes the
+        United States (or translates it as China) is a regression seen live in the Almanac.
+        """
+        files = [
+            ROOT / "engine" / "index.html",
+            ROOT / "engine" / "js" / "i18n.js",
+            ROOT / "engine" / "js" / "main.js",
+            ROOT / "engine" / "js" / "ui" / "pedia.js",
+            ROOT / "engine" / "js" / "ui" / "yieldReport.js",
+            ROOT / "engine" / "js" / "ext" / "advisors" / "views" / "economy.js",
+        ]
+        for name in ("index.html", "js/i18n.js", "js/main.js"):
+            files.extend(sorted(REGIONS.glob(f"*/web/overrides/{name}")))
+        bad = [
+            "This is the real United States",
+            "Hex map of the contiguous United States",
+            '"United States": "中国"',
+        ]
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            for needle in bad:
+                self.assertNotIn(needle, text, f"{path.relative_to(ROOT)}: {needle}")
 
     def test_label_handles_paths_outside_the_repo(self):
         from pipeline.site import label
