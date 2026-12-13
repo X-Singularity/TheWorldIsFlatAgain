@@ -8,9 +8,9 @@
 // language; unknown text is left untouched, so data and proper nouns stay in
 // their source language.
 //
-// Scope: navigation, maps/lenses, search, help, share, city/state panels,
-// advisor and city-view labels. Long explanatory notes and the Almanac body
-// remain English; add entries to DICT as needed.
+// Scope: navigation, maps/lenses, search, help, share, region panels,
+// advisor and city-view labels. The Almanac's prose is translated; data
+// tables and long source notes may stay in their source language.
 (() => {
   "use strict";
 
@@ -96,8 +96,8 @@
 
     // Search
     "Search": "搜索",
-    "Search cities & states": "搜索城市与省份",
-    "State": "省份",
+    "Search cities & states": "搜索城市与地区",
+    "State": "地区",
     "City": "城市",
     "Metro": "城市",
     "County": "区县",
@@ -123,8 +123,8 @@
     "Pinch to zoom, drag to pan (touch)": "双指缩放，拖动平移（触屏）",
     "Click or drag to jump": "点击或拖动跳转",
     "Open the city screen": "打开城市详情",
-    "Open that state": "打开该州",
-    "Search cities and states": "搜索城市与省份",
+    "Open that state": "打开该地区",
+    "Search cities and states": "搜索城市与地区",
     "Next / previous lens": "下一个 / 上一个镜头",
     "Show only that range": "只显示该范围",
     "Show or hide resources": "显示或隐藏资源",
@@ -136,7 +136,7 @@
 
     // City / state panels
     "Yields": "产出",
-    "Yields · rank among states": "产出 · 各州排名",
+    "Yields · rank among states": "产出 · 地区排名",
     "Districts · where people work": "分区 · 人们工作的地方",
     "Top industries · where people work": "主要行业 · 人们工作的地方",
     "Amenities & Housing": "宜居与住房",
@@ -146,13 +146,13 @@
     "Close (Esc)": "关闭 (Esc)",
     "Close panel (Esc)": "关闭面板 (Esc)",
     "No industry data.": "无行业数据。",
-    "No metro or micro areas in this state's data.": "该州数据中没有大都市或小都市区。",
-    "State statistics are not in this data build (states.json is missing).": "此数据版本缺少州统计（states.json）。",
+    "No metro or micro areas in this state's data.": "该地区数据中没有大都市或小都市区。",
+    "State statistics are not in this data build (states.json is missing).": "此数据版本缺少地区统计（states.json）。",
     "Rent ÷ income": "租金 ÷ 收入",
     "value ▲ US value": "数值 ▲ 美国均值",
     "not measured": "未测量",
     "Rank among the": "在",
-    "mapped states (1 = largest)": "个已映射州中排名（1 = 最大）",
+    "mapped states (1 = largest)": "个已映射地区中排名（1 = 最大）",
 
     // City view
     "Open City View": "打开城市视图",
@@ -175,7 +175,7 @@
     "Most-declared counties": "灾害申报最多的县",
     "Most specialised industries": "最专业化的行业",
     "Contract dollars by county": "各县合同金额",
-    "Top partners (any state)": "主要伙伴（任意州）",
+    "Top partners (any state)": "主要伙伴（任意地区）",
     "Read with care": "谨慎解读",
     "All sources, files and checksums in the Almanac": "年鉴中列出所有来源、文件与校验和",
     "Sources": "来源",
@@ -217,7 +217,7 @@
     "Lowest": "最低",
     "Heaviest": "最重",
     "Lightest": "最轻",
-    "By state": "按州",
+    "By state": "按地区",
     "Minimum size": "最小规模",
     "Any size": "任意规模",
     "Fastest growing": "增长最快",
@@ -241,7 +241,7 @@
     "Airports": "机场",
     "Garrison cities": "驻军城市",
     "Ranges and restricted ground": "靶场与限制区",
-    "Power by state": "各州电力",
+    "Power by state": "各地区电力",
     "The national power mix": "全国电力结构",
     "Workforce": "劳动力",
     "Workers by industry": "各行业就业者",
@@ -270,8 +270,8 @@
     "Share of residents 16+ on active duty": "16 岁以上居民中现役军人占比",
     "Sort by capacity (MW; other units sort last)": "按装机容量排序（MW；其他单位排在最后）",
     "The Science yield": "科技产出",
-    "The states' make-up": "各州构成",
-    "Troops and dollars by state": "各州兵力与国防开支",
+    "The states' make-up": "各地区构成",
+    "Troops and dollars by state": "各地区兵力与国防开支",
     "Veterans among civilians 18+": "18 岁以上平民中的退伍军人",
     "Veterans and troops at home": "退伍军人与本土驻军",
     "What a home costs": "住房成本",
@@ -304,7 +304,7 @@
     "About this map": "关于此地图",
     "United States": "美国",
     "Overall": "整体",
-    "States": "省份",
+    "States": "地区",
     "Regions": "一级区域",
     "Choose a lens": "选择镜头",
     "Prosperity": "繁荣",
@@ -378,7 +378,7 @@
     "Degrees, broadband and the science workforce.": "学历、宽带与科技劳动力。",
     "Wonders of the land, faith and wellbeing, and the disasters places endure.": "土地奇观、信仰与福祉，以及各地承受的灾害。",
     "Forest, farmland, desert and city: what covers the country.": "森林、农田、沙漠与城市：什么覆盖着这个国家。",
-    "Bases and ranges, troops and defense dollars by state, and where veterans live.": "基地与靶场、各州兵力与国防开支，以及退伍军人分布。",
+    "Bases and ranges, troops and defense dollars by state, and where veterans live.": "基地与靶场、各地区兵力与国防开支，以及退伍军人分布。",
     "Slice and dice every number: any level, any columns, any chart.": "切分每一个数字：任意层级、任意列、任意图表。",
     "All figures are public data: Census ACS and population estimates, BEA GDP, BLS QCEW, EIA and MSHA site lists, USGS land cover, DoD installation and spending files, FHWA freight flows, USACE and FAA traffic, NPS visits, NSF research spending, the U.S. Religion Census, CDC PLACES, FEMA and NOAA. Each dashboard lists its sources and caveats at the bottom.":
       "所有数字均为公开数据：Census ACS 与人口估计、BEA GDP、BLS QCEW、EIA 与 MSHA 设施清单、USGS 土地覆盖、DoD 设施与开支文件、FHWA 货运流、USACE 与 FAA 交通、NPS 访问量、NSF 科研支出、美国宗教普查、CDC PLACES、FEMA 与 NOAA。每个仪表盘底部列出其来源与注意事项。",
@@ -392,17 +392,164 @@
     "These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View.":
       "这里是居民所属行业（ACS）。按雇主口径统计的专业化分区（BLS QCEW）在「城市视图」中。",
     "· ACS 2025 1-year": "· ACS 2025 单年",
+    // Almanac and regional terminology (shared engine)
+    "Search cities & regions":
+      "搜索城市与地区",
+    "Search cities and regions":
+      "搜索城市与地区",
+    "are the main population centres in the committed data, placed at their principal city. Their numbers follow the source's city or metro definition (see":
+      "是已提交数据中的主要人口中心，按其主要城市落位。数字遵循来源的城市或都市区口径（见",
+    "); metro figures cover the whole metro area, not just the city proper.":
+      "）；都市区数字覆盖整个都市区，而不只是城市本身。",
+    "Civilization's yields mapped onto real measures. Job-based yields count":
+      "把《文明》的产出映射到真实指标。按就业计算的产出统计",
+    "residents":
+      "居民",
+    "employed in an industry (where workers live, not where they work).":
+      "在某一行业就业的居民（按居住地，不按工作地）。",
+    "Gold is GDP":
+      "金币即 GDP",
+    ": output per year, counted where the work is done.":
+      "：年产出，按工作地统计。",
+    "Amenities & housing":
+      "设施与住房",
+    "Unemployment = unemployed ÷ the labour force. Rent ÷ income = median gross rent × 12 ÷ median household income: a rough affordability signal, not a household-level burden rate.":
+      "失业率 = 失业人口 ÷ 劳动力。租金 ÷ 收入 = 租金中位数 × 12 ÷ 家庭收入中位数：这是粗略的可负担性信号，不是家庭层面的负担率。",
+    "compare the mapped first-level regions; areas outside the map frame are not ranked.":
+      "比较已映射的一级区域；地图范围外的区域不参与排名。",
+    "Areas that cross first-level boundaries are listed under every region they touch, with their whole-area numbers.":
+      "跨一级边界的区域会在其接触的每个区域下列出，数字按整个区域计算。",
+    "This build has no first-level region table, so region panels show names and cities only.":
+      "此版本没有一级区域数据，区域面板只显示名称和城市。",
+    "Each hex averages the ETOPO1 elevation samples inside it. Relief comes from the mean elevation and roughness (standard deviation) of those samples; shading comes from elevation differences with neighbouring hexes, lit from the north-west.":
+      "每个六边形对其内部的 ETOPO1 高程采样取平均。地形起伏来自这些采样的平均高程和粗糙度（标准差）；阴影来自与相邻六边形的高程差，光源在西北方向。",
+    "Land cover":
+      "土地覆盖",
+    "The base colour of each hex is its dominant land-cover group: the largest group among the land samples inside it. Small symbols show the mix: trees scale with the forest share, and fields, reeds, shrubs and grass tufts mark farmland, wetland, scrub and grassland.":
+      "每个六边形的底色是其占主导的土地覆盖组：六边形内部陆地采样中面积最大的组。小图标表示组成：树木随森林占比缩放，田块、芦苇、灌丛和草丛分别表示农田、湿地、灌丛和草原。",
+    "This data build has no land-cover layer yet; land is coloured by elevation.":
+      "此数据版本尚无土地覆盖层，陆地按高程着色。",
+    "Relief":
+      "地形起伏",
+    "Water":
+      "水域",
+    "Beyond the borders":
+      "边界之外",
+    "Neighbouring land outside the mapped regions is drawn under a light fog: it is shown for context and not mapped in detail.":
+      "已映射区域之外的邻国陆地以浅雾绘制：仅用于提供背景，不做详细映射。",
+    "The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map.":
+      "图例显示每个数值区间有多少个六边形。将鼠标悬停或拖动到图例上，可只在地图上显示该范围。",
+    "Scale:":
+      "刻度：",
+    "higher is better":
+      "越高越好",
+    "higher is worse":
+      "越低越好",
+    "linear":
+      "线性",
+    "log":
+      "对数",
+    "Resources mark the mapped area's biggest power plants, mines and oil & gas fields on the tiles where they are. Only meaningful sites are shown: each type's threshold is in its description. When zoomed out, a hex shows its highest-ranked resource; zoom in to see more. Press":
+      "资源在地图上标出已映射区域内最大的电厂、矿场和油气田。只显示有意义的站点：每类的门槛见其说明。缩小时每个六边形显示排名最高的资源；放大可看到更多。按",
+    "to show or hide them.":
+      "显示或隐藏。",
+    "This data build has no resources layer.":
+      "此数据版本没有资源层。",
+    "Type":
+      "类型",
+    "What counts":
+      "统计内容",
+    "Source:":
+      "来源：",
+    "value in":
+      "单位：",
+    "homepage":
+      "主页",
+    "Ocean":
+      "海洋",
+    "Coast":
+      "海岸",
+    "Lake":
+      "湖泊",
+    "Flat":
+      "平原",
+    "Hills":
+      "丘陵",
+    "Mountains":
+      "山地",
+    "Peaks":
+      "山峰",
+    "Deciduous forest":
+      "落叶林",
+    "Conifer forest":
+      "针叶林",
+    "Mixed forest":
+      "混交林",
+    "Scrub & desert":
+      "灌丛与荒漠",
+    "Grassland":
+      "草原",
+    "Pasture":
+      "牧场",
+    "Cropland":
+      "农田",
+    "Wetland":
+      "湿地",
+    "Urban":
+      "城市",
+    "Barren":
+      "裸地",
+    "Ice & snow":
+      "冰雪",
+    "Biomass plant":
+      "生物质电厂",
+    "Biomass plants ≥ 200 MW (WRI GPPD).":
+      "生物质电厂，≥ 200 MW（WRI GPPD）。",
+    "Coal plant":
+      "燃煤电厂",
+    "Coal-fired plants ≥ 1,000 MW (WRI GPPD).":
+      "燃煤电厂，≥ 1,000 MW（WRI GPPD）。",
+    "Gas plant":
+      "燃气电厂",
+    "Gas plants ≥ 1,000 MW (WRI GPPD).":
+      "燃气电厂，≥ 1,000 MW（WRI GPPD）。",
+    "Hydropower":
+      "水电站",
+    "Hydropower ≥ 1,000 MW (WRI GPPD).":
+      "水电站，≥ 1,000 MW（WRI GPPD）。",
+    "Nuclear plant":
+      "核电站",
+    "All nuclear plants in WRI GPPD.":
+      "WRI GPPD 中的全部核电站。",
+    "Oil plant":
+      "燃油电厂",
+    "Oil-fired plants ≥ 500 MW (WRI GPPD).":
+      "燃油电厂，≥ 500 MW（WRI GPPD）。",
+    "Solar farm":
+      "太阳能电站",
+    "Solar farms ≥ 500 MW (WRI GPPD).":
+      "太阳能电站，≥ 500 MW（WRI GPPD）。",
+    "Wind farm":
+      "风电场",
+    "Wind farms ≥ 500 MW (WRI GPPD).":
+      "风电场，≥ 500 MW（WRI GPPD）。",
+    "Ranks": "排名",
+    "Energy": "能源",
+    "Minerals": "矿产",
+    "Agriculture": "农业",
+    "residents employed in an industry": "在某一行业就业的居民",
+    "(where workers live, not where they work).": "（按居住地，不按工作地）。",
   };
 
   // Dynamic phrases that exact matching cannot cover.
   const RULES = [
-    [/^Rank among the ([\d,]+) mapped states \(1 = largest\)$/, "在 $1 个已映射州中排名（1 = 最大）"],
+    [/^Rank among the ([\d,]+) mapped states \(1 = largest\)$/, "在 $1 个已映射地区中排名（1 = 最大）"],
     [/^#([\d,]+) of ([\d,]+)$/, "第 $1 / 共 $2"],
     [/^([\d,]+) of ([\d,]+)$/, "$1 / $2"],
     [/^([\d,]+) points · drag to select$/, "$1 个点 · 拖动框选"],
     [/^\(([\d,]+) hexes\)$/, "（$1 个六边形）"],
     [/^([\d,]+) yrs$/, "$1 年"],
-    [/^No city or state matches “(.+)”$/, "没有匹配“$1”的城市或州"],
+    [/^No city or state matches “(.+)”$/, "没有匹配“$1”的城市或地区"],
     [/^Open (.+)$/, "打开 $1"],
     [/^Saved (.+)$/, "已保存 $1"],
     [/^(≈|▲) US (.+)$/, "$1 美国 $2"],
@@ -412,6 +559,11 @@
     [/^people · (.+) employed ·$/, "人口 · 就业 $1 ·"],
     [/^(\$[\d.]+[KM]?) per person$/, "$1 人均"],
     [/^GDP \((\d{4})\)$/, "GDP（$1）"],
+    // Almanac paragraphs whose numbers come from each region's data.
+    [/^The map is projected with an equal-area projection and cut into ([\d.]+)×([\d.]+) hexes, each ([\d.]+) km corner to corner\. Each hex belongs to the first-level region under its centre\. Terrain comes from elevation samples inside each hex\.$/, "地图采用等面积投影，切成 $1×$2 个六边形，每个六边形对角线约 $3 公里。每个六边形归属其中心所在的一级区域。地形来自六边形内部的高程采样。"],
+    [/^Click any land hex without a city to open its first-level region\. A region's numbers are its own totals and medians from the same tables as the cities \((.+)\), not the sum of its cities, so rural areas count too\.$/, "点击任意没有城市的陆地六边形可打开其一级区域。区域数字来自与城市相同的表，是该区域自身的总量和中位数（$1），不是各城市之和，因此乡村地区也计入。"],
+    [/^Lenses recolour the map by one measure, built from first-level-region data \((.+)\)\. Each hex is sampled at 7 points\. A region covering some of them is assumed to cover that share of the hex\. Small dense regions that no sample hits are added to the hex containing their centre\. Income and home value are averaged over the regions in a hex, weighted by population\.$/, "镜头用一个指标为地图重新着色，数据来自一级区域（$1）。每个六边形采样 7 个点；覆盖其中部分点的区域被视为覆盖六边形的相应比例；没有采样点命中的小而密集区域会加进其中心所在的六边形。收入和房屋价值在六边形内的区域间按人口加权平均。"],
+
   ];
 
   const ATTRS = ["title", "aria-label", "placeholder", "alt"];

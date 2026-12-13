@@ -138,3 +138,46 @@ class SiteAssemblyTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(label(Path(d)), str(Path(d).resolve()))
+
+    def test_regional_almanac_is_translated_and_uses_region_wording(self):
+        """The Almanac body is shared; every regional copy must translate it.
+
+        The DOM overlay only translates strings in its dictionary, so a copy that
+        drifts leaves English paragraphs on Chinese regional sites.
+        """
+        copies = [ROOT / "engine" / "js" / "i18n.js"]
+        copies.extend(sorted(REGIONS.glob("*/web/overrides/js/i18n.js")))
+        for path in copies:
+            text = path.read_text(encoding="utf-8")
+            for needle in (
+                '"Ranks": "排名"',
+                '"Regions": "一级区域"',
+                '"States": "地区"',
+                '"Energy": "能源"',
+                '"刻度："',
+                "地图采用等面积投影",
+                "镜头用一个指标为地图重新着色",
+                "搜索城市与地区",
+            ):
+                self.assertIn(needle, text, f"{path.relative_to(ROOT)}: {needle}")
+            for stale in ('"States": "省份"', '"State": "省份"', "搜索城市与省份"):
+                self.assertNotIn(stale, text, f"{path.relative_to(ROOT)}: {stale}")
+
+    def test_regional_search_placeholder_mentions_regions(self):
+        pages = [ROOT / "engine" / "index.html"]
+        pages.extend(sorted(REGIONS.glob("*/web/overrides/index.html")))
+        for path in pages:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("Search cities &amp; regions", text, path.relative_to(ROOT))
+            self.assertNotIn("Search cities &amp; states", text, path.relative_to(ROOT))
+        help_js = (ROOT / "engine" / "js" / "app" / "help.js").read_text(encoding="utf-8")
+        self.assertIn("Search cities and regions", help_js)
+        self.assertNotIn("Search cities and states", help_js)
+        search_js = (ROOT / "engine" / "js" / "app" / "search.js").read_text(encoding="utf-8")
+        self.assertIn("Search cities & regions", search_js)
+        self.assertNotIn("Search cities & states", search_js)
+
+    def test_service_worker_cache_version_is_bumped(self):
+        for name in ("web/sw.js", "engine/sw.js"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('const VERSION = "twifa-v2";', text, name)

@@ -40,16 +40,16 @@ export function initPedia(data) {
       or to download a picture.</p>`,
     Yields: () => `
       ${h2("y-production", "⚙️", "Yields")}
-      <p>Civilization's yields mapped onto real measures. Job-based yields count <i>residents</i> employed in an industry
+      <p>Civilization's yields mapped onto real measures. Job-based yields count <i>residents employed in an industry</i>
       (where workers live, not where they work). <b>Gold is GDP</b>: output per year, counted where the work is done.</p>
-      <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" ? " (GDP)" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
+      <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b style="color:${esc(y.color)}">${esc(y.label)}${y.key === "gold" && !/GDP/i.test(y.label) ? " (GDP)" : ""}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
       <h4>Amenities &amp; housing</h4>
       <p>Unemployment = unemployed ÷ the labour force. Rent ÷ income = median gross rent × 12 ÷ median household
       income: a rough affordability signal, not a household-level burden rate.</p>`,
     Regions: () => `
       ${h2("terrain", "🗺️", "Regions")}
       <p>Click any land hex without a city to open its first-level region. A region's numbers are its own totals and
-      medians from the same tables as the cities (${esc(data.nation.vintage)}${data.nation.gdp_vintage ? `; GDP from ${esc(data.nation.gdp_vintage)}` : ""}),
+      medians from the same tables as the cities (${esc(data.nation.vintage)}${data.nation.gdp_vintage ? `; GDP ${esc(data.nation.gdp_vintage)}` : ""}),
       not the sum of its cities, so rural areas count too.</p>
       <p><b>Ranks</b> compare the mapped first-level regions; areas outside the map frame are not ranked.</p>
       <p>Areas that cross first-level boundaries are listed under every region they touch, with their whole-area numbers.</p>
@@ -93,8 +93,8 @@ export function initPedia(data) {
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
           <h4>${esc(l.name)}</h4><p>${esc(l.description)}<br>
           <i class="le-ramp" style="background:linear-gradient(90deg, ${(l.ramp || []).map(esc).join(",")})"></i>
-          <span class="muted">Scale: ${esc(l.scale)}, ${l.domain[0].toLocaleString()}–${l.domain[1].toLocaleString()} ${esc(l.unit)}${
-            l.higher_is === "good" ? " · higher is better" : l.higher_is === "bad" ? " · higher is worse" : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
+          <span class="muted"><span class="le-scale">Scale:</span> <span class="le-scale-word">${esc(l.scale)}</span>, ${l.domain[0].toLocaleString()}–${l.domain[1].toLocaleString()} ${esc(l.unit)}${
+            l.higher_is === "good" ? ` · <span class="le-higher">higher is better</span>` : l.higher_is === "bad" ? ` · <span class="le-higher">higher is worse</span>` : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
       }).join("")}`,
     Resources: () => {
       const r = data.resources;
@@ -111,8 +111,8 @@ export function initPedia(data) {
         <tr><th></th><th>Type</th><th>What counts</th><th>Sites</th></tr>
         ${r.types.filter((t) => (t.category || "other") === c).map((t) => `<tr>
           <td class="ic"><span class="res-ic" style="background:${esc(t.color || "#24384f")};color:${inkOn(t.color)}">${glyph(t, 20)}</span></td>
-          <td class="nm"><b>${esc(t.name)}</b>${t.unit ? `<br><span class="muted">value in ${esc(t.unit)}</span>` : ""}</td>
-          <td>${esc(t.description || "")}<br><span class="muted">Source: ${esc(srcName(t.source))}</span></td>
+          <td class="nm"><b>${esc(t.name)}</b>${t.unit ? `<br><span class="muted"><span class="le-unit">value in</span> ${esc(t.unit)}</span>` : ""}</td>
+          <td>${esc(t.description || "")}<br><span class="muted"><span class="le-src">Source:</span> ${esc(srcName(t.source))}</span></td>
           <td class="num">${count.get(t.id) || 0}</td></tr>`).join("")}</table>`).join("")}`;
     },
     Sources: () => `
