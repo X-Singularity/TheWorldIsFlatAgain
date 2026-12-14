@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.4.2 — 2026-12-13
+
+Translate the regional Almanac and use region wording.
+
+- The Almanac prose for About this map, Yields, Regions, Terrain, Lenses,
+  Resources and Sources is now translated; dynamic grid sizes, region totals
+  and lens methodology go through translation rules.
+- The lens scale line, resource "value in"/"Source:" labels, shared resource
+  types and terrain table names are translated.
+- Regional search is "Search cities & regions"; state wording in labels and
+  rank rules is now "region" / 地区.
+- Fixed the doubled "GDP (GDP)" yield label.
+- Service-worker cache is `twifa-v2`, so existing visitors get the new UI on
+  reload.
+- 240 tests and 113 subtests pass; `check_site` reports 18 pages, 16 sites.
+
 ## v0.4.1 — 2026-12-13
 
 Make the Almanac describe any region, not the United States.
