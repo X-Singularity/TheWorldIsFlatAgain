@@ -25,7 +25,7 @@ included GitHub Pages workflow.
 
 **Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 — v0.4.x: world overview v2, 175-country coverage, mobile performance, the China
-official-basemap view and a region-neutral Almanac. Releases include a
+official-basemap view and a translated, region-neutral Almanac. Releases include a
 `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
@@ -212,8 +212,8 @@ China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deploymen
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md) for v0.4.x (world overview v2, full country coverage,
-mobile performance, the China official-basemap view, and a region-neutral Almanac)
-and earlier milestones. Release artifacts are on the
+mobile performance, the China official-basemap view, and a translated,
+region-neutral Almanac) and earlier milestones. Release artifacts are on the
 [releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
 
 ## Credits
