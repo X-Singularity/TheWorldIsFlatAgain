@@ -25,7 +25,7 @@
 
 **世界总图：** [打开地图](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 个国家与 20 个区域站点汇聚在一张Winkel Tripel 投影地图上。源码见 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
 
-**签证指南：** [打开指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 按签证地区整理的官方入口、常见类别、办理步骤、材料清单和注意事项（MVP：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本）。源码见 [`visa/`](../../visa/)。
+**签证指南：** [打开指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 按签证地区整理的官方入口、常见类别、办理步骤、材料清单和注意事项（MVP：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国）。源码见 [`visa/`](../../visa/)。
 
 **最新发布：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.4.x：世界总图、175 国覆盖、移动端优化与 China 官方天地图底图；发布附件包含整站与源码 zip。
 

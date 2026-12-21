@@ -22,7 +22,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(DATA["disclaimer_en"].strip())
         ids = {g["id"] for g in guides()}
         self.assertGreaterEqual(len(ids), 3)
-        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp"} <= ids, ids)
+        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr"} <= ids, ids)
         self.assertEqual(len(ids), len(guides()), "duplicate guide ids")
 
     def test_every_guide_has_official_sources_and_core_sections(self):

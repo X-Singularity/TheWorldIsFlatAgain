@@ -28,7 +28,7 @@
 
 **世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚のWinkel Tripel 投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
 
-**ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・一般的な種類・手続き手順・書類チェックリスト・注意事項をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本）。ソース: [`visa/`](../../visa/)。
+**ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・一般的な種類・手続き手順・書類チェックリスト・注意事項をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本、韓国）。ソース: [`visa/`](../../visa/)。
 
 **最新リリース：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x：世界全体マップ、175 か国、モバイル最適化、中国の公式天地図ベースマップ。リリースにはサイトとソースの zip が添付されます。
 

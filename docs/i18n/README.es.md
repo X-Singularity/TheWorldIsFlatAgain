@@ -30,7 +30,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 
 **Vista mundial:** [abrir el mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países y los 20 visualizadores regionales en un solo mapa de proyección Winkel Tripel. Código: [`world/`](../../world/); reconstruir con `uv run python tools/build_world.py`.
 
-**Guías de visado:** [abrir las guías](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portales oficiales, categorías comunes, pasos, listas de documentos y notas prácticas por región de visado para residentes de China continental (MVP: Estados Unidos, Canadá, Reino Unido, Schengen, Australia, Nueva Zelanda, Japón). Código: [`visa/`](../../visa/).
+**Guías de visado:** [abrir las guías](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portales oficiales, categorías comunes, pasos, listas de documentos y notas prácticas por región de visado para residentes de China continental (MVP: Estados Unidos, Canadá, Reino Unido, Schengen, Australia, Nueva Zelanda, Japón, Corea del Sur). Código: [`visa/`](../../visa/).
 
 **Última versión:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: vista mundial, 175 países, optimización móvil y el mapa base oficial 天地图 de China. La versión incluye el sitio y el código fuente en un zip.
 
