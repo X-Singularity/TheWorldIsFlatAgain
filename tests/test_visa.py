@@ -65,6 +65,20 @@ class VisaGuideDataTest(unittest.TestCase):
         for needle in (".guide-layout", ".official-link", "@media"):
             self.assertIn(needle, css)
 
+    def test_region_pages_get_a_visa_guide_link(self):
+        from pipeline.site import rewrite_visa_link
+
+        for rid, expected in (("ca", "../visa/?guide=ca"), ("jp", "../visa/?guide=jp"), ("afr", "../visa/")):
+            with tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp)
+                page = dest / "index.html"
+                page.write_text('<div class="tb-buttons"><button id="btn-share"></button></div>', encoding="utf-8")
+                rewrite_visa_link(dest, {"id": rid})
+                doc = page.read_text(encoding="utf-8")
+                self.assertIn('id="btn-visa"', doc)
+                self.assertIn(f'href="{expected}"', doc)
+                self.assertIn("Visa guide", doc)
+
     def test_assembler_copies_visa_and_landing_links_it(self):
         from pipeline import package, site
 
@@ -84,6 +98,8 @@ class VisaGuideDataTest(unittest.TestCase):
         live = (ROOT / "tools" / "check_live.py").read_text(encoding="utf-8")
         self.assertIn('"/visa/"', live)
         self.assertIn('"/visa/data/guides.json"', live)
+        world = (ROOT / "world" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../visa/"', world)
 
 
 if __name__ == "__main__":

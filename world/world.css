@@ -45,6 +45,9 @@ a:hover { text-decoration: underline; }
   letter-spacing: .04em;
 }
 .brand:hover { text-decoration: none; color: #fff; }
+.bar-actions { display: flex; align-items: center; gap: 14px; }
+.bar-link { color: var(--dim); font-size: 13px; white-space: nowrap; }
+.bar-link:hover { color: var(--ink); text-decoration: none; }
 .star { color: var(--gold); margin-right: 4px; }
 
 .lang {

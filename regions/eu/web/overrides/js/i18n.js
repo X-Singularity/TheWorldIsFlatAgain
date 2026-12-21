@@ -539,6 +539,8 @@
     "Agriculture": "农业",
     "residents employed in an industry": "在某一行业就业的居民",
     "(where workers live, not where they work).": "（按居住地，不按工作地）。",
+    "Visa guide": "签证指南",
+    "Visa application guides": "签证申请指南",
   };
 
   // Dynamic phrases that exact matching cannot cover.
