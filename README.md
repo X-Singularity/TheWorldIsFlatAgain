@@ -18,7 +18,8 @@ number traces back to a public source in the in-app **Almanac**.
 One shared browser engine, one Python pipeline per region. The browser is plain ES modules
 and Canvas 2D — no framework, no npm, no build step. The data is built by Python pipelines
 that download from public sources and cache what they fetch. The current build covers 175
-countries across 15 regional sites, plus the `/world/` overview index.
+countries across 19 deployed regional sites (plus the paused Taiwan/Hong Kong/Macao
+category), and the `/world/` overview index.
 
 **Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
 included GitHub Pages workflow.
@@ -29,7 +30,7 @@ official-basemap view and a translated, region-neutral Almanac. Releases include
 `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
-175 countries and the 15 regional visualizers on one Equal Earth map. Scroll or pinch to zoom,
+175 countries and the visa-region visualizers on one Equal Earth map. Scroll or pinch to zoom,
 drag to pan, search a country or region, and click through to its site. Source: [`world/`](world/);
 rebuild with `uv run python tools/build_world.py`.
 
@@ -45,20 +46,25 @@ rebuild with `uv run python tools/build_world.py`.
 | id | Region | Status | Site |
 |---|---|---|---|
 | `us` | United States | public | built from `pipeline/` → `web/` |
+| `ca` | Canada | public | `regions/ca/` |
 | `uk` | United Kingdom | public | `regions/uk/` |
-| `eu` | Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) | public | `regions/eu/` |
-| `na` | North America (US / Canada / Mexico / Greenland) | public | `regions/na/` |
-| `me` | Middle East & Caucasus | public | `regions/me/` |
-| `sea` | Southeast Asia (11 countries, ASEAN plus Timor-Leste) | public | `regions/sea/` |
-| `jpkr` | Japan & the Koreas | public | `regions/jpkr/` |
-| `lac` | Latin America & the Caribbean (incl. Falkland Islands) | public | `regions/lac/` |
-| `anz` | Australia, New Zealand & the Pacific | public | `regions/anz/` |
-| `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
-| `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
-| `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
-| `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
-| `mng` | Mongolia (22 regions) | public | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
+| `au` | Australia | public | `regions/au/` |
+| `nz` | New Zealand | public | `regions/nz/` |
+| `pac` | Pacific Islands | public | `regions/pac/` |
+| `jp` | Japan | public | `regions/jp/` |
+| `kr` | South Korea | public | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | China | public (prototype) | `regions/china/` |
+| `lac` | Latin America & the Caribbean (incl. Falkland Islands) | public | `regions/lac/` |
+| `me` | Middle East & Caucasus | public | `regions/me/` |
+| `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
+| `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
+| `sea` | Southeast Asia (11 countries, ASEAN plus Timor-Leste) | public | `regions/sea/` |
+| `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
+| `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
+| `mng` | Mongolia (22 regions) | public | `regions/mng/` |
 
 ## Screenshots
 
@@ -72,7 +78,7 @@ rebuild with `uv run python tools/build_world.py`.
 
 | World overview (ZH) | Mongolia (ZH) |
 |---|---|
-| ![World overview of 15 regional maps](docs/images/screens/world.jpg) | ![Mongolia as a hex map](docs/images/screens/mng.jpg) |
+| ![World overview of the regional maps](docs/images/screens/world.jpg) | ![Mongolia as a hex map](docs/images/screens/mng.jpg) |
 
 | Japan & the Koreas (ZH) | Middle East & Caucasus (ZH) |
 |---|---|

@@ -6,20 +6,25 @@
 
   const COLORS = {
     us: "#7fae62",
-    na: "#5f9ea8",
-    lac: "#c98a4b",
-    eu: "#9b7fc4",
+    ca: "#6aa7b8",
     uk: "#7a8fd0",
+    eu: "#9b7fc4",
+    eur: "#b39ac7",
+    au: "#8fbf6f",
+    nz: "#79b58c",
+    pac: "#6fb3b0",
+    jp: "#d27f8c",
+    kr: "#c98aa8",
+    hkmotw: "#8d7f7f",
+    china: "#c56b4a",
+    lac: "#c98a4b",
     me: "#d1a04f",
     sea: "#6fb387",
-    jpkr: "#d27f8c",
-    anz: "#8fbf6f",
     rus: "#8fa3b8",
     sas: "#d6b45a",
     afr: "#b07f52",
     cas: "#a6a45f",
     mng: "#8e9f5b",
-    china: "#c56b4a",
     other: "#3c4d5c",
   };
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -80,6 +85,15 @@
     const match = data && data.regions.find((r) => r.id === region);
     if (match) return lang === "zh" ? match.title_zh : match.title;
     return lang === "zh" ? "暂无区域站点" : "No regional map";
+  }
+
+  function regionInfo(region) {
+    const match = state.data && state.data.regions.find((r) => r.id === region);
+    return match || null;
+  }
+
+  function regionPaused(region) {
+    return !!regionInfo(region)?.paused;
   }
 
   function countryName(country) {
@@ -175,10 +189,12 @@
     const name = node("strong", "sel-name", countryName(country));
     const region = node("span", "sel-region", regionTitle(country.region));
     selection.append(name, region);
-    if (country.region !== "other") {
+    if (country.region !== "other" && !regionPaused(country.region)) {
       const link = node("a", "sel-link", lang === "zh" ? "打开区域 →" : "Open region →");
       link.href = `../${country.region}/`;
       selection.append(link);
+    } else if (regionPaused(country.region)) {
+      selection.append(node("span", "sel-paused", lang === "zh" ? "暂停上线" : "Paused"));
     }
   }
 
@@ -346,8 +362,8 @@
     if (!data) return;
     legend.textContent = "";
     for (const region of data.regions) {
-      const item = node("a", "legend-item");
-      item.href = region.href;
+      const item = node(region.paused ? "div" : "a", "legend-item" + (region.paused ? " paused" : ""));
+      if (!region.paused) item.href = region.href;
       item.title = lang === "zh" ? region.title_zh : region.title;
       const sw = node("span", "sw");
       sw.style.background = COLORS[region.id] || COLORS.other;
@@ -356,8 +372,12 @@
       item.append(sw, title, n);
       item.addEventListener("pointerenter", () => highlightRegion(region.id));
       item.addEventListener("pointerleave", clearHighlight);
-      item.addEventListener("focus", () => highlightRegion(region.id));
-      item.addEventListener("blur", clearHighlight);
+      if (region.paused) {
+        item.addEventListener("click", () => highlightRegion(region.id));
+      } else {
+        item.addEventListener("focus", () => highlightRegion(region.id));
+        item.addEventListener("blur", clearHighlight);
+      }
       legend.append(item);
     }
     if (data.other) {
@@ -443,7 +463,7 @@
       path.setAttribute("aria-hidden", "true");
       path.dataset.region = country.region;
       path.style.fill = COLORS[country.region] || COLORS.other;
-      if (country.region !== "other") {
+      if (country.region !== "other" && !regionPaused(country.region)) {
         path.classList.add("linked");
         path.addEventListener("click", () => {
           if (state.suppressClick) {

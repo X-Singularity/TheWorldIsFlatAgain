@@ -21,7 +21,7 @@
 > 本文是英文 README 的譯本。如有出入，以英文版為準。
 
 
-**世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 15 個區域站點匯聚在一張等積投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
+**世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 20 個區域站點匯聚在一張等積投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
 
 **最新發佈：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.4.x：世界總圖、175 國覆蓋、行動版優化與 China 官方天地圖底圖；發佈附件包含整站與原始碼 zip。
 
@@ -30,20 +30,25 @@
 | id | 區域 | 狀態 | 網站 |
 |---|---|---|---|
 | `us` | 美國 | 公開 | 由 `pipeline/` → `web/` 建置 |
+| `ca` | 加拿大 | 公開 | `regions/ca/` |
 | `uk` | 英國 | 公開 | `regions/uk/` |
-| `eu` | 歐洲（EU27、EFTA、英國、西巴爾幹、摩爾多瓦/烏克蘭/白俄羅斯） | 公開 | `regions/eu/` |
-| `na` | 北美（美國 / 加拿大 / 墨西哥 / 格陵蘭） | 公開 | `regions/na/` |
-| `me` | 中東與高加索 | 公開 | `regions/me/` |
-| `sea` | 東南亞（11 國，東協十國加東帝汶） | 公開 | `regions/sea/` |
-| `jpkr` | 日本與朝鮮半島 | 公開 | `regions/jpkr/` |
-| `lac` | 拉美與加勒比（含福克蘭群島） | 公開 | `regions/lac/` |
-| `anz` | 澳新與太平洋 | 公開 | `regions/anz/` |
-| `rus` | 俄羅斯、白俄羅斯與烏克蘭 | 公開 | `regions/rus/` |
-| `sas` | 南亞（8 國，142 個一級區域） | 公開 | `regions/sas/` |
-| `afr` | 非洲（54 國，774 個一級區域） | 公開 | `regions/afr/` |
-| `cas` | 中亞（5 國，47 個一級區域） | 公開 | `regions/cas/` |
-| `mng` | 蒙古（22 個一級區域） | 公開 | `regions/mng/` |
+| `eu` | 欧盟申根签 | 公開 | `regions/eu/` |
+| `eur` | 欧洲其他 | 公開 | `regions/eur/` |
+| `au` | 澳大利亚 | 公開 | `regions/au/` |
+| `nz` | 新西兰 | 公開 | `regions/nz/` |
+| `pac` | 太平洋岛国 | 公開 | `regions/pac/` |
+| `jp` | 日本 | 公開 | `regions/jp/` |
+| `kr` | 韩国 | 公開 | `regions/kr/` |
+| `hkmotw` | 台港澳（暂停） | 暫停 | — |
 | `china` | 中國 | 公開（原型） | `regions/china/` |
+| `lac` | 拉美與加勒比（含福克蘭群島） | 公開 | `regions/lac/` |
+| `me` | 中東與高加索 | 公開 | `regions/me/` |
+| `afr` | 非洲（54 國，774 個一級區域） | 公開 | `regions/afr/` |
+| `sas` | 南亞（8 國，142 個一級區域） | 公開 | `regions/sas/` |
+| `sea` | 東南亞（11 國，東協十國加東帝汶） | 公開 | `regions/sea/` |
+| `cas` | 中亞（5 國，47 個一級區域） | 公開 | `regions/cas/` |
+| `rus` | 俄羅斯、白俄羅斯與烏克蘭 | 公開 | `regions/rus/` |
+| `mng` | 蒙古（22 個一級區域） | 公開 | `regions/mng/` |
 
 ## 快速開始
 

@@ -1,9 +1,9 @@
 # World overview / 世界总图
 
 A standalone static page at `/world/`: one Equal Earth map of 175 countries,
-colored by the 15 regional visualizers. Clicking a country or a legend entry
-opens that region's site. It shares the project's dark palette but not the
-browser engine.
+colored by the 20 visa-region categories (one of them, Taiwan/Hong Kong/Macao,
+is paused and not linked). Clicking a country or a legend entry opens that
+region's site. It shares the project's dark palette but not the browser engine.
 
 ## Interaction
 
@@ -39,10 +39,12 @@ listed under two regions is a build error.
 
 ## Notes
 
-- Several regional builds overlap: Mexico is also in North America, Egypt in
-  Africa, the UK in Europe, Belarus/Ukraine in Europe, and Cyprus in the Middle
-  East. The overview links to one region per country; see the `note` in
-  `region-map.json`.
+- The visa-region layout keeps one region per country: the Schengen `eu` site
+  and `eur` Other Europe site share no countries; the UK, Belarus, Russia and
+  Ukraine have their own sites. Greenland and North Korea have no regional
+  site and are drawn as `other`. The Taiwan/Hong Kong/Macao category is paused
+  (`hkmotw`), so Taiwan is drawn with its own category but has no link; Hong
+  Kong and Macao are not present in Natural Earth 1:110m.
 - Natural Earth 1:110m is public domain. It is a small-scale reference map, not
   an authoritative boundary depiction; the China region remains a prototype
   without map review. See `NOTICE.md`.

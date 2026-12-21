@@ -11,5 +11,7 @@
     "build": "build_uk.py",
     "fetch": "fetch_uk.py",
     "landcover": "fetch_landcover_eu.py"
-  }
+  },
+  "world_title": "UK visa",
+  "world_title_zh": "英国签证"
 }

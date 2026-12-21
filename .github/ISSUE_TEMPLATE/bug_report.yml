@@ -14,16 +14,21 @@ body:
       label: Area
       options:
         - us
+        - ca
         - uk
-        - eu
-        - na
+        - eu / Schengen
+        - eur / Other Europe
+        - au
+        - nz
+        - pac
+        - jp
+        - kr
+        - hkmotw (paused)
+        - china (local-only)
         - me
         - sea
-        - jpkr
         - lac
-        - anz
         - rus
-        - china (local-only)
         - engine / site assembler
         - pipeline / data build
         - documentation

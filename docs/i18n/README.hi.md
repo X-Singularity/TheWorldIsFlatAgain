@@ -25,7 +25,7 @@
 > यह अंग्रेज़ी README का अनुवाद है। किसी भी अंतर की स्थिति में अंग्रेज़ी संस्करण ही मान्य होगा।
 
 
-**विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 15 क्षेत्रीय विज़ुअलाइज़र एक समान-क्षेत्र प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
+**विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 20 क्षेत्रीय विज़ुअलाइज़र एक समान-क्षेत्र प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
 
 **नवीनतम रिलीज़:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: विश्व अवलोकन, 175 देश, मोबाइल अनुकूलन और चीन का आधिकारिक 天地图 आधार-मानचित्र। रिलीज़ में साइट और स्रोत zip शामिल हैं।
 
@@ -34,20 +34,25 @@
 | id | क्षेत्र | स्थिति | साइट |
 |---|---|---|---|
 | `us` | संयुक्त राज्य अमेरिका | सार्वजनिक | `pipeline/` → `web/` से बनता है |
+| `ca` | Canada | public | `regions/ca/` |
 | `uk` | यूनाइटेड किंगडम | सार्वजनिक | `regions/uk/` |
-| `eu` | यूरोप (EU27, EFTA, यूके, पश्चिमी बाल्कन, मोल्दोवा/यूक्रेन/बेलारूस) | सार्वजनिक | `regions/eu/` |
-| `na` | उत्तरी अमेरिका (अमेरिका, कनाडा, मेक्सिको, ग्रीनलैंड) | सार्वजनिक | `regions/na/` |
-| `me` | मध्य पूर्व और काकेशस | सार्वजनिक | `regions/me/` |
-| `sea` | दक्षिण-पूर्व एशिया (11 देश, ASEAN और तिमोर-लेस्ते) | सार्वजनिक | `regions/sea/` |
-| `jpkr` | जापान और दोनों कोरिया | सार्वजनिक | `regions/jpkr/` |
-| `lac` | लैटिन अमेरिका और कैरिबियन (फ़ॉकलैंड द्वीप सहित) | सार्वजनिक | `regions/lac/` |
-| `anz` | ऑस्ट्रेलिया, न्यूज़ीलैंड और प्रशांत | सार्वजनिक | `regions/anz/` |
-| `rus` | रूस, बेलारूस और यूक्रेन | सार्वजनिक | `regions/rus/` |
-| `sas` | दक्षिण एशिया (8 देश, 142 क्षेत्र) | सार्वजनिक | `regions/sas/` |
-| `afr` | अफ़्रीका (54 देश, 774 क्षेत्र) | सार्वजनिक | `regions/afr/` |
-| `cas` | मध्य एशिया (5 देश, 47 क्षेत्र) | सार्वजनिक | `regions/cas/` |
-| `mng` | मंगोलिया (22 क्षेत्र) | सार्वजनिक | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
+| `au` | Australia | public | `regions/au/` |
+| `nz` | New Zealand | public | `regions/nz/` |
+| `pac` | Pacific Islands | public | `regions/pac/` |
+| `jp` | Japan | public | `regions/jp/` |
+| `kr` | South Korea | public | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | चीन | सार्वजनिक (प्रोटोटाइप) | `regions/china/` |
+| `lac` | लैटिन अमेरिका और कैरिबियन (फ़ॉकलैंड द्वीप सहित) | सार्वजनिक | `regions/lac/` |
+| `me` | मध्य पूर्व और काकेशस | सार्वजनिक | `regions/me/` |
+| `afr` | अफ़्रीका (54 देश, 774 क्षेत्र) | सार्वजनिक | `regions/afr/` |
+| `sas` | दक्षिण एशिया (8 देश, 142 क्षेत्र) | सार्वजनिक | `regions/sas/` |
+| `sea` | दक्षिण-पूर्व एशिया (11 देश, ASEAN और तिमोर-लेस्ते) | सार्वजनिक | `regions/sea/` |
+| `cas` | मध्य एशिया (5 देश, 47 क्षेत्र) | सार्वजनिक | `regions/cas/` |
+| `rus` | रूस, बेलारूस और यूक्रेन | सार्वजनिक | `regions/rus/` |
+| `mng` | मंगोलिया (22 क्षेत्र) | सार्वजनिक | `regions/mng/` |
 
 ## त्वरित शुरुआत
 

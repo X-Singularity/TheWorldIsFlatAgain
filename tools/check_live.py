@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "china", "sas", "afr", "cas", "mng"]
+PUBLIC = ["us", "ca", "uk", "eu", "eur", "au", "nz", "pac", "jp", "kr", "china", "me", "sea", "lac", "rus", "sas", "afr", "cas", "mng"]
 
 
 def fetch(base: str, path: str, timeout: float, problems: list[str]) -> tuple[int | None, bytes]:
@@ -105,8 +105,8 @@ def check(base: str, timeout: float) -> list[str]:
 
     # Guard against the state-order/name misalignment that shipped in v0.3.0.
     state_spots = {
-        "anz": ("AUS", "New South Wales", "新南威尔士州"),
-        "na": ("USA", "California", "加利福尼亚州"),
+        "au": ("AUS", "New South Wales", "新南威尔士州"),
+        "ca": ("CAN", "Ontario", "安大略省"),
         "lac": ("BOL", "La Paz", "拉巴斯省"),
         "me": ("IRN", "Tehran", "德黑兰省"),
     }
