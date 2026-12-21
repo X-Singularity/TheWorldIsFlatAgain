@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **現実の世界をストラテジーゲームにする。**
 
 実際の国や地域をターン制 4X マップのように描く、静的なビジュアライザー群です（ゲームでは

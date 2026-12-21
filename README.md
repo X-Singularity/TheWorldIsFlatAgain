@@ -1,5 +1,7 @@
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **The world as a strategy game, built from real data.**
 
 [![Pages](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml)

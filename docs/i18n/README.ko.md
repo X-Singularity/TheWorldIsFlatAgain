@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **현실 세계를 전략 게임으로.**
 
 실제 국가와 지역을 턴제 4X 지도처럼 그리는 정적 시각화 모음입니다(게임은 아닙니다). 고도와

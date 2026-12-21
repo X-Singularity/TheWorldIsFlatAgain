@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **把真實世界做成策略遊戲。**
 
 一組靜態視覺化（不是遊戲）：把真實的國家和地區畫成回合制 4X 地圖——由高程與土地覆蓋著色
