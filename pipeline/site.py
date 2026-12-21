@@ -392,7 +392,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         '<span class="t">Visa guides</span>'
         '<span class="n">签证申请指南</span>'
         '<span class="d">Official portals, common categories, steps and checklists by '
-        'visa region — United States, Canada, UK, EU Schengen, Japan and more.</span></a>'
+        'visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan and more.</span></a>'
     )
     doc = f"""<!doctype html>
 <html lang="en">

@@ -16,35 +16,131 @@
       "summary_zh": "美国签证通常需要先确定签证类别、填写 DS-160、缴费并预约面谈（部分情况可能符合免面谈条件，以官方最新规则为准）。签证有效期不等于每次入境允许停留期，入境时由海关与边境保护局官员决定。",
       "summary_en": "Most U.S. visa applications start with choosing the right category, completing Form DS-160, paying the fee and scheduling an interview; interview-waiver eligibility changes and must be checked officially. Visa validity is not the same as the length of stay granted at entry, which a CBP officer decides.",
       "official_links": [
-        {"label_zh": "美国国务院：签证类别与政策", "label_en": "U.S. Department of State — visa categories and policy", "url": "https://travel.state.gov/content/travel/en/us-visas.html"},
-        {"label_zh": "DS-160 在线非移民签证申请表", "label_en": "DS-160 online nonimmigrant visa application", "url": "https://ceac.state.gov/genniv/"},
-        {"label_zh": "美国签证中国申请服务（ustraveldocs）", "label_en": "U.S. visa application service for China (ustraveldocs)", "url": "https://www.ustraveldocs.com/cn/"}
+        {
+          "label_zh": "美国国务院：签证类别与政策",
+          "label_en": "U.S. Department of State — visa categories and policy",
+          "url": "https://travel.state.gov/content/travel/en/us-visas.html"
+        },
+        {
+          "label_zh": "DS-160 在线非移民签证申请表",
+          "label_en": "DS-160 online nonimmigrant visa application",
+          "url": "https://ceac.state.gov/genniv/"
+        },
+        {
+          "label_zh": "美国签证中国申请服务（ustraveldocs）",
+          "label_en": "U.S. visa application service for China (ustraveldocs)",
+          "url": "https://www.ustraveldocs.com/cn/"
+        }
       ],
       "types": [
-        {"name_zh": "B1/B2 商务/旅游", "name_en": "B1/B2 business or tourism", "desc_zh": "短期商务、旅游、探亲或医疗；具体允许活动以签证类别和入境官员裁定为准。", "desc_en": "Short business visits, tourism, family visits or medical treatment; permitted activities depend on the category and the officer at entry."},
-        {"name_zh": "F / M 学生", "name_en": "F / M student", "desc_zh": "学术或职业学习；通常需要学校签发的 I-20 等文件。", "desc_en": "Academic or vocational study; usually requires a school-issued I-20 or equivalent."},
-        {"name_zh": "J 交流访问", "name_en": "J exchange visitor", "desc_zh": "交流访问项目，可能需要 DS-2019 及项目方文件。", "desc_en": "Exchange programs; may require DS-2019 and program documents."},
-        {"name_zh": "H / L / O / P 等临时工作", "name_en": "H / L / O / P temporary work", "desc_zh": "工作类签证通常先由雇主或申请人完成相应申请（如 I-129 或 I-140 等），再申请签证。", "desc_en": "Work categories usually require a petition first (for example I-129 or I-140), then a visa application."}
+        {
+          "name_zh": "B1/B2 商务/旅游",
+          "name_en": "B1/B2 business or tourism",
+          "desc_zh": "短期商务、旅游、探亲或医疗；具体允许活动以签证类别和入境官员裁定为准。",
+          "desc_en": "Short business visits, tourism, family visits or medical treatment; permitted activities depend on the category and the officer at entry."
+        },
+        {
+          "name_zh": "F / M 学生",
+          "name_en": "F / M student",
+          "desc_zh": "学术或职业学习；通常需要学校签发的 I-20 等文件。",
+          "desc_en": "Academic or vocational study; usually requires a school-issued I-20 or equivalent."
+        },
+        {
+          "name_zh": "J 交流访问",
+          "name_en": "J exchange visitor",
+          "desc_zh": "交流访问项目，可能需要 DS-2019 及项目方文件。",
+          "desc_en": "Exchange programs; may require DS-2019 and program documents."
+        },
+        {
+          "name_zh": "H / L / O / P 等临时工作",
+          "name_en": "H / L / O / P temporary work",
+          "desc_zh": "工作类签证通常先由雇主或申请人完成相应申请（如 I-129 或 I-140 等），再申请签证。",
+          "desc_en": "Work categories usually require a petition first (for example I-129 or I-140), then a visa application."
+        }
       ],
       "steps": [
-        {"title_zh": "确定类别与领区", "title_en": "Choose the category and consular district", "detail_zh": "根据赴美目的选择签证类别；按长期居住地选择面谈使领馆。中国内地设有北京、上海、广州、沈阳、武汉等使领馆，辖区以官方为准。", "detail_en": "Choose the category matching your purpose and the consular district based on your residence. Mainland China posts include Beijing, Shanghai, Guangzhou, Shenyang and Wuhan; check the official district map."},
-        {"title_zh": "填写 DS-160", "title_en": "Complete Form DS-160", "detail_zh": "在线填写并提交 DS-160，保存带条码的确认页；信息应与护照及其他材料一致。", "detail_en": "Complete and submit Form DS-160 online and keep the barcode confirmation page; details must match your passport and supporting documents."},
-        {"title_zh": "注册、缴费与预约", "title_en": "Register, pay and schedule", "detail_zh": "在官方预约系统注册、缴纳签证费并预约面谈；如系统提示可能符合免面谈条件，按官方要求提交。", "detail_en": "Register in the official appointment system, pay the visa fee and book an interview; if the system indicates possible interview-waiver eligibility, follow the official instructions."},
-        {"title_zh": "准备支持材料", "title_en": "Prepare supporting documents", "detail_zh": "按签证类别准备邀请函、录取信、在职/在读证明、资金和行程材料；不要提交虚假或无法核实的材料。", "detail_en": "Prepare invitation letters, admission letters, employment/study evidence, funds and travel plans for your category; never submit false or unverifiable documents."},
-        {"title_zh": "面谈与采集生物信息", "title_en": "Interview and biometrics", "detail_zh": "按预约时间到馆，携带护照、确认页和材料；部分申请可能进入行政审查，需按领馆要求补充材料并等待。", "detail_en": "Attend at the scheduled time with your passport, confirmations and documents; some cases receive administrative processing and require additional documents and wait time."},
-        {"title_zh": "取回护照并核对签证", "title_en": "Collect your passport and check the visa", "detail_zh": "按领馆或预约系统通知取回护照；核对姓名、护照号、签证类别、有效期和入境次数。", "detail_en": "Collect your passport as instructed and check your name, passport number, category, validity and entries."}
+        {
+          "title_zh": "确定类别与领区",
+          "title_en": "Choose the category and consular district",
+          "detail_zh": "根据赴美目的选择签证类别；按长期居住地选择面谈使领馆。中国内地设有北京、上海、广州、沈阳、武汉等使领馆，辖区以官方为准。",
+          "detail_en": "Choose the category matching your purpose and the consular district based on your residence. Mainland China posts include Beijing, Shanghai, Guangzhou, Shenyang and Wuhan; check the official district map."
+        },
+        {
+          "title_zh": "填写 DS-160",
+          "title_en": "Complete Form DS-160",
+          "detail_zh": "在线填写并提交 DS-160，保存带条码的确认页；信息应与护照及其他材料一致。",
+          "detail_en": "Complete and submit Form DS-160 online and keep the barcode confirmation page; details must match your passport and supporting documents."
+        },
+        {
+          "title_zh": "注册、缴费与预约",
+          "title_en": "Register, pay and schedule",
+          "detail_zh": "在官方预约系统注册、缴纳签证费并预约面谈；如系统提示可能符合免面谈条件，按官方要求提交。",
+          "detail_en": "Register in the official appointment system, pay the visa fee and book an interview; if the system indicates possible interview-waiver eligibility, follow the official instructions."
+        },
+        {
+          "title_zh": "准备支持材料",
+          "title_en": "Prepare supporting documents",
+          "detail_zh": "按签证类别准备邀请函、录取信、在职/在读证明、资金和行程材料；不要提交虚假或无法核实的材料。",
+          "detail_en": "Prepare invitation letters, admission letters, employment/study evidence, funds and travel plans for your category; never submit false or unverifiable documents."
+        },
+        {
+          "title_zh": "面谈与采集生物信息",
+          "title_en": "Interview and biometrics",
+          "detail_zh": "按预约时间到馆，携带护照、确认页和材料；部分申请可能进入行政审查，需按领馆要求补充材料并等待。",
+          "detail_en": "Attend at the scheduled time with your passport, confirmations and documents; some cases receive administrative processing and require additional documents and wait time."
+        },
+        {
+          "title_zh": "取回护照并核对签证",
+          "title_en": "Collect your passport and check the visa",
+          "detail_zh": "按领馆或预约系统通知取回护照；核对姓名、护照号、签证类别、有效期和入境次数。",
+          "detail_en": "Collect your passport as instructed and check your name, passport number, category, validity and entries."
+        }
       ],
       "documents": [
-        {"name_zh": "有效护照", "name_en": "Valid passport", "detail_zh": "有效期与空白页要求以官方说明为准；如有多本旧护照，带上可能有助于说明旅行记录。", "detail_en": "Follow the official validity and blank-page requirements; bring previous passports if they help show travel history."},
-        {"name_zh": "DS-160 确认页和面谈预约确认", "name_en": "DS-160 confirmation and appointment confirmation", "detail_zh": "打印或保存清晰版本，面谈时通常需要出示。", "detail_en": "Print or save clear copies; they are usually required at the interview."},
-        {"name_zh": "签证照片", "name_en": "Visa photo", "detail_zh": "按 DS-160 和官方照片规格提交，近期拍摄、白底、无遮挡。", "detail_en": "Follow the DS-160 photo specification: recent, white background and unobstructed."},
-        {"name_zh": "资金与行程材料", "name_en": "Funds and travel documents", "detail_zh": "银行流水、收入证明、行程安排、酒店或邀请函等，具体取决于签证类别。", "detail_en": "Bank statements, income proof, itinerary, hotel bookings or invitation letters depending on the category."},
-        {"name_zh": "身份与约束力材料", "name_en": "Employment, study and ties evidence", "detail_zh": "在职/在读证明、营业执照、房产或家庭关系等，用于说明申请人会按期返回。", "detail_en": "Employment/study letters, business licence, property or family ties showing intent to return."}
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "有效期与空白页要求以官方说明为准；如有多本旧护照，带上可能有助于说明旅行记录。",
+          "detail_en": "Follow the official validity and blank-page requirements; bring previous passports if they help show travel history."
+        },
+        {
+          "name_zh": "DS-160 确认页和面谈预约确认",
+          "name_en": "DS-160 confirmation and appointment confirmation",
+          "detail_zh": "打印或保存清晰版本，面谈时通常需要出示。",
+          "detail_en": "Print or save clear copies; they are usually required at the interview."
+        },
+        {
+          "name_zh": "签证照片",
+          "name_en": "Visa photo",
+          "detail_zh": "按 DS-160 和官方照片规格提交，近期拍摄、白底、无遮挡。",
+          "detail_en": "Follow the DS-160 photo specification: recent, white background and unobstructed."
+        },
+        {
+          "name_zh": "资金与行程材料",
+          "name_en": "Funds and travel documents",
+          "detail_zh": "银行流水、收入证明、行程安排、酒店或邀请函等，具体取决于签证类别。",
+          "detail_en": "Bank statements, income proof, itinerary, hotel bookings or invitation letters depending on the category."
+        },
+        {
+          "name_zh": "身份与约束力材料",
+          "name_en": "Employment, study and ties evidence",
+          "detail_zh": "在职/在读证明、营业执照、房产或家庭关系等，用于说明申请人会按期返回。",
+          "detail_en": "Employment/study letters, business licence, property or family ties showing intent to return."
+        }
       ],
       "notes": [
-        {"zh": "签证费、预约等待时间和免面谈政策会调整，以 travel.state.gov 和 ustraveldocs 为准。", "en": "Fees, appointment waits and interview-waiver rules change; check travel.state.gov and ustraveldocs."},
-        {"zh": "行政审查不是拒签；等待期间不要自行购买不可退机票。", "en": "Administrative processing is not a refusal; avoid non-refundable flights while waiting."},
-        {"zh": "持签证并不保证入境；入境时仍需接受 CBP 检查。", "en": "A visa does not guarantee entry; CBP still inspects travellers at the border."}
+        {
+          "zh": "签证费、预约等待时间和免面谈政策会调整，以 travel.state.gov 和 ustraveldocs 为准。",
+          "en": "Fees, appointment waits and interview-waiver rules change; check travel.state.gov and ustraveldocs."
+        },
+        {
+          "zh": "行政审查不是拒签；等待期间不要自行购买不可退机票。",
+          "en": "Administrative processing is not a refusal; avoid non-refundable flights while waiting."
+        },
+        {
+          "zh": "持签证并不保证入境；入境时仍需接受 CBP 检查。",
+          "en": "A visa does not guarantee entry; CBP still inspects travellers at the border."
+        }
       ]
     },
     {
@@ -59,33 +155,119 @@
       "summary_zh": "加拿大移民、难民及公民部（IRCC）负责签证和许可审批，申请主要通过 IRCC 在线账户提交；部分申请人需要采集生物信息或在签证申请中心递交护照。不同项目的材料差异较大，先确认申请类别再准备。",
       "summary_en": "Immigration, Refugees and Citizenship Canada (IRCC) handles visas and permits, mostly through an online IRCC account; some applicants need biometrics or submit passports through a visa application centre. Requirements vary by program, so confirm the category first.",
       "official_links": [
-        {"label_zh": "IRCC：访问加拿大签证", "label_en": "IRCC — visit Canada", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"},
-        {"label_zh": "IRCC 在线申请账户", "label_en": "IRCC online application account", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html"},
-        {"label_zh": "中国签证申请中心（VFS Global）", "label_en": "Visa application centres in China (VFS Global)", "url": "https://www.vfsglobal.ca/canada/china/"}
+        {
+          "label_zh": "IRCC：访问加拿大签证",
+          "label_en": "IRCC — visit Canada",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"
+        },
+        {
+          "label_zh": "IRCC 在线申请账户",
+          "label_en": "IRCC online application account",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html"
+        },
+        {
+          "label_zh": "中国签证申请中心（VFS Global）",
+          "label_en": "Visa application centres in China (VFS Global)",
+          "url": "https://www.vfsglobal.ca/canada/china/"
+        }
       ],
       "types": [
-        {"name_zh": "临时居民访问签证（TRV）", "name_en": "Temporary resident visa (TRV)", "desc_zh": "旅游、探亲、商务或短期访问；是否需要签证取决于国籍和入境方式。", "desc_en": "Tourism, family visits, business or short visits; whether a visa is needed depends on nationality and entry method."},
-        {"name_zh": "学习许可", "name_en": "Study permit", "desc_zh": "在指定学习机构学习超过一定期限通常需要学习许可；部分短期课程可能不需要。", "desc_en": "Studying at a designated learning institution for more than a short period usually requires a study permit; some short courses do not."},
-        {"name_zh": "工作许可", "name_en": "Work permit", "desc_zh": "多数工作需要雇主提供 offer 或 LMIA（部分豁免类别除外），再申请许可。", "desc_en": "Most jobs require an employer offer or LMIA (unless exempt) before applying for a permit."},
-        {"name_zh": "永久居民与移民项目", "name_en": "Permanent residence and immigration", "desc_zh": "如 Express Entry、省提名、家庭团聚等，评估标准与访问签证完全不同。", "desc_en": "Programs such as Express Entry, provincial nomination and family sponsorship have separate assessments from visitor visas."}
+        {
+          "name_zh": "临时居民访问签证（TRV）",
+          "name_en": "Temporary resident visa (TRV)",
+          "desc_zh": "旅游、探亲、商务或短期访问；是否需要签证取决于国籍和入境方式。",
+          "desc_en": "Tourism, family visits, business or short visits; whether a visa is needed depends on nationality and entry method."
+        },
+        {
+          "name_zh": "学习许可",
+          "name_en": "Study permit",
+          "desc_zh": "在指定学习机构学习超过一定期限通常需要学习许可；部分短期课程可能不需要。",
+          "desc_en": "Studying at a designated learning institution for more than a short period usually requires a study permit; some short courses do not."
+        },
+        {
+          "name_zh": "工作许可",
+          "name_en": "Work permit",
+          "desc_zh": "多数工作需要雇主提供 offer 或 LMIA（部分豁免类别除外），再申请许可。",
+          "desc_en": "Most jobs require an employer offer or LMIA (unless exempt) before applying for a permit."
+        },
+        {
+          "name_zh": "永久居民与移民项目",
+          "name_en": "Permanent residence and immigration",
+          "desc_zh": "如 Express Entry、省提名、家庭团聚等，评估标准与访问签证完全不同。",
+          "desc_en": "Programs such as Express Entry, provincial nomination and family sponsorship have separate assessments from visitor visas."
+        }
       ],
       "steps": [
-        {"title_zh": "确认项目和资格", "title_en": "Confirm the program and eligibility", "detail_zh": "访问、学习、工作和移民是不同项目；先看 IRCC 对应页面和资格条件。", "detail_en": "Visitor, study, work and immigration streams are separate; check the matching IRCC page and eligibility first."},
-        {"title_zh": "创建 IRCC 账户并在线提交", "title_en": "Create an IRCC account and apply online", "detail_zh": "按清单上传表格和材料，支付申请费；如需要，完成生物信息采集。", "detail_en": "Upload forms and documents from the checklist, pay the fee and complete biometrics if required."},
-        {"title_zh": "生物信息与护照递交", "title_en": "Biometrics and passport submission", "detail_zh": "按通知前往签证申请中心采集指纹/照片；IRCC 要求时，按要求递交护照贴签。", "detail_en": "Attend a visa application centre for fingerprints/photo if instructed; submit your passport when IRCC requests it."},
-        {"title_zh": "等待决定与入境文件", "title_en": "Wait for the decision and travel documents", "detail_zh": "获批后核对签证、学习许可/工作许可批准信（如适用）和有效期；未获批前不要安排不可退行程。", "detail_en": "Check the visa and any study/work permit approval letter and validity; avoid non-refundable travel before approval."}
+        {
+          "title_zh": "确认项目和资格",
+          "title_en": "Confirm the program and eligibility",
+          "detail_zh": "访问、学习、工作和移民是不同项目；先看 IRCC 对应页面和资格条件。",
+          "detail_en": "Visitor, study, work and immigration streams are separate; check the matching IRCC page and eligibility first."
+        },
+        {
+          "title_zh": "创建 IRCC 账户并在线提交",
+          "title_en": "Create an IRCC account and apply online",
+          "detail_zh": "按清单上传表格和材料，支付申请费；如需要，完成生物信息采集。",
+          "detail_en": "Upload forms and documents from the checklist, pay the fee and complete biometrics if required."
+        },
+        {
+          "title_zh": "生物信息与护照递交",
+          "title_en": "Biometrics and passport submission",
+          "detail_zh": "按通知前往签证申请中心采集指纹/照片；IRCC 要求时，按要求递交护照贴签。",
+          "detail_en": "Attend a visa application centre for fingerprints/photo if instructed; submit your passport when IRCC requests it."
+        },
+        {
+          "title_zh": "等待决定与入境文件",
+          "title_en": "Wait for the decision and travel documents",
+          "detail_zh": "获批后核对签证、学习许可/工作许可批准信（如适用）和有效期；未获批前不要安排不可退行程。",
+          "detail_en": "Check the visa and any study/work permit approval letter and validity; avoid non-refundable travel before approval."
+        }
       ],
       "documents": [
-        {"name_zh": "护照", "name_en": "Passport", "detail_zh": "有效护照及必要信息页复印件；具体要求以 IRCC 清单为准。", "detail_en": "Valid passport and required information-page copies; follow the IRCC checklist."},
-        {"name_zh": "申请表与家庭信息", "name_en": "Application forms and family information", "detail_zh": "按项目填写对应表格，家庭成员信息应完整、真实。", "detail_en": "Complete the forms for your stream; family information must be complete and truthful."},
-        {"name_zh": "资金与行程/邀请材料", "name_en": "Funds and travel/invitation documents", "detail_zh": "访问签证通常需要资金、行程和邀请函（如适用）；学习许可需要录取信、学费和资金证明。", "detail_en": "Visitor applications usually need funds, itinerary and any invitation; study permits need admission, tuition and funds evidence."},
-        {"name_zh": "身份与工作/学习证明", "name_en": "Employment/study and identity documents", "detail_zh": "在职/在读证明、营业执照、户口或家庭关系材料等。", "detail_en": "Employment/study letters, business licence, household registration or family documents."},
-        {"name_zh": "照片与生物信息", "name_en": "Photo and biometrics", "detail_zh": "按照 IRCC 或签证申请中心的照片规格与采集通知办理。", "detail_en": "Follow IRCC or visa application centre photo specifications and biometrics instructions."}
+        {
+          "name_zh": "护照",
+          "name_en": "Passport",
+          "detail_zh": "有效护照及必要信息页复印件；具体要求以 IRCC 清单为准。",
+          "detail_en": "Valid passport and required information-page copies; follow the IRCC checklist."
+        },
+        {
+          "name_zh": "申请表与家庭信息",
+          "name_en": "Application forms and family information",
+          "detail_zh": "按项目填写对应表格，家庭成员信息应完整、真实。",
+          "detail_en": "Complete the forms for your stream; family information must be complete and truthful."
+        },
+        {
+          "name_zh": "资金与行程/邀请材料",
+          "name_en": "Funds and travel/invitation documents",
+          "detail_zh": "访问签证通常需要资金、行程和邀请函（如适用）；学习许可需要录取信、学费和资金证明。",
+          "detail_en": "Visitor applications usually need funds, itinerary and any invitation; study permits need admission, tuition and funds evidence."
+        },
+        {
+          "name_zh": "身份与工作/学习证明",
+          "name_en": "Employment/study and identity documents",
+          "detail_zh": "在职/在读证明、营业执照、户口或家庭关系材料等。",
+          "detail_en": "Employment/study letters, business licence, household registration or family documents."
+        },
+        {
+          "name_zh": "照片与生物信息",
+          "name_en": "Photo and biometrics",
+          "detail_zh": "按照 IRCC 或签证申请中心的照片规格与采集通知办理。",
+          "detail_en": "Follow IRCC or visa application centre photo specifications and biometrics instructions."
+        }
       ],
       "notes": [
-        {"zh": "生物信息有效期和采集要求以 IRCC 官方说明为准；已有有效生物信息可能无需重复采集。", "en": "Biometric validity and collection rules follow IRCC; existing valid biometrics may not need repeating."},
-        {"zh": "虚假陈述（misrepresentation）在加拿大移民法下后果严重，材料必须真实可核实。", "en": "Misrepresentation has serious consequences under Canadian immigration law; documents must be truthful and verifiable."},
-        {"zh": "审理时间按项目和国家差异较大，以 IRCC 实时查询为准。", "en": "Processing times vary widely by program and country; check IRCC's current tool."}
+        {
+          "zh": "生物信息有效期和采集要求以 IRCC 官方说明为准；已有有效生物信息可能无需重复采集。",
+          "en": "Biometric validity and collection rules follow IRCC; existing valid biometrics may not need repeating."
+        },
+        {
+          "zh": "虚假陈述（misrepresentation）在加拿大移民法下后果严重，材料必须真实可核实。",
+          "en": "Misrepresentation has serious consequences under Canadian immigration law; documents must be truthful and verifiable."
+        },
+        {
+          "zh": "审理时间按项目和国家差异较大，以 IRCC 实时查询为准。",
+          "en": "Processing times vary widely by program and country; check IRCC's current tool."
+        }
       ]
     },
     {
@@ -100,33 +282,119 @@
       "summary_zh": "英国签证按“访问、学习、工作、家庭”等路线分类，绝大多数申请在 GOV.UK 在线提交并在签证申请中心采集生物信息。申请前先用官方工具确认是否需要签证以及适合的路线。",
       "summary_en": "UK visas are organised by route such as visitor, study, work and family. Most applications are submitted online on GOV.UK with biometrics at a visa application centre. Use the official checker to confirm whether you need a visa and which route fits.",
       "official_links": [
-        {"label_zh": "GOV.UK：检查是否需要英国签证", "label_en": "GOV.UK — check if you need a UK visa", "url": "https://www.gov.uk/check-uk-visa"},
-        {"label_zh": "GOV.UK：申请英国签证", "label_en": "GOV.UK — apply for a UK visa", "url": "https://www.gov.uk/apply-uk-visa"},
-        {"label_zh": "GOV.UK：标准访客签证", "label_en": "GOV.UK — Standard Visitor visa", "url": "https://www.gov.uk/standard-visitor-visa"}
+        {
+          "label_zh": "GOV.UK：检查是否需要英国签证",
+          "label_en": "GOV.UK — check if you need a UK visa",
+          "url": "https://www.gov.uk/check-uk-visa"
+        },
+        {
+          "label_zh": "GOV.UK：申请英国签证",
+          "label_en": "GOV.UK — apply for a UK visa",
+          "url": "https://www.gov.uk/apply-uk-visa"
+        },
+        {
+          "label_zh": "GOV.UK：标准访客签证",
+          "label_en": "GOV.UK — Standard Visitor visa",
+          "url": "https://www.gov.uk/standard-visitor-visa"
+        }
       ],
       "types": [
-        {"name_zh": "标准访客签证", "name_en": "Standard Visitor visa", "desc_zh": "旅游、探亲、商务会议、短期学习等；通常不允许在英国工作或领取公共福利。", "desc_en": "Tourism, family visits, business meetings or short study; generally no work or access to public funds."},
-        {"name_zh": "学生签证", "name_en": "Student visa", "desc_zh": "在认可的教育机构学习，通常需要 CAS、资金证明和英语能力材料。", "desc_en": "Study at an approved provider; usually requires a CAS, funds evidence and English proficiency."},
-        {"name_zh": "工作签证", "name_en": "Work visas", "desc_zh": "如 Skilled Worker、Global Talent、Innovator 等；需要满足对应雇主/薪资/资质要求。", "desc_en": "Routes such as Skilled Worker, Global Talent and Innovator; each has employer, salary or endorsement requirements."},
-        {"name_zh": "家庭/伴侣签证", "name_en": "Family and partner routes", "desc_zh": "配偶、伴侣、子女或父母等家庭路线，需单独核对关系与收入要求。", "desc_en": "Partner, child or parent routes; check relationship and financial requirements separately."}
+        {
+          "name_zh": "标准访客签证",
+          "name_en": "Standard Visitor visa",
+          "desc_zh": "旅游、探亲、商务会议、短期学习等；通常不允许在英国工作或领取公共福利。",
+          "desc_en": "Tourism, family visits, business meetings or short study; generally no work or access to public funds."
+        },
+        {
+          "name_zh": "学生签证",
+          "name_en": "Student visa",
+          "desc_zh": "在认可的教育机构学习，通常需要 CAS、资金证明和英语能力材料。",
+          "desc_en": "Study at an approved provider; usually requires a CAS, funds evidence and English proficiency."
+        },
+        {
+          "name_zh": "工作签证",
+          "name_en": "Work visas",
+          "desc_zh": "如 Skilled Worker、Global Talent、Innovator 等；需要满足对应雇主/薪资/资质要求。",
+          "desc_en": "Routes such as Skilled Worker, Global Talent and Innovator; each has employer, salary or endorsement requirements."
+        },
+        {
+          "name_zh": "家庭/伴侣签证",
+          "name_en": "Family and partner routes",
+          "desc_zh": "配偶、伴侣、子女或父母等家庭路线，需单独核对关系与收入要求。",
+          "desc_en": "Partner, child or parent routes; check relationship and financial requirements separately."
+        }
       ],
       "steps": [
-        {"title_zh": "检查是否需要签证并选择路线", "title_en": "Check the visa requirement and choose a route", "detail_zh": "使用 GOV.UK 的 check-uk-visa，按目的、停留时间和国籍确认路线。", "detail_en": "Use GOV.UK's check-uk-visa tool to confirm the route by purpose, length of stay and nationality."},
-        {"title_zh": "在线申请与缴费", "title_en": "Apply online and pay", "detail_zh": "填写在线表格、上传材料并支付签证费；部分长期路线还需要支付医疗附加费（IHS）。", "detail_en": "Complete the online form, upload documents and pay the fee; some longer routes also require the Immigration Health Surcharge."},
-        {"title_zh": "预约签证申请中心", "title_en": "Book a visa application centre", "detail_zh": "按系统提示预约生物信息（指纹和照片），并确认是否需要护照/材料递交或保留服务。", "detail_en": "Book biometrics (fingerprints and photo) as instructed and confirm passport/document submission options."},
-        {"title_zh": "等待决定并按要求领取/激活", "title_en": "Wait for the decision and follow collection/eVisa steps", "detail_zh": "按决定邮件和官方指引领取护照或注册电子签证/UKVI 账户（如适用）。", "detail_en": "Follow the decision email and official instructions to collect your passport or set up an eVisa/UKVI account if applicable."}
+        {
+          "title_zh": "检查是否需要签证并选择路线",
+          "title_en": "Check the visa requirement and choose a route",
+          "detail_zh": "使用 GOV.UK 的 check-uk-visa，按目的、停留时间和国籍确认路线。",
+          "detail_en": "Use GOV.UK's check-uk-visa tool to confirm the route by purpose, length of stay and nationality."
+        },
+        {
+          "title_zh": "在线申请与缴费",
+          "title_en": "Apply online and pay",
+          "detail_zh": "填写在线表格、上传材料并支付签证费；部分长期路线还需要支付医疗附加费（IHS）。",
+          "detail_en": "Complete the online form, upload documents and pay the fee; some longer routes also require the Immigration Health Surcharge."
+        },
+        {
+          "title_zh": "预约签证申请中心",
+          "title_en": "Book a visa application centre",
+          "detail_zh": "按系统提示预约生物信息（指纹和照片），并确认是否需要护照/材料递交或保留服务。",
+          "detail_en": "Book biometrics (fingerprints and photo) as instructed and confirm passport/document submission options."
+        },
+        {
+          "title_zh": "等待决定并按要求领取/激活",
+          "title_en": "Wait for the decision and follow collection/eVisa steps",
+          "detail_zh": "按决定邮件和官方指引领取护照或注册电子签证/UKVI 账户（如适用）。",
+          "detail_en": "Follow the decision email and official instructions to collect your passport or set up an eVisa/UKVI account if applicable."
+        }
       ],
       "documents": [
-        {"name_zh": "有效护照", "name_en": "Valid passport", "detail_zh": "带有效签字页和空白页；具体要求以路线清单为准。", "detail_en": "Include signature and blank pages as required by the route checklist."},
-        {"name_zh": "在线申请表与照片", "name_en": "Online application and photo", "detail_zh": "按系统要求填写并上传符合规格的近期照片。", "detail_en": "Complete the online form and upload a compliant recent photo."},
-        {"name_zh": "资金与收入材料", "name_en": "Funds and income evidence", "detail_zh": "银行流水、工资单、在职证明或担保人材料；学生路线需要学费和生活费资金证明。", "detail_en": "Bank statements, payslips, employment letters or sponsor documents; student routes need tuition and maintenance funds."},
-        {"name_zh": "行程/住宿/邀请材料", "name_en": "Travel, accommodation or invitation documents", "detail_zh": "访客路线通常需要行程、酒店或邀请函；商务访问可准备公司派遣函和会议邀请。", "detail_en": "Visitor routes usually need travel, hotel or invitation details; business visits may include an employer letter and meeting invitation."},
-        {"name_zh": "学习/工作/家庭证明", "name_en": "Study, work or family evidence", "detail_zh": "如 CAS、录取信、雇主 CoS、关系证明等，取决于申请路线。", "detail_en": "Such as a CAS, admission letter, employer CoS or relationship evidence, depending on the route."}
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "带有效签字页和空白页；具体要求以路线清单为准。",
+          "detail_en": "Include signature and blank pages as required by the route checklist."
+        },
+        {
+          "name_zh": "在线申请表与照片",
+          "name_en": "Online application and photo",
+          "detail_zh": "按系统要求填写并上传符合规格的近期照片。",
+          "detail_en": "Complete the online form and upload a compliant recent photo."
+        },
+        {
+          "name_zh": "资金与收入材料",
+          "name_en": "Funds and income evidence",
+          "detail_zh": "银行流水、工资单、在职证明或担保人材料；学生路线需要学费和生活费资金证明。",
+          "detail_en": "Bank statements, payslips, employment letters or sponsor documents; student routes need tuition and maintenance funds."
+        },
+        {
+          "name_zh": "行程/住宿/邀请材料",
+          "name_en": "Travel, accommodation or invitation documents",
+          "detail_zh": "访客路线通常需要行程、酒店或邀请函；商务访问可准备公司派遣函和会议邀请。",
+          "detail_en": "Visitor routes usually need travel, hotel or invitation details; business visits may include an employer letter and meeting invitation."
+        },
+        {
+          "name_zh": "学习/工作/家庭证明",
+          "name_en": "Study, work or family evidence",
+          "detail_zh": "如 CAS、录取信、雇主 CoS、关系证明等，取决于申请路线。",
+          "detail_en": "Such as a CAS, admission letter, employer CoS or relationship evidence, depending on the route."
+        }
       ],
       "notes": [
-        {"zh": "英国移民规则和费用调整频繁，以 GOV.UK 对应页面为准；不要依赖第三方旧清单。", "en": "UK Immigration Rules and fees change often; rely on the GOV.UK page for your route, not old third-party checklists."},
-        {"zh": "访客签证通常不能工作、不能领取公共福利，也不能通过反复入境累计居住。", "en": "Visitors generally cannot work or access public funds, and repeated visits do not create residence."},
-        {"zh": "电子签证（eVisa）和实体证件的过渡安排以官方最新通知为准。", "en": "Transitional arrangements for eVisa and physical documents follow the latest official guidance."}
+        {
+          "zh": "英国移民规则和费用调整频繁，以 GOV.UK 对应页面为准；不要依赖第三方旧清单。",
+          "en": "UK Immigration Rules and fees change often; rely on the GOV.UK page for your route, not old third-party checklists."
+        },
+        {
+          "zh": "访客签证通常不能工作、不能领取公共福利，也不能通过反复入境累计居住。",
+          "en": "Visitors generally cannot work or access public funds, and repeated visits do not create residence."
+        },
+        {
+          "zh": "电子签证（eVisa）和实体证件的过渡安排以官方最新通知为准。",
+          "en": "Transitional arrangements for eVisa and physical documents follow the latest official guidance."
+        }
       ]
     },
     {
@@ -141,32 +409,367 @@
       "summary_zh": "申根短期签证允许在申根区内每 180 天累计停留不超过 90 天。申请人原则上向“主要目的地”（停留时间最长的国家；相同时为首次入境国）的使领馆或授权签证中心递交申请；不同国家的材料细则和预约系统不同。",
       "summary_en": "A Schengen short-stay visa allows up to 90 days in any 180-day period across the Schengen Area. In general, apply at the embassy or authorised visa centre of your main destination (the country of longest stay, or first entry if equal); document rules and booking systems differ by country.",
       "official_links": [
-        {"label_zh": "欧盟：如何申请申根签证", "label_en": "EU — applying for a Schengen visa", "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"},
-        {"label_zh": "欧盟：申根签证政策", "label_en": "EU — Schengen visa policy", "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en"},
-        {"label_zh": "欧盟：90/180 天短期停留计算器", "label_en": "EU — short-stay calculator (90/180)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"}
+        {
+          "label_zh": "欧盟：如何申请申根签证",
+          "label_en": "EU — applying for a Schengen visa",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+        },
+        {
+          "label_zh": "欧盟：申根签证政策",
+          "label_en": "EU — Schengen visa policy",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en"
+        },
+        {
+          "label_zh": "欧盟：90/180 天短期停留计算器",
+          "label_en": "EU — short-stay calculator (90/180)",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en"
+        }
       ],
       "types": [
-        {"name_zh": "申根 C 类短期签证", "name_en": "Schengen type C short-stay visa", "desc_zh": "旅游、探亲、商务、短期培训等；每 180 天最多停留 90 天。", "desc_en": "Tourism, family visits, business or short training; maximum 90 days in any 180-day period."},
-        {"name_zh": "多次入境短期签证", "name_en": "Multiple-entry short-stay visa", "desc_zh": "是否签发多次入境取决于申请人旅行记录、资金和领馆判断，不是默认权利。", "desc_en": "Multiple entry depends on travel history, funds and the consulate's assessment; it is not automatic."},
-        {"name_zh": "长期国家签证（D 类）", "name_en": "National long-stay visa (type D)", "desc_zh": "学习和工作等长期停留通常由具体国家按本国法律签发，不属于申根短期签。", "desc_en": "Long study or work stays are usually issued by the specific country under national law, not as a Schengen short-stay visa."}
+        {
+          "name_zh": "申根 C 类短期签证",
+          "name_en": "Schengen type C short-stay visa",
+          "desc_zh": "旅游、探亲、商务、短期培训等；每 180 天最多停留 90 天。",
+          "desc_en": "Tourism, family visits, business or short training; maximum 90 days in any 180-day period."
+        },
+        {
+          "name_zh": "多次入境短期签证",
+          "name_en": "Multiple-entry short-stay visa",
+          "desc_zh": "是否签发多次入境取决于申请人旅行记录、资金和领馆判断，不是默认权利。",
+          "desc_en": "Multiple entry depends on travel history, funds and the consulate's assessment; it is not automatic."
+        },
+        {
+          "name_zh": "长期国家签证（D 类）",
+          "name_en": "National long-stay visa (type D)",
+          "desc_zh": "学习和工作等长期停留通常由具体国家按本国法律签发，不属于申根短期签。",
+          "desc_en": "Long study or work stays are usually issued by the specific country under national law, not as a Schengen short-stay visa."
+        }
       ],
       "steps": [
-        {"title_zh": "确定主要目的地和申请国", "title_en": "Determine the main destination and country", "detail_zh": "按停留天数确定主要目的地；若各国天数相同，通常向首次入境国申请。", "detail_en": "Choose the country of longest stay; if durations are equal, usually apply to the first country of entry."},
-        {"title_zh": "核对目的地国家清单", "title_en": "Check the destination country's checklist", "detail_zh": "每个申根国家的签证中心、预约系统和材料顺序不同，按该国使领馆官方清单准备。", "detail_en": "Visa centres, booking systems and document rules vary by Schengen country; follow the official list of that country."},
-        {"title_zh": "预约并递交材料", "title_en": "Book and submit", "detail_zh": "按官方渠道预约递交时间，本人前往采集生物信息（如适用）；部分国家/签证中心有不同要求。", "detail_en": "Book through the official channel, attend in person for biometrics if required and submit the file."},
-        {"title_zh": "缴费、等待与领取", "title_en": "Pay, wait and collect", "detail_zh": "保存收据和查询凭证；获批后核对有效期、停留天数和入境次数，拒签通常有申诉/复核渠道（按国家规则）。", "detail_en": "Keep the receipt and tracking reference; check validity, permitted stay and entries. Refusal appeal or review options depend on the country."}
+        {
+          "title_zh": "确定主要目的地和申请国",
+          "title_en": "Determine the main destination and country",
+          "detail_zh": "按停留天数确定主要目的地；若各国天数相同，通常向首次入境国申请。",
+          "detail_en": "Choose the country of longest stay; if durations are equal, usually apply to the first country of entry."
+        },
+        {
+          "title_zh": "核对目的地国家清单",
+          "title_en": "Check the destination country's checklist",
+          "detail_zh": "每个申根国家的签证中心、预约系统和材料顺序不同，按该国使领馆官方清单准备。",
+          "detail_en": "Visa centres, booking systems and document rules vary by Schengen country; follow the official list of that country."
+        },
+        {
+          "title_zh": "预约并递交材料",
+          "title_en": "Book and submit",
+          "detail_zh": "按官方渠道预约递交时间，本人前往采集生物信息（如适用）；部分国家/签证中心有不同要求。",
+          "detail_en": "Book through the official channel, attend in person for biometrics if required and submit the file."
+        },
+        {
+          "title_zh": "缴费、等待与领取",
+          "title_en": "Pay, wait and collect",
+          "detail_zh": "保存收据和查询凭证；获批后核对有效期、停留天数和入境次数，拒签通常有申诉/复核渠道（按国家规则）。",
+          "detail_en": "Keep the receipt and tracking reference; check validity, permitted stay and entries. Refusal appeal or review options depend on the country."
+        }
       ],
       "documents": [
-        {"name_zh": "护照与申根申请表", "name_en": "Passport and Schengen application form", "detail_zh": "护照通常需在离开申根区后仍有至少 3 个月有效期（且按官方要求签发时间在 10 年内）；表格按目的地国家版本填写。", "detail_en": "Passports generally need at least 3 months' validity after leaving the Schengen Area (and issue rules may require within 10 years); use the destination country's form."},
-        {"name_zh": "照片与旅行医疗保险", "name_en": "Photo and travel medical insurance", "detail_zh": "按官方规格照片；医疗保险通常需覆盖申根区、医疗保额至少 3 万欧元，并覆盖全部行程。", "detail_en": "Official-spec photo; medical insurance usually must cover the Schengen Area, at least EUR 30,000 medical cover and the full trip."},
-        {"name_zh": "行程与住宿证明", "name_en": "Itinerary and accommodation", "detail_zh": "往返交通预订、酒店/住宿证明、邀请函（如有）等；避免在获签前购买不可退高额预付。", "detail_en": "Transport reservations, accommodation or invitation letters; avoid non-refundable high-value bookings before approval."},
-        {"name_zh": "资金与身份材料", "name_en": "Funds and status evidence", "detail_zh": "银行流水、收入/在职证明、在读证明、营业执照、户口/家庭关系等，按目的地国家清单提供。", "detail_en": "Bank statements, income/employment or study letters, business licence, household registration or family documents per the destination checklist."},
-        {"name_zh": "生物信息（如适用）", "name_en": "Biometrics (if applicable)", "detail_zh": "首次申请或生物信息过期通常需要采集指纹；已有记录是否可复用按申根规则和目的地国家执行。", "detail_en": "First-time applicants or expired records usually need fingerprints; reuse of existing records follows Schengen and national rules."}
+        {
+          "name_zh": "护照与申根申请表",
+          "name_en": "Passport and Schengen application form",
+          "detail_zh": "护照通常需在离开申根区后仍有至少 3 个月有效期（且按官方要求签发时间在 10 年内）；表格按目的地国家版本填写。",
+          "detail_en": "Passports generally need at least 3 months' validity after leaving the Schengen Area (and issue rules may require within 10 years); use the destination country's form."
+        },
+        {
+          "name_zh": "照片与旅行医疗保险",
+          "name_en": "Photo and travel medical insurance",
+          "detail_zh": "按官方规格照片；医疗保险通常需覆盖申根区、医疗保额至少 3 万欧元，并覆盖全部行程。",
+          "detail_en": "Official-spec photo; medical insurance usually must cover the Schengen Area, at least EUR 30,000 medical cover and the full trip."
+        },
+        {
+          "name_zh": "行程与住宿证明",
+          "name_en": "Itinerary and accommodation",
+          "detail_zh": "往返交通预订、酒店/住宿证明、邀请函（如有）等；避免在获签前购买不可退高额预付。",
+          "detail_en": "Transport reservations, accommodation or invitation letters; avoid non-refundable high-value bookings before approval."
+        },
+        {
+          "name_zh": "资金与身份材料",
+          "name_en": "Funds and status evidence",
+          "detail_zh": "银行流水、收入/在职证明、在读证明、营业执照、户口/家庭关系等，按目的地国家清单提供。",
+          "detail_en": "Bank statements, income/employment or study letters, business licence, household registration or family documents per the destination checklist."
+        },
+        {
+          "name_zh": "生物信息（如适用）",
+          "name_en": "Biometrics (if applicable)",
+          "detail_zh": "首次申请或生物信息过期通常需要采集指纹；已有记录是否可复用按申根规则和目的地国家执行。",
+          "detail_en": "First-time applicants or expired records usually need fingerprints; reuse of existing records follows Schengen and national rules."
+        }
       ],
       "notes": [
-        {"zh": "90/180 天规则按“在申根区内停留的每一天”计算，包含入境和离境当天；多次出行会累计。", "en": "The 90/180 rule counts days actually spent in the Schengen Area, including arrival and departure days; multiple trips accumulate."},
-        {"zh": "通常可在出发前约 6 个月申请，建议至少提前数周（旺季更早）预约。", "en": "Applications can usually be lodged about 6 months ahead; book weeks in advance (earlier in peak season)."},
-        {"zh": "持申根签证不保证入境；边检仍可能检查资金、住宿和返程安排。", "en": "A Schengen visa does not guarantee admission; border officers may still check funds, accommodation and return plans."}
+        {
+          "zh": "90/180 天规则按“在申根区内停留的每一天”计算，包含入境和离境当天；多次出行会累计。",
+          "en": "The 90/180 rule counts days actually spent in the Schengen Area, including arrival and departure days; multiple trips accumulate."
+        },
+        {
+          "zh": "通常可在出发前约 6 个月申请，建议至少提前数周（旺季更早）预约。",
+          "en": "Applications can usually be lodged about 6 months ahead; book weeks in advance (earlier in peak season)."
+        },
+        {
+          "zh": "持申根签证不保证入境；边检仍可能检查资金、住宿和返程安排。",
+          "en": "A Schengen visa does not guarantee admission; border officers may still check funds, accommodation and return plans."
+        }
+      ]
+    },
+    {
+      "id": "au",
+      "region_id": "au",
+      "title_zh": "澳大利亚签证",
+      "title_en": "Australia visa",
+      "subtitle_zh": "访客、学生、工作与移民签证",
+      "subtitle_en": "Visitor, student, work and migration visas",
+      "updated_zh": "内容整理：2026-12-21",
+      "updated_en": "Content reviewed: 2026-12-21",
+      "summary_zh": "澳大利亚签证由内政部（Department of Home Affairs）审理，绝大多数申请通过 ImmiAccount 在线提交。访客、学生、工作和移民是不同的签证类别，需先确认类别和资格，再按清单上传材料；部分申请人会被要求做生物信息、健康或品格检查。",
+      "summary_en": "Australian visas are assessed by the Department of Home Affairs and most applications are lodged online through ImmiAccount. Visitor, student, work and migration streams are separate; confirm the subclass and eligibility first, then upload documents. Some applicants are asked for biometrics, health or character checks.",
+      "official_links": [
+        {
+          "label_zh": "澳大利亚内政部：签证列表",
+          "label_en": "Australian Department of Home Affairs — visa listing",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"
+        },
+        {
+          "label_zh": "访客签证（600 类别）",
+          "label_en": "Visitor visa (subclass 600)",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
+        },
+        {
+          "label_zh": "ImmiAccount 在线申请",
+          "label_en": "ImmiAccount online application",
+          "url": "https://online.immi.gov.au/lusc/login"
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "访客签证（600 类别）",
+          "name_en": "Visitor visa (subclass 600)",
+          "desc_zh": "旅游、探亲、商务访问等短期停留；通常有不得工作的签证条款，具体以获批条件为准。",
+          "desc_en": "Tourism, family visits and business visits; visitor visas normally carry a no-work condition, subject to the grant."
+        },
+        {
+          "name_zh": "学生签证（500 类别）",
+          "name_en": "Student visa (subclass 500)",
+          "desc_zh": "在澳大利亚教育机构就读，需录取确认（CoE）、资金和英语等材料，并按课程时长申请。",
+          "desc_en": "Study at an Australian education provider; requires a Confirmation of Enrolment (CoE), funds and English evidence, with duration matched to the course."
+        },
+        {
+          "name_zh": "工作与技术移民",
+          "name_en": "Work and skilled migration",
+          "desc_zh": "如临时技术、雇主担保、技术移民、工作假期等；通常涉及职业评估、英语、年龄、雇主或州/领地提名等不同要求。",
+          "desc_en": "Categories such as temporary skill shortage, employer sponsorship and skilled migration; requirements may include skills assessment, English, age, employer or state/territory nomination."
+        },
+        {
+          "name_zh": "学生/伴侣/家庭等其他类别",
+          "name_en": "Other student, partner and family streams",
+          "desc_zh": "伴侣、家庭团聚、居民返程等类别需单独核对资格和材料。",
+          "desc_en": "Partner, family and resident-return streams have separate eligibility and document requirements."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认签证类别和资格",
+          "title_en": "Confirm the subclass and eligibility",
+          "detail_zh": "在 Home Affairs 网站按访问目的查找对应 visa subclass，核对申请条件、地点要求和签证条款。",
+          "detail_en": "Find the matching visa subclass on the Home Affairs website for your purpose and check eligibility, location requirements and conditions."
+        },
+        {
+          "title_zh": "创建 ImmiAccount 并在线申请",
+          "title_en": "Create an ImmiAccount and apply online",
+          "detail_zh": "通过 ImmiAccount 填写申请、上传材料并支付申请费；保存申请号并留意系统消息。",
+          "detail_en": "Complete the application, upload documents and pay the fee in ImmiAccount; keep the application reference and watch for messages."
+        },
+        {
+          "title_zh": "按通知完成生物信息/体检/品格材料",
+          "title_en": "Complete biometrics, health or character requests",
+          "detail_zh": "收到要求后按官方指定方式办理；体检和品格证明可能需要额外时间。",
+          "detail_en": "Follow official instructions if biometrics, health examinations or character documents are requested; these can add processing time."
+        },
+        {
+          "title_zh": "等待决定并核对签证条款",
+          "title_en": "Wait for the decision and check visa conditions",
+          "detail_zh": "获批后核对签证类别、有效期、入境次数和 work/study 等条款；未获批前避免购买不可退的长期行程。",
+          "detail_en": "After grant, check the subclass, validity, entries and conditions such as work/study; avoid non-refundable long-term travel before approval."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "护照个人信息页及现有签证/出入境记录；按申请类别要求提供。",
+          "detail_en": "Passport information page and existing visas/travel history as required by the stream."
+        },
+        {
+          "name_zh": "资金与行程材料",
+          "name_en": "Funds and travel documents",
+          "detail_zh": "银行流水、收入或资金证明、行程安排、住宿或邀请函等；访客应能说明访问目的和返程安排。",
+          "detail_en": "Bank statements, income/funds evidence, itinerary, accommodation or invitation; visitors should explain the purpose and return plans."
+        },
+        {
+          "name_zh": "在职/在读与身份证明",
+          "name_en": "Employment, study and identity documents",
+          "detail_zh": "在职证明、营业执照、在读证明、户口或家庭关系材料等，按类别清单提供。",
+          "detail_en": "Employment letters, business licence, enrolment letters, household registration or family documents per the checklist."
+        },
+        {
+          "name_zh": "学生/工作类专项材料",
+          "name_en": "Stream-specific documents",
+          "detail_zh": "学生类别通常需要 CoE、英语和资金材料；工作/技术类别可能需要职业评估、雇主担保或州提名。",
+          "detail_en": "Student applicants usually need a CoE, English and funds evidence; work/skilled streams may need a skills assessment, employer sponsorship or nomination."
+        },
+        {
+          "name_zh": "健康与品格材料（如要求）",
+          "name_en": "Health and character documents (if requested)",
+          "detail_zh": "按移民局要求进行体检、提供无犯罪记录等；不是每个人都会被要求。",
+          "detail_en": "Medical examinations or police certificates may be requested; not every applicant will need them."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "澳大利亚签证费、条款和审理时间会变化，以 Home Affairs 的签证类别页面和 ImmiAccount 消息为准。",
+          "en": "Australian visa fees, conditions and processing times change; use the Home Affairs subclass page and ImmiAccount messages."
+        },
+        {
+          "zh": "访客签证通常不得在澳工作；任何违反签证条款的行为都可能影响后续签证。",
+          "en": "Visitor visas normally prohibit work; breaching visa conditions can affect future applications."
+        },
+        {
+          "zh": "签证获批不保证自动获得入境许可；抵达时仍需满足边境和生物安全要求。",
+          "en": "A visa grant is not an automatic right of entry; border and biosecurity requirements still apply on arrival."
+        }
+      ]
+    },
+    {
+      "id": "nz",
+      "region_id": "nz",
+      "title_zh": "新西兰签证",
+      "title_en": "New Zealand visa",
+      "subtitle_zh": "访客、学生、工作与居民签证",
+      "subtitle_en": "Visitor, student, work and resident visas",
+      "updated_zh": "内容整理：2026-12-21",
+      "updated_en": "Content reviewed: 2026-12-21",
+      "summary_zh": "新西兰签证由新西兰移民局（Immigration New Zealand，INZ）审理，多数申请在线提交。访客、学生、工作和居民是不同的申请路径，需先核对资格和材料清单；部分申请需要生物信息、体检或品格证明，签证通常以电子签证形式签发。",
+      "summary_en": "New Zealand visas are assessed by Immigration New Zealand (INZ), mostly online. Visitor, student, work and resident pathways are separate; check eligibility and the document list first. Some applications need biometrics, medicals or character evidence, and visas are usually issued electronically.",
+      "official_links": [
+        {
+          "label_zh": "新西兰移民局：官网",
+          "label_en": "Immigration New Zealand — official site",
+          "url": "https://www.immigration.govt.nz/"
+        },
+        {
+          "label_zh": "访客签证",
+          "label_en": "Visitor visa",
+          "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/visitor-visa"
+        },
+        {
+          "label_zh": "申请与账户入口",
+          "label_en": "Apply and account",
+          "url": "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa"
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "访客签证",
+          "name_en": "Visitor visa",
+          "desc_zh": "旅游、探亲、商务访问等短期停留；是否允许工作或学习取决于签证条件和批准信。",
+          "desc_en": "Tourism, family visits or business visits; work or study rights depend on the visa conditions and grant letter."
+        },
+        {
+          "name_zh": "学生签证",
+          "name_en": "Student visa",
+          "desc_zh": "在认可的新西兰教育机构就读，通常需要录取信、学费/生活费资金证明和英语材料。",
+          "desc_en": "Study at an approved New Zealand provider; usually requires an offer, tuition/living funds evidence and English documents."
+        },
+        {
+          "name_zh": "工作签证",
+          "name_en": "Work visa",
+          "desc_zh": "如认可雇主工作签证、工作假期等；需满足雇主、岗位、年龄或学历等对应要求。",
+          "desc_en": "Routes such as accredited employer work visa and working holiday; requirements depend on the employer, role, age or qualifications."
+        },
+        {
+          "name_zh": "居民与家庭类别",
+          "name_en": "Resident and family categories",
+          "desc_zh": "如技术移民、伴侣或家庭团聚等，需单独评估并可能涉及打分、关系证据或健康品格要求。",
+          "desc_en": "Skilled migrant, partner and family categories are assessed separately and may involve points, relationship evidence, health and character checks."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认签证类别和资格",
+          "title_en": "Confirm the visa and eligibility",
+          "detail_zh": "在移民局网站按目的选择访客、学生、工作或居民等类别，核对自己的资格和材料清单。",
+          "detail_en": "Choose the visitor, student, work or resident category on the INZ site and check eligibility and the document list."
+        },
+        {
+          "title_zh": "在线提交申请",
+          "title_en": "Apply online",
+          "detail_zh": "在移民局在线系统填写申请、上传文件并支付费用；保存申请编号和确认邮件。",
+          "detail_en": "Complete the application, upload files and pay online; keep the reference number and confirmation email."
+        },
+        {
+          "title_zh": "按通知提供补充材料/生物信息",
+          "title_en": "Provide additional documents or biometrics",
+          "detail_zh": "如被要求，按要求采集生物信息、体检或提供无犯罪记录；注意补件截止时间。",
+          "detail_en": "If requested, provide biometrics, medicals or police certificates by the deadline."
+        },
+        {
+          "title_zh": "获批后核对电子签证",
+          "title_en": "Check the eVisa after approval",
+          "detail_zh": "核对姓名、护照号、签证条件、有效期和入境次数；出行前把电子签证与护照信息一并核对。",
+          "detail_en": "Check your name, passport number, conditions, validity and entries; verify the eVisa against your passport before travelling."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "提交护照个人信息页；如系统要求，可能需要上传护照照片或提交护照。",
+          "detail_en": "Provide the passport information page; the system may later ask for more passport details or documents."
+        },
+        {
+          "name_zh": "资金与行程材料",
+          "name_en": "Funds and travel documents",
+          "detail_zh": "银行流水、收入证明、行程、住宿或邀请函等，用于说明访问目的和资金能力。",
+          "detail_en": "Bank statements, income evidence, itinerary, accommodation or invitation showing purpose and funds."
+        },
+        {
+          "name_zh": "在职/在读与身份证明",
+          "name_en": "Employment, study and identity documents",
+          "detail_zh": "在职或在读证明、营业执照、户口或家庭关系材料等。",
+          "detail_en": "Employment or enrolment letters, business licence, household registration or family documents."
+        },
+        {
+          "name_zh": "学生/工作/居民专项材料",
+          "name_en": "Stream-specific documents",
+          "detail_zh": "学生需录取信和资金；工作需雇主/岗位材料；居民类别可能需学历、工作经历、关系或打分证据。",
+          "detail_en": "Students need an offer and funds; work applicants need employer/role documents; resident categories may need qualifications, work history, relationship or points evidence."
+        },
+        {
+          "name_zh": "体检与品格证明（如要求）",
+          "name_en": "Medical and character documents (if requested)",
+          "detail_zh": "根据停留时长和签证类别，移民局可能要求指定机构体检及无犯罪记录证明。",
+          "detail_en": "Depending on stay length and category, INZ may require a panel medical and police certificates."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "新西兰签证类别和费用会调整，以 Immigration New Zealand 对应页面和批准信为准。",
+          "en": "New Zealand categories and fees change; rely on the INZ page and your grant letter."
+        },
+        {
+          "zh": "在线申请时上传的材料应与护照和后续出行信息一致，不要使用不真实或无法核实的材料。",
+          "en": "Documents uploaded online must match your passport and travel plans; never use false or unverifiable documents."
+        },
+        {
+          "zh": "电子签证获批不保证自动入境，入境时仍需满足移民和生物安全检查。",
+          "en": "An eVisa grant is not an automatic right of entry; immigration and biosecurity checks still apply on arrival."
+        }
       ]
     },
     {
@@ -181,33 +784,119 @@
       "summary_zh": "日本短期访问签证通常通过日本驻华使领馆指定的签证申请中心或代办机构递交，个人能否直接申请取决于使领馆和签证类型。留学、工作等长期停留一般先取得在留资格认定证明书（COE），再向使领馆申请签证。",
       "summary_en": "Short-term visits are usually submitted through designated visa centres or authorised agents in China; whether individuals can apply directly depends on the embassy and visa type. Long stays such as study or work generally require a Certificate of Eligibility (COE) before the embassy visa application.",
       "official_links": [
-        {"label_zh": "日本外务省：签证信息", "label_en": "Ministry of Foreign Affairs of Japan — visa information", "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"},
-        {"label_zh": "日本驻华大使馆", "label_en": "Embassy of Japan in China", "url": "https://www.cn.emb-japan.go.jp/"},
-        {"label_zh": "日本驻上海总领事馆（签证）", "label_en": "Consulate-General of Japan in Shanghai (visa)", "url": "https://www.shanghai.cn.emb-japan.go.jp/itpr_zh/visa.html"}
+        {
+          "label_zh": "日本外务省：签证信息",
+          "label_en": "Ministry of Foreign Affairs of Japan — visa information",
+          "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+        },
+        {
+          "label_zh": "日本驻华大使馆",
+          "label_en": "Embassy of Japan in China",
+          "url": "https://www.cn.emb-japan.go.jp/"
+        },
+        {
+          "label_zh": "日本驻上海总领事馆（签证）",
+          "label_en": "Consulate-General of Japan in Shanghai (visa)",
+          "url": "https://www.shanghai.cn.emb-japan.go.jp/itpr_zh/visa.html"
+        }
       ],
       "types": [
-        {"name_zh": "短期访问签证", "name_en": "Short-term visitor visa", "desc_zh": "旅游、探亲、商务、会议等短期活动，通常需提交行程和证明材料。", "desc_en": "Tourism, family visits, business or conferences; usually requires an itinerary and supporting evidence."},
-        {"name_zh": "学生签证", "name_en": "Student visa", "desc_zh": "在日本的学校/语言机构就读，通常先由学校申请 COE，再申请签证。", "desc_en": "Study at a Japanese school or language institution; the school usually applies for a COE first, then you apply for the visa."},
-        {"name_zh": "工作签证", "name_en": "Work visa", "desc_zh": "如技术・人文知识・国际业务、经营、技能等；通常需要雇主协助办理 COE。", "desc_en": "Categories such as Engineer/Specialist in Humanities/International Services, Business Manager or Skilled Labour; an employer usually helps obtain a COE."},
-        {"name_zh": "家族滞在/配偶等长期资格", "name_en": "Dependent or spouse status", "desc_zh": "随行家属或配偶签证需按在留资格和关系材料办理。", "desc_en": "Dependent or spouse visas require the relevant status and relationship documents."}
+        {
+          "name_zh": "短期访问签证",
+          "name_en": "Short-term visitor visa",
+          "desc_zh": "旅游、探亲、商务、会议等短期活动，通常需提交行程和证明材料。",
+          "desc_en": "Tourism, family visits, business or conferences; usually requires an itinerary and supporting evidence."
+        },
+        {
+          "name_zh": "学生签证",
+          "name_en": "Student visa",
+          "desc_zh": "在日本的学校/语言机构就读，通常先由学校申请 COE，再申请签证。",
+          "desc_en": "Study at a Japanese school or language institution; the school usually applies for a COE first, then you apply for the visa."
+        },
+        {
+          "name_zh": "工作签证",
+          "name_en": "Work visa",
+          "desc_zh": "如技术・人文知识・国际业务、经营、技能等；通常需要雇主协助办理 COE。",
+          "desc_en": "Categories such as Engineer/Specialist in Humanities/International Services, Business Manager or Skilled Labour; an employer usually helps obtain a COE."
+        },
+        {
+          "name_zh": "家族滞在/配偶等长期资格",
+          "name_en": "Dependent or spouse status",
+          "desc_zh": "随行家属或配偶签证需按在留资格和关系材料办理。",
+          "desc_en": "Dependent or spouse visas require the relevant status and relationship documents."
+        }
       ],
       "steps": [
-        {"title_zh": "确认目的与管辖使领馆", "title_en": "Confirm purpose and consular jurisdiction", "detail_zh": "按居住地选择日本驻华大使馆/总领事馆，确认是否必须通过指定签证中心或代办机构递交。", "detail_en": "Choose the embassy/consulate by residence and confirm whether submission must go through designated centres or agents."},
-        {"title_zh": "准备材料（长期需先取得 COE）", "title_en": "Prepare documents (COE first for long stays)", "detail_zh": "短期访问准备申请表的行程、资金、在职/在读等材料；留学/工作由学校或雇主先申请 COE。", "detail_en": "Short visits need itinerary, funds and employment/study evidence; schools or employers apply for a COE for study/work."},
-        {"title_zh": "递交申请与缴费", "title_en": "Submit and pay", "detail_zh": "按官方要求的渠道提交申请表、护照、照片和证明材料；保留受理凭证。", "detail_en": "Submit the application form, passport, photo and evidence through the official channel; keep the receipt."},
-        {"title_zh": "领取签证与核对在留资格", "title_en": "Collect the visa and check the status", "detail_zh": "领取护照后检查签证类型、有效期和停留天数；长期资格入境后按在留卡规则办理。", "detail_en": "Check the visa category, validity and stay length; long-term statuses follow residence-card rules after arrival."}
+        {
+          "title_zh": "确认目的与管辖使领馆",
+          "title_en": "Confirm purpose and consular jurisdiction",
+          "detail_zh": "按居住地选择日本驻华大使馆/总领事馆，确认是否必须通过指定签证中心或代办机构递交。",
+          "detail_en": "Choose the embassy/consulate by residence and confirm whether submission must go through designated centres or agents."
+        },
+        {
+          "title_zh": "准备材料（长期需先取得 COE）",
+          "title_en": "Prepare documents (COE first for long stays)",
+          "detail_zh": "短期访问准备申请表的行程、资金、在职/在读等材料；留学/工作由学校或雇主先申请 COE。",
+          "detail_en": "Short visits need itinerary, funds and employment/study evidence; schools or employers apply for a COE for study/work."
+        },
+        {
+          "title_zh": "递交申请与缴费",
+          "title_en": "Submit and pay",
+          "detail_zh": "按官方要求的渠道提交申请表、护照、照片和证明材料；保留受理凭证。",
+          "detail_en": "Submit the application form, passport, photo and evidence through the official channel; keep the receipt."
+        },
+        {
+          "title_zh": "领取签证与核对在留资格",
+          "title_en": "Collect the visa and check the status",
+          "detail_zh": "领取护照后检查签证类型、有效期和停留天数；长期资格入境后按在留卡规则办理。",
+          "detail_en": "Check the visa category, validity and stay length; long-term statuses follow residence-card rules after arrival."
+        }
       ],
       "documents": [
-        {"name_zh": "护照与签证申请表", "name_en": "Passport and visa application form", "detail_zh": "护照有效期、照片规格和表格版本以使领馆最新要求为准。", "detail_en": "Passport validity, photo specification and form version follow the embassy's current instructions."},
-        {"name_zh": "行程与住宿材料", "name_en": "Itinerary and accommodation", "detail_zh": "往返机票/船票预订、每日行程、酒店预订或邀请方材料。", "detail_en": "Return transport reservations, day-by-day itinerary, hotel bookings or host documents."},
-        {"name_zh": "资金与收入/在职证明", "name_en": "Funds, income or employment evidence", "detail_zh": "银行流水、收入/纳税证明、在职证明等；学生提供在读证明和家庭资金材料。", "detail_en": "Bank statements, income/tax evidence and employment letters; students provide enrolment and family funds evidence."},
-        {"name_zh": "邀请/担保材料（如适用）", "name_en": "Invitation or guarantor documents", "detail_zh": "探亲或商务访问可能需要邀请函、身元保证书、在职证明等。", "detail_en": "Family or business visits may require an invitation letter, letter of guarantee and employment proof."},
-        {"name_zh": "COE（长期资格）", "name_en": "COE (long-term status)", "detail_zh": "留学、工作等需提交在留资格认定证明书原件或使领馆认可的副本。", "detail_en": "Study/work applicants submit the original or accepted copy of the Certificate of Eligibility."}
+        {
+          "name_zh": "护照与签证申请表",
+          "name_en": "Passport and visa application form",
+          "detail_zh": "护照有效期、照片规格和表格版本以使领馆最新要求为准。",
+          "detail_en": "Passport validity, photo specification and form version follow the embassy's current instructions."
+        },
+        {
+          "name_zh": "行程与住宿材料",
+          "name_en": "Itinerary and accommodation",
+          "detail_zh": "往返机票/船票预订、每日行程、酒店预订或邀请方材料。",
+          "detail_en": "Return transport reservations, day-by-day itinerary, hotel bookings or host documents."
+        },
+        {
+          "name_zh": "资金与收入/在职证明",
+          "name_en": "Funds, income or employment evidence",
+          "detail_zh": "银行流水、收入/纳税证明、在职证明等；学生提供在读证明和家庭资金材料。",
+          "detail_en": "Bank statements, income/tax evidence and employment letters; students provide enrolment and family funds evidence."
+        },
+        {
+          "name_zh": "邀请/担保材料（如适用）",
+          "name_en": "Invitation or guarantor documents",
+          "detail_zh": "探亲或商务访问可能需要邀请函、身元保证书、在职证明等。",
+          "detail_en": "Family or business visits may require an invitation letter, letter of guarantee and employment proof."
+        },
+        {
+          "name_zh": "COE（长期资格）",
+          "name_en": "COE (long-term status)",
+          "detail_zh": "留学、工作等需提交在留资格认定证明书原件或使领馆认可的副本。",
+          "detail_en": "Study/work applicants submit the original or accepted copy of the Certificate of Eligibility."
+        }
       ],
       "notes": [
-        {"zh": "日本签证受理渠道和材料会按使领馆、签证类型变化，请以日本驻华使领馆及外务省说明为准。", "en": "Submission channels and documents vary by embassy and visa type; follow the Japanese embassy in China and MOFA instructions."},
-        {"zh": "旅游签证是否可由个人直接申请、是否需要通过指定机构办理，以所属使领馆规定为准。", "en": "Whether tourists can apply directly or must use designated agencies depends on the consular post."},
-        {"zh": "签证获批不保证入境；请在出行前确认签证上的停留期限和入境次数。", "en": "A visa does not guarantee entry; check the permitted stay and entries before travelling."}
+        {
+          "zh": "日本签证受理渠道和材料会按使领馆、签证类型变化，请以日本驻华使领馆及外务省说明为准。",
+          "en": "Submission channels and documents vary by embassy and visa type; follow the Japanese embassy in China and MOFA instructions."
+        },
+        {
+          "zh": "旅游签证是否可由个人直接申请、是否需要通过指定机构办理，以所属使领馆规定为准。",
+          "en": "Whether tourists can apply directly or must use designated agencies depends on the consular post."
+        },
+        {
+          "zh": "签证获批不保证入境；请在出行前确认签证上的停留期限和入境次数。",
+          "en": "A visa does not guarantee entry; check the permitted stay and entries before travelling."
+        }
       ]
     }
   ]
