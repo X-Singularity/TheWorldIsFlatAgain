@@ -132,6 +132,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     rewrite_head(dest, meta)
     if rid != "us":
         rewrite_brand(dest, meta)
+    rewrite_visa_link(dest, meta)
     rewrite_compliance(dest, meta)
 
     if not meta.get("public", False):
@@ -165,6 +166,39 @@ def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
         shutil.copy2(VISA / name, dest / name)
     copy_tree(VISA / "data", dest / "data")
     return dest
+
+
+def visa_guide_ids() -> set[str]:
+    path = VISA / "data" / "guides.json"
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {g.get("id") for g in data.get("guides", []) if g.get("id")}
+
+
+def rewrite_visa_link(dest: Path, meta: dict) -> None:
+    """Add the top-bar link from a region map to the visa guides page."""
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    doc = page.read_text(encoding="utf-8")
+    if 'id="btn-visa"' in doc:
+        return
+    rid = meta.get("id", "")
+    href = f"../visa/?guide={rid}" if rid in visa_guide_ids() else "../visa/"
+    link = (
+        f'<a id="btn-visa" class="btn" href="{html.escape(href, quote=True)}" '
+        'title="Visa application guides" aria-label="Visa application guides">'
+        '<span aria-hidden="true">🛂</span><span class="lbl">Visa guide</span></a>'
+    )
+    marker = '<button id="btn-share"'
+    if marker not in doc:
+        return
+    doc = doc.replace(marker, link + "\n      " + marker, 1)
+    page.write_text(doc, encoding="utf-8")
 
 
 def rewrite_brand(dest: Path, meta: dict) -> None:
