@@ -30,7 +30,7 @@ official-basemap view and a translated, region-neutral Almanac. Releases include
 `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
-175 countries and the visa-region visualizers on one Equal Earth map. Scroll or pinch to zoom,
+175 countries and the visa-region visualizers on one Winkel Tripel map. Scroll or pinch to zoom,
 drag to pan, search a country or region, and click through to its site. Source: [`world/`](world/);
 rebuild with `uv run python tools/build_world.py`.
 
@@ -159,7 +159,7 @@ pipeline/            shared engine + the US pipeline
 web/                 the US site: the upstream usaciv engine + US data
 engine/              the shared browser engine for the regional sites (no data)
 regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
-world/               standalone world overview page + committed Equal Earth SVG data
+world/               standalone world overview page + committed Winkel Tripel SVG data
 docs/                DATA_CONTRACTS.md, china-compliance.md, region notes
 tests/               standard-library unittest suite
 tools/               import/build/fetch helpers (world, admin-1, packaging; not runtime)

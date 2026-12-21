@@ -29,6 +29,10 @@ class WorldDataTests(unittest.TestCase):
             else:
                 self.assertEqual(region["href"], f"../{region['id']}/")
 
+    def test_projection_is_winkel_tripel(self):
+        self.assertEqual(DATA["projection"], "Winkel Tripel")
+        self.assertEqual(DATA["viewBox"], "0 0 1000 520")
+
     def test_countries_are_unique_and_drawable(self):
         self.assertGreaterEqual(len(DATA["countries"]), 170)
         iso = [c["iso"] for c in DATA["countries"]]

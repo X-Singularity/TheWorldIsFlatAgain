@@ -8,9 +8,9 @@ and the GitHub Pages build does not need network access. Re-run this after
 changing `world/region-map.json`; the source GeoJSON is cached under
 `data/raw/` (git-ignored).
 
-The countries are projected with the Equal Earth projection and stored as SVG
-path strings, so the page needs no mapping library. Natural Earth 1:110m is
-public domain; see NOTICE.md.
+The countries are projected with the Winkel Tripel compromise projection and
+stored as SVG path strings, so the page needs no mapping library. Natural Earth
+1:110m is public domain; see NOTICE.md.
 """
 
 from __future__ import annotations
@@ -30,11 +30,10 @@ DEFAULT_INPUT = ROOT / "data" / "raw" / "ne_110m_admin_0_countries.geojson"
 DEFAULT_OUT = ROOT / "world" / "data" / "world.json"
 REGION_MAP = ROOT / "world" / "region-map.json"
 
-# Equal Earth projection (Šavrič, Patterson & Jenny, 2018), as in d3-geo.
-A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
-M = math.sqrt(3) / 2
+# Winkel Tripel compromise projection (standard parallel arccos(2/pi)).
+PHI1 = math.acos(2.0 / math.pi)
 SCALE = 180.0
-CENTER_X, CENTER_Y = 500.0, 260.0
+CENTER_X, CENTER_Y = 500.0, 300.0
 VIEWBOX = "0 0 1000 520"
 MAX_LAT = 85.0
 NAME_ZH_OVERRIDES = {"TWN": "台湾"}
@@ -44,11 +43,10 @@ def project(lon: float, lat: float) -> tuple[float, float]:
     """Project longitude/latitude in degrees to SVG coordinates."""
     lam = math.radians(max(-180.0, min(180.0, lon)))
     phi = math.radians(max(-MAX_LAT, min(MAX_LAT, lat)))
-    theta = math.asin(M * math.sin(phi))
-    t2 = theta * theta
-    t6 = t2 * t2 * t2
-    x = lam * math.cos(theta) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
-    y = theta * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
+    alpha = math.acos(max(-1.0, min(1.0, math.cos(phi) * math.cos(lam / 2.0))))
+    sinc = 1.0 if alpha < 1e-9 else math.sin(alpha) / alpha
+    x = 0.5 * (lam * math.cos(PHI1) + 2.0 * math.cos(phi) * math.sin(lam / 2.0) / sinc)
+    y = 0.5 * (phi + math.sin(phi) / sinc)
     return CENTER_X + SCALE * x, CENTER_Y - SCALE * y
 
 
@@ -181,7 +179,7 @@ def build(source: Path, out: Path) -> dict:
         "source": "Natural Earth 1:110m Admin 0 Countries",
         "source_url": SOURCE_URL,
         "license": "Public domain",
-        "projection": "Equal Earth",
+        "projection": "Winkel Tripel",
         "viewBox": VIEWBOX,
         "regions": regions,
         "other": sum(1 for c in countries if c["region"] == "other"),

@@ -1,6 +1,6 @@
 # World overview / 世界总图
 
-A standalone static page at `/world/`: one Equal Earth map of 175 countries,
+A standalone static page at `/world/`: one Winkel Tripel map of 175 countries,
 colored by the 20 visa-region categories (one of them, Taiwan/Hong Kong/Macao,
 is paused and not linked). Clicking a country or a legend entry opens that
 region's site. It shares the project's dark palette but not the browser engine.
@@ -11,7 +11,7 @@ region's site. It shares the project's dark palette but not the browser engine.
 - Search countries and regions in Chinese or English. Selecting a result zooms to
   the country, highlights it, and offers a link to its regional site.
 - Hover or keyboard-focus a legend entry to highlight that region and dim the rest.
-- Zoom in/out/reset buttons; reset returns to the full Equal Earth view and clears
+- Zoom in/out/reset buttons; reset returns to the full Winkel Tripel view and clears
   the selection/search.
 
 ## Files

@@ -24,7 +24,7 @@
 > これは英語版 README の翻訳です。内容が異なる場合は英語版が優先されます。
 
 
-**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚の正積投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
+**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚のWinkel Tripel 投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
 
 **最新リリース：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x：世界全体マップ、175 か国、モバイル最適化、中国の公式天地図ベースマップ。リリースにはサイトとソースの zip が添付されます。
 
