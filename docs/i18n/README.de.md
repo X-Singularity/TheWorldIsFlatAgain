@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **Die echte Welt als Strategiespiel.**
 
 Eine Sammlung statischer Visualisierungen (keine Spiele), die echte Länder und Regionen wie eine

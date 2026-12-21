@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **असली दुनिया को रणनीति खेल की तरह।**
 
 स्थिर दृश्यावलोकनों का एक परिवार (खेल नहीं) जो असली देशों और क्षेत्रों को बारी-आधारित 4X नक्शे

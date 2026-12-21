@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,20 @@ class ReadmeTest(unittest.TestCase):
             path = ROOT / "docs" / "images" / name
             self.assertTrue(path.exists(), path)
             self.assertGreater(path.stat().st_size, 50_000, path)
+
+    def test_slogan_is_on_the_readmes_and_landing_page(self):
+        slogan = "Linking The People All of The World Together Again!"
+        readmes = [ROOT / "README.md", *sorted((ROOT / "docs" / "i18n").glob("README.*.md"))]
+        for path in readmes:
+            self.assertIn(slogan, path.read_text(encoding="utf-8"), path.relative_to(ROOT))
+        self.assertIn(slogan, (ROOT / "world" / "index.html").read_text(encoding="utf-8"))
+
+        from pipeline.site import write_landing
+
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            write_landing(out, [])
+            self.assertIn(slogan, (out / "index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **العالم الحقيقي كلعبة استراتيجية.**
 
 مجموعة من أدوات العرض الثابتة (وليست ألعابًا) ترسم بلدانًا ومناطق حقيقية كخريطة 4X بنظام

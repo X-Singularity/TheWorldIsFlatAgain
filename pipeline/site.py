@@ -295,6 +295,7 @@ body { margin: 0; padding: 48px 24px; background: #10161c; color: #e7edf3;
        font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 980px; margin: 0 auto; }
 h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: -1px; }
+p.slogan { margin: 0 0 12px; color: #d6c08a; font-size: 18px; font-weight: 600; }
 p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid #26333f;
@@ -348,6 +349,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 <body>
 <main>
 <h1>TheWorldIsFlatAgain</h1>
+<p class="slogan">Linking The People All of The World Together Again!</p>
 <p class="lede">Civilization-style visualizers of the real world, drawn from public data.
 Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors,
 with every number attributed in the in-app Almanac.</p>

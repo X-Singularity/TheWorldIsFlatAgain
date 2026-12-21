@@ -2,6 +2,8 @@
 
 # TheWorldIsFlatAgain
 
+**Linking The People All of The World Together Again!**
+
 **O mundo real como jogo de estratégia.**
 
 Uma família de visualizadores estáticos (não são jogos) que desenham países e regiões reais como
