@@ -44,6 +44,7 @@ SOURCE_ITEMS = [
     "engine",
     "web",
     "world",
+    "visa",
     "tools",
     "tables.json",
 ]

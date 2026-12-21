@@ -30,6 +30,8 @@ par le workflow GitHub Pages inclus.
 
 **Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 20 visualiseurs régionaux sur une seule carte en projection Winkel Tripel. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
 
+**Guides de visa :** [ouvrir les guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portails officiels, catégories courantes, étapes, listes de documents et notes pratiques par région de visa pour les résidents de Chine continentale (MVP : États-Unis, Canada, Royaume-Uni, espace Schengen, Japon). Source : [`visa/`](../../visa/).
+
 **Dernière version :** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x : vue mondiale, 175 pays, optimisation mobile et fond de carte officiel 天地图 pour la Chine. L’archive inclut le site et le code source.
 
 ## Régions
