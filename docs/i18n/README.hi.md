@@ -27,6 +27,8 @@
 
 **विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 20 क्षेत्रीय विज़ुअलाइज़र एक Winkel Tripel प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
 
+**वीज़ा गाइड:** [गाइड खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — मुख्यभूमि चीन के निवासियों के लिए वीज़ा क्षेत्र के अनुसार आधिकारिक पोर्टल, सामान्य श्रेणियाँ, आवेदन चरण, दस्तावेज़ सूची और व्यावहारिक नोट्स (MVP: अमेरिका, कनाडा, यूके, ईयू शेंगेन, जापान)। स्रोत: [`visa/`](../../visa/).
+
 **नवीनतम रिलीज़:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: विश्व अवलोकन, 175 देश, मोबाइल अनुकूलन और चीन का आधिकारिक 天地图 आधार-मानचित्र। रिलीज़ में साइट और स्रोत zip शामिल हैं।
 
 ## क्षेत्र

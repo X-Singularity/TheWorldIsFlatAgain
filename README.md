@@ -34,6 +34,11 @@ official-basemap view and a translated, region-neutral Almanac. Releases include
 drag to pan, search a country or region, and click through to its site. Source: [`world/`](world/);
 rebuild with `uv run python tools/build_world.py`.
 
+**Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
+official portals, common visa categories, application steps, document checklists
+and practical notes by visa region for mainland Chinese residents (MVP: United
+States, Canada, United Kingdom, EU Schengen, Japan). Source: [`visa/`](visa/).
+
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
 > gone through map review (审图号); its boundaries are not the official depiction. Treat it as a
@@ -160,6 +165,7 @@ web/                 the US site: the upstream usaciv engine + US data
 engine/              the shared browser engine for the regional sites (no data)
 regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
 world/               standalone world overview page + committed Winkel Tripel SVG data
+visa/                standalone visa application guides page + committed guides.json
 docs/                DATA_CONTRACTS.md, china-compliance.md, region notes
 tests/               standard-library unittest suite
 tools/               import/build/fetch helpers (world, admin-1, packaging; not runtime)
