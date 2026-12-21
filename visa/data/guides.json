@@ -898,6 +898,133 @@
           "en": "A visa does not guarantee entry; check the permitted stay and entries before travelling."
         }
       ]
+    },
+    {
+      "id": "kr",
+      "region_id": "kr",
+      "title_zh": "韩国签证",
+      "title_en": "South Korea visa",
+      "subtitle_zh": "短期访问、留学、工作与居住签证",
+      "subtitle_en": "Short-term visit, study, work and residence visas",
+      "updated_zh": "内容整理：2026-12-21",
+      "updated_en": "Content reviewed: 2026-12-21",
+      "summary_zh": "韩国签证由韩国驻华使领馆按领区受理，申请前需确认访问目的、签证类别和所属领区，并按官方清单准备材料。部分签证类别需要邀请方、学校或雇主材料；K-ETA 仅适用于部分国家和地区，是否适用请以韩国官方最新名单为准。",
+      "summary_en": "South Korean visas are handled by Korean diplomatic missions in China by consular district. Confirm your purpose, visa category and district first, then prepare documents from the official checklist. Some categories need host, school or employer documents; K-ETA applies only to eligible nationalities/regions, so check the official list.",
+      "official_links": [
+        {
+          "label_zh": "大韩民国签证门户（Visa Portal）",
+          "label_en": "Republic of Korea Visa Portal",
+          "url": "https://www.visa.go.kr/"
+        },
+        {
+          "label_zh": "韩国驻华使领馆",
+          "label_en": "Republic of Korea missions in China",
+          "url": "https://overseas.mofa.go.kr/cn-zh/index.do"
+        },
+        {
+          "label_zh": "K-ETA 官方信息（适用对象以官方为准）",
+          "label_en": "K-ETA official information (eligibility check)",
+          "url": "https://www.k-eta.go.kr/"
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "短期访问签证（C 类）",
+          "name_en": "Short-term visit visa (C category)",
+          "desc_zh": "旅游、探亲、商务会议、短期访问等；具体停留期限和入境次数以签发签证为准。",
+          "desc_en": "Tourism, family visits, business meetings and short visits; stay length and entries depend on the issued visa."
+        },
+        {
+          "name_zh": "留学与语言研修（D-2 / D-4）",
+          "name_en": "Student and language-training (D-2 / D-4)",
+          "desc_zh": "在韩国学校或语言机构就读，通常需要录取/在学材料和资金证明。",
+          "desc_en": "Study at a Korean school or language institute; usually requires admission/enrolment and funds evidence."
+        },
+        {
+          "name_zh": "工作与就业（E 等类别）",
+          "name_en": "Work and employment (E and similar)",
+          "desc_zh": "如专业人才、雇主担保等类别，通常需要雇主或邀请方材料及对应资格证明。",
+          "desc_en": "Categories such as professional workers and employer-sponsored routes; usually require employer/host documents and qualifications."
+        },
+        {
+          "name_zh": "居住、婚姻与永住（F 类）",
+          "name_en": "Residence, marriage and permanent residence (F category)",
+          "desc_zh": "配偶/家庭、长期居住或永住等类别，需单独核对关系、收入和居住要求。",
+          "desc_en": "Spouse/family, long-term residence or permanent residence categories have separate relationship, income and residence requirements."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的、类别和领区",
+          "title_en": "Confirm purpose, category and consular district",
+          "detail_zh": "按长期居住地选择韩国驻华使领馆或签证申请中心，并确认签证类别和是否需要预约。",
+          "detail_en": "Choose the Korean embassy/consulate or visa centre by residence and confirm the category and appointment rules."
+        },
+        {
+          "title_zh": "准备官方清单材料",
+          "title_en": "Prepare the official checklist",
+          "detail_zh": "填写签证申请表，准备护照、照片以及资金、行程、在职/在读或邀请材料；不同类别清单不同。",
+          "detail_en": "Complete the application form and prepare passport, photo, funds, itinerary, employment/study or invitation documents; checklists vary by category."
+        },
+        {
+          "title_zh": "递交申请与缴费",
+          "title_en": "Submit and pay",
+          "detail_zh": "按使领馆、签证申请中心或官方指定渠道提交材料并缴费；保存受理凭证和查询方式。",
+          "detail_en": "Submit through the embassy, visa centre or official channel and pay the fee; keep the receipt and tracking details."
+        },
+        {
+          "title_zh": "等待结果并核对签证",
+          "title_en": "Wait and check the visa",
+          "detail_zh": "获批后核对姓名、护照号、签证类别、有效期、停留天数和入境次数；按领馆通知领取护照或查询电子结果。",
+          "detail_en": "After approval, check your name, passport number, category, validity, stay length and entries; collect your passport or check the electronic result as instructed."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照与申请表",
+          "name_en": "Valid passport and application form",
+          "detail_zh": "按使领馆要求的表格版本填写，护照有效期和空白页以官方说明为准。",
+          "detail_en": "Use the form version required by the mission; passport validity and blank pages follow official instructions."
+        },
+        {
+          "name_zh": "签证照片",
+          "name_en": "Visa photo",
+          "detail_zh": "按韩国使领馆近期的照片规格提交，通常为近期白底正面照片。",
+          "detail_en": "Submit a recent photo to the Korean mission's current specification, usually white background and front-facing."
+        },
+        {
+          "name_zh": "行程与资金材料",
+          "name_en": "Travel and funds documents",
+          "detail_zh": "行程安排、住宿、往返交通意向、银行流水或收入证明等，按类别提供。",
+          "detail_en": "Itinerary, accommodation, return travel intentions, bank statements or income evidence as required."
+        },
+        {
+          "name_zh": "在职/在读与身份证明",
+          "name_en": "Employment, study and identity documents",
+          "detail_zh": "在职或在读证明、营业执照、户口或家庭关系材料等。",
+          "detail_en": "Employment or enrolment letters, business licence, household registration or family documents."
+        },
+        {
+          "name_zh": "邀请/录取/雇佣材料（如适用）",
+          "name_en": "Invitation, admission or employment documents (if applicable)",
+          "detail_zh": "探亲/商务邀请函、学校录取或在学证明、雇主派遣/雇佣材料等。",
+          "detail_en": "Family/business invitation, school admission or enrolment, employer dispatch/employment documents and similar evidence."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "韩国使领馆领区、预约方式和签证材料可能调整，请以 Visa Portal 和所属使领馆最新公告为准。",
+          "en": "Consular districts, appointment rules and document lists can change; check the Visa Portal and the relevant mission's latest notice."
+        },
+        {
+          "zh": "K-ETA 适用国家和地区名单会变化；中国大陆普通护照持有人通常仍需按目的申请相应签证，请以官方为准。",
+          "en": "The K-ETA eligible list changes; mainland Chinese ordinary passport holders generally still need a visa for their purpose, so verify officially."
+        },
+        {
+          "zh": "不要提交虚假材料或与行程不符的预订；签证获批不保证自动入境。",
+          "en": "Do not submit false documents or inconsistent bookings; a visa does not guarantee automatic entry."
+        }
+      ]
     }
   ]
 }

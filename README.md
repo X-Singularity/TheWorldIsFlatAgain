@@ -39,7 +39,7 @@ rebuild with `uv run python tools/build_world.py`.
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
 official portals, common visa categories, application steps, document checklists
 and practical notes by visa region for mainland Chinese residents (MVP: United
-States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan). Source: [`visa/`](visa/).
+States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea). Source: [`visa/`](visa/).
 
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
