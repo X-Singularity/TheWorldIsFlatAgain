@@ -25,7 +25,7 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 > Esta é uma tradução do README em inglês. Em caso de divergência, prevalece a versão em inglês.
 
 
-**Visão mundial:** [abrir o mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países e os 20 visualizadores regionais em um único mapa de projeção equivalente. Fonte: [`world/`](../../world/); reconstruir com `uv run python tools/build_world.py`.
+**Visão mundial:** [abrir o mapa](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 países e os 20 visualizadores regionais em um único mapa de projeção Winkel Tripel. Fonte: [`world/`](../../world/); reconstruir com `uv run python tools/build_world.py`.
 
 **Última versão:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: visão mundial, 175 países, otimização móvel e o mapa-base oficial 天地图 da China. A versão inclui o site e o código-fonte em um zip.
 

@@ -25,7 +25,7 @@
 > यह अंग्रेज़ी README का अनुवाद है। किसी भी अंतर की स्थिति में अंग्रेज़ी संस्करण ही मान्य होगा।
 
 
-**विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 20 क्षेत्रीय विज़ुअलाइज़र एक समान-क्षेत्र प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
+**विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 20 क्षेत्रीय विज़ुअलाइज़र एक Winkel Tripel प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
 
 **नवीनतम रिलीज़:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: विश्व अवलोकन, 175 देश, मोबाइल अनुकूलन और चीन का आधिकारिक 天地图 आधार-मानचित्र। रिलीज़ में साइट और स्रोत zip शामिल हैं।
 
