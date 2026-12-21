@@ -1,15 +1,1 @@
-{
-  "id": "eu",
-  "title": "Europe",
-  "native": "Europe",
-  "title_zh": "欧洲",
-  "description": "Europe (EU27, EFTA, UK, Western Balkans, Moldova/Ukraine/Belarus) as a 4X map.",
-  "site_title": "Europe — TheWorldIsFlatAgain",
-  "default_lang": "zh",
-  "public": true,
-  "scripts": {
-    "build": "build_eu.py",
-    "fetch": "fetch_eu.py",
-    "landcover": "fetch_landcover_eu.py"
-  }
-}
+{"id":"eu","title":"Schengen Area","native":"Schengen Area","title_zh":"欧盟申根签","description":"The Schengen Area (29 countries) as a 4X map: terrain, cities, resources and lenses from public data.","site_title":"Schengen Area — TheWorldIsFlatAgain","default_lang":"zh","public":true,"scripts":{},"world_title":"EU Schengen visa","world_title_zh":"欧盟申根签"}

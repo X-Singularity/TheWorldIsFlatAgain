@@ -37,6 +37,7 @@ SCALE = 180.0
 CENTER_X, CENTER_Y = 500.0, 260.0
 VIEWBOX = "0 0 1000 520"
 MAX_LAT = 85.0
+NAME_ZH_OVERRIDES = {"TWN": "台湾"}
 
 
 def project(lon: float, lat: float) -> tuple[float, float]:
@@ -143,7 +144,7 @@ def build(source: Path, out: Path) -> dict:
             {
                 "iso": code,
                 "name": name,
-                "name_zh": props.get("NAME_ZH") or name,
+                "name_zh": NAME_ZH_OVERRIDES.get(code, props.get("NAME_ZH") or name),
                 "region": by_code.get(code, "other"),
                 "population": population,
                 "path": geometry_path(feature["geometry"]),
@@ -160,14 +161,19 @@ def build(source: Path, out: Path) -> dict:
     for rid in mapping["regions"]:
         meta = manifest.get(rid, {})
         own = [c for c in countries if c["region"] == rid]
+        paused = bool(meta.get("paused"))
         regions.append(
             {
                 "id": rid,
-                "title": meta.get("title", rid),
-                "title_zh": meta.get("title_zh") or meta.get("native") or meta.get("title", rid),
+                "title": meta.get("world_title") or meta.get("title", rid),
+                "title_zh": meta.get("world_title_zh")
+                or meta.get("title_zh")
+                or meta.get("native")
+                or meta.get("title", rid),
                 "countries": len(own),
                 "population": sum(c["population"] or 0 for c in own),
-                "href": f"../{rid}/",
+                "href": None if paused else f"../{rid}/",
+                "paused": paused,
             }
         )
 

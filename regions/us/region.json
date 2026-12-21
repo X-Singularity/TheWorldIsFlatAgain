@@ -7,5 +7,7 @@
   "site_title": "United States — TheWorldIsFlatAgain",
   "default_lang": "zh",
   "public": true,
-  "scripts": {}
+  "scripts": {},
+  "world_title": "U.S. visa",
+  "world_title_zh": "美国签证"
 }

@@ -1,0 +1,14 @@
+{
+  "id": "hkmotw",
+  "title": "Taiwan, Hong Kong & Macao (paused)",
+  "native": "台港澳",
+  "title_zh": "台港澳（暂停）",
+  "description": "Taiwan, Hong Kong and Macao (visa category paused; no site is deployed).",
+  "site_title": "Taiwan, Hong Kong & Macao — TheWorldIsFlatAgain",
+  "default_lang": "zh",
+  "public": false,
+  "paused": true,
+  "world_title": "Taiwan, Hong Kong & Macao (paused)",
+  "world_title_zh": "台港澳（暂停）",
+  "scripts": {}
+}

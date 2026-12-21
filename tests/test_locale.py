@@ -23,8 +23,8 @@ class LocaleTest(unittest.TestCase):
 
     def test_extended_regions_keep_state_names_aligned(self):
         checks = {
-            "anz": ("AUS", "New South Wales", "新南威尔士州"),
-            "na": ("USA", "California", "加利福尼亚州"),
+            "au": ("AUS", "New South Wales", "新南威尔士州"),
+            "ca": ("CAN", "Ontario", "安大略省"),
             "lac": ("BOL", "La Paz", "拉巴斯省"),
             "me": ("IRN", "Tehran", "德黑兰省"),
         }
@@ -45,7 +45,7 @@ class LocaleTest(unittest.TestCase):
         self.assertGreater(len(mapping), 1000)
 
     def test_committed_data_is_bilingual(self):
-        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas", "mng"]:
+        for rid in ["uk", "eu", "eur", "ca", "au", "nz", "pac", "jp", "kr", "me", "sea", "lac", "rus", "sas", "afr", "cas", "mng"]:
             data = REGIONS / rid / "web" / "data"
             states = json.loads((data / "states.json").read_text(encoding="utf-8"))
             self.assertIn("name_zh", states[0], rid)
@@ -62,7 +62,7 @@ class LocaleTest(unittest.TestCase):
 
     def test_nation_and_sources_have_english_text(self):
         cjk = re.compile(r"[一-鿿]")
-        for rid in ["uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "sas", "afr", "cas", "mng"]:
+        for rid in ["uk", "eu", "eur", "ca", "au", "nz", "pac", "jp", "kr", "me", "sea", "lac", "rus", "sas", "afr", "cas", "mng"]:
             data = REGIONS / rid / "web" / "data"
             nation = json.loads((data / "nation.json").read_text(encoding="utf-8"))
             for key in ("vintage_en", "gdp_vintage_en"):

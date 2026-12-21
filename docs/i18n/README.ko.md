@@ -23,7 +23,7 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 > 이 문서는 영어 README의 번역본입니다. 내용이 다를 경우 영어 원문이 우선합니다.
 
 
-**세계 지도:** [지도 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175개국과 15개 지역 시각화를 하나의 등적 투영 지도에 담았습니다. 소스: [`world/`](../../world/), 재생성: `uv run python tools/build_world.py`.
+**세계 지도:** [지도 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175개국과 20개 지역 시각화를 하나의 등적 투영 지도에 담았습니다. 소스: [`world/`](../../world/), 재생성: `uv run python tools/build_world.py`.
 
 **최신 릴리스:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: 세계 지도, 175개국, 모바일 최적화, 중국 공식 톈디투 베이스맵. 릴리스에 사이트와 소스 zip이 첨부됩니다.
 
@@ -32,20 +32,25 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 | id | 지역 | 상태 | 사이트 |
 |---|---|---|---|
 | `us` | 미국 | 공개 | `pipeline/` → `web/`에서 구축 |
+| `ca` | Canada | public | `regions/ca/` |
 | `uk` | 영국 | 공개 | `regions/uk/` |
-| `eu` | 유럽(EU27, EFTA, 영국, 서발칸, 몰도바/우크라이나/벨라루스) | 공개 | `regions/eu/` |
-| `na` | 북미(미국·캐나다·멕시코·그린란드) | 공개 | `regions/na/` |
-| `me` | 중동·코카서스 | 공개 | `regions/me/` |
-| `sea` | 동남아시아(11개국, ASEAN 10개국 + 동티모르) | 공개 | `regions/sea/` |
-| `jpkr` | 일본·한국·조선 | 공개 | `regions/jpkr/` |
-| `lac` | 라틴아메리카·카리브(포클랜드 제도 포함) | 공개 | `regions/lac/` |
-| `anz` | 오스트레일리아·뉴질랜드·태평양 | 공개 | `regions/anz/` |
-| `rus` | 러시아·벨라루스·우크라이나 | 공개 | `regions/rus/` |
-| `sas` | 남아시아(8개국, 142개 지역) | 공개 | `regions/sas/` |
-| `afr` | 아프리카(54개국, 774개 지역) | 공개 | `regions/afr/` |
-| `cas` | 중앙아시아(5개국, 47개 지역) | 공개 | `regions/cas/` |
-| `mng` | 몽골(22개 지역) | 공개 | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
+| `au` | Australia | public | `regions/au/` |
+| `nz` | New Zealand | public | `regions/nz/` |
+| `pac` | Pacific Islands | public | `regions/pac/` |
+| `jp` | Japan | public | `regions/jp/` |
+| `kr` | South Korea | public | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | 중국 | 공개(프로토타입) | `regions/china/` |
+| `lac` | 라틴아메리카·카리브(포클랜드 제도 포함) | 공개 | `regions/lac/` |
+| `me` | 중동·코카서스 | 공개 | `regions/me/` |
+| `afr` | 아프리카(54개국, 774개 지역) | 공개 | `regions/afr/` |
+| `sas` | 남아시아(8개국, 142개 지역) | 공개 | `regions/sas/` |
+| `sea` | 동남아시아(11개국, ASEAN 10개국 + 동티모르) | 공개 | `regions/sea/` |
+| `cas` | 중앙아시아(5개국, 47개 지역) | 공개 | `regions/cas/` |
+| `rus` | 러시아·벨라루스·우크라이나 | 공개 | `regions/rus/` |
+| `mng` | 몽골(22개 지역) | 공개 | `regions/mng/` |
 
 ## 빠른 시작
 

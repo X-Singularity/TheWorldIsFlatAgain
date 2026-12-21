@@ -14,7 +14,7 @@ REGIONS = json.loads((WORLD / "region-map.json").read_text(encoding="utf-8"))
 
 class WorldDataTests(unittest.TestCase):
     def test_every_region_is_present_and_counted(self):
-        self.assertEqual(len(DATA["regions"]), 15)
+        self.assertEqual(len(DATA["regions"]), 20)
         self.assertEqual(
             {r["id"] for r in DATA["regions"]},
             {m["id"] for m in site.all_meta().values()},
@@ -24,7 +24,10 @@ class WorldDataTests(unittest.TestCase):
             self.assertGreater(region["countries"], 0, region["id"])
             self.assertEqual(region["countries"], actual[region["id"]], region["id"])
             self.assertGreater(region["population"], 0, region["id"])
-            self.assertEqual(region["href"], f"../{region['id']}/")
+            if region.get("paused"):
+                self.assertIsNone(region["href"])
+            else:
+                self.assertEqual(region["href"], f"../{region['id']}/")
 
     def test_countries_are_unique_and_drawable(self):
         self.assertGreaterEqual(len(DATA["countries"]), 170)
@@ -43,20 +46,31 @@ class WorldDataTests(unittest.TestCase):
         by_iso = {c["iso"]: c["region"] for c in DATA["countries"]}
         self.assertEqual(by_iso["USA"], "us")
         self.assertEqual(by_iso["GBR"], "uk")
+        self.assertEqual(by_iso["CAN"], "ca")
+        self.assertEqual(by_iso["AUS"], "au")
+        self.assertEqual(by_iso["NZL"], "nz")
+        self.assertEqual(by_iso["PNG"], "pac")
+        self.assertEqual(by_iso["JPN"], "jp")
+        self.assertEqual(by_iso["KOR"], "kr")
         self.assertEqual(by_iso["CHN"], "china")
-        self.assertEqual(by_iso["TWN"], "china")
+        self.assertEqual(by_iso["TWN"], "hkmotw")
         self.assertEqual(by_iso["RUS"], "rus")
+        self.assertEqual(by_iso["BLR"], "rus")
+        self.assertEqual(by_iso["UKR"], "rus")
+        self.assertEqual(by_iso["DEU"], "eu")
+        self.assertEqual(by_iso["CHE"], "eu")
+        self.assertEqual(by_iso["IRL"], "eur")
+        self.assertEqual(by_iso["SRB"], "eur")
         self.assertEqual(by_iso["EGY"], "me")
         self.assertEqual(by_iso["MEX"], "lac")
         self.assertEqual(by_iso["MNG"], "mng")
-        self.assertEqual(by_iso["PRK"], "jpkr")
+        self.assertEqual(by_iso["PRK"], "other")
+        self.assertEqual(by_iso["GRL"], "other")
         self.assertEqual(by_iso["ARM"], "me")
         self.assertEqual(by_iso["GEO"], "me")
         self.assertEqual(by_iso["CYN"], "me")
-        self.assertEqual(by_iso["PNG"], "anz")
-        self.assertEqual(by_iso["GRL"], "na")
         self.assertEqual(by_iso["FLK"], "lac")
-        self.assertEqual(DATA["other"], 0)
+        self.assertEqual(DATA["other"], 2)
 
     def test_region_map_has_no_duplicate_country(self):
         seen: dict[str, str] = {}

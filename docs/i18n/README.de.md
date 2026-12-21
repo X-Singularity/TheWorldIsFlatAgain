@@ -26,7 +26,7 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 > maßgeblich.
 
 
-**Weltübersicht:** [Karte öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 Länder und die 15 Regional-Visualisierungen auf einer flächentreuen Karte. Quelle: [`world/`](../../world/); neu bauen mit `uv run python tools/build_world.py`.
+**Weltübersicht:** [Karte öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 Länder und die 20 Regional-Visualisierungen auf einer flächentreuen Karte. Quelle: [`world/`](../../world/); neu bauen mit `uv run python tools/build_world.py`.
 
 **Neueste Version:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: Weltübersicht, 175 Länder, Mobile-Optimierung und die offizielle 天地图-China-Basiskarte. Das Release enthält Site und Quellcode als ZIP.
 
@@ -35,20 +35,25 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 | id | Region | Status | Seite |
 |---|---|---|---|
 | `us` | Vereinigte Staaten | öffentlich | aus `pipeline/` → `web/` gebaut |
+| `ca` | Canada | public | `regions/ca/` |
 | `uk` | Vereinigtes Königreich | öffentlich | `regions/uk/` |
-| `eu` | Europa (EU27, EFTA, UK, Westbalkan, Moldau/Ukraine/Belarus) | öffentlich | `regions/eu/` |
-| `na` | Nordamerika (USA, Kanada, Mexiko, Grönland) | öffentlich | `regions/na/` |
-| `me` | Naher Osten & Kaukasus | öffentlich | `regions/me/` |
-| `sea` | Südostasien (11 Länder, ASEAN plus Timor-Leste) | öffentlich | `regions/sea/` |
-| `jpkr` | Japan und die beiden Koreas | öffentlich | `regions/jpkr/` |
-| `lac` | Lateinamerika & Karibik (inkl. Falklandinseln) | öffentlich | `regions/lac/` |
-| `anz` | Australien, Neuseeland & Pazifik | öffentlich | `regions/anz/` |
-| `rus` | Russland, Belarus und Ukraine | öffentlich | `regions/rus/` |
-| `sas` | Südasien (8 Länder, 142 Regionen) | öffentlich | `regions/sas/` |
-| `afr` | Afrika (54 Länder, 774 Regionen) | öffentlich | `regions/afr/` |
-| `cas` | Zentralasien (5 Länder, 47 Regionen) | öffentlich | `regions/cas/` |
-| `mng` | Mongolei (22 Regionen) | öffentlich | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
+| `au` | Australia | public | `regions/au/` |
+| `nz` | New Zealand | public | `regions/nz/` |
+| `pac` | Pacific Islands | public | `regions/pac/` |
+| `jp` | Japan | public | `regions/jp/` |
+| `kr` | South Korea | public | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | China | öffentlich (Prototyp) | `regions/china/` |
+| `lac` | Lateinamerika & Karibik (inkl. Falklandinseln) | öffentlich | `regions/lac/` |
+| `me` | Naher Osten & Kaukasus | öffentlich | `regions/me/` |
+| `afr` | Afrika (54 Länder, 774 Regionen) | öffentlich | `regions/afr/` |
+| `sas` | Südasien (8 Länder, 142 Regionen) | öffentlich | `regions/sas/` |
+| `sea` | Südostasien (11 Länder, ASEAN plus Timor-Leste) | öffentlich | `regions/sea/` |
+| `cas` | Zentralasien (5 Länder, 47 Regionen) | öffentlich | `regions/cas/` |
+| `rus` | Russland, Belarus und Ukraine | öffentlich | `regions/rus/` |
+| `mng` | Mongolei (22 Regionen) | öffentlich | `regions/mng/` |
 
 ## Schnellstart
 

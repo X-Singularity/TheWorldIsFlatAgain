@@ -626,7 +626,7 @@
   function translateAll() {
     if (lang !== "zh") return;
     if (document.body) translateElement(document.body);
-    document.title = "欧洲战略地图 — 真实数据";
+    document.title = "欧盟申根签战略地图 — 真实数据";
   }
 
   let queued = false;
