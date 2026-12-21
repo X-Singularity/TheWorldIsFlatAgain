@@ -3,6 +3,11 @@
 One subdirectory per regional pipeline. The browser engine is shared and lives
 in `web/`; these directories hold only data work and branding.
 
+The visa-region layout (`ca`, `au`, `nz`, `pac`, `jp`, `kr`, `eu`, `eur`) is
+derived from the former regional builds by `tools/split_region.py`; those
+datasets keep the source geometry and are regenerated with that script. The
+paused `hkmotw` category has metadata only and is not deployed.
+
 ## Contract
 
 | Path | Meaning |

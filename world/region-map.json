@@ -1,29 +1,34 @@
 {
-  "note": "One region per country so the overview can link somewhere unambiguous. Several sources overlap: Mexico is also in the North America build, Egypt in Africa, the UK in Europe, Belarus/Ukraine in Europe, and Cyprus in the Middle East. Countries with no dedicated regional build are drawn as 'other'.",
+  "note": "Visa-region layout for mainland Chinese residents, plus the remaining regional builds. One region per country so the overview can link somewhere unambiguous. The Taiwan/Hong Kong/Macao category is paused and has no deployed site.",
   "exclude": ["ATA", "ATF"],
   "regions": {
     "us": ["USA"],
-    "na": ["CAN", "GRL"],
+    "ca": ["CAN"],
+    "uk": ["GBR"],
+    "eu": [
+      "AUT", "BEL", "BGR", "HRV", "CZE", "DNK", "EST", "FIN", "FRA", "DEU",
+      "GRC", "HUN", "ISL", "ITA", "LVA", "LTU", "LUX", "NLD", "NOR", "POL",
+      "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "CHE"
+    ],
+    "eur": ["ALB", "BIH", "CYP", "IRL", "KOS", "MDA", "MNE", "MKD", "SRB"],
+    "au": ["AUS"],
+    "nz": ["NZL"],
+    "pac": ["FJI", "NCL", "PNG", "SLB", "VUT"],
+    "jp": ["JPN"],
+    "kr": ["KOR"],
+    "hkmotw": ["TWN"],
+    "china": ["CHN"],
     "lac": [
       "MEX", "GTM", "BLZ", "SLV", "HND", "NIC", "CRI", "PAN",
       "CUB", "DOM", "HTI", "JAM", "TTO", "PRI", "BHS", "FLK",
       "ARG", "BOL", "BRA", "CHL", "COL", "ECU", "GUY", "PRY", "PER", "SUR", "URY", "VEN"
     ],
-    "eu": [
-      "ALB", "AUT", "BEL", "BGR", "BIH", "CHE", "CZE", "DEU", "DNK", "ESP",
-      "EST", "FIN", "FRA", "GRC", "HRV", "HUN", "IRL", "ISL", "ITA", "KOS",
-      "LTU", "LUX", "LVA", "MDA", "MKD", "MNE", "NLD", "NOR", "POL", "PRT",
-      "ROU", "SRB", "SVK", "SVN", "SWE", "CYP"
-    ],
-    "uk": ["GBR"],
     "me": [
       "ARE", "EGY", "IRN", "IRQ", "ISR", "JOR", "KWT",
       "LBN", "OMN", "PSX", "QAT", "SAU", "SYR", "TUR", "YEM",
       "ARM", "AZE", "GEO", "CYN"
     ],
     "sea": ["BRN", "IDN", "KHM", "LAO", "MMR", "MYS", "PHL", "THA", "TLS", "VNM"],
-    "jpkr": ["JPN", "KOR", "PRK"],
-    "anz": ["AUS", "NZL", "FJI", "NCL", "PNG", "SLB", "VUT"],
     "rus": ["BLR", "RUS", "UKR"],
     "sas": ["AFG", "BGD", "BTN", "IND", "LKA", "NPL", "PAK"],
     "afr": [
@@ -34,7 +39,6 @@
       "SOM", "SWZ", "TCD", "TGO", "TUN", "TZA", "UGA", "ZAF", "ZMB", "ZWE"
     ],
     "cas": ["KAZ", "KGZ", "TJK", "TKM", "UZB"],
-    "mng": ["MNG"],
-    "china": ["CHN", "TWN"]
+    "mng": ["MNG"]
   }
 }

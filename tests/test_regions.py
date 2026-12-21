@@ -19,7 +19,22 @@ class RegionManifestTest(unittest.TestCase):
     def test_every_region_has_a_manifest(self):
         ids = {m["id"] for m in manifests().values()}
         self.assertIn("us", ids)
-        self.assertEqual(len(ids), 15)
+        self.assertEqual(len(ids), 20)
+
+    def test_visa_regions_are_split_and_hkmotw_is_paused(self):
+        m = manifests()
+        for rid in ("ca", "au", "nz", "pac", "jp", "kr", "eu", "eur"):
+            self.assertTrue(m[rid]["public"], rid)
+            states = json.loads((REGIONS / rid / "web" / "data" / "states.json").read_text(encoding="utf-8"))
+            self.assertTrue(all(s.get("country") for s in states), rid)
+            self.assertTrue(all(s.get("country") != "TWN" for s in states) if rid == "china" else True)
+        self.assertFalse(m["hkmotw"]["public"])
+        self.assertTrue(m["hkmotw"]["paused"])
+        china = json.loads((REGIONS / "china" / "web" / "data" / "states.json").read_text(encoding="utf-8"))
+        self.assertFalse({"TW", "HK", "MO"} & {s["fips"] for s in china})
+        self.assertEqual(len(china), 31)
+        ca = json.loads((REGIONS / "ca" / "web" / "data" / "states.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(ca), 13)
 
     def test_manifest_matches_directory_and_scripts_exist(self):
         for rid, m in manifests().items():
@@ -180,4 +195,4 @@ class SiteAssemblyTest(unittest.TestCase):
     def test_service_worker_cache_version_is_bumped(self):
         for name in ("web/sw.js", "engine/sw.js"):
             text = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('const VERSION = "twifa-v2";', text, name)
+            self.assertIn('const VERSION = "twifa-v3";', text, name)

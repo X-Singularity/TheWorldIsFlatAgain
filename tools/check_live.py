@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-PUBLIC = ["us", "uk", "eu", "na", "me", "sea", "jpkr", "lac", "anz", "rus", "china", "sas", "afr", "cas", "mng"]
+PUBLIC = ["us", "ca", "uk", "eu", "eur", "au", "nz", "pac", "jp", "kr", "china", "me", "sea", "lac", "rus", "sas", "afr", "cas", "mng"]
 
 
 def fetch(base: str, path: str, timeout: float, problems: list[str]) -> tuple[int | None, bytes]:
@@ -45,6 +45,8 @@ def check(base: str, timeout: float) -> list[str]:
                 problems.append(f"/: missing region link {rid}")
         if 'href="./world/"' not in landing:
             problems.append("/: missing world overview link")
+        if 'href="./visa/"' not in landing:
+            problems.append("/: missing visa guides link")
         if 'href="./china/official/"' not in landing:
             problems.append("/: missing China official-basemap link")
 
@@ -93,6 +95,25 @@ def check(base: str, timeout: float) -> list[str]:
             if len(world.get("countries", [])) < 150:
                 problems.append("/world/data/world.json: too few countries")
 
+    status, _ = fetch(base, "/visa/", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/: HTTP {status}")
+
+    status, body = fetch(base, "/visa/data/guides.json", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/data/guides.json: HTTP {status}")
+    else:
+        try:
+            guides = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/visa/data/guides.json: invalid JSON ({exc})")
+        else:
+            if len(guides.get("guides", [])) < 3:
+                problems.append("/visa/data/guides.json: too few guides")
+            for guide in guides.get("guides", []):
+                if not guide.get("official_links"):
+                    problems.append(f"/visa/data/guides.json: {guide.get('id')} has no official links")
+
     status, body = fetch(base, "/china/official/", timeout, problems)
     if status != 200:
         problems.append(f"/china/official/: HTTP {status}")
@@ -105,8 +126,8 @@ def check(base: str, timeout: float) -> list[str]:
 
     # Guard against the state-order/name misalignment that shipped in v0.3.0.
     state_spots = {
-        "anz": ("AUS", "New South Wales", "新南威尔士州"),
-        "na": ("USA", "California", "加利福尼亚州"),
+        "au": ("AUS", "New South Wales", "新南威尔士州"),
+        "ca": ("CAN", "Ontario", "安大略省"),
         "lac": ("BOL", "La Paz", "拉巴斯省"),
         "me": ("IRN", "Tehran", "德黑兰省"),
     }

@@ -539,6 +539,8 @@
     "Agriculture": "农业",
     "residents employed in an industry": "在某一行业就业的居民",
     "(where workers live, not where they work).": "（按居住地，不按工作地）。",
+    "Visa guide": "签证指南",
+    "Visa application guides": "签证申请指南",
   };
 
   // Dynamic phrases that exact matching cannot cover.
@@ -626,7 +628,7 @@
   function translateAll() {
     if (lang !== "zh") return;
     if (document.body) translateElement(document.body);
-    document.title = "欧洲战略地图 — 真实数据";
+    document.title = "欧盟申根签战略地图 — 真实数据";
   }
 
   let queued = false;

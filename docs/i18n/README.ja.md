@@ -26,7 +26,9 @@
 > これは英語版 README の翻訳です。内容が異なる場合は英語版が優先されます。
 
 
-**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 15 の地域ビジュアライザーを1枚の正積投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
+**世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚のWinkel Tripel 投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
+
+**ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・一般的な種類・手続き手順・書類チェックリスト・注意事項をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本）。ソース: [`visa/`](../../visa/)。
 
 **最新リリース：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x：世界全体マップ、175 か国、モバイル最適化、中国の公式天地図ベースマップ。リリースにはサイトとソースの zip が添付されます。
 
@@ -35,20 +37,25 @@
 | id | 地域 | 状態 | サイト |
 |---|---|---|---|
 | `us` | アメリカ合衆国 | 公開 | `pipeline/` → `web/` で構築 |
+| `ca` | Canada | 公開 | `regions/ca/` |
 | `uk` | イギリス | 公開 | `regions/uk/` |
-| `eu` | ヨーロッパ（EU27、EFTA、イギリス、西バルカン、モルドバ/ウクライナ/ベラルーシ） | 公開 | `regions/eu/` |
-| `na` | 北米（アメリカ・カナダ・メキシコ・グリーンランド） | 公開 | `regions/na/` |
-| `me` | 中東・コーカサス | 公開 | `regions/me/` |
-| `sea` | 東南アジア（11 か国、ASEAN 10 か国＋東ティモール） | 公開 | `regions/sea/` |
-| `jpkr` | 日本・韓国・朝鮮 | 公開 | `regions/jpkr/` |
-| `lac` | ラテンアメリカ・カリブ（フォークランド諸島を含む） | 公開 | `regions/lac/` |
-| `anz` | オーストラリア・ニュージーランド・太平洋 | 公開 | `regions/anz/` |
-| `rus` | ロシア・ベラルーシ・ウクライナ | 公開 | `regions/rus/` |
-| `sas` | 南アジア（8 か国、142 地域） | 公開 | `regions/sas/` |
-| `afr` | アフリカ（54 か国、774 地域） | 公開 | `regions/afr/` |
-| `cas` | 中央アジア（5 か国、47 地域） | 公開 | `regions/cas/` |
-| `mng` | モンゴル（22 地域） | 公開 | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | 公開 | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | 公開 | `regions/eur/` |
+| `au` | Australia | 公開 | `regions/au/` |
+| `nz` | New Zealand | 公開 | `regions/nz/` |
+| `pac` | Pacific Islands | 公開 | `regions/pac/` |
+| `jp` | Japan | 公開 | `regions/jp/` |
+| `kr` | South Korea | 公開 | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | 中国 | 公開（プロトタイプ） | `regions/china/` |
+| `lac` | ラテンアメリカ・カリブ（フォークランド諸島を含む） | 公開 | `regions/lac/` |
+| `me` | 中東・コーカサス | 公開 | `regions/me/` |
+| `afr` | アフリカ（54 か国、774 地域） | 公開 | `regions/afr/` |
+| `sas` | 南アジア（8 か国、142 地域） | 公開 | `regions/sas/` |
+| `sea` | 東南アジア（11 か国、ASEAN 10 か国＋東ティモール） | 公開 | `regions/sea/` |
+| `cas` | 中央アジア（5 か国、47 地域） | 公開 | `regions/cas/` |
+| `rus` | ロシア・ベラルーシ・ウクライナ | 公開 | `regions/rus/` |
+| `mng` | モンゴル（22 地域） | 公開 | `regions/mng/` |
 
 ## クイックスタート
 

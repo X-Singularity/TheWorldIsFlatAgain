@@ -30,7 +30,9 @@ par le workflow GitHub Pages inclus.
 > fait foi.
 
 
-**Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 15 visualiseurs régionaux sur une seule carte en projection équivalente. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
+**Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 20 visualiseurs régionaux sur une seule carte en projection Winkel Tripel. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
+
+**Guides de visa :** [ouvrir les guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portails officiels, catégories courantes, étapes, listes de documents et notes pratiques par région de visa pour les résidents de Chine continentale (MVP : États-Unis, Canada, Royaume-Uni, espace Schengen, Australie, Nouvelle-Zélande, Japon). Source : [`visa/`](../../visa/).
 
 **Dernière version :** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x : vue mondiale, 175 pays, optimisation mobile et fond de carte officiel 天地图 pour la Chine. L’archive inclut le site et le code source.
 
@@ -39,20 +41,25 @@ par le workflow GitHub Pages inclus.
 | id | Région | Statut | Site |
 |---|---|---|---|
 | `us` | États-Unis | public | construit depuis `pipeline/` → `web/` |
+| `ca` | Canada | public | `regions/ca/` |
 | `uk` | Royaume-Uni | public | `regions/uk/` |
-| `eu` | Europe (UE27, AELE, Royaume-Uni, Balkans occidentaux, Moldavie/Ukraine/Biélorussie) | public | `regions/eu/` |
-| `na` | Amérique du Nord (États-Unis, Canada, Mexique, Groenland) | public | `regions/na/` |
-| `me` | Moyen-Orient et Caucase | public | `regions/me/` |
-| `sea` | Asie du Sud-Est (11 pays, ASEAN plus Timor oriental) | public | `regions/sea/` |
-| `jpkr` | Japon et les deux Corées | public | `regions/jpkr/` |
-| `lac` | Amérique latine et Caraïbes (îles Malouines incluses) | public | `regions/lac/` |
-| `anz` | Australie, Nouvelle-Zélande et Pacifique | public | `regions/anz/` |
-| `rus` | Russie, Biélorussie et Ukraine | public | `regions/rus/` |
-| `sas` | Asie du Sud (8 pays, 142 régions) | public | `regions/sas/` |
-| `afr` | Afrique (54 pays, 774 régions) | public | `regions/afr/` |
-| `cas` | Asie centrale (5 pays, 47 régions) | public | `regions/cas/` |
-| `mng` | Mongolie (22 régions) | public | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
+| `au` | Australia | public | `regions/au/` |
+| `nz` | New Zealand | public | `regions/nz/` |
+| `pac` | Pacific Islands | public | `regions/pac/` |
+| `jp` | Japan | public | `regions/jp/` |
+| `kr` | South Korea | public | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | Chine | public (prototype) | `regions/china/` |
+| `lac` | Amérique latine et Caraïbes (îles Malouines incluses) | public | `regions/lac/` |
+| `me` | Moyen-Orient et Caucase | public | `regions/me/` |
+| `afr` | Afrique (54 pays, 774 régions) | public | `regions/afr/` |
+| `sas` | Asie du Sud (8 pays, 142 régions) | public | `regions/sas/` |
+| `sea` | Asie du Sud-Est (11 pays, ASEAN plus Timor oriental) | public | `regions/sea/` |
+| `cas` | Asie centrale (5 pays, 47 régions) | public | `regions/cas/` |
+| `rus` | Russie, Biélorussie et Ukraine | public | `regions/rus/` |
+| `mng` | Mongolie (22 régions) | public | `regions/mng/` |
 
 ## Démarrage rapide
 

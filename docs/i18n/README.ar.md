@@ -26,7 +26,9 @@ Python تنزّل من مصادر عامة وتخزّن ما تنزّله مؤق
 > هذه ترجمة لملف README الإنجليزي. عند الاختلاف، تكون النسخة الإنجليزية هي المرجع.
 
 
-**نظرة عالمية:** [افتح الخريطة](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 دولة و15 مصورًا إقليميًا على خريطة واحدة بإسقاط متساوي المساحة. المصدر: [`world/`](../../world/)؛ أعد البناء باستخدام `uv run python tools/build_world.py`.
+**نظرة عالمية:** [افتح الخريطة](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 دولة و20 مصورًا إقليميًا على خريطة واحدة بإسقاط Winkel Tripel. المصدر: [`world/`](../../world/)؛ أعد البناء باستخدام `uv run python tools/build_world.py`.
+
+**أدلة التأشيرات:** [افتح الأدلة](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — بوابات رسمية، فئات شائعة، خطوات التقديم، قوائم المستندات وملاحظات عملية حسب منطقة التأشيرة للمقيمين في البر الرئيسي الصيني (MVP: الولايات المتحدة، كندا، المملكة المتحدة، شنغن، أستراليا، نيوزيلندا، اليابان). المصدر: [`visa/`](../../visa/).
 
 **أحدث إصدار:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: نظرة عالمية، 175 دولة، تحسين الجوال، وخريطة 天地图 الرسمية للصين. يتضمن الإصدار الموقع والشيفرة المصدرية بصيغة zip.
 
@@ -35,20 +37,25 @@ Python تنزّل من مصادر عامة وتخزّن ما تنزّله مؤق
 | id | المنطقة | الحالة | الموقع |
 |---|---|---|---|
 | `us` | الولايات المتحدة | عام | يُبنى من `pipeline/` → `web/` |
+| `ca` | Canada | عام | `regions/ca/` |
 | `uk` | المملكة المتحدة | عام | `regions/uk/` |
-| `eu` | أوروبا (EU27، EFTA، المملكة المتحدة، البلقان الغربية، مولدوفا/أوكرانيا/بيلاروسيا) | عام | `regions/eu/` |
-| `na` | أمريكا الشمالية (الولايات المتحدة وكندا والمكسيك وغرينلاند) | عام | `regions/na/` |
-| `me` | الشرق الأوسط والقوقاز | عام | `regions/me/` |
-| `sea` | جنوب شرق آسيا (11 دولة، ASEAN إضافة إلى تيمور الشرقية) | عام | `regions/sea/` |
-| `jpkr` | اليابان والكوريتان | عام | `regions/jpkr/` |
-| `lac` | أمريكا اللاتينية والبحر الكاريبي (بما في ذلك جزر فوكلاند) | عام | `regions/lac/` |
-| `anz` | أستراليا ونيوزيلندا والمحيط الهادئ | عام | `regions/anz/` |
-| `rus` | روسيا وبيلاروسيا وأوكرانيا | عام | `regions/rus/` |
-| `sas` | جنوب آسيا (8 دول، 142 منطقة) | عام | `regions/sas/` |
-| `afr` | أفريقيا (54 دولة، 774 منطقة) | عام | `regions/afr/` |
-| `cas` | آسيا الوسطى (5 دول، 47 منطقة) | عام | `regions/cas/` |
-| `mng` | منغوليا (22 منطقة) | عام | `regions/mng/` |
+| `eu` | Schengen Area (EU Schengen visa) | عام | `regions/eu/` |
+| `eur` | Other Europe (non-Schengen) | عام | `regions/eur/` |
+| `au` | Australia | عام | `regions/au/` |
+| `nz` | New Zealand | عام | `regions/nz/` |
+| `pac` | Pacific Islands | عام | `regions/pac/` |
+| `jp` | Japan | عام | `regions/jp/` |
+| `kr` | South Korea | عام | `regions/kr/` |
+| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
 | `china` | الصين | عام (نموذج أولي) | `regions/china/` |
+| `lac` | أمريكا اللاتينية والبحر الكاريبي (بما في ذلك جزر فوكلاند) | عام | `regions/lac/` |
+| `me` | الشرق الأوسط والقوقاز | عام | `regions/me/` |
+| `afr` | أفريقيا (54 دولة، 774 منطقة) | عام | `regions/afr/` |
+| `sas` | جنوب آسيا (8 دول، 142 منطقة) | عام | `regions/sas/` |
+| `sea` | جنوب شرق آسيا (11 دولة، ASEAN إضافة إلى تيمور الشرقية) | عام | `regions/sea/` |
+| `cas` | آسيا الوسطى (5 دول، 47 منطقة) | عام | `regions/cas/` |
+| `rus` | روسيا وبيلاروسيا وأوكرانيا | عام | `regions/rus/` |
+| `mng` | منغوليا (22 منطقة) | عام | `regions/mng/` |
 
 ## البدء السريع
 

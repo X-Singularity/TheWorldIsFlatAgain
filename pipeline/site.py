@@ -31,6 +31,7 @@ from .core.paths import ROOT, WEB
 REGIONS = ROOT / "regions"
 ENGINE = ROOT / "engine"  # shared regional engine; web/ is the US engine + data
 WORLD = ROOT / "world"  # standalone world overview (pre-projected SVG paths)
+VISA = ROOT / "visa"  # standalone visa application guides
 DEFAULT_OUT = ROOT / "_site"
 
 # Absolute base for canonical / og:url / og:image. Crawlers need absolute URLs, so this is
@@ -131,6 +132,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     rewrite_head(dest, meta)
     if rid != "us":
         rewrite_brand(dest, meta)
+    rewrite_visa_link(dest, meta)
     rewrite_compliance(dest, meta)
 
     if not meta.get("public", False):
@@ -151,6 +153,52 @@ def assemble_world(out: Path = DEFAULT_OUT) -> Path:
         shutil.copy2(WORLD / name, dest / name)
     copy_tree(WORLD / "data", dest / "data")
     return dest
+
+
+def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
+    """Copy the standalone visa-guide page (HTML/CSS/JS + committed JSON)."""
+    out = Path(out).resolve()
+    dest = out / "visa"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    for name in ("index.html", "visa.css", "visa.js"):
+        shutil.copy2(VISA / name, dest / name)
+    copy_tree(VISA / "data", dest / "data")
+    return dest
+
+
+def visa_guide_ids() -> set[str]:
+    path = VISA / "data" / "guides.json"
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {g.get("id") for g in data.get("guides", []) if g.get("id")}
+
+
+def rewrite_visa_link(dest: Path, meta: dict) -> None:
+    """Add the top-bar link from a region map to the visa guides page."""
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    doc = page.read_text(encoding="utf-8")
+    if 'id="btn-visa"' in doc:
+        return
+    rid = meta.get("id", "")
+    href = f"../visa/?guide={rid}" if rid in visa_guide_ids() else "../visa/"
+    link = (
+        f'<a id="btn-visa" class="btn" href="{html.escape(href, quote=True)}" '
+        'title="Visa application guides" aria-label="Visa application guides">'
+        '<span aria-hidden="true">🛂</span><span class="lbl">Visa guide</span></a>'
+    )
+    marker = '<button id="btn-share"'
+    if marker not in doc:
+        return
+    doc = doc.replace(marker, link + "\n      " + marker, 1)
+    page.write_text(doc, encoding="utf-8")
 
 
 def rewrite_brand(dest: Path, meta: dict) -> None:
@@ -306,6 +354,8 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .card .d { margin-top: 8px; color: #c3d0dc; font-size: 14px; }
 .card.world { grid-column: 1 / -1; border-color: #3a5368;
               background: linear-gradient(120deg, #1a2c3b, #15222c 60%, #201f18); }
+.card.visa { grid-column: 1 / -1; border-color: #3a4c3f;
+             background: linear-gradient(120deg, #1b2a24, #15211f 60%, #1d1f18); }
 .card.world .t { font-size: 23px; }
 .compliance { margin: 18px 0 0; color: #9fb0c0; font-size: 14px; }
 .compliance a { color: #7fb6e6; }
@@ -335,8 +385,15 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         '<a class="card world" href="./world/">'
         '<span class="t">World overview</span>'
         '<span class="n">世界总图</span>'
-        '<span class="d">175 countries, 15 regions, one map — click through to each '
+        '<span class="d">175 countries, 20 regions, one map — click through to each '
         'visualizer.</span></a>'
+    )
+    visa_card = (
+        '<a class="card visa" href="./visa/">'
+        '<span class="t">Visa guides</span>'
+        '<span class="n">签证申请指南</span>'
+        '<span class="d">Official portals, common categories, steps and checklists by '
+        'visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan and more.</span></a>'
     )
     doc = f"""<!doctype html>
 <html lang="en">
@@ -354,7 +411,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors,
 with every number attributed in the in-app Almanac.</p>
 <div class="grid">
-{world_card}{''.join(cards)}
+{world_card}{visa_card}{''.join(cards)}
 </div>
 <p class="compliance">China compliance view:
 <a href="./china/official/">official Tianditu basemap</a> (no custom boundaries).
@@ -394,6 +451,10 @@ def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
         dest = assemble_world(out)
         size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
         print(f"[site] {'world':8} {size / 1e6:6.1f} MB → {label(dest)}")
+    if VISA.exists():
+        dest = assemble_visa(out)
+        size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+        print(f"[site] {'visa':8} {size / 1e6:6.1f} MB → {label(dest)}")
     # The landing page always lists every public region, even when a named (possibly
     # non-public) region is being previewed.
     write_landing(out, [m for m in metas.values() if m.get("public", False)])

@@ -35,7 +35,7 @@ REGIONS = ROOT / "regions"
 RAW = ROOT / "data" / "raw"
 ZH = json.loads((HERE / "zh.json").read_text(encoding="utf-8"))
 CITY_ZH = json.loads((HERE / "cities_zh.json").read_text(encoding="utf-8"))
-MAPS = ["eu", "uk", "jpkr", "sea", "na", "anz", "me", "lac", "rus", "sas", "afr", "cas", "mng"]
+MAPS = ["eu", "eur", "uk", "sea", "ca", "au", "nz", "pac", "jp", "kr", "me", "lac", "rus", "sas", "afr", "cas", "mng"]
 MOJIBAKE = re.compile(r"Ã|Â|â€")
 CJK = re.compile(r"[一-鿿]")
 
@@ -52,6 +52,8 @@ LENSES_EN = {
 VINTAGE_EN = {
     "国家 2019（Natural Earth）；人口 2019": "Country data 2019 (Natural Earth); population 2019",
     "国家 2024（World Bank / IMF）": "Country data 2024 (World Bank / IMF)",
+    "日本 2024（World Bank / IMF）": "Japan 2024 (World Bank/IMF)",
+    "韩国 2024（World Bank / IMF）": "South Korea 2024 (World Bank/IMF)",
     "日本/韩国 2024（World Bank / IMF）；朝鲜人口与 GDP 为外部估算": (
         "Japan/South Korea 2024 (World Bank/IMF); North Korea population and GDP are external estimates"
     ),
@@ -59,19 +61,25 @@ VINTAGE_EN = {
 GDP_VINTAGE_EN = {
     "2019 年名义 GDP": "2019 nominal GDP",
     "2024 年名义 GDP": "2024 nominal GDP",
+    "日本 2024 年名义 GDP": "Japan 2024 nominal GDP",
+    "韩国 2024 年名义 GDP": "South Korea 2024 nominal GDP",
     "日本/韩国 2024 年名义 GDP；朝鲜 2023 年估算（非官方）": (
         "Japan/South Korea 2024 nominal GDP; North Korea 2023 estimate (not official)"
     ),
 }
 YIELD_DESC_EN = {
     "uk": "United Kingdom nominal GDP, 2024 (USD, World Bank/IMF).",
-    "eu": "Europe: total GDP of 40 countries (2019, Natural Earth).",
-    "na": "North America: total GDP of 3 countries (2019, Natural Earth).",
     "me": "Middle East: total GDP of 17 countries (2019, Natural Earth).",
     "sea": "Southeast Asia: total GDP of 11 countries (2019, Natural Earth).",
-    "jpkr": "Japan/South Korea nominal GDP, 2024 (USD, World Bank/IMF), plus an external North Korea estimate.",
+    "ca": "Canada nominal GDP, 2019 (Natural Earth).",
+    "au": "Australia nominal GDP, 2019 (Natural Earth).",
+    "nz": "New Zealand nominal GDP, 2019 (Natural Earth).",
+    "pac": "Pacific Islands nominal GDP, 2019 (Natural Earth).",
+    "jp": "Japan nominal GDP, 2024 (USD, World Bank/IMF).",
+    "kr": "South Korea nominal GDP, 2024 (USD, World Bank/IMF).",
+    "eu": "Schengen Area nominal GDP, 2019 (Natural Earth).",
+    "eur": "Other Europe nominal GDP, 2019 (Natural Earth).",
     "lac": "Latin America and the Caribbean: total GDP of 33 countries (2019, Natural Earth).",
-    "anz": "Australia and New Zealand: total GDP (2019, Natural Earth).",
     "rus": "Russia, Belarus and Ukraine: total GDP (2019, Natural Earth).",
     "sas": "South Asia: total GDP of 8 countries (2019, Natural Earth).",
     "afr": "Africa: total GDP of 54 countries (2019, Natural Earth; five island states added separately).",
