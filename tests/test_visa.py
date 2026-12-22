@@ -105,6 +105,12 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertIn("Visa guides", landing)
 
         self.assertIn("visa", package.SOURCE_ITEMS)
+        source_files = {
+            f.relative_to(ROOT).as_posix()
+            for f in package._files(ROOT, package.SOURCE_ITEMS, package.SKIP_PATHS)
+        }
+        self.assertIn("visa/data/plan.json", source_files)
+        self.assertNotIn("visa/files/VisitTheUSA.pdf", source_files)
         live = (ROOT / "tools" / "check_live.py").read_text(encoding="utf-8")
         self.assertIn('"/visa/"', live)
         self.assertIn('"/visa/data/guides.json"', live)

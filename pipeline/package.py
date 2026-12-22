@@ -50,14 +50,15 @@ SOURCE_ITEMS = [
 ]
 SKIP_NAMES = {"__pycache__", ".DS_Store", ".venv"}
 SKIP_SUFFIXES = {".pyc", ".part"}
-# Optional per-prefix exclusions for material that must not be packaged. Empty today:
-# every public region, including the China prototype, is packageable.
-SKIP_PATHS: set[tuple[str, ...]] = set()
+# Optional per-prefix exclusions for material that must not be packaged. The 66.7 MB
+# VisitTheUSA.pdf is already included in the assembled site bundle; do not carry a second
+# copy inside the source zip.
+SKIP_PATHS: set[tuple[str, ...]] = {("visa", "files", "VisitTheUSA.pdf")}
 
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 
-def _files(base: Path, rel_items):
+def _files(base: Path, rel_items, skip_paths=()):
     for item in rel_items:
         p = base / item
         if p.is_file():
@@ -67,7 +68,7 @@ def _files(base: Path, rel_items):
                 rel = f.relative_to(base)
                 if not f.is_file() or (SKIP_NAMES & set(rel.parts)) or f.suffix in SKIP_SUFFIXES:
                     continue
-                if any(rel.parts[: len(prefix)] == prefix for prefix in SKIP_PATHS):
+                if any(rel.parts[: len(prefix)] == prefix for prefix in skip_paths):
                     continue
                 yield f
 
@@ -104,7 +105,7 @@ def cmd_package() -> None:
         n_site += 1
 
     # 2. The source code, served next to the sites.
-    src_files = list(_files(ROOT, SOURCE_ITEMS))
+    src_files = list(_files(ROOT, SOURCE_ITEMS, SKIP_PATHS))
     src_size = _zip(SITE / SOURCE_ZIP, src_files, ROOT, NAME)
 
     # 3. The whole package as one zip, for uploading.
