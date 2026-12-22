@@ -33,7 +33,7 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 
 O guia dos EUA inclui também o [PDF VisitTheUSA](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) em "Leitura complementar".
 
-**Autoavaliação:** [abrir a autoavaliação](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtragem informativa local no navegador para estudo, trabalho, migração qualificada e reunificação familiar no Canadá, Austrália, Reino Unido, Nova Zelândia, Japão, Coreia do Sul e Estados Unidos conforme idade, escolaridade, idioma, experiência e orçamento; não é avaliação de elegibilidade nem consultoria jurídica, respostas não são enviadas.
+**Autoavaliação:** [abrir a autoavaliação](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtragem informativa local no navegador para estudo, trabalho, migração qualificada e reunificação familiar no Canadá, Austrália, Reino Unido, Nova Zelândia, Japão, Coreia do Sul e Estados Unidos, Hong Kong e Singapura conforme idade, escolaridade, idioma, experiência e orçamento; não é avaliação de elegibilidade nem consultoria jurídica, respostas não são enviadas.
 
 **Última versão:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: visão mundial, 175 países, otimização móvel e o mapa-base oficial 天地图 da China. A versão inclui o site e o código-fonte em um zip.
 

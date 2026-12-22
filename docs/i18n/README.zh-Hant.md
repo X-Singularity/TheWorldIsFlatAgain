@@ -29,7 +29,7 @@
 
 美國指南的「擴展資料」另附 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)。
 
-**規劃自測：** [開啟自測](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— 在瀏覽器本地按年齡、學歷、語言、經驗和預算，為加拿大、澳洲、英國、紐西蘭、日本、韓國、美國篩選留學/工作/技術移民/家庭團聚路徑；不是資格評估或法律意見，答案不上傳。
+**規劃自測：** [開啟自測](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— 在瀏覽器本地按年齡、學歷、語言、經驗和預算，為加拿大、澳洲、英國、紐西蘭、日本、韓國、美國、香港、新加坡篩選留學/工作/技術移民/家庭團聚路徑；不是資格評估或法律意見，答案不上傳。
 
 **最新發佈：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.5.x：世界總圖、175 國覆蓋、行動版優化與 China 官方天地圖底圖；發佈附件包含整站與原始碼 zip。
 
