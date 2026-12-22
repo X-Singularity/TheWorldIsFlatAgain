@@ -541,6 +541,8 @@
     "(where workers live, not where they work).": "（按居住地，不按工作地）。",
     "Visa guide": "签证指南",
     "Visa application guides": "签证申请指南",
+    "Universities": "大学",
+    "QS top-100 universities in this region": "本地区 QS 世界前 100 大学",
   };
 
   // Dynamic phrases that exact matching cannot cover.

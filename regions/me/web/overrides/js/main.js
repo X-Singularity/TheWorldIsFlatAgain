@@ -50,9 +50,10 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
-  const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
+  const [world, cities, nation, lenses, sources, resources, statesData, universities] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), loadJSON("resources", true), loadJSON("states", true),
+    loadJSON("universities", true),
   ]);
   const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
   const w = prepareWorld(world, cities, { resources });
@@ -96,7 +97,21 @@ async function main() {
     requestDraw();
     url.schedule();
   });
-  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states });
+  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states, universities });
+  (() => {
+    const bar = document.querySelector("#topbar .tb-buttons");
+    if (!bar || document.getElementById("btn-universities")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-universities";
+    btn.className = "btn";
+    btn.title = "QS top-100 universities in this region";
+    btn.setAttribute("aria-label", "Universities");
+    btn.innerHTML = `${icon("w-university", "🎓", { size: 16 })}<span class="lbl">Universities</span>`;
+    btn.onclick = () => pedia.open("Universities");
+    const pediaBtn = document.getElementById("btn-pedia");
+    if (pediaBtn) pediaBtn.before(btn); else bar.prepend(btn);
+  })();
   const help = initHelp();
 
   // --- static layer cache ----------------------------------------------------------------------------------------

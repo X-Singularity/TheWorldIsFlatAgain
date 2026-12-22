@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "region_id": "china",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 13,
+      "rank_display": "13",
+      "name": "Peking University",
+      "city": "Beijing",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/peking-university"
+    },
+    {
+      "rank": 14,
+      "rank_display": "14",
+      "name": "Tsinghua University",
+      "city": "Beijing",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/tsinghua-university"
+    },
+    {
+      "rank": 26,
+      "rank_display": "26",
+      "name": "Fudan University",
+      "city": "Shanghai",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/fudan-university"
+    },
+    {
+      "rank": 36,
+      "rank_display": "36",
+      "name": "Shanghai Jiao Tong University",
+      "city": "Shanghai",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/shanghai-jiao-tong-university"
+    },
+    {
+      "rank": 47,
+      "rank_display": "47",
+      "name": "Zhejiang University",
+      "city": "Hangzhou",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/zhejiang-university"
+    },
+    {
+      "rank": 90,
+      "rank_display": "=90",
+      "name": "Nanjing University",
+      "city": "Nanjing",
+      "country": "China",
+      "country_zh": "中国",
+      "url": "https://www.topuniversities.com/universities/nanjing-university"
+    }
+  ]
+}

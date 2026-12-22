@@ -116,6 +116,34 @@ export function initPedia(data) {
           <td>${esc(t.description || "")}<br><span class="muted">Source: ${esc(srcName(t.source))}</span></td>
           <td class="num">${count.get(t.id) || 0}</td></tr>`).join("")}</table>`).join("")}`;
     },
+    Universities: () => {
+      const u = data.universities;
+      const zh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+      const head = h2("w-university", "🎓", zh ? "世界排名大学" : "Top universities");
+      if (!u || !Array.isArray(u.universities)) {
+        return `${head}<p class="muted">${zh ? "本地区暂无大学排名数据。" : "No university ranking data is available for this map."}</p>`;
+      }
+      const src = u.source || {};
+      const rows = u.universities.map((x) => `<tr>
+        <td class="num"><b>${esc(x.rank_display || x.rank)}</b></td>
+        <td class="nm"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></td>
+        <td>${esc(x.city)}</td>
+        <td>${esc(zh ? (x.country_zh || x.country) : x.country)}</td>
+      </tr>`).join("");
+      const empty = zh
+        ? "本地区没有位于 QS 世界大学排名全球前 100 的大学。"
+        : "No QS World University Rankings top-100 university is located in this region.";
+      const ranking = esc(src.ranking || "QS World University Rankings");
+      const scope = zh ? "全球前 100 大学中位于本地区的学校" : "Global top-100 universities located in this region";
+      const note = zh ? (src.note_zh || "") : (src.note_en || "");
+      return `${head}
+      <p>${ranking} — ${scope} (${u.universities.length}).${zh ? "大学名称采用 QS 官方英文名。" : " University names follow QS."}</p>
+      ${u.universities.length ? `<table class="uni-table">
+        <tr><th>${zh ? "排名" : "Rank"}</th><th>${zh ? "大学" : "University"}</th><th>${zh ? "城市" : "City"}</th><th>${zh ? "国家/地区" : "Country/region"}</th></tr>
+        ${rows}
+      </table>` : `<p class="muted">${empty}</p>`}
+      <p class="muted">${note}${src.homepage ? ` <a href="${esc(src.homepage)}" target="_blank" rel="noopener">${zh ? "QS 官方排名" : "Official QS rankings"}</a>` : ""}${src.retrieved ? ` · ${zh ? "整理日期" : "Retrieved"} ${esc(src.retrieved)}` : ""}</p>`;
+    },
     Sources: () => `
       ${h2("pedia", "📖", "Sources")}
       ${data.sources.map((s) => `

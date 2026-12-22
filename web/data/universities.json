@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "region_id": "us",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 1,
+      "rank_display": "1",
+      "name": "Massachusetts Institute of Technology (MIT)",
+      "city": "Cambridge",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/massachusetts-institute-technology-mit"
+    },
+    {
+      "rank": 2,
+      "rank_display": "=2",
+      "name": "Stanford University",
+      "city": "Stanford",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/stanford-university"
+    },
+    {
+      "rank": 5,
+      "rank_display": "5",
+      "name": "Harvard University",
+      "city": "Cambridge",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/harvard-university"
+    },
+    {
+      "rank": 7,
+      "rank_display": "7",
+      "name": "California Institute of Technology (Caltech)",
+      "city": "Pasadena",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/california-institute-technology-caltech"
+    },
+    {
+      "rank": 15,
+      "rank_display": "15",
+      "name": "University of Pennsylvania",
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-pennsylvania"
+    },
+    {
+      "rank": 16,
+      "rank_display": "=16",
+      "name": "Cornell University",
+      "city": "Ithaca",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/cornell-university"
+    },
+    {
+      "rank": 16,
+      "rank_display": "=16",
+      "name": "Yale University",
+      "city": "New Haven",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/yale-university"
+    },
+    {
+      "rank": 20,
+      "rank_display": "=20",
+      "name": "Johns Hopkins University",
+      "city": "Baltimore",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/johns-hopkins-university"
+    },
+    {
+      "rank": 20,
+      "rank_display": "=20",
+      "name": "University of California, Berkeley (UCB)",
+      "city": "Berkeley",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-california-berkeley-ucb"
+    },
+    {
+      "rank": 24,
+      "rank_display": "24",
+      "name": "University of Chicago",
+      "city": "Chicago",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-chicago"
+    },
+    {
+      "rank": 27,
+      "rank_display": "27",
+      "name": "Princeton University",
+      "city": "Princeton",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/princeton-university"
+    },
+    {
+      "rank": 43,
+      "rank_display": "=43",
+      "name": "Columbia University",
+      "city": "New York City",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/columbia-university"
+    },
+    {
+      "rank": 45,
+      "rank_display": "=45",
+      "name": "Northwestern University",
+      "city": "Evanston",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/northwestern-university"
+    },
+    {
+      "rank": 49,
+      "rank_display": "49",
+      "name": "University of California, Los Angeles (UCLA)",
+      "city": "Los Angeles",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-california-los-angeles-ucla"
+    },
+    {
+      "rank": 51,
+      "rank_display": "51",
+      "name": "University of Michigan-Ann Arbor",
+      "city": "Ann Arbor",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-michigan-ann-arbor"
+    },
+    {
+      "rank": 55,
+      "rank_display": "55",
+      "name": "Carnegie Mellon University",
+      "city": "Pittsburgh",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/carnegie-mellon-university"
+    },
+    {
+      "rank": 58,
+      "rank_display": "58",
+      "name": "New York University (NYU)",
+      "city": "New York City",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/new-york-university-nyu"
+    },
+    {
+      "rank": 66,
+      "rank_display": "66",
+      "name": "Brown University",
+      "city": "Providence",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/brown-university"
+    },
+    {
+      "rank": 70,
+      "rank_display": "70",
+      "name": "Duke University",
+      "city": "Durham",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/duke-university"
+    },
+    {
+      "rank": 72,
+      "rank_display": "72",
+      "name": "University of Texas at Austin",
+      "city": "Austin",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-texas-austin"
+    },
+    {
+      "rank": 74,
+      "rank_display": "74",
+      "name": "University of Illinois Urbana-Champaign",
+      "city": "Champaign",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-illinois-urbana-champaign"
+    },
+    {
+      "rank": 81,
+      "rank_display": "81",
+      "name": "University of California, San Diego (UCSD)",
+      "city": "San Diego",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-california-san-diego-ucsd"
+    },
+    {
+      "rank": 92,
+      "rank_display": "=92",
+      "name": "Pennsylvania State University",
+      "city": "University Park",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/pennsylvania-state-university"
+    },
+    {
+      "rank": 92,
+      "rank_display": "=92",
+      "name": "University of Washington",
+      "city": "Seattle",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/university-washington"
+    },
+    {
+      "rank": 94,
+      "rank_display": "94",
+      "name": "Boston University",
+      "city": "Boston",
+      "country": "United States",
+      "country_zh": "美国",
+      "url": "https://www.topuniversities.com/universities/boston-university"
+    }
+  ]
+}

@@ -45,6 +45,7 @@ SOURCE_ITEMS = [
     "web",
     "world",
     "visa",
+    "universities",
     "tools",
     "tables.json",
 ]

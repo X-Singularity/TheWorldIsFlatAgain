@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "region_id": "uk",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 2,
+      "rank_display": "=2",
+      "name": "Imperial College London",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/imperial-college-london"
+    },
+    {
+      "rank": 4,
+      "rank_display": "4",
+      "name": "University of Oxford",
+      "city": "Oxford",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-oxford"
+    },
+    {
+      "rank": 6,
+      "rank_display": "6",
+      "name": "University of Cambridge",
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-cambridge"
+    },
+    {
+      "rank": 8,
+      "rank_display": "=8",
+      "name": "UCL",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/ucl"
+    },
+    {
+      "rank": 35,
+      "rank_display": "35",
+      "name": "The University of Edinburgh",
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-edinburgh"
+    },
+    {
+      "rank": 37,
+      "rank_display": "37",
+      "name": "King's College London",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/kings-college-london"
+    },
+    {
+      "rank": 40,
+      "rank_display": "=40",
+      "name": "The University of Manchester",
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-manchester"
+    },
+    {
+      "rank": 57,
+      "rank_display": "57",
+      "name": "University of Bristol",
+      "city": "Bristol",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-bristol"
+    },
+    {
+      "rank": 62,
+      "rank_display": "62",
+      "name": "The London School of Economics and Political Science (LSE)",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/london-school-economics-political-science-lse"
+    },
+    {
+      "rank": 68,
+      "rank_display": "=68",
+      "name": "University of Birmingham",
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-birmingham"
+    },
+    {
+      "rank": 68,
+      "rank_display": "=68",
+      "name": "University of Warwick",
+      "city": "England",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-warwick"
+    },
+    {
+      "rank": 77,
+      "rank_display": "=77",
+      "name": "University of Leeds",
+      "city": "Leeds",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-leeds"
+    },
+    {
+      "rank": 80,
+      "rank_display": "80",
+      "name": "University of Glasgow",
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-glasgow"
+    },
+    {
+      "rank": 82,
+      "rank_display": "=82",
+      "name": "The University of Sheffield",
+      "city": "Sheffield",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-sheffield"
+    },
+    {
+      "rank": 85,
+      "rank_display": "85",
+      "name": "Durham University",
+      "city": "Durham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/durham-university"
+    },
+    {
+      "rank": 97,
+      "rank_display": "=97",
+      "name": "University of Nottingham",
+      "city": "Nottingham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "url": "https://www.topuniversities.com/universities/university-nottingham"
+    }
+  ]
+}

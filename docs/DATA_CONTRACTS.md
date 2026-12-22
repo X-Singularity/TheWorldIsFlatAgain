@@ -329,6 +329,36 @@ a `check(web_dir)` (see Pipeline conventions). Shared rules:
 * **Loading** (browser): `infrastructure`, `military`, `wonders`, `trade` load eagerly right after the first frame (keep
   each **under ~300 kB**); `citizens`, `districts`, `disasters` load on demand with `app.loadData(name)`.
 
+### universities.json (eager, small)
+
+Per-region snapshot of the QS World University Rankings 2027 global top 100,
+written by `tools/build_universities.py` from
+`universities/data/qs-2027-top100.json`. Every public region carries one file;
+regions with no top-100 university have an empty `universities` array.
+
+```jsonc
+{
+  "version": 1,
+  "region_id": "ca",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "…", "note_en": "…"
+  },
+  "universities": [
+    {"rank": 30, "rank_display": "30", "name": "McGill University", "city": "Montreal",
+     "country": "Canada", "country_zh": "加拿大",
+     "url": "https://www.topuniversities.com/universities/mcgill-university"}
+  ]
+}
+```
+
+`rank_display` keeps QS tie notation (for example `"=2"`); `rank` is the
+numeric sort key. The Almanac's **Universities** page reads this file.
+
 ### citizens.json (lazy)
 
 Per metro, the citizen mix for the City View's person icons, from ACS 1-year (`acs_1yr`), built by

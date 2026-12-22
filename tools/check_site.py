@@ -29,7 +29,10 @@ def check(root: Path) -> list[str]:
                 problems.append(f"{page.relative_to(root)} -> {url}")
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
         data_file = "data/guides.json" if d.name == "visa" else "data/world.json"
-        for need in ("index.html", data_file):
+        required = ["index.html", data_file]
+        if d.name not in {"visa", "world"}:
+            required.append("data/universities.json")
+        for need in required:
             if not (d / need).exists():
                 problems.append(f"{d.relative_to(root)}/{need} missing")
     return problems

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "region_id": "jp",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 39,
+      "rank_display": "39",
+      "name": "The University of Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "country_zh": "日本",
+      "url": "https://www.topuniversities.com/universities/university-tokyo"
+    },
+    {
+      "rank": 64,
+      "rank_display": "64",
+      "name": "Kyoto University",
+      "city": "Kyoto",
+      "country": "Japan",
+      "country_zh": "日本",
+      "url": "https://www.topuniversities.com/universities/kyoto-university"
+    },
+    {
+      "rank": 95,
+      "rank_display": "95",
+      "name": "The University of Osaka",
+      "city": "Osaka City",
+      "country": "Japan",
+      "country_zh": "日本",
+      "url": "https://www.topuniversities.com/universities/university-osaka"
+    },
+    {
+      "rank": 97,
+      "rank_display": "=97",
+      "name": "Institute of Science Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "country_zh": "日本",
+      "url": "https://www.topuniversities.com/universities/institute-science-tokyo"
+    }
+  ]
+}
