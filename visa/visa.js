@@ -15,6 +15,7 @@
 
   const LABEL = {
     official: { zh: "官方入口", en: "Official links" },
+    extended: { zh: "扩展资料", en: "Further reading" },
     types: { zh: "常见签证类别", en: "Common visa categories" },
     steps: { zh: "办理步骤", en: "Application steps" },
     documents: { zh: "材料清单", en: "Document checklist" },
@@ -98,6 +99,19 @@
       const links = node("div", "official-links");
       for (const link of g.official_links) {
         const a = node("a", "official-link", link[`label_${zh()}`] || link.label_zh || link.url);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        links.append(a);
+      }
+      guideEl.append(links);
+    }
+
+    if (Array.isArray(g.extended_links) && g.extended_links.length) {
+      guideEl.append(node("h3", "", L("extended")));
+      const links = node("div", "official-links extended-links");
+      for (const link of g.extended_links) {
+        const a = node("a", "official-link extended-link", link[`label_${zh()}`] || link.label_zh || link.url);
         a.href = link.url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";

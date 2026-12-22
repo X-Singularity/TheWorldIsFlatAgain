@@ -141,6 +141,13 @@
           "zh": "持签证并不保证入境；入境时仍需接受 CBP 检查。",
           "en": "A visa does not guarantee entry; CBP still inspects travellers at the border."
         }
+      ],
+      "extended_links": [
+        {
+          "label_zh": "VisitTheUSA PDF（扩展资料）",
+          "label_en": "VisitTheUSA PDF (further reading)",
+          "url": "files/VisitTheUSA.pdf"
+        }
       ]
     },
     {

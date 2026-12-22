@@ -165,6 +165,8 @@ def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
     for name in ("index.html", "plan.html", "visa.css", "visa.js", "plan.css", "plan.js"):
         shutil.copy2(VISA / name, dest / name)
     copy_tree(VISA / "data", dest / "data")
+    if (VISA / "files").exists():
+        copy_tree(VISA / "files", dest / "files")
     return dest
 
 

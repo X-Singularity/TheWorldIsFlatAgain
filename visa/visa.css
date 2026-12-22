@@ -149,6 +149,7 @@ h1 {
 }
 .official-link:hover { border-color: var(--gold); color: #fff; }
 .official-link::after { content: "↗"; font-size: 12px; opacity: .75; }
+.extended-link { border-color: #3d5a48; background: #13231d; color: #cfe8d1; }
 .types { display: grid; gap: 10px; }
 .type-card {
   border: 1px solid var(--line);
