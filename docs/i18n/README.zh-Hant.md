@@ -27,7 +27,7 @@
 
 **簽證指南：** [開啟指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 按簽證地區整理的官方入口、常見類別、辦理步驟、材料清單與注意事項（MVP：美國、加拿大、英國、歐盟申根、澳洲、紐西蘭、日本、韓國）。原始碼見 [`visa/`](../../visa/)。
 
-**最新發佈：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.4.x：世界總圖、175 國覆蓋、行動版優化與 China 官方天地圖底圖；發佈附件包含整站與原始碼 zip。
+**最新發佈：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.5.x：世界總圖、175 國覆蓋、行動版優化與 China 官方天地圖底圖；發佈附件包含整站與原始碼 zip。
 
 ## 區域
 
