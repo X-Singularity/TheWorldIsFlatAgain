@@ -137,7 +137,7 @@ export function initPedia(data) {
       const scope = zh ? "全球前 100 大学中位于本地区的学校" : "Global top-100 universities located in this region";
       const note = zh ? (src.note_zh || "") : (src.note_en || "");
       return `${head}
-      <p>${ranking} — ${scope} (${u.universities.length}).${zh ? "大学名称采用 QS 官方英文名。" : " University names follow QS."}</p>
+      <p>${ranking} — ${scope} (${u.universities.length})${zh ? "。大学名称采用 QS 官方英文名。" : ". University names follow QS."}</p>
       ${u.universities.length ? `<table class="uni-table">
         <tr><th>${zh ? "排名" : "Rank"}</th><th>${zh ? "大学" : "University"}</th><th>${zh ? "城市" : "City"}</th><th>${zh ? "国家/地区" : "Country/region"}</th></tr>
         ${rows}
