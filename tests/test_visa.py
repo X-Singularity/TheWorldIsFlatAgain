@@ -115,7 +115,8 @@ class VisaGuideDataTest(unittest.TestCase):
         plan = json.loads((VISA / "data" / "plan.json").read_text(encoding="utf-8"))
         self.assertTrue(plan["disclaimer_zh"].strip())
         self.assertTrue(plan["disclaimer_en"].strip())
-        self.assertEqual(set(plan["regions"]), {"ca", "au", "uk"})
+        self.assertEqual(set(plan["regions"]), {"ca", "au", "uk", "nz", "jp", "kr", "us"})
+        self.assertEqual({o["id"] for o in plan["questions"]["region"]["options"]}, set(plan["regions"]))
         for rid, region in plan["regions"].items():
             goals = {p["goal"] for p in region["pathways"]}
             self.assertEqual(goals, {"study", "work", "skilled", "family"}, rid)

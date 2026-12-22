@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Expanded the study/migration planning self-check to New Zealand, Japan,
+  South Korea and the United States (7 regions × 4 goals).
+
 ## v0.5.2 — 2026-12-22
 
 - Added `VisitTheUSA.pdf` under `visa/files/` and an **Further reading** link
