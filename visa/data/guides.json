@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "disclaimer_zh": "本页是公开信息整理，不是法律意见或签证代办，也不保证签证结果。费用、材料、预约规则和审理时间会调整，请以目的地国家使领馆和官方签证网站的最新说明为准；提交前建议逐项核对官方清单。",
   "disclaimer_en": "This page is general information, not legal advice or visa representation, and does not guarantee any outcome. Fees, documents, appointment rules and processing times change; always check the destination country's embassy and official visa website before applying.",
   "guides": [
@@ -1030,6 +1030,302 @@
         {
           "zh": "不要提交虚假材料或与行程不符的预订；签证获批不保证自动入境。",
           "en": "Do not submit false documents or inconsistent bookings; a visa does not guarantee automatic entry."
+        }
+      ]
+    },
+    {
+      "id": "hk",
+      "region_id": null,
+      "title_zh": "香港签证及入境计划",
+      "title_en": "Hong Kong visa and admission schemes",
+      "subtitle_zh": "优才、高才通、留学、工作与受养人",
+      "subtitle_en": "Quality Migrants, Top Talent Pass, study, work and dependants",
+      "updated_zh": "内容整理：2026-12-22",
+      "updated_en": "Content reviewed: 2026-12-22",
+      "summary_zh": "内地居民赴港就读、工作或移居，需要按目的选择香港入境事务处的相应计划（如优才计划 QMAS、高才通 TTPS、输入内地人才计划 ASMTP、学生签证/进入许可或受养人签证），获批后还须按内地规定办理往来港澳通行证及相应逗留签注。各计划的资格、配额、计分和材料会调整，请以香港入境事务处最新说明为准。",
+      "summary_en": "Mainland residents studying, working or moving to Hong Kong need the Hong Kong Immigration Department scheme matching their purpose (such as QMAS, the Top Talent Pass Scheme, ASMTP, a student visa/entry permit or a dependant visa), and then generally need a mainland Exit-Entry Permit and corresponding stay endorsement. Eligibility, quotas, points and documents change; always check the Immigration Department's latest guidance.",
+      "official_links": [
+        {
+          "label_zh": "香港入境事务处：优秀人才入境计划（QMAS / 优才）",
+          "label_en": "Hong Kong Immigration Department — Quality Migrant Admission Scheme (QMAS)",
+          "url": "https://www.immd.gov.hk/eng/services/visas/quality_migrant_admission_scheme.html"
+        },
+        {
+          "label_zh": "香港入境事务处：高端人才通行证计划（TTPS / 高才通）",
+          "label_en": "Hong Kong Immigration Department — Top Talent Pass Scheme (TTPS)",
+          "url": "https://www.immd.gov.hk/eng/services/visas/TTPS.html"
+        },
+        {
+          "label_zh": "香港入境事务处：输入内地人才计划（ASMTP）",
+          "label_en": "Hong Kong Immigration Department — Admission Scheme for Mainland Talents and Professionals (ASMTP)",
+          "url": "https://www.immd.gov.hk/eng/services/visas/ASMTP.html"
+        },
+        {
+          "label_zh": "香港入境事务处：学生签证/进入许可",
+          "label_en": "Hong Kong Immigration Department — student visa/entry permit",
+          "url": "https://www.immd.gov.hk/eng/services/visas/study.html"
+        },
+        {
+          "label_zh": "香港入境事务处：受养人签证",
+          "label_en": "Hong Kong Immigration Department — dependant visa",
+          "url": "https://www.immd.gov.hk/eng/services/visas/residence_as_dependant.html"
+        },
+        {
+          "label_zh": "中国国家移民管理局（往来港澳通行证及签注）",
+          "label_en": "China National Immigration Administration (exit-entry permit and endorsements)",
+          "url": "https://www.nia.gov.cn/"
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "优秀人才入境计划（QMAS / 优才）",
+          "name_en": "Quality Migrant Admission Scheme (QMAS)",
+          "desc_zh": "通过综合计分制或成就计分制评估，符合资格者可申请在港居留并探索工作机会；配额、计分和审核标准以入境处为准。",
+          "desc_en": "Assessed under the general points test or achievement-based test; eligible applicants may move to Hong Kong and explore work opportunities. Quotas, scoring and assessment follow the Immigration Department."
+        },
+        {
+          "name_zh": "高端人才通行证计划（TTPS / 高才通）",
+          "name_en": "Top Talent Pass Scheme (TTPS)",
+          "desc_zh": "面向高收入人士或合资格大学毕业生等类别；不同类别的收入、学历和名额要求需逐项核对。",
+          "desc_en": "For high-income individuals and graduates of eligible universities; income, education and quota requirements differ by category and must be checked."
+        },
+        {
+          "name_zh": "学生签证/进入许可",
+          "name_en": "Student visa / entry permit",
+          "desc_zh": "在港认可院校就读全日制课程，通常由院校或本人向入境处申请，需要录取、资金和住宿等证明。",
+          "desc_en": "Full-time study at a recognised Hong Kong institution, usually applied for by the institution or applicant, with admission, funds and accommodation evidence."
+        },
+        {
+          "name_zh": "输入内地人才计划（ASMTP）及工作安排",
+          "name_en": "ASMTP and work arrangements",
+          "desc_zh": "内地专业人士赴港工作通常由香港雇主申请 ASMTP，雇主需证明职位和申请人资历符合要求。",
+          "desc_en": "Mainland professionals usually work in Hong Kong through an employer-sponsored ASMTP application showing the role and applicant's qualifications meet requirements."
+        },
+        {
+          "name_zh": "受养人签证",
+          "name_en": "Dependant visa",
+          "desc_zh": "适用于符合条件配偶、未成年子女等关系，通常需要担保人在港合法居留并提供支持。",
+          "desc_en": "For eligible spouses, minor children and other qualifying relationships; usually requires a sponsor lawfully residing in Hong Kong who can provide support."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "选择计划并核对资格",
+          "title_en": "Choose the scheme and check eligibility",
+          "detail_zh": "对照就学、工作、优才/高才通或家庭团聚等目的，在入境事务处网站核对最新资格、配额、计分和材料要求。",
+          "detail_en": "Match your purpose (study, work, QMAS/TTPS or family reunion) against the Immigration Department's current eligibility, quota, points and document requirements."
+        },
+        {
+          "title_zh": "向香港入境事务处递交申请",
+          "title_en": "Apply to the Hong Kong Immigration Department",
+          "detail_zh": "按计划要求由申请人、学校或雇主在官方渠道递交申请及证明文件；保留申请编号和缴费记录。",
+          "detail_en": "Submit the application and evidence through the official channel as required by the scheme (by the applicant, school or employer); keep the reference number and payment records."
+        },
+        {
+          "title_zh": "获批后办理进入许可和内地签注",
+          "title_en": "Obtain the entry permit and mainland endorsement",
+          "detail_zh": "按入境处通知缴费并领取签证/进入许可；内地居民通常还需持往来港澳通行证向内地出入境管理部门申请相应逗留签注。",
+          "detail_en": "Pay and collect the visa/entry permit as instructed; mainland residents generally also need to obtain the corresponding stay endorsement from the mainland exit-entry administration on their Exit-Entry Permit."
+        },
+        {
+          "title_zh": "按期入境并保存批准文件",
+          "title_en": "Enter within validity and keep approval documents",
+          "detail_zh": "在签证/进入许可有效期内入境，随身携带批准信和身份文件；后续延期、转永居或受养人申请按要求提前办理。",
+          "detail_en": "Enter within the visa/entry permit validity and carry approval and identity documents; apply in time for extensions, permanent residence or dependant changes where applicable."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照或往来港澳通行证",
+          "name_en": "Valid passport or Exit-Entry Permit",
+          "detail_zh": "按入境处和内地出入境管理要求提供，确保证件有效期和签注符合规定。",
+          "detail_en": "Provide documents meeting both Hong Kong Immigration and mainland exit-entry requirements, including valid passport/permit and endorsement."
+        },
+        {
+          "name_zh": "申请表与近照",
+          "name_en": "Application form and recent photo",
+          "detail_zh": "使用入境处对应计划的最新表格并按规格提交照片。",
+          "detail_en": "Use the current Immigration Department form for the scheme and submit photos to the stated specification."
+        },
+        {
+          "name_zh": "资格与计分证明",
+          "name_en": "Eligibility and scoring evidence",
+          "detail_zh": "学历认证、工作经历、收入或资产、语言能力、成就证明等；优才/高才通按所选评估方式提交。",
+          "detail_en": "Degree verification, work experience, income or assets, language ability and achievement evidence; QMAS/TTPS applicants provide evidence for the chosen assessment route."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料（按计划）",
+          "name_en": "Admission, employment or sponsor documents (by scheme)",
+          "detail_zh": "学校录取和在学证明、香港雇主及职位证明、担保人身份与关系证明等。",
+          "detail_en": "School admission and enrolment evidence, Hong Kong employer and role documents, sponsor status and relationship evidence as applicable."
+        },
+        {
+          "name_zh": "资金与住宿证明",
+          "name_en": "Funds and accommodation evidence",
+          "detail_zh": "按计划要求提供可负担在港生活、学费或住宿的证明。",
+          "detail_en": "Evidence of ability to cover living costs, tuition or accommodation in Hong Kong as required by the scheme."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "香港各项人才计划的名额、计分标准、合资格大学名单和收入门槛可能调整；递交前请重新查看入境事务处最新公告。",
+          "en": "Quotas, scoring, eligible university lists and income thresholds can change; re-check the Immigration Department's current notices before applying."
+        },
+        {
+          "zh": "内地居民赴港长期学习或工作，除香港入境许可外通常还需办理内地逗留签注；请同时核对两个环节的要求。",
+          "en": "Mainland residents staying long-term for study or work generally need both the Hong Kong entry permit and a mainland stay endorsement; check both requirements."
+        },
+        {
+          "zh": "不要提交虚假学历、收入或雇佣材料；获批不等于自动取得香港永久居留权，后续身份转换需另行申请。",
+          "en": "Do not submit false academic, income or employment documents; approval does not automatically grant Hong Kong permanent residence, which is a separate application."
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "region_id": null,
+      "title_zh": "新加坡签证及准证",
+      "title_en": "Singapore visa and passes",
+      "subtitle_zh": "学生准证、工作准证、永久居民与家属准证",
+      "subtitle_en": "Student's Pass, work passes, permanent residence and family passes",
+      "updated_zh": "内容整理：2026-12-22",
+      "updated_en": "Content reviewed: 2026-12-22",
+      "summary_zh": "赴新加坡留学通常由院校和申请人通过移民与关卡局（ICA）办理学生准证；工作准证主要由雇主向人力部（MOM）申请，常见为就业准证（EP）和 S 准证；永久居民（PR）向 ICA 申请，家属准证由 MOM 审理。短期访问是否需要签证、各准证资格和薪资门槛会调整，请以 ICA 和 MOM 最新规定为准。",
+      "summary_en": "Studying in Singapore generally involves a Student's Pass with the Immigration & Checkpoints Authority (ICA); work passes are mainly employer-sponsored through the Ministry of Manpower (MOM), commonly the Employment Pass and S Pass; permanent residence is applied for with ICA, and family passes are assessed by MOM. Short-visit visa requirements and pass eligibility/salary thresholds change, so check ICA and MOM latest rules.",
+      "official_links": [
+        {
+          "label_zh": "新加坡 ICA：学生准证（Student's Pass）",
+          "label_en": "Singapore ICA — Student's Pass",
+          "url": "https://www.ica.gov.sg/reside/STP"
+        },
+        {
+          "label_zh": "新加坡 ICA：签证要求（短期访问）",
+          "label_en": "Singapore ICA — visa requirements (short visits)",
+          "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements"
+        },
+        {
+          "label_zh": "新加坡 MOM：就业准证（Employment Pass）",
+          "label_en": "Singapore MOM — Employment Pass",
+          "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass"
+        },
+        {
+          "label_zh": "新加坡 MOM：S 准证（S Pass）",
+          "label_en": "Singapore MOM — S Pass",
+          "url": "https://www.mom.gov.sg/passes-and-permits/s-pass"
+        },
+        {
+          "label_zh": "新加坡 ICA：永久居民（PR）",
+          "label_en": "Singapore ICA — Permanent Residence (PR)",
+          "url": "https://www.ica.gov.sg/reside/PR"
+        },
+        {
+          "label_zh": "新加坡 MOM：家属准证（Dependant's Pass）",
+          "label_en": "Singapore MOM — Dependant's Pass",
+          "url": "https://www.mom.gov.sg/passes-and-permits/dependants-pass"
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "学生准证（Student's Pass）",
+          "name_en": "Student's Pass",
+          "desc_zh": "在指定教育机构就读全日制课程通常需要学生准证，由 ICA 审理；需确认课程和机构是否在适用范围内。",
+          "desc_en": "Full-time study at an approved institution generally requires a Student's Pass assessed by ICA; check whether the course and institution are covered."
+        },
+        {
+          "name_zh": "就业准证（Employment Pass / EP）",
+          "name_en": "Employment Pass (EP)",
+          "desc_zh": "面向专业人士、经理和行政人员，由雇主申请；需满足薪资、学历/资历及现行评估框架要求。",
+          "desc_en": "For professionals, managers and executives, employer-sponsored; requires meeting salary, qualifications and the current assessment framework."
+        },
+        {
+          "name_zh": "S 准证（S Pass）",
+          "name_en": "S Pass",
+          "desc_zh": "面向中级技术和专业人员，由雇主申请，通常涉及薪资门槛、学历/经验和公司配额。",
+          "desc_en": "For mid-skilled technical and professional staff, employer-sponsored, usually subject to salary thresholds, qualifications/experience and company quotas."
+        },
+        {
+          "name_zh": "永久居民（PR）",
+          "name_en": "Permanent Residence (PR)",
+          "desc_zh": "向 ICA 递交 PR 申请，审理会综合考虑身份、家庭联系、经济贡献、融入和居住情况等，结果不保证。",
+          "desc_en": "Applied for with ICA; assessment considers status, family ties, economic contribution, integration and residence among other factors, with no guaranteed outcome."
+        },
+        {
+          "name_zh": "家属准证与长期探访准证（DP / LTVP）",
+          "name_en": "Dependant's Pass and Long-Term Visit Pass",
+          "desc_zh": "符合条件的 EP/S Pass 持有人可为配偶、子女等申请家属准证；其他家庭成员可能适用 LTVP，资格由 MOM 审核。",
+          "desc_en": "Eligible EP/S Pass holders may sponsor spouses, children and similar family members for a Dependant's Pass; other family members may use an LTVP subject to MOM assessment."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确定准证类型和申请机构",
+          "title_en": "Identify the pass and agency",
+          "detail_zh": "按留学、就业、移民或家庭团聚目的，确认由 ICA（学生准证、PR、短期签证）还是 MOM（EP、S Pass、家属准证）受理，并核对最新资格。",
+          "detail_en": "Match your purpose (study, work, migration or family) and confirm whether ICA (Student's Pass, PR, short-visit visa) or MOM (EP, S Pass, family passes) handles it, then check current eligibility."
+        },
+        {
+          "title_zh": "准备并递交申请",
+          "title_en": "Prepare and submit the application",
+          "detail_zh": "学生准证通常需要学校录取和机构提交；EP/S Pass 由雇主申请；PR 和家属准证按各自在线系统提交，保存回执和参考编号。",
+          "detail_en": "Student's Pass applications generally need school admission/institution submission; EP/S Pass are employer-sponsored; PR and family passes use their own online systems. Keep receipts and reference numbers."
+        },
+        {
+          "title_zh": "补件、缴费与领取原则性批准",
+          "title_en": "Respond, pay and receive approval",
+          "detail_zh": "按 ICA/MOM 要求补充材料并缴费；获批后领取原则性批准信（IPA）或电子准证，注意有效期和入境/办理手续的时限。",
+          "detail_en": "Provide additional documents and pay fees as requested by ICA/MOM; after approval collect the in-principle approval (IPA) or electronic pass and note validity and completion deadlines."
+        },
+        {
+          "title_zh": "入境后办理准证与后续更新",
+          "title_en": "Complete formalities and renew",
+          "detail_zh": "按要求完成入境、体检、指纹或准证卡手续；在准证到期前申请续签，雇主、学校或家庭情况变化时及时更新。",
+          "detail_en": "Complete entry, medical, fingerprint or pass-card formalities as required; renew before expiry and update details when employer, school or family circumstances change."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照与照片",
+          "name_en": "Valid passport and photo",
+          "detail_zh": "护照有效期和照片规格按 ICA/MOM 官方要求提供。",
+          "detail_en": "Meet ICA/MOM passport validity and photo specifications."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission, employment or sponsorship documents",
+          "detail_zh": "学校录取和在学证明、雇主合同及公司资料、家属关系及担保人准证材料等。",
+          "detail_en": "School admission and enrolment evidence, employer contract and company documents, family relationship and sponsor pass evidence as applicable."
+        },
+        {
+          "name_zh": "学历与工作经历证明",
+          "name_en": "Education and work experience evidence",
+          "detail_zh": "学位证书、成绩单、职业资格、推荐信或简历等，按学生准证、EP 或 S Pass 要求提供。",
+          "detail_en": "Degree certificates, transcripts, professional qualifications, references or CV as required for the Student's Pass, EP or S Pass."
+        },
+        {
+          "name_zh": "资金与住宿材料（如适用）",
+          "name_en": "Funds and accommodation evidence (if applicable)",
+          "detail_zh": "学生准证可能要求资金证明和住宿安排；PR 申请需提供收入和家庭等支持材料。",
+          "detail_en": "Student's Pass applications may require funds and accommodation evidence; PR applications need supporting income, family and other documents."
+        },
+        {
+          "name_zh": "体检、保险或行业执照（如适用）",
+          "name_en": "Medical, insurance or licences (if applicable)",
+          "detail_zh": "部分课程、准证或职业需要体检报告、保险或行业注册/执照。",
+          "detail_en": "Some courses, passes or occupations require medical reports, insurance or professional registration/licences."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "EP、S Pass 的最低薪资、学历/经验要求和评估框架（如 COMPASS）会调整；以 MOM 最新官方说明为准。",
+          "en": "EP/S Pass minimum salaries, qualification/experience requirements and assessment frameworks (such as COMPASS) change; follow MOM's latest official guidance."
+        },
+        {
+          "zh": "工作准证通常由雇主提交，个人不能自行申请；不要向非官方渠道提交护照或付费购买准证。",
+          "en": "Work passes are generally submitted by the employer and cannot be self-applied; do not send passports to unofficial channels or pay for a pass."
+        },
+        {
+          "zh": "短期访问是否免签取决于护照和官方名单；PR 申请不保证获批，获得 PR 后仍需遵守再入境许可等规定。",
+          "en": "Short-visit visa exemption depends on your passport and official lists; PR applications are not guaranteed, and PRs must follow re-entry permit rules."
         }
       ]
     }

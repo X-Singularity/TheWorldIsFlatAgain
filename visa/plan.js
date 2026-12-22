@@ -23,6 +23,7 @@
     noSignals: { zh: "没有匹配到额外信号；建议直接核对官方要求。", en: "No extra signals matched; check the official requirements directly." },
     official: { zh: "官方入口", en: "Official page" },
     region: { zh: "查看地区地图", en: "Region map" },
+    guide: { zh: "查看签证指南", en: "Visa guide" },
     loading: { zh: "加载中…", en: "Loading…" },
     error: { zh: "规划自测数据加载失败，请稍后重试。", en: "Could not load the planning data. Please try again later." },
     empty: { zh: "这个地区暂无对应目标的路径信息。", en: "No pathways for this destination and goal yet." },
@@ -180,6 +181,10 @@
         const map = node("a", "region-link", L("region"));
         map.href = `../${mapRegion}/`;
         actions.append(map);
+      } else {
+        const guide = node("a", "region-link", L("guide"));
+        guide.href = `index.html?guide=${regionId}`;
+        actions.append(guide);
       }
       card.append(actions);
       card.append(node("p", "form-note", L("scoreNote")));

@@ -467,7 +467,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     visa_card = (
         '<a class="card visa" href="./visa/">'
         '<span class="t" data-zh="签证申请指南" data-en="Visa guides">签证申请指南</span>'
-        '<span class="n" data-zh="8 个地区指南" data-en="8 regional guides">8 个地区指南</span>'
+        '<span class="n" data-zh="10 个地区指南" data-en="10 regional guides">10 个地区指南</span>'
         '<span class="d" data-zh="按签证地区整理的官方入口、常见类别、办理步骤和材料清单：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国。" '
         'data-en="Official portals, common categories, steps and checklists by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea and more.">'
         '按签证地区整理的官方入口、常见类别、办理步骤和材料清单：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国。</span></a>'

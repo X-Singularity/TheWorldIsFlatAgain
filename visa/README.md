@@ -55,8 +55,11 @@ engine.
 
 Rules for adding or updating a guide:
 
-- The guide `id` must match a public region in `regions/<id>/region.json`; the
-  guide page links back to `../<id>/`.
+- For map-backed guides, the guide `id` must match a public region in
+  `regions/<id>/region.json` and `region_id` is that id; the guide page links
+  back to `../<id>/`.
+- Standalone guides (currently `hk` and `sg`, which have no public region site)
+  set `"region_id": null` so no map link is rendered.
 - Every guide needs at least one `https://` official link, bilingual title,
   summary, steps, documents and notes, plus a review/update stamp.
 - `extended_links` may point to a local file under `visa/files/` (for example
@@ -101,5 +104,6 @@ links, page assets and the site/package/live-check wiring.
 
 Visa rules, fees, appointment systems and links change frequently. These pages
 are maintained as an information index; review the stamps and official links
-before making decisions. Taiwan/Hong Kong/Macao (`hkmotw`) is paused and has no
-guide or site.
+before making decisions. The Taiwan/Hong Kong/Macao (`hkmotw`) map site is
+paused; Hong Kong and Singapore have standalone guides on the visa page (no map
+site), and Macao/Taiwan are not covered yet.

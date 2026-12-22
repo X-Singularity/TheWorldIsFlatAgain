@@ -22,7 +22,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(DATA["disclaimer_en"].strip())
         ids = {g["id"] for g in guides()}
         self.assertGreaterEqual(len(ids), 3)
-        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr"} <= ids, ids)
+        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg"} <= ids, ids)
         self.assertEqual(len(ids), len(guides()), "duplicate guide ids")
 
     def test_every_guide_has_official_sources_and_core_sections(self):
@@ -31,9 +31,13 @@ class VisaGuideDataTest(unittest.TestCase):
         metas = all_meta()
         for g in guides():
             rid = g["id"]
-            self.assertEqual(rid, g["region_id"], rid)
-            self.assertIn(g["region_id"], metas, rid)
-            self.assertTrue(metas[g["region_id"]]["public"], rid)
+            region_id = g.get("region_id")
+            if region_id is None:
+                self.assertIn(rid, {"hk", "sg"}, rid)
+            else:
+                self.assertEqual(rid, region_id, rid)
+                self.assertIn(region_id, metas, rid)
+                self.assertTrue(metas[region_id]["public"], rid)
             for key in ("title_zh", "title_en", "subtitle_zh", "subtitle_en",
                         "summary_zh", "summary_en", "updated_zh", "updated_en"):
                 self.assertTrue(str(g.get(key, "")).strip(), f"{rid}: {key}")

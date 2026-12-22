@@ -28,7 +28,7 @@ included GitHub Pages workflow.
 
 **Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 — v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
-a Winkel Tripel world overview, 8 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
+a Winkel Tripel world overview, 10 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
 study/migration planning self-check, the translated region-neutral Almanac and the
 project slogan. Releases include a
 `theworldisflatagain.zip` bundle (site + source).
@@ -41,7 +41,7 @@ rebuild with `uv run python tools/build_world.py`.
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
 official portals, common visa categories, application steps, document checklists
 and practical notes by visa region for mainland Chinese residents (MVP: United
-States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
+States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
 
 **Planning self-check:** [open the self-check](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —
 a local-only information screen for study, work, skilled-migration and family
