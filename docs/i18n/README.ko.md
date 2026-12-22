@@ -31,7 +31,7 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 
 미국 가이드의 "확장 자료"에 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)가 추가되어 있습니다.
 
-**계획 자가 점검:** [자가 점검 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — 캐나다·호주·영국·뉴질랜드·일본·한국·미국의 유학/취업/기술이민/가족 경로를 나이·학력·언어·경력·예산으로 브라우저에서만 정보 스크리닝합니다. 자격 평가나 법률 조언이 아니며 답변은 업로드되지 않습니다.
+**계획 자가 점검:** [자가 점검 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — 캐나다·호주·영국·뉴질랜드·일본·한국·미국·홍콩·싱가포르의 유학/취업/기술이민/가족 경로를 나이·학력·언어·경력·예산으로 브라우저에서만 정보 스크리닝합니다. 자격 평가나 법률 조언이 아니며 답변은 업로드되지 않습니다.
 
 **최신 릴리스:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: 세계 지도, 175개국, 모바일 최적화, 중국 공식 톈디투 베이스맵. 릴리스에 사이트와 소스 zip이 첨부됩니다.
 

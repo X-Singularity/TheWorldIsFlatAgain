@@ -175,9 +175,10 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       actions.append(link);
-      if (regionId) {
+      const mapRegion = region.map_region === null ? null : (region.map_region || regionId);
+      if (mapRegion) {
         const map = node("a", "region-link", L("region"));
-        map.href = `../${regionId}/`;
+        map.href = `../${mapRegion}/`;
         actions.append(map);
       }
       card.append(actions);

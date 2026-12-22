@@ -42,6 +42,16 @@
           "id": "us",
           "label_zh": "美国",
           "label_en": "United States"
+        },
+        {
+          "id": "hk",
+          "label_zh": "香港",
+          "label_en": "Hong Kong"
+        },
+        {
+          "id": "sg",
+          "label_zh": "新加坡",
+          "label_en": "Singapore"
         }
       ]
     },
@@ -1992,6 +2002,524 @@
             "Sponsor/petitioner status and income",
             "Relationship evidence and interview preparation",
             "Priority dates, visa category and processing time"
+          ]
+        }
+      ]
+    },
+    "hk": {
+      "name_zh": "香港",
+      "name_en": "Hong Kong",
+      "map_region": null,
+      "pathways": [
+        {
+          "id": "hk-study",
+          "goal": "study",
+          "title_zh": "学生签证/进入许可（Study）",
+          "title_en": "Student visa / entry permit (Study)",
+          "summary_zh": "赴港就读需要获得香港认可院校录取，并由院校或本人向香港入境事务处申请学生签证/进入许可；需要录取、资金和住宿等材料。",
+          "summary_en": "Studying in Hong Kong requires admission to a recognised institution and a student visa/entry permit application to the Hong Kong Immigration Department with admission, funds and accommodation evidence.",
+          "official_url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "院校录取与课程信息",
+            "学费和生活费资金证明",
+            "住宿安排与身份材料",
+            "电子签证/进入许可和逗留期限"
+          ],
+          "verify_en": [
+            "Admission and course details",
+            "Tuition and living-cost evidence",
+            "Accommodation and identity documents",
+            "eVisa/entry permit and stay length"
+          ]
+        },
+        {
+          "id": "hk-work",
+          "goal": "work",
+          "title_zh": "输入内地人才计划（ASMTP）",
+          "title_en": "Admission Scheme for Mainland Talents and Professionals (ASMTP)",
+          "summary_zh": "内地专业人士赴港工作通常由香港雇主申请输入内地人才计划；需要雇主证明、职位与申请人资历匹配，并符合入境处要求。",
+          "summary_en": "Mainland professionals working in Hong Kong usually apply through ASMTP with a Hong Kong employer; employer support, role and qualifications must meet Immigration Department requirements.",
+          "official_url": "https://www.immd.gov.hk/eng/services/visas/ASMTP.html",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "香港雇主与职位证明",
+            "学历、工作经验和专业资格",
+            "薪酬福利与本地招聘情况",
+            "签证期限和家属安排"
+          ],
+          "verify_en": [
+            "Hong Kong employer and role evidence",
+            "Education, experience and professional qualifications",
+            "Pay/benefits and local recruitment evidence",
+            "Visa length and dependants"
+          ]
+        },
+        {
+          "id": "hk-skilled",
+          "goal": "skilled",
+          "title_zh": "优秀人才入境计划（QMAS / 优才）",
+          "title_en": "Quality Migrant Admission Scheme (QMAS)",
+          "summary_zh": "香港优才计划通过综合计分制或成就计分制评估申请人，获批后可在港居留并寻找工作；另有高才通（TTPS）等路径，具体资格和分数以入境处为准。",
+          "summary_en": "Hong Kong QMAS assesses applicants under a general points test or achievement-based test and allows residence before/while seeking work; the Top Talent Pass Scheme (TTPS) is another route. Check official eligibility and scores.",
+          "official_url": "https://www.immd.gov.hk/eng/services/visas/quality_migrant_admission_scheme.html",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "综合/成就计分与资格",
+            "学历、工作经验和语言证明",
+            "资产/收入与背景文件",
+            "配额、甄选和续签要求",
+            "是否适合高才通等其他计划"
+          ],
+          "verify_en": [
+            "General/achievement points and eligibility",
+            "Education, experience and language evidence",
+            "Assets/income and background documents",
+            "Quota, selection and renewal rules",
+            "Whether TTPS or another scheme fits better"
+          ]
+        },
+        {
+          "id": "hk-family",
+          "goal": "family",
+          "title_zh": "受养人签证（Dependant）",
+          "title_en": "Dependant visa",
+          "summary_zh": "香港受养人签证适用于配偶、未成年子女等符合条件的关系，通常需要担保人在港合法居留并有能力提供支持。",
+          "summary_en": "Hong Kong dependant visas cover eligible spouses and minor children and usually require a sponsor lawfully residing in Hong Kong who can support them.",
+          "official_url": "https://www.immd.gov.hk/eng/services/visas/residence_as_dependant.html",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "担保人在港身份与居留期限",
+            "关系证明（婚姻/出生等）",
+            "担保人经济与住宿能力",
+            "受养人逗留期限和续签"
+          ],
+          "verify_en": [
+            "Sponsor status and length of stay in Hong Kong",
+            "Relationship evidence (marriage/birth etc.)",
+            "Sponsor financial and accommodation support",
+            "Dependant stay length and renewal"
+          ]
+        }
+      ]
+    },
+    "sg": {
+      "name_zh": "新加坡",
+      "name_en": "Singapore",
+      "map_region": null,
+      "pathways": [
+        {
+          "id": "sg-study",
+          "goal": "study",
+          "title_zh": "学生准证（Student's Pass）",
+          "title_en": "Student's Pass",
+          "summary_zh": "在新加坡指定教育机构就读全日制课程通常需要学生准证，由 ICA 审理；部分短期课程或豁免情况需按官方规定确认。",
+          "summary_en": "Full-time study at an approved Singapore institution generally requires a Student's Pass assessed by ICA; check exemptions for short courses or other cases.",
+          "official_url": "https://www.ica.gov.sg/reside/STP",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "学校录取与课程类型",
+            "资金/担保人与住宿信息",
+            "护照与照片等材料",
+            "学生准证期限和续签要求"
+          ],
+          "verify_en": [
+            "Admission and course type",
+            "Funds/sponsor and accommodation details",
+            "Passport, photo and other documents",
+            "Pass validity and renewal requirements"
+          ]
+        },
+        {
+          "id": "sg-work",
+          "goal": "work",
+          "title_zh": "就业准证（Employment Pass / S Pass）",
+          "title_en": "Employment Pass / S Pass",
+          "summary_zh": "新加坡工作准证由雇主申请，常见为面向专业人士的 Employment Pass 和面向技术人员的 S Pass；需要雇主、薪资、学历/经验和配额等要求。",
+          "summary_en": "Singapore work passes are employer-sponsored, commonly the Employment Pass for professionals and S Pass for technicians; requirements cover employer, salary, qualifications/experience and quotas.",
+          "official_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "雇主申请与职位/薪资",
+            "学历、经验和专业资格",
+            "S Pass 配额/征费（如适用）",
+            "准证期限、家属和转 PR 路径"
+          ],
+          "verify_en": [
+            "Employer application, role and salary",
+            "Education, experience and credentials",
+            "S Pass quota/levy (if applicable)",
+            "Pass length, dependants and PR pathway"
+          ]
+        },
+        {
+          "id": "sg-skilled",
+          "goal": "skilled",
+          "title_zh": "永久居民（PR）/移民路径",
+          "title_en": "Permanent Residence (PR) / immigration",
+          "summary_zh": "新加坡永久居民由 ICA 审理，常见路径包括就业准证持有者、专业人才/投资者等；PR 不是自动获得，需满足资格、居住和经济贡献等要求并等待审理。",
+          "summary_en": "Singapore PR is assessed by ICA; common routes include Employment Pass holders, professionals and investors. PR is not automatic and depends on eligibility, residence and economic contribution.",
+          "official_url": "https://www.ica.gov.sg/reside/PR",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "PR 申请类别与资格",
+            "就业/薪资/纳税和居住证明",
+            "学历、专业和家庭关系材料",
+            "长期居留、再入境许可和公民路径"
+          ],
+          "verify_en": [
+            "PR category and eligibility",
+            "Employment/salary/tax and residence evidence",
+            "Education, professional and family documents",
+            "Long-term stay, re-entry permit and citizenship path"
+          ]
+        },
+        {
+          "id": "sg-family",
+          "goal": "family",
+          "title_zh": "家属准证（DP）/长期探访准证（LTVP）",
+          "title_en": "Dependant's Pass / Long-Term Visit Pass",
+          "summary_zh": "新加坡家属类准证通常由符合条件的就业准证等持有者担保，常见为配偶/子女的 Dependant's Pass 以及部分家庭的 LTVP；薪资和关系要求以 MOM/ICA 为准。",
+          "summary_en": "Singapore family passes are usually sponsored by eligible Employment Pass and similar holders, commonly Dependant's Pass for spouses/children and LTVP for other family cases; salary and relationship rules follow MOM/ICA.",
+          "official_url": "https://www.mom.gov.sg/passes-and-permits/dependants-pass",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "担保人准证与薪资门槛",
+            "婚姻/出生等关系证明",
+            "DP 与 LTVP 适用类别",
+            "准证期限和续签/工作许可"
+          ],
+          "verify_en": [
+            "Sponsor pass and salary threshold",
+            "Marriage/birth relationship evidence",
+            "Which category fits: DP or LTVP",
+            "Pass length, renewal and work eligibility"
           ]
         }
       ]
