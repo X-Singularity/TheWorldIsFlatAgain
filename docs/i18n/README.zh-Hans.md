@@ -27,6 +27,8 @@
 
 **签证指南：** [打开指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 按签证地区整理的官方入口、常见类别、办理步骤、材料清单和注意事项（MVP：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国）。源码见 [`visa/`](../../visa/)。
 
+**规划自测：** [打开自测](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— 在浏览器本地按年龄、学历、语言、经验和预算，为加拿大、澳大利亚、英国筛选留学/工作/技术移民/家庭团聚路径；不是资格评估或法律意见，答案不上传。
+
 **最新发布：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) —— v0.5.x：世界总图、175 国覆盖、移动端优化与 China 官方天地图底图；发布附件包含整站与源码 zip。
 
 ## 区域

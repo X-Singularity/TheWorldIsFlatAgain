@@ -31,6 +31,8 @@ pipelines Python que baixam de fontes públicas e armazenam em cache o que busca
 
 **Guias de visto:** [abrir as guias](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portais oficiais, categorias comuns, etapas, listas de documentos e notas práticas por região de visto para residentes da China continental (MVP: Estados Unidos, Canadá, Reino Unido, Schengen, Austrália, Nova Zelândia, Japão, Coreia do Sul). Fonte: [`visa/`](../../visa/).
 
+**Autoavaliação:** [abrir a autoavaliação](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtragem informativa local no navegador para estudo, trabalho, migração qualificada e reunificação familiar no Canadá, Austrália e Reino Unido conforme idade, escolaridade, idioma, experiência e orçamento; não é avaliação de elegibilidade nem consultoria jurídica, respostas não são enviadas.
+
 **Última versão:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: visão mundial, 175 países, otimização móvel e o mapa-base oficial 天地图 da China. A versão inclui o site e o código-fonte em um zip.
 
 ## Regiões
