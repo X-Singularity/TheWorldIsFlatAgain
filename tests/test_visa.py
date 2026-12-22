@@ -88,7 +88,11 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertTrue((dest / "index.html").is_file())
             self.assertTrue((dest / "visa.css").is_file())
             self.assertTrue((dest / "visa.js").is_file())
+            self.assertTrue((dest / "plan.html").is_file())
+            self.assertTrue((dest / "plan.css").is_file())
+            self.assertTrue((dest / "plan.js").is_file())
             self.assertTrue((dest / "data" / "guides.json").is_file())
+            self.assertTrue((dest / "data" / "plan.json").is_file())
             site.write_landing(out, list(site.all_meta().values()))
             landing = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./visa/"', landing)
@@ -100,6 +104,31 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('"/visa/data/guides.json"', live)
         world = (ROOT / "world" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="../visa/"', world)
+
+    def test_planning_check_data_and_page(self):
+        plan = json.loads((VISA / "data" / "plan.json").read_text(encoding="utf-8"))
+        self.assertTrue(plan["disclaimer_zh"].strip())
+        self.assertTrue(plan["disclaimer_en"].strip())
+        self.assertEqual(set(plan["regions"]), {"ca", "au", "uk"})
+        for rid, region in plan["regions"].items():
+            goals = {p["goal"] for p in region["pathways"]}
+            self.assertEqual(goals, {"study", "work", "skilled", "family"}, rid)
+            for p in region["pathways"]:
+                self.assertTrue(p["official_url"].startswith("https://"), (rid, p["id"]))
+                self.assertTrue(p["title_zh"] and p["title_en"], (rid, p["id"]))
+                self.assertTrue(p["summary_zh"] and p["summary_en"], (rid, p["id"]))
+                self.assertTrue(p["verify_zh"] and p["verify_en"], (rid, p["id"]))
+                self.assertTrue(p["signals"], (rid, p["id"]))
+                for signal in p["signals"]:
+                    self.assertIn(signal["field"], plan["questions"], (rid, p["id"]))
+                    self.assertTrue(signal["note_zh"] and signal["note_en"], (rid, p["id"]))
+        page = (VISA / "plan.html").read_text(encoding="utf-8")
+        script = (VISA / "plan.js").read_text(encoding="utf-8")
+        self.assertIn('src="plan.js"', page)
+        self.assertIn('href="plan.css"', page)
+        self.assertIn('fetch("data/plan.json")', script)
+        self.assertNotIn("innerHTML", script)
+        self.assertIn('href="plan.html"', (VISA / "index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
