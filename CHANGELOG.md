@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added `/visa/plan.html`: a local-only information self-check for study, work,
+  skilled-migration and family pathways in Canada, Australia and the UK, using
+  age, education, language, experience and budget. Answers stay in the browser;
+  results point to official pages and are not eligibility or legal advice.
+- Added the planning self-check link to the visa guide page and all READMEs.
+
 ## v0.5.0 — 2026-12-21
 
 Visa-region layout, Winkel Tripel world map, visa guides and the project slogan.
