@@ -74,6 +74,23 @@ class VisaGuideDataTest(unittest.TestCase):
         for needle in (".guide-layout", ".official-link", "@media"):
             self.assertIn(needle, css)
 
+    def test_region_pages_get_home_and_world_links(self):
+        from pipeline.site import rewrite_home_links
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            page = dest / "index.html"
+            page.write_text('<div class="tb-buttons"><button id="btn-share"></button></div>', encoding="utf-8")
+            rewrite_home_links(dest)
+            rewrite_home_links(dest)
+            doc = page.read_text(encoding="utf-8")
+            self.assertEqual(doc.count('id="btn-world"'), 1)
+            self.assertIn('id="btn-home"', doc)
+            self.assertIn('href="../world/"', doc.split('id="btn-world"')[1].split(">")[0])
+            self.assertIn('href="../"', doc.split('id="btn-home"')[1].split(">")[0])
+            self.assertIn('data-zh="世界总图"', doc)
+            self.assertIn('data-en="Home"', doc)
+
     def test_region_pages_get_a_visa_guide_link(self):
         from pipeline.site import rewrite_visa_link
 
