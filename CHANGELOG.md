@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.1 — 2026-12-22
 
 - Added `/visa/plan.html`: a local-only information self-check for study, work,
   skilled-migration and family pathways in Canada, Australia and the UK, using
