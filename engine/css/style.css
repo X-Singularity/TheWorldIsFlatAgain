@@ -444,6 +444,11 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 #topbar::-webkit-scrollbar { display: none; }
 /* The "Turn" label is the first thing to go when the bar is short of room (it needs about 1360px). */
 @media (max-width: 1380px) { .turn { display: none; } }
+/* Keep the Almanac/Universities buttons on screen: the three site-navigation buttons become icon-only first. */
+@media (max-width: 1680px) {
+  #btn-world .lbl, #btn-home .lbl, #btn-visa .lbl { display: none; }
+  #btn-world, #btn-home, #btn-visa { padding: 4px 7px; }
+}
 @media (max-width: 1200px) {
   #topbar { gap: 12px; }
   .yields { gap: 10px; }

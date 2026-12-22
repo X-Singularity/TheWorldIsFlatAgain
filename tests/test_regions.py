@@ -195,4 +195,4 @@ class SiteAssemblyTest(unittest.TestCase):
     def test_service_worker_cache_version_is_bumped(self):
         for name in ("web/sw.js", "engine/sw.js"):
             text = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('const VERSION = "twifa-v3";', text, name)
+            self.assertIn('const VERSION = "twifa-v4";', text, name)
