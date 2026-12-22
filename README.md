@@ -41,7 +41,7 @@ rebuild with `uv run python tools/build_world.py`.
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
 official portals, common visa categories, application steps, document checklists
 and practical notes by visa region for mainland Chinese residents (MVP: United
-States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea). Source: [`visa/`](visa/).
+States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](visa/files/). Source: [`visa/`](visa/).
 
 **Planning self-check:** [open the self-check](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —
 a local-only information screen for study, work, skilled-migration and family
@@ -183,7 +183,7 @@ web/                 the US site: the upstream usaciv engine + US data
 engine/              the shared browser engine for the regional sites (no data)
 regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
 world/               standalone world overview page + committed Winkel Tripel SVG data
-visa/                visa guides + planning self-check page + committed guides/plan JSON
+visa/                visa guides + planning self-check + guides/plan JSON + VisitTheUSA PDF
 docs/                DATA_CONTRACTS.md, china-compliance.md, region notes
 tests/               standard-library unittest suite
 tools/               import/build/fetch helpers (world, admin-1, packaging; not runtime)

@@ -32,6 +32,8 @@ mitgelieferten GitHub-Pages-Workflow bereitgestellt.
 
 **Visumleitfäden:** [Leitfäden öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — offizielle Portale, häufige Kategorien, Schritte, Dokumentenlisten und Hinweise nach Visumregion für Einwohner des chinesischen Festlands (MVP: USA, Kanada, Großbritannien, EU-Schengen, Australien, Neuseeland, Japan, Südkorea). Quelle: [`visa/`](../../visa/).
 
+Der USA-Leitfaden enthält außerdem die [VisitTheUSA-PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) unter „Weiterführende Informationen“.
+
 **Planungs-Selbstcheck:** [Selbstcheck öffnen](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — lokale Informationsfilterung im Browser für Studium, Arbeit, Fachkräftemigration und Familiennachzug in Kanada, Australien und Großbritannien nach Alter, Bildung, Sprache, Erfahrung und Budget; keine Eignungsprüfung oder Rechtsberatung, Antworten werden nicht hochgeladen.
 
 **Neueste Version:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: Weltübersicht, 175 Länder, Mobile-Optimierung und die offizielle 天地图-China-Basiskarte. Das Release enthält Site und Quellcode als ZIP.

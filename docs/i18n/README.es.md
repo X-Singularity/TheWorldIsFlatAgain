@@ -32,6 +32,8 @@ por el flujo de trabajo de GitHub Pages incluido.
 
 **Guías de visado:** [abrir las guías](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portales oficiales, categorías comunes, pasos, listas de documentos y notas prácticas por región de visado para residentes de China continental (MVP: Estados Unidos, Canadá, Reino Unido, Schengen, Australia, Nueva Zelanda, Japón, Corea del Sur). Código: [`visa/`](../../visa/).
 
+La guía de Estados Unidos incluye también el [PDF VisitTheUSA](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) en « Más información ».
+
 **Autoevaluación:** [abrir la autoevaluación](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrado informativo local en el navegador para estudios, trabajo, migración cualificada y reagrupación familiar en Canadá, Australia y Reino Unido según edad, educación, idioma, experiencia y presupuesto; no es evaluación de elegibilidad ni asesoría legal, las respuestas no se suben.
 
 **Última versión:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: vista mundial, 175 países, optimización móvil y el mapa base oficial 天地图 de China. La versión incluye el sitio y el código fuente en un zip.

@@ -30,6 +30,8 @@
 
 **ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・一般的な種類・手続き手順・書類チェックリスト・注意事項をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本、韓国）。ソース: [`visa/`](../../visa/)。
 
+米国ガイドの「参考資料」には [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) も掲載しています。
+
 **プランニング自己チェック：** [自己チェックを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— カナダ・オーストラリア・イギリスの留学/就労/技術移民/家族のルートを、年齢・学歴・語学・経験・予算からブラウザ内だけで情報スクリーニング。資格評価や法的助言ではなく、回答は送信されません。
 
 **最新リリース：** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x：世界全体マップ、175 か国、モバイル最適化、中国の公式天地図ベースマップ。リリースにはサイトとソースの zip が添付されます。
