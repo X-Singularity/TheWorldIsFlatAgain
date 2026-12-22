@@ -341,9 +341,21 @@ def rewrite_head(dest: Path, meta: dict) -> None:
 LANDING_CSS = """
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 48px 24px; background: #10161c; color: #e7edf3;
+body { margin: 0; background: #10161c; color: #e7edf3;
        font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 980px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+          flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid #26333f;
+          background: rgba(16, 22, 28, .88); position: sticky; top: 0; z-index: 5;
+          backdrop-filter: blur(8px); }
+.brand { color: #e7edf3; text-decoration: none; font-weight: 650; letter-spacing: .01em; white-space: nowrap; }
+.brand span { color: #c9a45c; margin-right: 4px; }
+.topnav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.topnav a { color: #9fb0c0; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.topnav a:hover { color: #e7edf3; }
+.lang { border: 1px solid #26333f; background: #17212b; color: #d6c08a; border-radius: 7px;
+        padding: 5px 10px; font: 600 12px/1 ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+.lang:hover { border-color: #c9a45c; }
+main { max-width: 980px; margin: 0 auto; padding: 36px 24px 48px; }
 h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: -1px; }
 p.slogan { margin: 0 0 12px; color: #d6c08a; font-size: 18px; font-weight: 600; }
 p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
@@ -363,6 +375,42 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .compliance a { color: #7fb6e6; }
 footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
 footer a { color: #7fb6e6; }
+@media (max-width: 640px) {
+  .topbar { padding: 12px 16px; }
+  .topnav { gap: 10px; }
+  main { padding: 24px 16px 36px; }
+  h1 { font-size: 32px; }
+}
+"""
+
+LANDING_JS = """
+(() => {
+  const KEY = "usaciv.lang";
+  const qp = new URLSearchParams(location.search).get("lang");
+  const stored = localStorage.getItem(KEY);
+  let lang = qp === "zh" || qp === "en" ? qp : stored === "zh" || stored === "en" ? stored : "zh";
+  if (qp === "zh" || qp === "en") localStorage.setItem(KEY, qp);
+  const button = document.getElementById("lang");
+  function apply() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    for (const el of document.querySelectorAll("[data-zh][data-en]")) {
+      el.textContent = lang === "zh" ? el.dataset.zh : el.dataset.en;
+    }
+    button.textContent = lang === "zh" ? "EN" : "中文";
+    const label = lang === "zh" ? "Switch to English" : "切换到中文";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  button.addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh";
+    localStorage.setItem(KEY, lang);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url.toString().replace(location.origin, ""));
+    apply();
+  });
+  apply();
+})();
 """
 
 
@@ -373,32 +421,35 @@ def write_landing(out: Path, metas: list[dict]) -> None:
             continue
         cards.append(
             '<a class="card" href="./{id}/">'
-            '<span class="t">{title}</span>'
+            '<span class="t" data-zh="{title_zh}" data-en="{title}">{title_zh}</span>'
             '<span class="n">{native}</span>'
             '<span class="d">{desc}</span>'
             "</a>".format(
                 id=html.escape(m["id"]),
-                title=html.escape(m.get("title", m["id"])),
+                title=html.escape(m.get("title", m["id"]), quote=True),
+                title_zh=html.escape(m.get("title_zh") or m.get("native") or m.get("title", m["id"]), quote=True),
                 native=html.escape(m.get("native", "")),
                 desc=html.escape(m.get("description", "")),
             )
         )
     world_card = (
         '<a class="card world" href="./world/">'
-        '<span class="t">World overview</span>'
-        '<span class="n">世界总图</span>'
-        '<span class="d">175 countries, 20 regions, one map — click through to each '
-        'visualizer.</span></a>'
+        '<span class="t" data-zh="世界总图" data-en="World overview">世界总图</span>'
+        '<span class="n" data-zh="175 个国家 · 20 个区域" data-en="175 countries · 20 regions">175 个国家 · 20 个区域</span>'
+        '<span class="d" data-zh="175 个国家、20 个区域，一张地图——点击进入各区域可视化。" '
+        'data-en="175 countries, 20 regions, one map — click through to each visualizer.">'
+        '175 个国家、20 个区域，一张地图——点击进入各区域可视化。</span></a>'
     )
     visa_card = (
         '<a class="card visa" href="./visa/">'
-        '<span class="t">Visa guides</span>'
-        '<span class="n">签证申请指南</span>'
-        '<span class="d">Official portals, common categories, steps and checklists by '
-        'visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea and more.</span></a>'
+        '<span class="t" data-zh="签证申请指南" data-en="Visa guides">签证申请指南</span>'
+        '<span class="n" data-zh="8 个地区指南" data-en="8 regional guides">8 个地区指南</span>'
+        '<span class="d" data-zh="按签证地区整理的官方入口、常见类别、办理步骤和材料清单：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国。" '
+        'data-en="Official portals, common categories, steps and checklists by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea and more.">'
+        '按签证地区整理的官方入口、常见类别、办理步骤和材料清单：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国。</span></a>'
     )
     doc = f"""<!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -406,25 +457,31 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 <style>{LANDING_CSS}</style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="./"><span aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="topnav" aria-label="Site links">
+    <a href="./world/" data-zh="世界总图" data-en="World overview">世界总图</a>
+    <a href="./visa/" data-zh="签证指南" data-en="Visa guides">签证指南</a>
+    <a href="./visa/plan.html" data-zh="规划自测" data-en="Planning check">规划自测</a>
+    <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
 <main>
 <h1>TheWorldIsFlatAgain</h1>
 <p class="slogan">Linking The People All of The World Together Again!</p>
-<p class="lede">Civilization-style visualizers of the real world, drawn from public data.
-Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors,
-with every number attributed in the in-app Almanac.</p>
+<p class="lede" data-zh="《文明》风格的现实世界可视化，数据来自公开来源。每个链接都是自包含的静态站点：六边形地形、真实城市、资源、镜头与顾问，所有数字都可在应用内年鉴中追溯来源。" data-en="Civilization-style visualizers of the real world, drawn from public data. Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors, with every number attributed in the in-app Almanac.">《文明》风格的现实世界可视化，数据来自公开来源。每个链接都是自包含的静态站点：六边形地形、真实城市、资源、镜头与顾问，所有数字都可在应用内年鉴中追溯来源。</p>
 <div class="grid">
 {world_card}{visa_card}{''.join(cards)}
 </div>
-<p class="compliance">China compliance view:
-<a href="./china/official/">official Tianditu basemap</a> (no custom boundaries).
-The hex map remains a prototype.</p>
+<p class="compliance"><span data-zh="中国合规视图：" data-en="China compliance view:">中国合规视图：</span>
+<a href="./china/official/" data-zh="官方天地图底图" data-en="official Tianditu basemap">官方天地图底图</a><span data-zh="（无自定义边界）。六边形地图仍为原型。" data-en=" (no custom boundaries). The hex map remains a prototype.">（无自定义边界）。六边形地图仍为原型。</span></p>
 <footer>
-<p>Code: MIT. Data keeps each publisher's licence — see
-<a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a>.
-Built on <a href="https://karpathy.ai/usaciv/">usaciv</a> by Andrej Karpathy.</p>
-<p>The China map is a prototype; see NOTICE.md for its data and map-review caveats.</p>
+<p><span data-zh="代码：MIT。数据保留各发布者许可——见" data-en="Code: MIT. Data keeps each publisher's licence — see">代码：MIT。数据保留各发布者许可——见</span>
+<a href="https://github.com/X-Singularity/TheWorldIsFlatAgain/blob/main/NOTICE.md">NOTICE.md</a>。<span data-zh="基于" data-en="Built on">基于</span> <a href="https://karpathy.ai/usaciv/">usaciv</a> <span data-zh="构建，作者 Andrej Karpathy。" data-en="by Andrej Karpathy.">构建，作者 Andrej Karpathy。</span></p>
+<p data-zh="中国地图仍为原型；数据与地图审核说明见 NOTICE.md。" data-en="The China map is a prototype; see NOTICE.md for its data and map-review caveats.">中国地图仍为原型；数据与地图审核说明见 NOTICE.md。</p>
 </footer>
 </main>
+<script>{LANDING_JS}</script>
 </body>
 </html>
 """
