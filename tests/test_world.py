@@ -128,6 +128,10 @@ class WorldPageTests(unittest.TestCase):
             landing = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./world/"', landing)
             self.assertIn("World overview", landing)
+            self.assertIn('id="lang"', landing)
+            self.assertIn("usaciv.lang", landing)
+            for href in ('href="./world/"', 'href="./visa/"', 'href="./visa/plan.html"'):
+                self.assertIn(href, landing)
 
     def test_assembler_copies_the_world(self):
         with tempfile.TemporaryDirectory() as tmp:

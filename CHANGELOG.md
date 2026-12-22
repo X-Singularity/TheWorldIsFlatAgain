@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.4 — 2026-12-22
+
+- Added a top-right navigation bar and Chinese/English language toggle to the
+  landing page (world overview, visa guides, planning self-check links).
+- Excluded the duplicate `VisitTheUSA.pdf` from the source archive so the
+  release bundle carries the PDF only once in the assembled site; the bundle
+  shrinks from ~184 MB to ~120 MB.
+
 ## v0.5.3 — 2026-12-22
 
 - Expanded the study/migration planning self-check to New Zealand, Japan,
