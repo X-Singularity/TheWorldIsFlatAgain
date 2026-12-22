@@ -27,8 +27,9 @@ category), and the `/world/` overview index.
 included GitHub Pages workflow.
 
 **Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
-— v0.4.x: world overview v2, 175-country coverage, mobile performance, the China
-official-basemap view and a translated, region-neutral Almanac. Releases include a
+— v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
+a Winkel Tripel world overview, 8 bilingual visa application guides, the translated
+region-neutral Almanac and the project slogan. Releases include a
 `theworldisflatagain.zip` bundle (site + source).
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
@@ -225,9 +226,9 @@ China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deploymen
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md) for v0.4.x (world overview v2, full country coverage,
-mobile performance, the China official-basemap view, and a translated,
-region-neutral Almanac) and earlier milestones. Release artifacts are on the
+See [`CHANGELOG.md`](CHANGELOG.md) for v0.5.x (visa-region layout, Winkel Tripel
+world overview, bilingual visa guides, the translated region-neutral Almanac and
+the project slogan) and earlier milestones. Release artifacts are on the
 [releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
 
 ## Credits

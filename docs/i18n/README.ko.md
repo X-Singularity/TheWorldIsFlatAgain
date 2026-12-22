@@ -29,7 +29,7 @@ Canvas 2D이며 프레임워크도, npm도, 빌드 단계도 없습니다. 데�
 
 **비자 가이드:** [가이드 열기](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — 중국 본토 거주자용 비자 지역별 공식 포털, 주요 비자 종류, 신청 절차, 서류 체크리스트, 주의사항을 정리했습니다(MVP: 미국, 캐나다, 영국, EU 솅겐, 호주, 뉴질랜드, 일본, 한국). 소스: [`visa/`](../../visa/).
 
-**최신 릴리스:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.4.x: 세계 지도, 175개국, 모바일 최적화, 중국 공식 톈디투 베이스맵. 릴리스에 사이트와 소스 zip이 첨부됩니다.
+**최신 릴리스:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: 세계 지도, 175개국, 모바일 최적화, 중국 공식 톈디투 베이스맵. 릴리스에 사이트와 소스 zip이 첨부됩니다.
 
 ## 지역
 

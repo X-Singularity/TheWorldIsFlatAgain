@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.5.0 — 2026-12-21
+
+Visa-region layout, Winkel Tripel world map, visa guides and the project slogan.
+
+### Visa-region layout
+
+- Reorganised the regional sites around mainland Chinese visa categories:
+  `us`, `ca`, `uk`, `eu` (Schengen), `eur` (Other Europe), `au`, `nz`, `pac`
+  (Pacific Islands), `jp`, `kr`, and mainland `china`.
+- `hkmotw` (Taiwan, Hong Kong & Macao) is a paused, non-public category shown
+  in the world overview with no site link.
+- Added `tools/split_region.py` to subset the former regional datasets;
+  removed the superseded `na`, `anz` and `jpkr` sites.
+- Updated world region labels, colours, live checks, READMEs and tests.
+
+### World overview
+
+- Switched the projection from Equal Earth to Winkel Tripel, reducing
+  high-latitude distortion while keeping the 1000×520 viewBox.
+- World counts: 175 countries, 20 regions, 2 `other` (Greenland, North Korea).
+
+### Visa guides
+
+- New `/visa/` page with 8 bilingual guides: United States, Canada, United
+  Kingdom, EU Schengen, Australia, New Zealand, Japan and South Korea.
+- Each guide has official links, common categories, steps, document checklist,
+  notes, review date and a clear disclaimer.
+- Landing-page card, world-overview link, and top-bar links from every regional
+  map (direct deep links where a guide exists).
+- Site/package/live checks and schema tests cover the new page.
+
+### Other
+
+- Added the project slogan: "Linking The People All of The World Together Again!"
+  to READMEs, landing page and world overview.
+- Service-worker cache is `twifa-v3`.
+- 248 tests and 113 subtests pass; `check_site` reports 23 pages, 21 sites.
+
 ## v0.4.2 — 2026-12-13
 
 Translate the regional Almanac and use region wording.
