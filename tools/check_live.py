@@ -114,6 +114,22 @@ def check(base: str, timeout: float) -> list[str]:
                 if not guide.get("official_links"):
                     problems.append(f"/visa/data/guides.json: {guide.get('id')} has no official links")
 
+    status, _ = fetch(base, "/visa/plan.html", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/plan.html: HTTP {status}")
+
+    status, body = fetch(base, "/visa/data/plan.json", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/data/plan.json: HTTP {status}")
+    else:
+        try:
+            plan = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/visa/data/plan.json: invalid JSON ({exc})")
+        else:
+            if len(plan.get("regions", {})) < 3:
+                problems.append("/visa/data/plan.json: too few regions")
+
     status, body = fetch(base, "/china/official/", timeout, problems)
     if status != 200:
         problems.append(f"/china/official/: HTTP {status}")

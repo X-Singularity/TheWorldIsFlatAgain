@@ -71,6 +71,7 @@ h1 {
   letter-spacing: -.02em;
 }
 .lede { margin: 0; max-width: 78ch; color: var(--dim); font-size: 16px; }
+.plan-cta { margin: 14px 0 0; }
 .disclaimer {
   margin: 18px 0 0;
   padding: 12px 14px;
