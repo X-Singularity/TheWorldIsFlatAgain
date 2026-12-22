@@ -1,4 +1,4 @@
-[Toutes les langues / All languages](README.md) · [English README](../../README.md)
+[简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · **Français**
 
 # TheWorldIsFlatAgain
 
@@ -33,6 +33,8 @@ par le workflow GitHub Pages inclus.
 **Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 20 visualiseurs régionaux sur une seule carte en projection Winkel Tripel. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
 
 **Guides de visa :** [ouvrir les guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portails officiels, catégories courantes, étapes, listes de documents et notes pratiques par région de visa pour les résidents de Chine continentale (MVP : États-Unis, Canada, Royaume-Uni, espace Schengen, Australie, Nouvelle-Zélande, Japon, Corée du Sud). Source : [`visa/`](../../visa/).
+
+Le guide des États-Unis propose aussi le [PDF VisitTheUSA](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) dans « Pour aller plus loin ».
 
 **Auto-évaluation :** [ouvrir l'auto-évaluation](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrage d'information dans le navigateur pour études, travail, migration qualifiée et regroupement familial au Canada, en Australie et au Royaume-Uni selon l'âge, les diplômes, la langue, l'expérience et le budget ; pas une évaluation d'éligibilité ni un conseil juridique, réponses non envoyées.
 

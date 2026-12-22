@@ -1,4 +1,4 @@
-[جميع اللغات / All languages](README.md) · [English README](../../README.md)
+[جميع اللغات / All languages](README.md) · [English README](README.en.md)
 
 # TheWorldIsFlatAgain
 
@@ -29,6 +29,8 @@ Python تنزّل من مصادر عامة وتخزّن ما تنزّله مؤق
 **نظرة عالمية:** [افتح الخريطة](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 دولة و20 مصورًا إقليميًا على خريطة واحدة بإسقاط Winkel Tripel. المصدر: [`world/`](../../world/)؛ أعد البناء باستخدام `uv run python tools/build_world.py`.
 
 **أدلة التأشيرات:** [افتح الأدلة](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — بوابات رسمية، فئات شائعة، خطوات التقديم، قوائم المستندات وملاحظات عملية حسب منطقة التأشيرة للمقيمين في البر الرئيسي الصيني (MVP: الولايات المتحدة، كندا، المملكة المتحدة، شنغن، أستراليا، نيوزيلندا، اليابان، كوريا الجنوبية). المصدر: [`visa/`](../../visa/).
+
+يتضمن دليل الولايات المتحدة أيضًا [ملف VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) ضمن «قراءات إضافية».
 
 **التقييم الذاتي للتخطيط:** [افتح التقييم الذاتي](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — فرز معلوماتي محلي في المتصفح للدراسة والعمل والهجرة الماهرة والالتحاق بالأسرة في كندا وأستراليا والمملكة المتحدة حسب العمر والتعليم واللغة والخبرة والميزانية؛ ليس تقييم أهلية ولا استشارة قانونية، ولا تُرفع الإجابات.
 

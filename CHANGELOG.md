@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added `VisitTheUSA.pdf` under `visa/files/` and an **Further reading** link
+  in the US visa guide; assemble `visa/files/` with the site.
+
 ## v0.5.1 — 2026-12-22
 
 - Added `/visa/plan.html`: a local-only information self-check for study, work,

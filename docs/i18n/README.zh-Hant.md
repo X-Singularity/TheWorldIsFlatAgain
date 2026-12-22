@@ -1,4 +1,4 @@
-[所有語言 / All languages](README.md) · [English README](../../README.md)
+[所有語言 / All languages](README.md) · [English README](README.en.md)
 
 # TheWorldIsFlatAgain
 
@@ -26,6 +26,8 @@
 **世界總圖：** [開啟地圖](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 個國家與 20 個區域站點匯聚在一張Winkel Tripel 投影地圖上。原始碼見 [`world/`](../../world/)；用 `uv run python tools/build_world.py` 重建。
 
 **簽證指南：** [開啟指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 按簽證地區整理的官方入口、常見類別、辦理步驟、材料清單與注意事項（MVP：美國、加拿大、英國、歐盟申根、澳洲、紐西蘭、日本、韓國）。原始碼見 [`visa/`](../../visa/)。
+
+美國指南的「擴展資料」另附 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)。
 
 **規劃自測：** [開啟自測](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— 在瀏覽器本地按年齡、學歷、語言、經驗和預算，為加拿大、澳洲、英國篩選留學/工作/技術移民/家庭團聚路徑；不是資格評估或法律意見，答案不上傳。
 

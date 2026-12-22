@@ -1,4 +1,4 @@
-[सभी भाषाएँ / All languages](README.md) · [English README](../../README.md)
+[सभी भाषाएँ / All languages](README.md) · [English README](README.en.md)
 
 # TheWorldIsFlatAgain
 
@@ -30,6 +30,8 @@
 **विश्व अवलोकन:** [मानचित्र खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 देश और 20 क्षेत्रीय विज़ुअलाइज़र एक Winkel Tripel प्रक्षेपण मानचित्र पर। स्रोत: [`world/`](../../world/); `uv run python tools/build_world.py` से पुनर्निर्माण करें।
 
 **वीज़ा गाइड:** [गाइड खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — मुख्यभूमि चीन के निवासियों के लिए वीज़ा क्षेत्र के अनुसार आधिकारिक पोर्टल, सामान्य श्रेणियाँ, आवेदन चरण, दस्तावेज़ सूची और व्यावहारिक नोट्स (MVP: अमेरिका, कनाडा, यूके, ईयू शेंगेन, ऑस्ट्रेलिया, न्यूज़ीलैंड, जापान, दक्षिण कोरिया)। स्रोत: [`visa/`](../../visa/).
+
+अमेरिका गाइड में "अतिरिक्त पढ़ाई" के तहत [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) भी शामिल है।
 
 **योजना स्व-जाँच:** [स्व-जाँच खोलें](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — कनाडा, ऑस्ट्रेलिया और यूके में अध्ययन, कार्य, कुशल प्रवास और परिवार प्रायोजन के लिए उम्र, शिक्षा, भाषा, अनुभव और बजट से ब्राउज़र में ही सूचना छँटाई; यह पात्रता मूल्यांकन या कानूनी सलाह नहीं है और उत्तर अपलोड नहीं होते।
 

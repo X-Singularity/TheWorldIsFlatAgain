@@ -1,256 +1,243 @@
+**语言：** **简体中文** · [English](docs/i18n/README.en.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
+
 # TheWorldIsFlatAgain
 
 **Linking The People All of The World Together Again!**
 
-**The world as a strategy game, built from real data.**
+**把真实世界做成策略游戏，全部基于真实数据。**
 
 [![Pages](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/pages.yml)
 [![Live check](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml/badge.svg)](https://github.com/X-Singularity/TheWorldIsFlatAgain/actions/workflows/live-check.yml)
 [![Release](https://img.shields.io/github/v/release/X-Singularity/TheWorldIsFlatAgain?label=release)](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 
-**Languages:** [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Português](docs/i18n/README.pt.md) · [العربية](docs/i18n/README.ar.md) · [हिन्दी](docs/i18n/README.hi.md) · [all translations](docs/i18n/README.md)
+![以六边形策略地图形式绘制的美国，带城市横幅、州名和地形](docs/images/hero.jpg)
 
-![The United States drawn as a hex strategy map, with city banners, state names and terrain](docs/images/hero.jpg)
+一组静态可视化（不是游戏）：把真实的国家和地区画成回合制 4X 地图——由高程与土地覆盖着色
+的六边形地形、带产出横幅的城市、资源、基础设施、镜头（Lenses）、城市视图和顾问团。每个
+数字都能在应用内的**年鉴（Almanac）**中追溯到公开来源。
 
-A family of static visualizers (not games) that draw real countries and regions like a
-turn-based 4X map: painted hex terrain from elevation and land cover, cities with yield
-banners, resources, infrastructure, lenses, a City View and a council of Advisors. Every
-number traces back to a public source in the in-app **Almanac**.
+一套共享的浏览器引擎，每个区域一条 Python 数据管线。浏览器端是纯 ES Modules 与 Canvas 2D——
+没有框架、没有 npm、没有构建步骤。数据由 Python 管线从公开来源下载并缓存构建。当前构建覆盖
+175 个国家、19 个已部署区域站点（另加暂停的台港澳类别），以及 `/world/` 世界总图索引。
 
-One shared browser engine, one Python pipeline per region. The browser is plain ES modules
-and Canvas 2D — no framework, no npm, no build step. The data is built by Python pipelines
-that download from public sources and cache what they fetch. The current build covers 175
-countries across 19 deployed regional sites (plus the paused Taiwan/Hong Kong/Macao
-category), and the `/world/` overview index.
+**在线：** <https://x-singularity.github.io/TheWorldIsFlatAgain/> —— 由内置的 GitHub Pages
+工作流从 `main` 部署。
 
-**Live:** <https://x-singularity.github.io/TheWorldIsFlatAgain/> — deployed from `main` by the
-included GitHub Pages workflow.
+**最新发布：** [Releases 与附件](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
+—— v0.5.x：签证地区布局（19 个已部署站点 + 暂停的台港澳）、Winkel Tripel 世界总图、8 个双语
+签证申请指南、本地版留学/移民规划自测、中文化的区域通用年鉴与项目 slogan。发布附件包含
+`theworldisflatagain.zip`（整站 + 源码）。
 
-**Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
-— v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
-a Winkel Tripel world overview, 8 bilingual visa application guides, a local-only
-study/migration planning self-check, the translated region-neutral Almanac and the
-project slogan. Releases include a
-`theworldisflatagain.zip` bundle (site + source).
+**世界总图：** [打开地图](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) ——
+175 个国家与签证地区可视化汇聚在一张 Winkel Tripel 地图上。支持滚轮/双指缩放、拖动平移、搜索
+国家或区域，点击可进入对应站点。源码见 [`world/`](world/)；用 `uv run python tools/build_world.py`
+重建。
 
-**World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
-175 countries and the visa-region visualizers on one Winkel Tripel map. Scroll or pinch to zoom,
-drag to pan, search a country or region, and click through to its site. Source: [`world/`](world/);
-rebuild with `uv run python tools/build_world.py`.
+**签证指南：** [打开指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) ——
+面向中国大陆居民的签证地区官方入口、常见类别、办理步骤、材料清单和注意事项（MVP：美国、
+加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国）。美国指南的“扩展资料”另附
+[VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)；
+见 [`visa/files/`](visa/files/)，源码见 [`visa/`](visa/)。
 
-**Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
-official portals, common visa categories, application steps, document checklists
-and practical notes by visa region for mainland Chinese residents (MVP: United
-States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea). Source: [`visa/`](visa/).
+**规划自测：** [打开自测](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) ——
+在浏览器本地按年龄、学历、语言、经验和预算，为加拿大、澳大利亚、英国筛选留学/工作/技术移民/
+家庭团聚路径。结果只指向官方页面，不构成资格评估或法律意见；答案不会离开浏览器。
 
-**Planning self-check:** [open the self-check](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —
-a local-only information screen for study, work, skilled-migration and family
-pathways in Canada, Australia and the UK, using age, education, language,
-experience and budget. Results point to official pages and are not eligibility
-or legal advice; answers stay in the browser.
+> **中国以原型方式公开部署。** 生成的地图数据已提交并提供访问，但包含阿里云 DataV 的
+> 地级市几何（仅授权本地原型使用），且未经过审图（审图号）；边界不是官方画法。请把它当作
+> 技术演示，而非官方地图。见 [`NOTICE.md`](NOTICE.md)。`/china/official/` 合规视图只展示
+> 官方天地图底图（无自定义边界），需要在 `TIANDITU_KEY` secret 中配置浏览器 key。
 
-> **China is deployed as a prototype.** Its generated map data is committed and served, but it
-> embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
-> gone through map review (审图号); its boundaries are not the official depiction. Treat it as a
-> technical demo, not an official map. See [`NOTICE.md`](NOTICE.md). The compliance-oriented
-> view at `/china/official/` shows only the official 天地图 basemap (no custom boundaries) and
-> needs a browser key in the `TIANDITU_KEY` secret.
+## 区域
 
-## Regions
-
-| id | Region | Status | Site |
+| id | 区域 | 状态 | 站点 |
 |---|---|---|---|
-| `us` | United States | public | built from `pipeline/` → `web/` |
-| `ca` | Canada | public | `regions/ca/` |
-| `uk` | United Kingdom | public | `regions/uk/` |
-| `eu` | Schengen Area (EU Schengen visa) | public | `regions/eu/` |
-| `eur` | Other Europe (non-Schengen) | public | `regions/eur/` |
-| `au` | Australia | public | `regions/au/` |
-| `nz` | New Zealand | public | `regions/nz/` |
-| `pac` | Pacific Islands | public | `regions/pac/` |
-| `jp` | Japan | public | `regions/jp/` |
-| `kr` | South Korea | public | `regions/kr/` |
-| `hkmotw` | Taiwan, Hong Kong & Macao (paused) | paused | — |
-| `china` | China | public (prototype) | `regions/china/` |
-| `lac` | Latin America & the Caribbean (incl. Falkland Islands) | public | `regions/lac/` |
-| `me` | Middle East & Caucasus | public | `regions/me/` |
-| `afr` | Africa (54 countries, 774 regions) | public | `regions/afr/` |
-| `sas` | South Asia (8 countries, 142 regions) | public | `regions/sas/` |
-| `sea` | Southeast Asia (11 countries, ASEAN plus Timor-Leste) | public | `regions/sea/` |
-| `cas` | Central Asia (5 countries, 47 regions) | public | `regions/cas/` |
-| `rus` | Russia, Belarus & Ukraine | public | `regions/rus/` |
-| `mng` | Mongolia (22 regions) | public | `regions/mng/` |
+| `us` | 美国 | 公开 | 由 `pipeline/` → `web/` 构建 |
+| `ca` | 加拿大 | 公开 | `regions/ca/` |
+| `uk` | 英国 | 公开 | `regions/uk/` |
+| `eu` | 欧盟申根签 | 公开 | `regions/eu/` |
+| `eur` | 欧洲其他 | 公开 | `regions/eur/` |
+| `au` | 澳大利亚 | 公开 | `regions/au/` |
+| `nz` | 新西兰 | 公开 | `regions/nz/` |
+| `pac` | 太平洋岛国 | 公开 | `regions/pac/` |
+| `jp` | 日本 | 公开 | `regions/jp/` |
+| `kr` | 韩国 | 公开 | `regions/kr/` |
+| `hkmotw` | 台港澳（暂停） | 暂停 | — |
+| `china` | 中国 | 公开（原型） | `regions/china/` |
+| `lac` | 拉美与加勒比（含福克兰群岛） | 公开 | `regions/lac/` |
+| `me` | 中东与高加索 | 公开 | `regions/me/` |
+| `afr` | 非洲（54 国，774 个一级区域） | 公开 | `regions/afr/` |
+| `sas` | 南亚（8 国，142 个一级区域） | 公开 | `regions/sas/` |
+| `sea` | 东南亚（11 国，东盟十国加东帝汶） | 公开 | `regions/sea/` |
+| `cas` | 中亚（5 国，47 个一级区域） | 公开 | `regions/cas/` |
+| `rus` | 俄罗斯、白俄罗斯与乌克兰 | 公开 | `regions/rus/` |
+| `mng` | 蒙古（22 个一级区域） | 公开 | `regions/mng/` |
 
-## Screenshots
+## 截图
 
-| United Kingdom (EN) | EU Schengen (ZH) |
+| 英国（EN） | 欧盟申根区（ZH） |
 |---|---|
-| ![The United Kingdom as a hex map](docs/images/screens/uk.jpg) | ![The Schengen Area as a hex map](docs/images/screens/eu.jpg) |
+| ![英国六边形地图](docs/images/screens/uk.jpg) | ![欧盟申根区六边形地图](docs/images/screens/eu.jpg) |
 
-| Visa guides (ZH) | Planning self-check (ZH) |
+| 签证指南（ZH） | 规划自测（ZH） |
 |---|---|
-| ![Visa guides page](docs/images/screens/visa.jpg) | ![Planning self-check page](docs/images/screens/plan.jpg) |
+| ![签证指南页面](docs/images/screens/visa.jpg) | ![规划自测页面](docs/images/screens/plan.jpg) |
 
-| World overview (ZH) | Japan (ZH) |
+| 世界总图（ZH） | 日本（ZH） |
 |---|---|
-| ![World overview of the regional maps](docs/images/screens/world.jpg) | ![Japan as a hex map](docs/images/screens/jp.jpg) |
+| ![区域地图世界总览](docs/images/screens/world.jpg) | ![日本六边形地图](docs/images/screens/jp.jpg) |
 
-| Australia (ZH) | Canada (ZH) |
+| 澳大利亚（ZH） | 加拿大（ZH） |
 |---|---|
-| ![Australia as a hex map](docs/images/screens/au.jpg) | ![Canada as a hex map](docs/images/screens/ca.jpg) |
+| ![澳大利亚六边形地图](docs/images/screens/au.jpg) | ![加拿大六边形地图](docs/images/screens/ca.jpg) |
 
-| Africa (EN) | China (prototype, ZH) |
+| 非洲（EN） | 中国（原型，ZH） |
 |---|---|
-| ![Africa as a hex map](docs/images/screens/afr.jpg) | ![China as a hex map](docs/images/screens/china.jpg) |
+| ![非洲六边形地图](docs/images/screens/afr.jpg) | ![中国六边形地图](docs/images/screens/china.jpg) |
 
-| Middle East & Caucasus (ZH) | Latin America + Falklands (ZH) |
+| 中东与高加索（ZH） | 拉美与福克兰群岛（ZH） |
 |---|---|
-| ![Middle East and Caucasus as a hex map](docs/images/screens/me.jpg) | ![Latin America and the Falkland Islands as a hex map](docs/images/screens/lac.jpg) |
+| ![中东与高加索六边形地图](docs/images/screens/me.jpg) | ![拉美与福克兰群岛六边形地图](docs/images/screens/lac.jpg) |
 
-| Mongolia (ZH) | New Zealand (ZH) |
+| 蒙古（ZH） | 新西兰（ZH） |
 |---|---|
-| ![Mongolia as a hex map](docs/images/screens/mng.jpg) | ![New Zealand as a hex map](docs/images/screens/nz.jpg) |
+| ![蒙古六边形地图](docs/images/screens/mng.jpg) | ![新西兰六边形地图](docs/images/screens/nz.jpg) |
 
-## Bilingual names
+## 双语名称
 
-The regional sites carry both Chinese and English names. The `EN` toggle (or `?lang=en`)
-switches region, city and lens names, the top-bar region name, K/M/B/T number units and the
-Almanac's nation/source notes. `?lang=zh` keeps the Chinese names and 万/亿/万亿 units; the
-long terrain/cover rule tables stay in English in both languages.
+区域站点同时提供中文和英文名称。`EN` 切换（或 `?lang=en`）会切换区域、城市和镜头名称、顶栏
+区域名、K/M/B/T 数字单位以及年鉴中的国家/来源说明；`?lang=zh` 保留中文名称和万/亿/万亿单位；
+较长的地形/覆盖规则表在两种语言下仍为英文。
 
-## Quick start
+## 快速开始
 
-You need [uv](https://docs.astral.sh/uv/); it fetches a suitable Python (3.11+) for you.
+需要 [uv](https://docs.astral.sh/uv/)；它会自动获取合适的 Python（3.11+）。
 
 ```bash
 git clone https://github.com/X-Singularity/TheWorldIsFlatAgain.git
 cd TheWorldIsFlatAgain
 
-# The US site (the committed data is all you need):
+# 美国站点（已提交的数据足够）：
 uv run python -m pipeline serve                 # http://127.0.0.1:8765
 
-# One landing page per public region, plus /world/ and /china/official/:
+# 一个落地页，每个公开区域一个子路径，加上 /world/、/visa/ 和 /china/official/：
 uv run python -m pipeline site build            # → _site/
 uv run python -m pipeline site serve            # http://127.0.0.1:8765
 ```
 
-`web/` and every assembled `_site/<region>/` are self-contained static sites: upload them to
-any static host, or let the included GitHub Pages workflow do it on every push to `main`.
+`web/` 和装配后的每个 `_site/<region>/` 都是自包含的静态站点：可上传到任意静态托管，
+也可以让内置的 GitHub Pages 工作流在每次推送到 `main` 时自动部署。
 
-## Commands
+## 命令
 
 ```bash
-# US pipeline (standard library only)
+# 美国管线（仅标准库）
 uv run python -m pipeline list
 uv run python -m pipeline all                   # fetch → process → build → check
-uv run python -m pipeline check                 # data-quality gate; exits 1 on FAIL
-uv run python -m pipeline serve                 # serve web/
+uv run python -m pipeline check                 # 数据质量门禁；FAIL 时退出码 1
+uv run python -m pipeline serve                 # 提供 web/
 
-# Regional pipelines (need pandas/numpy/shapely/h3/pypinyin)
+# 区域管线（需要 pandas/numpy/shapely/h3/pypinyin）
 uv run --group regions python -m pipeline region list
 uv run --group regions python -m pipeline region build uk
 uv run --group regions python -m pipeline region all   uk eu   # fetch + build
 uv run --group regions python -m pipeline region serve uk
 
-# Sites
-uv run python -m pipeline site build            # all public regions → _site/
-uv run python -m pipeline site build uk china   # named regions, for local preview
+# 站点
+uv run python -m pipeline site build            # 所有公开区域 → _site/
+uv run python -m pipeline site build uk china   # 指定区域，用于本地预览
 uv run python -m pipeline site serve --port 8765
 
-# World overview data and the release zip
+# 世界总图数据与发布 zip
 uv run python tools/build_world.py
 uv run python -m pipeline package
 ```
 
-Assembling rewrites each page's canonical / `og:url` / `og:image` from `SITE_BASE_URL`
-(default: this repository's Pages address). Set it if you publish a fork:
+装配时会用 `SITE_BASE_URL` 重写每个页面的 canonical / `og:url` / `og:image`
+（默认是本仓库的 Pages 地址）。发布 fork 时请设置它：
 
 ```bash
 SITE_BASE_URL=https://example.github.io/MyFork uv run python -m pipeline site build
 ```
 
-## Layout
+## 目录结构
 
 ```
-pipeline/            shared engine + the US pipeline
-  core/              cached downloads, projection, hex grid, atomic JSON, source base
-  sources/           one module per US data source (fetch → interim)
-  build/             builders that put US data on the hex grid → web/data
-  check.py           validates web/data against docs/DATA_CONTRACTS.md
-  region.py          dispatcher for regions/*/ scripts
-  site.py            assembles the shared engine + each region into _site/
-web/                 the US site: the upstream usaciv engine + US data
-engine/              the shared browser engine for the regional sites (no data)
-regions/<id>/        one region: build/fetch scripts, web/data, web/overrides, README
-world/               standalone world overview page + committed Winkel Tripel SVG data
-visa/                visa guides + planning self-check page + committed guides/plan JSON
-docs/                DATA_CONTRACTS.md, china-compliance.md, region notes
-tests/               standard-library unittest suite
-tools/               import/build/fetch helpers (world, admin-1, packaging; not runtime)
-.github/workflows/   GitHub Pages build + deploy
+pipeline/            共享引擎 + 美国管线
+  core/              缓存下载、投影、六边形网格、原子 JSON、来源基类
+  sources/           每个美国数据源一个模块（fetch → interim）
+  build/             把美国数据放到六边形网格上的构建器 → web/data
+  check.py           按 docs/DATA_CONTRACTS.md 校验 web/data
+  region.py          regions/*/ 脚本的调度器
+  site.py            把共享引擎与各区域装配进 _site/
+web/                 美国站点：上游 usaciv 引擎 + 美国数据
+engine/              区域站点共享的浏览器引擎（无数据）
+regions/<id>/        一个区域：构建/下载脚本、web/data、web/overrides、README
+world/               独立世界总图页面 + 已提交的 Winkel Tripel SVG 数据
+visa/                签证指南 + 规划自测 + guides/plan JSON + VisitTheUSA PDF
+docs/                DATA_CONTRACTS.md、china-compliance.md、区域说明
+tests/               仅标准库的 unittest 测试
+tools/               导入/构建/下载辅助脚本（world、admin-1、打包；运行时不使用）
+.github/workflows/   GitHub Pages 构建 + 部署
 ```
 
-The regional sites are assembled from one shared `engine/`: each region contributes only its
-generated `web/data/` and the files that differ from the engine (`web/overrides/`, such as
-`index.html`, `js/i18n.js` and `js/format.js`). That keeps one copy of the JavaScript in the
-repository instead of one per region.
+区域站点由同一个共享 `engine/` 装配：每个区域只贡献自己生成的 `web/data/` 和与引擎不同的
+文件（`web/overrides/`，例如 `index.html`、`js/i18n.js`、`js/format.js`）。这样仓库里不会
+出现几十份重复的 JavaScript。
 
-The flow is always **source → interim → builder → web/data**. Sources know nothing about
-hexes or the UI; builders put their output on a shared Albers equal-area hex grid; `check`
-is the gate. The browser side has a small app API that City View, Advisors and map layers
-are built on — the same API regional overrides use. See
-[`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md).
+数据流始终是 **source → interim → builder → web/data**。数据源不关心六边形或 UI；构建器把
+输出放到共享的 Albers 等面积六边形网格上；`check` 是门禁。浏览器端有一个小型应用 API，
+城市视图、顾问和图层都建立在它之上——区域覆盖文件也用同一套 API。见
+[`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md)。
 
-## Rebuilding data
+## 重建数据
 
-Raw downloads live in the shared `data/raw/` cache (not committed). The US pipeline and the
-regional pipelines use the same cache and the same `sources → build` idea, though the
-regional scripts are standalone for now (see [`regions/README.md`](regions/README.md)).
+原始下载存放在共享的 `data/raw/` 缓存中（不入库）。美国管线与区域管线使用同一份缓存和相同的
+`sources → build` 思路，不过区域脚本目前仍是独立的（见 [`regions/README.md`](regions/README.md)）。
 
 ```bash
-uv run python -m pipeline all                                  # US, ~500 MB of downloads
-uv run --group regions python -m pipeline region all uk        # UK
-uv run python regions/_locale/apply_names.py                   # fill zh/en names
-uv run python tools/build_world.py                             # world overview data
-uv run python tools/fetch_admin1_10m.py                        # shared admin-1 source
+uv run python -m pipeline all                                  # 美国，约 500 MB 下载
+uv run --group regions python -m pipeline region all uk        # 英国
+uv run python regions/_locale/apply_names.py                   # 填充中英文名称
+uv run python tools/build_world.py                             # 世界总图数据
+uv run python tools/fetch_admin1_10m.py                        # 共享 admin-1 数据源
 ```
 
-The generated JSON is committed for every public region (and for `world/`), so a fresh clone
-can serve and deploy without downloading anything.
+每个公开区域的生成 JSON 都已提交（`world/`、`visa/` 也已提交），因此全新克隆无需下载即可
+服务和部署。
 
-## Licensing
+## 许可
 
-- **Code:** MIT. See [`LICENSE`](LICENSE); upstream notices and the usaciv licence are in
-  [`NOTICE.md`](NOTICE.md) and the [`LICENSES/`](LICENSES/README.md) index.
-- **Data:** each publisher's licence. Many require attribution; some compilations are
-  CC BY-SA. The full table is in [`NOTICE.md`](NOTICE.md).
-- **China:** deployed as a prototype; no map review, and DataV-derived geometry is included at
-  the maintainer's risk. See [`NOTICE.md`](NOTICE.md).
+- **代码：** MIT。见 [`LICENSE`](LICENSE)；上游声明与 usaciv 许可证在
+  [`NOTICE.md`](NOTICE.md) 与 [`LICENSES/`](LICENSES/README.md)。
+- **数据：** 各发布者自己的许可。许多要求署名；部分汇编为 CC BY-SA。完整表格见
+  [`NOTICE.md`](NOTICE.md)。
+- **中国：** 以原型方式部署；未审图，DataV 派生几何按维护者自担风险包含在内。见
+  [`NOTICE.md`](NOTICE.md)。
 
-## Contributing
+## 贡献
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, data rules and pull-request expectations,
-and [`regions/README.md`](regions/README.md) for the region contract. Before opening a PR:
+安装、数据规则和 PR 要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，
+区域契约见 [`regions/README.md`](regions/README.md)。提交 PR 前：
 
 ```bash
 uv run python -m unittest discover -s tests
 uv run python -m pipeline site build
 ```
 
-China changes must be reviewed against [`NOTICE.md`](NOTICE.md) before deployment.
+中国相关改动在部署前须对照 [`NOTICE.md`](NOTICE.md) 审核。
 
-## Changelog
+## 变更记录
 
-See [`CHANGELOG.md`](CHANGELOG.md) for v0.5.x (visa-region layout, Winkel Tripel
-world overview, bilingual visa guides, the planning self-check, the translated
-region-neutral Almanac and the project slogan) and earlier milestones. Release artifacts are on the
-[releases page](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases).
+见 [`CHANGELOG.md`](CHANGELOG.md) 了解 v0.5.x（签证地区布局、Winkel Tripel 世界总图、双语
+签证指南、规划自测、中文化的区域通用年鉴和项目 slogan）及更早里程碑。发布附件见
+[releases 页面](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases)。
 
-## Credits
+## 致谢
 
-Built on [**usaciv**](https://karpathy.ai/usaciv/) by Andrej Karpathy (MIT). The regional
-pipelines grew out of a local `chinaciv` prototype by XSingularity. Data credits are listed
-per source in [`NOTICE.md`](NOTICE.md) and in each site's Almanac.
+基于 Andrej Karpathy 的 [**usaciv**](https://karpathy.ai/usaciv/)（MIT）构建。区域管线源自
+XSingularity 的本地 `chinaciv` 原型。数据来源逐一列在 [`NOTICE.md`](NOTICE.md) 和各站点
+的年鉴中。
 
 ## ⭐ Star History
 
@@ -261,4 +248,3 @@ per source in [`NOTICE.md`](NOTICE.md) and in each site's Almanac.
     <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=X-Singularity/TheWorldIsFlatAgain&type=date&legend=top-left" />
   </picture>
 </a>
-

@@ -1,4 +1,4 @@
-[すべての言語 / All languages](README.md) · [English README](../../README.md)
+[简体中文](../../README.md) · [English](README.en.md) · **日本語** · [Français](README.fr.md)
 
 # TheWorldIsFlatAgain
 
@@ -29,6 +29,8 @@
 **世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚のWinkel Tripel 投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
 
 **ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・一般的な種類・手続き手順・書類チェックリスト・注意事項をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本、韓国）。ソース: [`visa/`](../../visa/)。
+
+米国ガイドの「参考資料」には [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) も掲載しています。
 
 **プランニング自己チェック：** [自己チェックを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —— カナダ・オーストラリア・イギリスの留学/就労/技術移民/家族のルートを、年齢・学歴・語学・経験・予算からブラウザ内だけで情報スクリーニング。資格評価や法的助言ではなく、回答は送信されません。
 
