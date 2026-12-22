@@ -23,10 +23,15 @@ class DocsTranslationsTest(unittest.TestCase):
             self.assertTrue(path.exists(), path)
             self.assertGreater(path.stat().st_size, 500, path)
 
-    def test_readme_switcher_links_all_languages(self):
+    def test_readme_switcher_links_top_four_languages(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        for lang in LANGS:
-            self.assertIn(f"docs/i18n/README.{lang}.md", readme)
+        top = readme.splitlines()[0]
+        for label in ("简体中文", "English", "日本語", "Français"):
+            self.assertIn(label, top)
+        for path in ("docs/i18n/README.en.md", "docs/i18n/README.ja.md", "docs/i18n/README.fr.md"):
+            self.assertIn(f"({path})", top)
+        for lang in ("zh-Hans", "zh-Hant", "ko", "de", "es", "pt", "ar", "hi"):
+            self.assertNotIn(f"README.{lang}.md", top)
 
     def test_contributing_switcher_links_all_languages(self):
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")

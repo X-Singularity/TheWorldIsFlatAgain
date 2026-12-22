@@ -1,14 +1,15 @@
 # Documentation translations · 文档翻译
 
-The English documents are authoritative. These are best-effort translations of the
-[README](../../README.md) and [CONTRIBUTING](../../CONTRIBUTING.md). `LICENSE` and `NOTICE.md`
-stay English-only for legal clarity; if a translation and the English text differ, the English
-text wins.
+The default repository README is Simplified Chinese ([README.md](../../README.md)); the
+English README is [README.en.md](README.en.md). The English documents remain authoritative for
+CONTRIBUTING and legal text. These are best-effort translations of the README translations and
+[CONTRIBUTING](../../CONTRIBUTING.md). `LICENSE` and `NOTICE.md` stay English-only for legal
+clarity; if a translation and the English text differ, the English text wins.
 
 | Language | README | CONTRIBUTING |
 |---|---|---|
-| English | [README.md](../../README.md) | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| 简体中文 (zh-Hans) | [README.zh-Hans.md](README.zh-Hans.md) | [CONTRIBUTING.zh-Hans.md](CONTRIBUTING.zh-Hans.md) |
+| English | [README.en.md](README.en.md) | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
+| 简体中文 (zh-Hans) | [README.md](../../README.md) · [README.zh-Hans.md](README.zh-Hans.md) | [CONTRIBUTING.zh-Hans.md](CONTRIBUTING.zh-Hans.md) |
 | 繁體中文 (zh-Hant) | [README.zh-Hant.md](README.zh-Hant.md) | [CONTRIBUTING.zh-Hant.md](CONTRIBUTING.zh-Hant.md) |
 | 日本語 (ja) | [README.ja.md](README.ja.md) | [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) |
 | 한국어 (ko) | [README.ko.md](README.ko.md) | [CONTRIBUTING.ko.md](CONTRIBUTING.ko.md) |

@@ -1,4 +1,4 @@
-[सभी भाषाएँ / All languages](README.md) · [English README](../../README.md)
+[सभी भाषाएँ / All languages](README.md) · [English README](README.en.md)
 
 # TheWorldIsFlatAgain
 
