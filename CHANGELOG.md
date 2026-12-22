@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.3 — 2026-12-22
 
 - Expanded the study/migration planning self-check to New Zealand, Japan,
   South Korea, the United States, Hong Kong and Singapore (9 regions × 4 goals).
