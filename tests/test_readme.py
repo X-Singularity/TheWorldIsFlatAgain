@@ -24,7 +24,9 @@ class ReadmeTest(unittest.TestCase):
         self.assertIn("Data is not covered", text)
 
     def test_screenshots_exist(self):
-        names = ["hero.jpg", "screens/uk.jpg", "screens/eu.jpg", "screens/afr.jpg", "screens/china.jpg"]
+        names = ["hero.jpg", "screens/uk.jpg", "screens/eu.jpg", "screens/visa.jpg", "screens/plan.jpg",
+                 "screens/world.jpg", "screens/afr.jpg", "screens/china.jpg", "screens/au.jpg",
+                 "screens/ca.jpg", "screens/jp.jpg", "screens/nz.jpg"]
         for name in names:
             path = ROOT / "docs" / "images" / name
             self.assertTrue(path.exists(), path)
