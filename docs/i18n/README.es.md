@@ -34,7 +34,7 @@ por el flujo de trabajo de GitHub Pages incluido.
 
 La guía de Estados Unidos incluye también el [PDF VisitTheUSA](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) en « Más información ».
 
-**Autoevaluación:** [abrir la autoevaluación](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrado informativo local en el navegador para estudios, trabajo, migración cualificada y reagrupación familiar en Canadá, Australia y Reino Unido según edad, educación, idioma, experiencia y presupuesto; no es evaluación de elegibilidad ni asesoría legal, las respuestas no se suben.
+**Autoevaluación:** [abrir la autoevaluación](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrado informativo local en el navegador para estudios, trabajo, migración cualificada y reagrupación familiar en Canadá, Australia, Reino Unido, Nueva Zelanda, Japón, Corea del Sur y Estados Unidos según edad, educación, idioma, experiencia y presupuesto; no es evaluación de elegibilidad ni asesoría legal, las respuestas no se suben.
 
 **Última versión:** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x: vista mundial, 175 países, optimización móvil y el mapa base oficial 天地图 de China. La versión incluye el sitio y el código fuente en un zip.
 

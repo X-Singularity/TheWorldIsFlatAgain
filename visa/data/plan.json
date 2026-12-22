@@ -8,70 +8,202 @@
       "label_zh": "目的地区",
       "label_en": "Destination",
       "options": [
-        {"id": "ca", "label_zh": "加拿大", "label_en": "Canada"},
-        {"id": "au", "label_zh": "澳大利亚", "label_en": "Australia"},
-        {"id": "uk", "label_zh": "英国", "label_en": "United Kingdom"}
+        {
+          "id": "ca",
+          "label_zh": "加拿大",
+          "label_en": "Canada"
+        },
+        {
+          "id": "au",
+          "label_zh": "澳大利亚",
+          "label_en": "Australia"
+        },
+        {
+          "id": "uk",
+          "label_zh": "英国",
+          "label_en": "United Kingdom"
+        },
+        {
+          "id": "nz",
+          "label_zh": "新西兰",
+          "label_en": "New Zealand"
+        },
+        {
+          "id": "jp",
+          "label_zh": "日本",
+          "label_en": "Japan"
+        },
+        {
+          "id": "kr",
+          "label_zh": "韩国",
+          "label_en": "South Korea"
+        },
+        {
+          "id": "us",
+          "label_zh": "美国",
+          "label_en": "United States"
+        }
       ]
     },
     "goal": {
       "label_zh": "主要目标",
       "label_en": "Main goal",
       "options": [
-        {"id": "study", "label_zh": "留学", "label_en": "Study"},
-        {"id": "work", "label_zh": "工作", "label_en": "Work"},
-        {"id": "skilled", "label_zh": "技术移民", "label_en": "Skilled migration"},
-        {"id": "family", "label_zh": "家庭团聚", "label_en": "Family sponsorship"}
+        {
+          "id": "study",
+          "label_zh": "留学",
+          "label_en": "Study"
+        },
+        {
+          "id": "work",
+          "label_zh": "工作",
+          "label_en": "Work"
+        },
+        {
+          "id": "skilled",
+          "label_zh": "技术移民",
+          "label_en": "Skilled migration"
+        },
+        {
+          "id": "family",
+          "label_zh": "家庭团聚",
+          "label_en": "Family sponsorship"
+        }
       ]
     },
     "age": {
       "label_zh": "年龄",
       "label_en": "Age",
       "options": [
-        {"id": "under18", "label_zh": "18 岁以下", "label_en": "Under 18"},
-        {"id": "18_24", "label_zh": "18–24", "label_en": "18–24"},
-        {"id": "25_34", "label_zh": "25–34", "label_en": "25–34"},
-        {"id": "35_44", "label_zh": "35–44", "label_en": "35–44"},
-        {"id": "45plus", "label_zh": "45 岁及以上", "label_en": "45 and over"}
+        {
+          "id": "under18",
+          "label_zh": "18 岁以下",
+          "label_en": "Under 18"
+        },
+        {
+          "id": "18_24",
+          "label_zh": "18–24",
+          "label_en": "18–24"
+        },
+        {
+          "id": "25_34",
+          "label_zh": "25–34",
+          "label_en": "25–34"
+        },
+        {
+          "id": "35_44",
+          "label_zh": "35–44",
+          "label_en": "35–44"
+        },
+        {
+          "id": "45plus",
+          "label_zh": "45 岁及以上",
+          "label_en": "45 and over"
+        }
       ]
     },
     "education": {
       "label_zh": "最高学历",
       "label_en": "Highest education",
       "options": [
-        {"id": "highschool", "label_zh": "高中及以下", "label_en": "High school or below"},
-        {"id": "college", "label_zh": "大专", "label_en": "College / diploma"},
-        {"id": "bachelor", "label_zh": "本科", "label_en": "Bachelor's"},
-        {"id": "master", "label_zh": "硕士", "label_en": "Master's"},
-        {"id": "phd", "label_zh": "博士", "label_en": "PhD"}
+        {
+          "id": "highschool",
+          "label_zh": "高中及以下",
+          "label_en": "High school or below"
+        },
+        {
+          "id": "college",
+          "label_zh": "大专",
+          "label_en": "College / diploma"
+        },
+        {
+          "id": "bachelor",
+          "label_zh": "本科",
+          "label_en": "Bachelor's"
+        },
+        {
+          "id": "master",
+          "label_zh": "硕士",
+          "label_en": "Master's"
+        },
+        {
+          "id": "phd",
+          "label_zh": "博士",
+          "label_en": "PhD"
+        }
       ]
     },
     "language": {
       "label_zh": "目标语言能力",
       "label_en": "Language ability",
       "options": [
-        {"id": "basic", "label_zh": "基础", "label_en": "Basic"},
-        {"id": "intermediate", "label_zh": "中等", "label_en": "Intermediate"},
-        {"id": "proficient", "label_zh": "熟练", "label_en": "Proficient"},
-        {"id": "native", "label_zh": "接近母语", "label_en": "Near-native"}
+        {
+          "id": "basic",
+          "label_zh": "基础",
+          "label_en": "Basic"
+        },
+        {
+          "id": "intermediate",
+          "label_zh": "中等",
+          "label_en": "Intermediate"
+        },
+        {
+          "id": "proficient",
+          "label_zh": "熟练",
+          "label_en": "Proficient"
+        },
+        {
+          "id": "native",
+          "label_zh": "接近母语",
+          "label_en": "Near-native"
+        }
       ]
     },
     "experience": {
       "label_zh": "相关工作经验",
       "label_en": "Relevant work experience",
       "options": [
-        {"id": "0_2", "label_zh": "不足 2 年", "label_en": "Under 2 years"},
-        {"id": "3_5", "label_zh": "3–5 年", "label_en": "3–5 years"},
-        {"id": "6plus", "label_zh": "6 年以上", "label_en": "6+ years"}
+        {
+          "id": "0_2",
+          "label_zh": "不足 2 年",
+          "label_en": "Under 2 years"
+        },
+        {
+          "id": "3_5",
+          "label_zh": "3–5 年",
+          "label_en": "3–5 years"
+        },
+        {
+          "id": "6plus",
+          "label_zh": "6 年以上",
+          "label_en": "6+ years"
+        }
       ]
     },
     "funds": {
       "label_zh": "可准备的留学/安家预算",
       "label_en": "Prepared study / settlement budget",
       "options": [
-        {"id": "limited", "label_zh": "较有限", "label_en": "Limited"},
-        {"id": "moderate", "label_zh": "中等", "label_en": "Moderate"},
-        {"id": "strong", "label_zh": "较充足", "label_en": "Strong"},
-        {"id": "high", "label_zh": "充足", "label_en": "High"}
+        {
+          "id": "limited",
+          "label_zh": "较有限",
+          "label_en": "Limited"
+        },
+        {
+          "id": "moderate",
+          "label_zh": "中等",
+          "label_en": "Moderate"
+        },
+        {
+          "id": "strong",
+          "label_zh": "较充足",
+          "label_en": "Strong"
+        },
+        {
+          "id": "high",
+          "label_zh": "充足",
+          "label_en": "High"
+        }
       ]
     }
   },
@@ -89,13 +221,63 @@
           "summary_en": "Get an offer from a designated learning institution, then apply for a study permit with tuition/living funds, language and identity documents; some applicants need biometrics or a medical exam.",
           "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
           "signals": [
-            {"field": "education", "in": ["college", "bachelor", "master", "phd"], "points": 15, "note_zh": "已有大专/本科及以上学历，便于申请学校", "note_en": "College/bachelor or above helps with admission"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "语言能力达到中等及以上，满足课程申请基础", "note_en": "Intermediate+ language supports program application"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 15, "note_zh": "预算可覆盖学费和生活费更有利于材料准备", "note_en": "Moderate+ budget helps cover tuition and living costs"},
-            {"field": "age", "in": ["18_24", "25_34"], "points": 5, "note_zh": "年龄段与常见留学申请阶段相符", "note_en": "Age band fits a common study stage"}
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更有利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
           ],
-          "verify_zh": ["学校录取信和学费信息", "资金证明与学习计划", "语言成绩要求（按课程）", "是否需要生物信息或体检"],
-          "verify_en": ["Admission letter and tuition details", "Funds evidence and study plan", "Language score required by the program", "Whether biometrics or a medical exam apply"]
+          "verify_zh": [
+            "学校录取信和学费信息",
+            "资金证明与学习计划",
+            "语言成绩要求（按课程）",
+            "是否需要生物信息或体检"
+          ],
+          "verify_en": [
+            "Admission letter and tuition details",
+            "Funds evidence and study plan",
+            "Language score required by the program",
+            "Whether biometrics or a medical exam apply"
+          ]
         },
         {
           "id": "ca-work",
@@ -106,13 +288,62 @@
           "summary_en": "Most work permits require a Canadian employer offer; some streams need an LMIA while others are exempt. Confirm employer support first, then check the role and eligibility.",
           "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/work-permit.html",
           "signals": [
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 20, "note_zh": "已有 3 年以上相关经验，更容易匹配岗位", "note_en": "3+ years of relevant experience helps match roles"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "语言能力有助于雇主申请和职场沟通", "note_en": "Language helps with employer and workplace communication"},
-            {"field": "education", "in": ["bachelor", "master", "phd"], "points": 10, "note_zh": "本科及以上学历对专业岗位有帮助", "note_en": "Bachelor+ supports professional roles"},
-            {"field": "age", "in": ["18_24", "25_34", "35_44"], "points": 5, "note_zh": "处于常见工作年龄段", "note_en": "Within a common working-age band"}
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
           ],
-          "verify_zh": ["加拿大雇主 offer 与岗位职责", "是否需要 LMIA 或豁免类别", "学历/职业资格与语言要求", "工作许可期限和家属随行安排"],
-          "verify_en": ["Canadian job offer and duties", "Whether LMIA or an exemption applies", "Qualifications and language requirements", "Permit duration and family options"]
+          "verify_zh": [
+            "加拿大雇主 offer 与岗位职责",
+            "是否需要 LMIA 或豁免类别",
+            "学历/职业资格与语言要求",
+            "工作许可期限和家属随行安排"
+          ],
+          "verify_en": [
+            "Canadian job offer and duties",
+            "Whether LMIA or an exemption applies",
+            "Qualifications and language requirements",
+            "Permit duration and family options"
+          ]
         },
         {
           "id": "ca-skilled",
@@ -123,15 +354,78 @@
           "summary_en": "Express Entry ranks candidates on CRS factors such as age, education, language and work experience; you need an invitation before applying for permanent residence. Eligible occupations and cut-offs change.",
           "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
           "signals": [
-            {"field": "age", "in": ["25_34"], "points": 20, "note_zh": "25–34 岁通常能获得较好的年龄分数", "note_en": "Age 25–34 usually scores well"},
-            {"field": "age", "in": ["18_24", "35_44"], "points": 10, "note_zh": "年龄段在常见加分区间内", "note_en": "Age band is in a common scoring range"},
-            {"field": "education", "in": ["bachelor", "master", "phd"], "points": 20, "note_zh": "本科及以上学历是技术移民的重要基础", "note_en": "Bachelor+ is a key skilled-migration foundation"},
-            {"field": "language", "in": ["proficient", "native"], "points": 20, "note_zh": "语言熟练对 CRS 分数影响很大", "note_en": "Strong language ability significantly affects CRS"},
-            {"field": "language", "in": ["intermediate"], "points": 8, "note_zh": "语言仍有提升空间，提高成绩通常更有利", "note_en": "Language can improve; higher scores usually help"},
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 15, "note_zh": "3 年以上工作经验有助于满足技术类别要求", "note_en": "3+ years of experience supports skilled streams"}
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见加分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对 CRS 分数影响很大",
+              "note_en": "Strong language ability significantly affects CRS"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate"
+              ],
+              "points": 8,
+              "note_zh": "语言仍有提升空间，提高成绩通常更有利",
+              "note_en": "Language can improve; higher scores usually help"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上工作经验有助于满足技术类别要求",
+              "note_en": "3+ years of experience supports skilled streams"
+            }
           ],
-          "verify_zh": ["官方 CRS 自测与最新邀请分数线", "职业类别与 NOC 匹配", "学历认证（ECA）与语言考试成绩", "省提名或雇主加分等额外路径"],
-          "verify_en": ["Official CRS calculator and latest cut-offs", "NOC/occupation match", "ECA and language test results", "Provincial nomination or job-offer points"]
+          "verify_zh": [
+            "官方 CRS 自测与最新邀请分数线",
+            "职业类别与 NOC 匹配",
+            "学历认证（ECA）与语言考试成绩",
+            "省提名或雇主加分等额外路径"
+          ],
+          "verify_en": [
+            "Official CRS calculator and latest cut-offs",
+            "NOC/occupation match",
+            "ECA and language test results",
+            "Provincial nomination or job-offer points"
+          ]
         },
         {
           "id": "ca-family",
@@ -142,11 +436,41 @@
           "summary_en": "Canadian citizens and permanent residents can sponsor eligible spouses, partners, children or parents; genuine relationship and sponsor eligibility are central, and processing is often lengthy.",
           "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html",
           "signals": [
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 10, "note_zh": "语言能力有助于处理申请和后续生活", "note_en": "Language helps with the application and settlement"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 10, "note_zh": "一定资金准备有助于生活安排（不等于收入担保要求）", "note_en": "Some budget helps with settlement (not an income undertaking test)"}
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于处理申请和后续生活",
+              "note_en": "Language helps with the application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排（不等于收入担保要求）",
+              "note_en": "Some budget helps with settlement (not an income undertaking test)"
+            }
           ],
-          "verify_zh": ["担保人身份、居住和收入要求", "关系证明（婚姻/同居/亲属）", "担保承诺期限和配额", "被担保人的体检/无犯罪等要求"],
-          "verify_en": ["Sponsor status, residence and income requirements", "Relationship evidence (marriage, partnership, family)", "Undertaking period and quotas", "Medical, police and other checks"]
+          "verify_zh": [
+            "担保人身份、居住和收入要求",
+            "关系证明（婚姻/同居/亲属）",
+            "担保承诺期限和配额",
+            "被担保人的体检/无犯罪等要求"
+          ],
+          "verify_en": [
+            "Sponsor status, residence and income requirements",
+            "Relationship evidence (marriage, partnership, family)",
+            "Undertaking period and quotas",
+            "Medical, police and other checks"
+          ]
         }
       ]
     },
@@ -163,13 +487,63 @@
           "summary_en": "After an Australian provider offer and CoE, you can apply for a student visa for most courses; funds, English and genuine student evidence apply depending on the course and nationality.",
           "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
           "signals": [
-            {"field": "education", "in": ["college", "bachelor", "master", "phd"], "points": 15, "note_zh": "已有大专/本科及以上学历，便于申请课程", "note_en": "College/bachelor+ helps with course admission"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "语言能力达到中等及以上", "note_en": "Intermediate+ language ability"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 15, "note_zh": "预算可覆盖学费和生活费", "note_en": "Budget covers tuition and living costs"},
-            {"field": "age", "in": ["18_24", "25_34"], "points": 5, "note_zh": "年龄段与常见留学阶段相符", "note_en": "Age band fits a common study stage"}
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请课程",
+              "note_en": "College/bachelor+ helps with course admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上",
+              "note_en": "Intermediate+ language ability"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费",
+              "note_en": "Budget covers tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
           ],
-          "verify_zh": ["学校录取与 CoE", "学费和生活费资金证明", "英语考试要求（按课程）", "海外学生健康保险（OSHC）和真实学生要求"],
-          "verify_en": ["Offer and CoE", "Tuition and living-cost evidence", "English requirement for the course", "OSHC and genuine student requirements"]
+          "verify_zh": [
+            "学校录取与 CoE",
+            "学费和生活费资金证明",
+            "英语考试要求（按课程）",
+            "海外学生健康保险（OSHC）和真实学生要求"
+          ],
+          "verify_en": [
+            "Offer and CoE",
+            "Tuition and living-cost evidence",
+            "English requirement for the course",
+            "OSHC and genuine student requirements"
+          ]
         },
         {
           "id": "au-work",
@@ -180,13 +554,62 @@
           "summary_en": "Australian work visas usually need employer sponsorship or a specific stream; the role, occupation list, employer eligibility and English requirements decide the route.",
           "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing",
           "signals": [
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 20, "note_zh": "3 年以上相关经验有助于匹配雇主岗位", "note_en": "3+ years of relevant experience helps with employer roles"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "英语能力是许多工作签证的基本要求", "note_en": "English is a basic requirement for many work visas"},
-            {"field": "education", "in": ["bachelor", "master", "phd"], "points": 10, "note_zh": "本科及以上学历有利于专业岗位", "note_en": "Bachelor+ helps for professional roles"},
-            {"field": "age", "in": ["18_24", "25_34", "35_44"], "points": 5, "note_zh": "处于常见工作年龄段", "note_en": "Within a common working-age band"}
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "3 年以上相关经验有助于匹配雇主岗位",
+              "note_en": "3+ years of relevant experience helps with employer roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "英语能力是许多工作签证的基本要求",
+              "note_en": "English is a basic requirement for many work visas"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历有利于专业岗位",
+              "note_en": "Bachelor+ helps for professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
           ],
-          "verify_zh": ["雇主担保资格与岗位真实性", "职业清单和技能评估", "英语与学历要求", "签证临时/长期类别及转永居路径"],
-          "verify_en": ["Employer sponsorship and genuine role", "Occupation list and skills assessment", "English and qualification requirements", "Temporary/permanent stream and PR pathways"]
+          "verify_zh": [
+            "雇主担保资格与岗位真实性",
+            "职业清单和技能评估",
+            "英语与学历要求",
+            "签证临时/长期类别及转永居路径"
+          ],
+          "verify_en": [
+            "Employer sponsorship and genuine role",
+            "Occupation list and skills assessment",
+            "English and qualification requirements",
+            "Temporary/permanent stream and PR pathways"
+          ]
         },
         {
           "id": "au-skilled",
@@ -197,14 +620,69 @@
           "summary_en": "Australian skilled migration usually scores age, English, qualifications, work experience and skills assessment, and requires a state/territory or federal invitation; occupation lists and invitation scores change.",
           "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
           "signals": [
-            {"field": "age", "in": ["25_34"], "points": 20, "note_zh": "25–34 岁通常能获得较好的年龄分数", "note_en": "Age 25–34 usually scores well"},
-            {"field": "age", "in": ["18_24", "35_44"], "points": 10, "note_zh": "年龄段在常见打分区间内", "note_en": "Age band is in a common scoring range"},
-            {"field": "education", "in": ["bachelor", "master", "phd"], "points": 20, "note_zh": "本科及以上学历是技术移民的重要基础", "note_en": "Bachelor+ is a key skilled-migration foundation"},
-            {"field": "language", "in": ["proficient", "native"], "points": 20, "note_zh": "英语熟练对打分和职业评估很重要", "note_en": "Strong English matters for points and skills assessment"},
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 15, "note_zh": "3 年以上相关经验有助于职业评估和打分", "note_en": "3+ years helps with assessment and points"}
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "英语熟练对打分和职业评估很重要",
+              "note_en": "Strong English matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
           ],
-          "verify_zh": ["职业清单与技能评估机构", "州/领地提名要求", "英语考试和打分表", "年龄上限和邀请分数变化"],
-          "verify_en": ["Occupation list and assessing authority", "State/territory nomination requirements", "English test and points table", "Age limits and invitation score changes"]
+          "verify_zh": [
+            "职业清单与技能评估机构",
+            "州/领地提名要求",
+            "英语考试和打分表",
+            "年龄上限和邀请分数变化"
+          ],
+          "verify_en": [
+            "Occupation list and assessing authority",
+            "State/territory nomination requirements",
+            "English test and points table",
+            "Age limits and invitation score changes"
+          ]
         },
         {
           "id": "au-family",
@@ -215,11 +693,41 @@
           "summary_en": "Australian partner and family visas usually require genuine continuing relationship evidence, sponsor eligibility and health/character checks; some streams have temporary and permanent stages.",
           "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing",
           "signals": [
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 10, "note_zh": "语言能力有助于申请和落地生活", "note_en": "Language helps with application and settlement"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 10, "note_zh": "一定资金准备有助于生活安排", "note_en": "Some funds help with settlement"}
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
           ],
-          "verify_zh": ["关系证明与共同生活材料", "担保人身份和资格", "临时/永久阶段与审理时间", "健康、品格和英语要求"],
-          "verify_en": ["Relationship and shared-life evidence", "Sponsor status and eligibility", "Temporary/permanent stages and processing time", "Health, character and English requirements"]
+          "verify_zh": [
+            "关系证明与共同生活材料",
+            "担保人身份和资格",
+            "临时/永久阶段与审理时间",
+            "健康、品格和英语要求"
+          ],
+          "verify_en": [
+            "Relationship and shared-life evidence",
+            "Sponsor status and eligibility",
+            "Temporary/permanent stages and processing time",
+            "Health, character and English requirements"
+          ]
         }
       ]
     },
@@ -236,13 +744,63 @@
           "summary_en": "After an unconditional offer and CAS from an approved UK provider, you can apply for a Student visa with funds, English and identity documents; some longer courses require IHS.",
           "official_url": "https://www.gov.uk/student-visa",
           "signals": [
-            {"field": "education", "in": ["college", "bachelor", "master", "phd"], "points": 15, "note_zh": "已有大专/本科及以上学历，便于申请课程", "note_en": "College/bachelor+ helps with course admission"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "英语能力达到中等及以上", "note_en": "Intermediate+ English"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 15, "note_zh": "预算可覆盖学费和生活费", "note_en": "Budget covers tuition and living costs"},
-            {"field": "age", "in": ["18_24", "25_34"], "points": 5, "note_zh": "年龄段与常见留学阶段相符", "note_en": "Age band fits a common study stage"}
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请课程",
+              "note_en": "College/bachelor+ helps with course admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "英语能力达到中等及以上",
+              "note_en": "Intermediate+ English"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费",
+              "note_en": "Budget covers tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
           ],
-          "verify_zh": ["学校录取和 CAS", "学费与生活费资金证明", "英语成绩（按课程）", "IHS 和签证时长"],
-          "verify_en": ["Offer and CAS", "Tuition and maintenance funds", "English evidence for the course", "IHS and visa length"]
+          "verify_zh": [
+            "学校录取和 CAS",
+            "学费与生活费资金证明",
+            "英语成绩（按课程）",
+            "IHS 和签证时长"
+          ],
+          "verify_en": [
+            "Offer and CAS",
+            "Tuition and maintenance funds",
+            "English evidence for the course",
+            "IHS and visa length"
+          ]
         },
         {
           "id": "uk-work",
@@ -253,13 +811,62 @@
           "summary_en": "Skilled Worker usually needs an eligible role and sponsorship (CoS) from a licensed UK employer, plus salary and English requirements; graduates should check the Graduate route.",
           "official_url": "https://www.gov.uk/skilled-worker-visa",
           "signals": [
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 20, "note_zh": "3 年以上相关经验有助于匹配担保岗位", "note_en": "3+ years of relevant experience helps match sponsored roles"},
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 15, "note_zh": "英语是多数工作路线的要求", "note_en": "English is required for most work routes"},
-            {"field": "education", "in": ["bachelor", "master", "phd"], "points": 10, "note_zh": "本科及以上学历有利于专业岗位", "note_en": "Bachelor+ helps for professional roles"},
-            {"field": "age", "in": ["18_24", "25_34", "35_44"], "points": 5, "note_zh": "处于常见工作年龄段", "note_en": "Within a common working-age band"}
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "3 年以上相关经验有助于匹配担保岗位",
+              "note_en": "3+ years of relevant experience helps match sponsored roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "英语是多数工作路线的要求",
+              "note_en": "English is required for most work routes"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历有利于专业岗位",
+              "note_en": "Bachelor+ helps for professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
           ],
-          "verify_zh": ["持牌雇主和 CoS", "岗位职业代码与薪资门槛", "英语和学历要求", "工作路线与永居路径"],
-          "verify_en": ["Licensed sponsor and CoS", "SOC code and salary threshold", "English and qualification requirements", "Work route and settlement path"]
+          "verify_zh": [
+            "持牌雇主和 CoS",
+            "岗位职业代码与薪资门槛",
+            "英语和学历要求",
+            "工作路线与永居路径"
+          ],
+          "verify_en": [
+            "Licensed sponsor and CoS",
+            "SOC code and salary threshold",
+            "English and qualification requirements",
+            "Work route and settlement path"
+          ]
         },
         {
           "id": "uk-skilled",
@@ -270,12 +877,49 @@
           "summary_en": "UK high-skill routes usually require endorsement, awards or evidence of achievement in research, innovation or arts; requirements differ, so confirm which endorsement fits.",
           "official_url": "https://www.gov.uk/global-talent",
           "signals": [
-            {"field": "education", "in": ["master", "phd"], "points": 20, "note_zh": "硕士/博士或研究背景对人才路线更有帮助", "note_en": "Master's/PhD or research background helps talent routes"},
-            {"field": "language", "in": ["proficient", "native"], "points": 15, "note_zh": "熟练英语有助于准备材料和面试", "note_en": "Strong English helps with evidence and interviews"},
-            {"field": "experience", "in": ["3_5", "6plus"], "points": 10, "note_zh": "相关领域经验有助于背书材料", "note_en": "Relevant experience supports endorsement evidence"}
+            {
+              "field": "education",
+              "in": [
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "硕士/博士或研究背景对人才路线更有帮助",
+              "note_en": "Master's/PhD or research background helps talent routes"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "熟练英语有助于准备材料和面试",
+              "note_en": "Strong English helps with evidence and interviews"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 10,
+              "note_zh": "相关领域经验有助于背书材料",
+              "note_en": "Relevant experience supports endorsement evidence"
+            }
           ],
-          "verify_zh": ["背书机构与领域要求", "成就/奖项/作品证据", "英语和资金要求", "是否更适合 Skilled Worker 或其他路线"],
-          "verify_en": ["Endorsing body and field requirements", "Achievement/award/work evidence", "English and funds requirements", "Whether Skilled Worker or another route fits better"]
+          "verify_zh": [
+            "背书机构与领域要求",
+            "成就/奖项/作品证据",
+            "英语和资金要求",
+            "是否更适合 Skilled Worker 或其他路线"
+          ],
+          "verify_en": [
+            "Endorsing body and field requirements",
+            "Achievement/award/work evidence",
+            "English and funds requirements",
+            "Whether Skilled Worker or another route fits better"
+          ]
         },
         {
           "id": "uk-family",
@@ -286,11 +930,1069 @@
           "summary_en": "UK partner/family routes require relationship evidence and usually involve sponsor income/funds, English and residence requirements; different relationships have different rules.",
           "official_url": "https://www.gov.uk/uk-family-visa",
           "signals": [
-            {"field": "language", "in": ["intermediate", "proficient", "native"], "points": 10, "note_zh": "部分家庭路线有英语要求", "note_en": "Some family routes have an English requirement"},
-            {"field": "funds", "in": ["moderate", "strong", "high"], "points": 10, "note_zh": "一定资金/收入准备有助于满足担保要求", "note_en": "Funds/income evidence helps with sponsorship requirements"}
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "部分家庭路线有英语要求",
+              "note_en": "Some family routes have an English requirement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金/收入准备有助于满足担保要求",
+              "note_en": "Funds/income evidence helps with sponsorship requirements"
+            }
           ],
-          "verify_zh": ["担保人身份与收入/存款要求", "关系证明和共同生活材料", "英语与居住要求", "签证期限和续签/永居路径"],
-          "verify_en": ["Sponsor status and income/savings requirements", "Relationship and cohabitation evidence", "English and residence requirements", "Visa length and extension/settlement path"]
+          "verify_zh": [
+            "担保人身份与收入/存款要求",
+            "关系证明和共同生活材料",
+            "英语与居住要求",
+            "签证期限和续签/永居路径"
+          ],
+          "verify_en": [
+            "Sponsor status and income/savings requirements",
+            "Relationship and cohabitation evidence",
+            "English and residence requirements",
+            "Visa length and extension/settlement path"
+          ]
+        }
+      ]
+    },
+    "nz": {
+      "name_zh": "新西兰",
+      "name_en": "New Zealand",
+      "pathways": [
+        {
+          "id": "nz-study",
+          "goal": "study",
+          "title_zh": "学生签证（Student visa）",
+          "title_en": "Student visa",
+          "summary_zh": "获得新西兰认可教育机构录取后，准备学费/生活费、英语和身份材料在线申请学生签证；按课程和停留时长可能要求体检或无犯罪证明。",
+          "summary_en": "After an offer from an approved New Zealand provider, apply online for a student visa with tuition/living funds, English and identity documents; medicals or police certificates may be required depending on the course and stay.",
+          "official_url": "https://www.immigration.govt.nz/study/study-visas/",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "学校录取信与课程信息",
+            "学费和生活费资金证明",
+            "英语要求（按课程）",
+            "体检/无犯罪与保险要求"
+          ],
+          "verify_en": [
+            "Offer and course details",
+            "Tuition and living-cost evidence",
+            "English requirement for the course",
+            "Medical/police and insurance requirements"
+          ]
+        },
+        {
+          "id": "nz-work",
+          "goal": "work",
+          "title_zh": "工作签证（Work visa）",
+          "title_en": "Work visa",
+          "summary_zh": "新西兰工作签证路径包括认可雇主工作签证等；通常需要符合条件的雇主/岗位、相关经验以及英语和健康品格要求。",
+          "summary_en": "New Zealand work routes include the Accredited Employer Work Visa and similar; they usually require an eligible employer/role, relevant experience, English and health/character requirements.",
+          "official_url": "https://www.immigration.govt.nz/work/visas-for-working-in-new-zealand/",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "雇主是否为认可雇主",
+            "岗位与薪资/技能要求",
+            "英语与学历/经验",
+            "签证期限和转居民路径"
+          ],
+          "verify_en": [
+            "Whether the employer is accredited",
+            "Role, pay and skill requirements",
+            "English, qualifications and experience",
+            "Visa length and residence pathway"
+          ]
+        },
+        {
+          "id": "nz-skilled",
+          "goal": "skilled",
+          "title_zh": "技术移民（Skilled Migrant）",
+          "title_en": "Skilled Migrant / residence",
+          "summary_zh": "新西兰技术移民和居民路径通常综合年龄、学历、工作经验、英语和技能/收入等因素；具体政策、表达意愿和邀请规则以移民局为准。",
+          "summary_en": "New Zealand skilled/resident pathways consider age, qualifications, work experience, English and skills/income factors; policy, expressions of interest and invitation rules follow INZ.",
+          "official_url": "https://www.immigration.govt.nz/live/resident-visas-to-live-in-new-zealand/",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "居民路径资格与打分/条件",
+            "学历认证与职业/技能要求",
+            "英语和年龄要求",
+            "是否需要工作或技能匹配"
+          ],
+          "verify_en": [
+            "Residence pathway eligibility and points/requirements",
+            "Qualification recognition and skills",
+            "English and age requirements",
+            "Whether a job or skill match is needed"
+          ]
+        },
+        {
+          "id": "nz-family",
+          "goal": "family",
+          "title_zh": "伴侣/家庭签证",
+          "title_en": "Partner / family visas",
+          "summary_zh": "新西兰伴侣和家庭签证以真实稳定的关系、担保人资格和健康品格为核心；不同关系类别需要不同材料。",
+          "summary_en": "New Zealand partner and family visas centre on a genuine and stable relationship, sponsor eligibility and health/character; different relationship categories need different evidence.",
+          "official_url": "https://www.immigration.govt.nz/visas/",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "关系证明与共同生活材料",
+            "担保人身份与资格",
+            "健康/品格和英语要求（如适用）",
+            "临时/居民类别与审理时间"
+          ],
+          "verify_en": [
+            "Relationship and shared-life evidence",
+            "Sponsor status and eligibility",
+            "Health/character and English requirements (if any)",
+            "Temporary/resident category and processing time"
+          ]
+        }
+      ]
+    },
+    "jp": {
+      "name_zh": "日本",
+      "name_en": "Japan",
+      "pathways": [
+        {
+          "id": "jp-study",
+          "goal": "study",
+          "title_zh": "留学签证（Student visa）",
+          "title_en": "Student visa",
+          "summary_zh": "日本留学通常先由学校办理在留资格认定证明书（COE），再向使领馆申请签证；需要录取、资金和学历等材料。",
+          "summary_en": "Study in Japan usually starts with the school obtaining a Certificate of Eligibility (COE), followed by an embassy visa application with admission, funds and education documents.",
+          "official_url": "https://www.studyinjapan.go.jp/en/",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "学校录取与 COE",
+            "学费/生活费资金证明",
+            "学历和日语/英语要求",
+            "使领馆或指定机构递交要求"
+          ],
+          "verify_en": [
+            "Admission and COE",
+            "Tuition/living-cost evidence",
+            "Qualifications and Japanese/English requirements",
+            "Embassy or designated submission channel"
+          ]
+        },
+        {
+          "id": "jp-work",
+          "goal": "work",
+          "title_zh": "工作签证（Work visa）",
+          "title_en": "Work visa",
+          "summary_zh": "日本工作签证通常由雇主协助取得 COE，再申请对应在留资格的签证；需要岗位、学历/经验和雇主材料。",
+          "summary_en": "Japanese work visas usually involve the employer helping obtain a COE before applying for the matching status; role, qualifications/experience and employer documents are required.",
+          "official_url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "在留资格与 COE",
+            "雇主材料与岗位职责",
+            "学历/工作经历与日语能力",
+            "签证期限和家属随行"
+          ],
+          "verify_en": [
+            "Status of residence and COE",
+            "Employer documents and duties",
+            "Qualifications/experience and Japanese ability",
+            "Visa length and dependants"
+          ]
+        },
+        {
+          "id": "jp-skilled",
+          "goal": "skilled",
+          "title_zh": "高技能/专业人才路径",
+          "title_en": "High-skilled / professional pathways",
+          "summary_zh": "日本高技能人才和专业人员按学历、职历、年收入、语言和年龄等积分/条件评估；具体在留资格和加分以出入国在留管理厅为准。",
+          "summary_en": "Japanese high-skilled and professional routes assess qualifications, work history, income, language and age; check the Immigration Services Agency for the status and points rules.",
+          "official_url": "https://www.isa.go.jp/en/index.html",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "在留资格与积分/条件",
+            "学历、职历与年收入证明",
+            "日语/英语能力",
+            "雇主或接收单位材料"
+          ],
+          "verify_en": [
+            "Status and points/requirements",
+            "Education, work history and income evidence",
+            "Japanese/English ability",
+            "Employer or host documents"
+          ]
+        },
+        {
+          "id": "jp-family",
+          "goal": "family",
+          "title_zh": "配偶/家族滞在签证",
+          "title_en": "Spouse / dependent visa",
+          "summary_zh": "日本配偶、家族滞在等签证需要关系证明和在日担保人/邀请人材料；不同在留资格要求不同。",
+          "summary_en": "Japanese spouse and dependent visas require relationship evidence and documents from the sponsor/host in Japan; requirements depend on the status of residence.",
+          "official_url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "关系证明与在留资格",
+            "在日担保人/邀请人材料",
+            "资金与居住安排",
+            "使领馆清单和签证期限"
+          ],
+          "verify_en": [
+            "Relationship evidence and status",
+            "Sponsor/host documents in Japan",
+            "Funds and accommodation",
+            "Embassy checklist and visa length"
+          ]
+        }
+      ]
+    },
+    "kr": {
+      "name_zh": "韩国",
+      "name_en": "South Korea",
+      "pathways": [
+        {
+          "id": "kr-study",
+          "goal": "study",
+          "title_zh": "留学签证（D-2 / D-4）",
+          "title_en": "Study visa (D-2 / D-4)",
+          "summary_zh": "韩国留学需要学校录取/在学材料、资金和学历证明，并通过韩国使领馆或指定签证渠道申请；语言研修通常对应 D-4。",
+          "summary_en": "Studying in South Korea requires admission/enrolment, funds and education documents through the Korean mission or designated visa channel; language training usually uses D-4.",
+          "official_url": "https://www.studyinkorea.go.kr/en/main.do",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "学校录取/在学与标准入学许可",
+            "学费和生活费资金证明",
+            "学历和语言要求",
+            "领区/递交渠道和签证期限"
+          ],
+          "verify_en": [
+            "Admission/enrolment and standard admission letter",
+            "Tuition and living-cost evidence",
+            "Education and language requirements",
+            "Consular district/channel and visa length"
+          ]
+        },
+        {
+          "id": "kr-work",
+          "goal": "work",
+          "title_zh": "工作签证（E 等就业类别）",
+          "title_en": "Work visa (E and related)",
+          "summary_zh": "韩国工作签证通常需要雇主/邀请方材料、对应资格和健康/经历证明；不同就业类别条件不同。",
+          "summary_en": "South Korean work visas usually require employer/host documents, qualifications and health/experience evidence; requirements differ by employment category.",
+          "official_url": "https://www.visa.go.kr/",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "签证类别与雇主/邀请方资格",
+            "学历、职业资格和工作经验",
+            "健康/无犯罪等材料",
+            "签证期限与居留须知"
+          ],
+          "verify_en": [
+            "Visa category and employer/host eligibility",
+            "Education, credentials and work experience",
+            "Health/character and other documents",
+            "Visa length and stay conditions"
+          ]
+        },
+        {
+          "id": "kr-skilled",
+          "goal": "skilled",
+          "title_zh": "专业人才/长期居留路径",
+          "title_en": "Professional / long-term residence routes",
+          "summary_zh": "韩国专业人才、投资/创业和长期居留路径按学历、职历、语言、收入或投资等条件评估；具体资格和分数以韩国官方为准。",
+          "summary_en": "South Korean professional, investment/business and long-term residence routes assess education, work history, language, income or investment; confirm eligibility and points with Korea's official portals.",
+          "official_url": "https://www.visa.go.kr/",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "对应签证/居留资格",
+            "学历、职历与收入/投资证明",
+            "语言与其他资格材料",
+            "长期居留或永住路径"
+          ],
+          "verify_en": [
+            "Matching visa/residence status",
+            "Education, work history and income/investment evidence",
+            "Language and other qualifications",
+            "Long-term residence or permanent residence path"
+          ]
+        },
+        {
+          "id": "kr-family",
+          "goal": "family",
+          "title_zh": "配偶/家庭签证（F 等）",
+          "title_en": "Spouse / family visa (F and related)",
+          "summary_zh": "韩国家庭类签证通常需要关系证明、邀请方/担保人材料和资金/居住证明；婚姻移民等类别另有语言与社会融合要求。",
+          "summary_en": "South Korean family visas usually require relationship evidence, host/sponsor documents and funds/accommodation; marriage-based categories may have additional language and integration requirements.",
+          "official_url": "https://www.visa.go.kr/",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "关系证明与邀请方资格",
+            "担保人/配偶材料与收入",
+            "语言/家庭生活要求（如适用）",
+            "签证期限和居留续签路径"
+          ],
+          "verify_en": [
+            "Relationship evidence and host eligibility",
+            "Sponsor/spouse documents and income",
+            "Language/family integration requirements (if any)",
+            "Visa length and residence renewal path"
+          ]
+        }
+      ]
+    },
+    "us": {
+      "name_zh": "美国",
+      "name_en": "United States",
+      "pathways": [
+        {
+          "id": "us-study",
+          "goal": "study",
+          "title_zh": "学生签证（F / M）",
+          "title_en": "Student visa (F / M)",
+          "summary_zh": "美国学生签证通常先取得学校录取和 I-20，再完成 DS-160、缴费和面谈预约；需要资金、学业和归国安排等材料。",
+          "summary_en": "U.S. student visas usually start with admission and an I-20, then DS-160, fee payment and an interview appointment; funds, study intent and ties evidence are important.",
+          "official_url": "https://studyinthestates.dhs.gov/",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "学校录取和 I-20",
+            "DS-160、预约和签证费",
+            "资金证明与英语要求",
+            "SEVIS 费和面谈准备"
+          ],
+          "verify_en": [
+            "Admission and I-20",
+            "DS-160, appointment and fee",
+            "Funds evidence and English requirements",
+            "SEVIS fee and interview preparation"
+          ]
+        },
+        {
+          "id": "us-work",
+          "goal": "work",
+          "title_zh": "临时工作签证（H / L / O / P 等）",
+          "title_en": "Temporary work visas (H / L / O / P and related)",
+          "summary_zh": "美国临时工作签证通常先由雇主完成相应申请（如 I-129 等），获批后申请人再填写 DS-160 并面谈；不同类别要求不同。",
+          "summary_en": "U.S. temporary work visas usually require an employer petition first (such as I-129), then the applicant completes DS-160 and the interview; requirements vary by category.",
+          "official_url": "https://www.uscis.gov/working-in-the-united-states",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "雇主申请/批准文件",
+            "岗位、学历与工作经验要求",
+            "DS-160、面谈和签证费",
+            "家属随行和签证期限"
+          ],
+          "verify_en": [
+            "Employer petition/approval",
+            "Role, education and experience requirements",
+            "DS-160, interview and fees",
+            "Dependants and visa length"
+          ]
+        },
+        {
+          "id": "us-skilled",
+          "goal": "skilled",
+          "title_zh": "职业/技术移民（绿卡路径）",
+          "title_en": "Employment-based immigration (green card)",
+          "summary_zh": "美国职业移民绿卡包括雇主担保、投资、杰出人才等类别，通常涉及劳工证/申请、排期和移民签证或身份调整；流程与等待时间差异很大。",
+          "summary_en": "U.S. employment-based green cards include employer sponsorship, investment and extraordinary ability categories, usually involving petitions, priority dates and immigrant visas or adjustment of status; wait times vary widely.",
+          "official_url": "https://www.uscis.gov/green-card",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见打分区间内",
+              "note_en": "Age band is in a common scoring range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术移民的重要基础",
+              "note_en": "Bachelor+ is a key skilled-migration foundation"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对打分和职业评估很重要",
+              "note_en": "Strong language matters for points and skills assessment"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于职业评估和打分",
+              "note_en": "3+ years helps with assessment and points"
+            }
+          ],
+          "verify_zh": [
+            "移民类别与雇主/申请资格",
+            "劳工证或申请材料",
+            "排期表和签证公告",
+            "境内调整身份或境外领馆程序"
+          ],
+          "verify_en": [
+            "Immigration category and employer/petition eligibility",
+            "Labor certification or petition documents",
+            "Visa bulletin and priority dates",
+            "Adjustment of status or consular processing"
+          ]
+        },
+        {
+          "id": "us-family",
+          "goal": "family",
+          "title_zh": "家庭/配偶移民或探亲",
+          "title_en": "Family / spouse immigration or visits",
+          "summary_zh": "美国家庭类路径包括亲属移民绿卡和短期探亲签证；需要关系证明、担保人/邀请人材料以及资金或身份材料，不同类别差异很大。",
+          "summary_en": "U.S. family pathways include family-based green cards and short visitor visas; relationship evidence, sponsor/host documents and funds/status evidence are required, with major differences by category.",
+          "official_url": "https://www.uscis.gov/family",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请和落地生活",
+              "note_en": "Language helps with application and settlement"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于生活安排",
+              "note_en": "Some funds help with settlement"
+            }
+          ],
+          "verify_zh": [
+            "家庭关系与申请类别",
+            "担保人/申请人的身份和收入",
+            "关系证明与面谈准备",
+            "排期、签证类别和审理时间"
+          ],
+          "verify_en": [
+            "Family relationship and category",
+            "Sponsor/petitioner status and income",
+            "Relationship evidence and interview preparation",
+            "Priority dates, visa category and processing time"
+          ]
         }
       ]
     }

@@ -4,7 +4,7 @@ Standalone static pages at `/visa/`:
 
 - `index.html` — visa application guides for mainland Chinese residents
 - `plan.html` — local-only information self-check for study/work/skilled/family
-  pathways (Canada, Australia, United Kingdom)
+  pathways (Canada, Australia, United Kingdom, New Zealand, Japan, South Korea, United States)
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map
