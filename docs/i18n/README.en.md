@@ -28,7 +28,7 @@ included GitHub Pages workflow.
 
 **Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 — v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
-a Winkel Tripel world overview, 8 bilingual visa application guides, a local-only
+a Winkel Tripel world overview, 8 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
 study/migration planning self-check, the translated region-neutral Almanac and the
 project slogan. Releases include a
 `theworldisflatagain.zip` bundle (site + source).
