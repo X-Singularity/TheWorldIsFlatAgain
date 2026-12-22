@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.5.2 — 2026-12-22
 
 - Added `VisitTheUSA.pdf` under `visa/files/` and an **Further reading** link
   in the US visa guide; assemble `visa/files/` with the site.
+- Root `README.md` is now Simplified Chinese (default) with a top switcher for
+  Chinese, English, Japanese and French; the full English README moved to
+  `docs/i18n/README.en.md`.
 
 ## v0.5.1 — 2026-12-22
 
