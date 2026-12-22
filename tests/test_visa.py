@@ -41,6 +41,11 @@ class VisaGuideDataTest(unittest.TestCase):
             for link in g["official_links"]:
                 self.assertTrue(link.get("url", "").startswith("https://"), (rid, link))
                 self.assertTrue(link.get("label_zh") and link.get("label_en"), (rid, link))
+            for link in g.get("extended_links", []):
+                self.assertFalse(link.get("url", "").startswith(("http://", "https://")), (rid, link))
+                self.assertTrue(link.get("label_zh") and link.get("label_en"), (rid, link))
+                self.assertTrue((VISA / link["url"]).resolve().is_relative_to(VISA.resolve()), (rid, link))
+                self.assertTrue((VISA / link["url"]).is_file(), (rid, link))
             for section in ("types", "steps", "documents", "notes"):
                 self.assertTrue(g.get(section), f"{rid}: {section}")
             for step in g["steps"]:
@@ -93,6 +98,7 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertTrue((dest / "plan.js").is_file())
             self.assertTrue((dest / "data" / "guides.json").is_file())
             self.assertTrue((dest / "data" / "plan.json").is_file())
+            self.assertTrue((dest / "files" / "VisitTheUSA.pdf").is_file())
             site.write_landing(out, list(site.all_meta().values()))
             landing = (out / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="./visa/"', landing)

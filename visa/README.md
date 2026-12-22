@@ -35,6 +35,9 @@ engine.
       "official_links": [
         {"label_zh": "…", "label_en": "…", "url": "https://…"}
       ],
+      "extended_links": [
+        {"label_zh": "VisitTheUSA PDF（扩展资料）", "label_en": "VisitTheUSA PDF (further reading)", "url": "files/VisitTheUSA.pdf"}
+      ],
       "types": [
         {"name_zh": "…", "name_en": "…", "desc_zh": "…", "desc_en": "…"}
       ],
@@ -56,6 +59,9 @@ Rules for adding or updating a guide:
   guide page links back to `../<id>/`.
 - Every guide needs at least one `https://` official link, bilingual title,
   summary, steps, documents and notes, plus a review/update stamp.
+- `extended_links` may point to a local file under `visa/files/` (for example
+  the US guide's `files/VisitTheUSA.pdf`); these files are copied into
+  `/visa/files/` when the site is assembled.
 - Keep entries as general information with official links and a clear
   disclaimer. Do not promise approval or present the page as legal advice.
 - After adding a guide, rebuild the site; the regional map top bars
