@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "region_id": "eu",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 8,
+      "rank_display": "=8",
+      "name": "ETH Zurich",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "url": "https://www.topuniversities.com/universities/eth-zurich"
+    },
+    {
+      "rank": 22,
+      "rank_display": "=22",
+      "name": "EPFL – École polytechnique fédérale de Lausanne",
+      "city": "Lausanne",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "url": "https://www.topuniversities.com/universities/epfl-ecole-polytechnique-federale-de-lausanne"
+    },
+    {
+      "rank": 25,
+      "rank_display": "25",
+      "name": "Technical University of Munich",
+      "city": "Munich",
+      "country": "Germany",
+      "country_zh": "德国",
+      "url": "https://www.topuniversities.com/universities/technical-university-munich"
+    },
+    {
+      "rank": 34,
+      "rank_display": "34",
+      "name": "Université PSL",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "url": "https://www.topuniversities.com/universities/universite-psl"
+    },
+    {
+      "rank": 43,
+      "rank_display": "=43",
+      "name": "Institut Polytechnique de Paris",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "url": "https://www.topuniversities.com/universities/institut-polytechnique-de-paris"
+    },
+    {
+      "rank": 48,
+      "rank_display": "48",
+      "name": "Delft University of Technology",
+      "city": "Delft",
+      "country": "Netherlands",
+      "country_zh": "荷兰",
+      "url": "https://www.topuniversities.com/universities/delft-university-technology"
+    },
+    {
+      "rank": 59,
+      "rank_display": "59",
+      "name": "KU Leuven",
+      "city": "Leuven",
+      "country": "Belgium",
+      "country_zh": "比利时",
+      "url": "https://www.topuniversities.com/universities/ku-leuven"
+    },
+    {
+      "rank": 60,
+      "rank_display": "60",
+      "name": "University of Amsterdam",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "country_zh": "荷兰",
+      "url": "https://www.topuniversities.com/universities/university-amsterdam"
+    },
+    {
+      "rank": 61,
+      "rank_display": "61",
+      "name": "Ludwig-Maximilians-Universität München",
+      "city": "Munich",
+      "country": "Germany",
+      "country_zh": "德国",
+      "url": "https://www.topuniversities.com/universities/ludwig-maximilians-universitat-munchen"
+    },
+    {
+      "rank": 71,
+      "rank_display": "71",
+      "name": "Lund University",
+      "city": "Lund",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "url": "https://www.topuniversities.com/universities/lund-university"
+    },
+    {
+      "rank": 73,
+      "rank_display": "73",
+      "name": "Sorbonne University",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "url": "https://www.topuniversities.com/universities/sorbonne-university"
+    },
+    {
+      "rank": 76,
+      "rank_display": "76",
+      "name": "Université Paris-Saclay",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "url": "https://www.topuniversities.com/universities/universite-paris-saclay"
+    },
+    {
+      "rank": 82,
+      "rank_display": "=82",
+      "name": "KTH Royal Institute of Technology",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "url": "https://www.topuniversities.com/universities/kth-royal-institute-technology"
+    },
+    {
+      "rank": 86,
+      "rank_display": "86",
+      "name": "Universität Heidelberg",
+      "city": "69117 Heidelberg",
+      "country": "Germany",
+      "country_zh": "德国",
+      "url": "https://www.topuniversities.com/universities/universitat-heidelberg"
+    },
+    {
+      "rank": 87,
+      "rank_display": "=87",
+      "name": "Politecnico di Milano",
+      "city": "Milan",
+      "country": "Italy",
+      "country_zh": "意大利",
+      "url": "https://www.topuniversities.com/universities/politecnico-di-milano"
+    },
+    {
+      "rank": 87,
+      "rank_display": "=87",
+      "name": "Uppsala University",
+      "city": "Uppsala",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "url": "https://www.topuniversities.com/universities/uppsala-university"
+    },
+    {
+      "rank": 90,
+      "rank_display": "=90",
+      "name": "University of Copenhagen",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "country_zh": "丹麦",
+      "url": "https://www.topuniversities.com/universities/university-copenhagen"
+    },
+    {
+      "rank": 98,
+      "rank_display": "=98",
+      "name": "Freie Universitaet Berlin",
+      "city": "Berlin",
+      "country": "Germany",
+      "country_zh": "德国",
+      "url": "https://www.topuniversities.com/universities/freie-universitaet-berlin"
+    },
+    {
+      "rank": 98,
+      "rank_display": "=98",
+      "name": "University of Zurich",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "url": "https://www.topuniversities.com/universities/university-zurich"
+    }
+  ]
+}

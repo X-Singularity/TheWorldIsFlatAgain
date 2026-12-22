@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "region_id": "ca",
+  "source": {
+    "ranking": "QS World University Rankings 2027",
+    "publisher": "QS Quacquarelli Symonds",
+    "homepage": "https://www.topuniversities.com/world-university-rankings",
+    "scope": "Global top 100",
+    "retrieved": "2026-12-22",
+    "note_zh": "排名来自 QS 官方发布；本页按地区列出全球前 100 大学，大学名称以 QS 官方英文名为准。",
+    "note_en": "Rankings are published by QS Quacquarelli Symonds; this page lists global top-100 universities by region using QS official English names. Check the official QS site for the latest edition and methodology."
+  },
+  "universities": [
+    {
+      "rank": 30,
+      "rank_display": "30",
+      "name": "McGill University",
+      "city": "Montreal",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "url": "https://www.topuniversities.com/universities/mcgill-university"
+    },
+    {
+      "rank": 32,
+      "rank_display": "32",
+      "name": "University of Toronto",
+      "city": "Toronto",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "url": "https://www.topuniversities.com/universities/university-toronto"
+    },
+    {
+      "rank": 45,
+      "rank_display": "=45",
+      "name": "University of British Columbia",
+      "city": "Vancouver",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "url": "https://www.topuniversities.com/universities/university-british-columbia"
+    },
+    {
+      "rank": 96,
+      "rank_display": "96",
+      "name": "University of Alberta",
+      "city": "Edmonton",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "url": "https://www.topuniversities.com/universities/university-alberta"
+    }
+  ]
+}

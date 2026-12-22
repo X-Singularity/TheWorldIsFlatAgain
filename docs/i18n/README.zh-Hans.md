@@ -39,6 +39,10 @@
 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)；
 见 [`visa/files/`](../../visa/files/)，源码见 [`visa/`](../../visa/)。
 
+**地区大学排名：** 各地区地图顶部新增“大学”入口，打开年鉴即可查看该地区位于 QS World
+University Rankings 2027 全球前 100 的大学名单、排名、城市与官方链接；数据快照与重建脚本见
+[`universities/`](../../universities/)。
+
 **规划自测：** [打开自测](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) ——
 在浏览器本地按年龄、学历、语言、经验和预算，为加拿大、澳大利亚、英国、新西兰、日本、韩国、美国筛选留学/工作/技术移民/
 家庭团聚路径。结果只指向官方页面，不构成资格评估或法律意见；答案不会离开浏览器。
