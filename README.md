@@ -82,25 +82,33 @@ or legal advice; answers stay in the browser.
 
 ## Screenshots
 
-| United Kingdom (EN) | Europe (ZH) |
+| United Kingdom (EN) | EU Schengen (ZH) |
 |---|---|
-| ![The United Kingdom as a hex map](docs/images/screens/uk.jpg) | ![Europe as a hex map](docs/images/screens/eu.jpg) |
+| ![The United Kingdom as a hex map](docs/images/screens/uk.jpg) | ![The Schengen Area as a hex map](docs/images/screens/eu.jpg) |
+
+| Visa guides (ZH) | Planning self-check (ZH) |
+|---|---|
+| ![Visa guides page](docs/images/screens/visa.jpg) | ![Planning self-check page](docs/images/screens/plan.jpg) |
+
+| World overview (ZH) | Japan (ZH) |
+|---|---|
+| ![World overview of the regional maps](docs/images/screens/world.jpg) | ![Japan as a hex map](docs/images/screens/jp.jpg) |
+
+| Australia (ZH) | Canada (ZH) |
+|---|---|
+| ![Australia as a hex map](docs/images/screens/au.jpg) | ![Canada as a hex map](docs/images/screens/ca.jpg) |
 
 | Africa (EN) | China (prototype, ZH) |
 |---|---|
 | ![Africa as a hex map](docs/images/screens/afr.jpg) | ![China as a hex map](docs/images/screens/china.jpg) |
 
-| World overview (ZH) | Mongolia (ZH) |
+| Middle East & Caucasus (ZH) | Latin America + Falklands (ZH) |
 |---|---|
-| ![World overview of the regional maps](docs/images/screens/world.jpg) | ![Mongolia as a hex map](docs/images/screens/mng.jpg) |
+| ![Middle East and Caucasus as a hex map](docs/images/screens/me.jpg) | ![Latin America and the Falkland Islands as a hex map](docs/images/screens/lac.jpg) |
 
-| Japan & the Koreas (ZH) | Middle East & Caucasus (ZH) |
+| Mongolia (ZH) | New Zealand (ZH) |
 |---|---|
-| ![Japan, South Korea and North Korea as a hex map](docs/images/screens/jpkr.jpg) | ![Middle East and Caucasus as a hex map](docs/images/screens/me.jpg) |
-
-| Australia, New Zealand & the Pacific (ZH) | North America + Greenland (ZH) | Latin America + Falklands (ZH) |
-|---|---|---|
-| ![Australia, New Zealand and the Pacific as a hex map](docs/images/screens/anz.jpg) | ![North America and Greenland as a hex map](docs/images/screens/na.jpg) | ![Latin America and the Falkland Islands as a hex map](docs/images/screens/lac.jpg) |
+| ![Mongolia as a hex map](docs/images/screens/mng.jpg) | ![New Zealand as a hex map](docs/images/screens/nz.jpg) |
 
 ## Bilingual names
 
