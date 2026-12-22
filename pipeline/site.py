@@ -132,6 +132,7 @@ def assemble(meta: dict, out: Path = DEFAULT_OUT) -> Path:
     rewrite_head(dest, meta)
     if rid != "us":
         rewrite_brand(dest, meta)
+    rewrite_home_links(dest)
     rewrite_visa_link(dest, meta)
     rewrite_compliance(dest, meta)
 
@@ -179,6 +180,29 @@ def visa_guide_ids() -> set[str]:
     except (OSError, ValueError):
         return set()
     return {g.get("id") for g in data.get("guides", []) if g.get("id")}
+
+
+def rewrite_home_links(dest: Path) -> None:
+    """Add top-bar links from a region map back to the overview and landing page."""
+    page = dest / "index.html"
+    if not page.exists():
+        return
+    doc = page.read_text(encoding="utf-8")
+    if 'id="btn-world"' in doc:
+        return
+    links = (
+        '<a id="btn-world" class="btn" href="../world/" title="World overview / 世界总图">'
+        '<span aria-hidden="true">🌍</span>'
+        '<span class="lbl" data-zh="世界总图" data-en="World overview">世界总图</span></a>\n      '
+        '<a id="btn-home" class="btn" href="../" title="Home / 首页">'
+        '<span aria-hidden="true">🏠</span>'
+        '<span class="lbl" data-zh="首页" data-en="Home">首页</span></a>\n      '
+    )
+    marker = '<button id="btn-share"'
+    if marker not in doc:
+        return
+    doc = doc.replace(marker, links + marker, 1)
+    page.write_text(doc, encoding="utf-8")
 
 
 def rewrite_visa_link(dest: Path, meta: dict) -> None:
