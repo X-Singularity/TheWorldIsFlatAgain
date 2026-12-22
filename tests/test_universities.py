@@ -81,6 +81,12 @@ class UniversitiesDataTest(unittest.TestCase):
         pkg = (ROOT / "pipeline" / "package.py").read_text(encoding="utf-8")
         self.assertIn('"universities"', pkg)
 
+    def test_topbar_compacts_nav_buttons_so_universities_stays_visible(self):
+        for name in ("engine/css/style.css", "web/css/style.css"):
+            css = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("max-width: 1680px", css, name)
+            self.assertIn("#btn-world .lbl, #btn-home .lbl, #btn-visa .lbl", css, name)
+
 
 class UniversitiesUiTest(unittest.TestCase):
     def test_both_engines_have_the_universities_page_and_button(self):

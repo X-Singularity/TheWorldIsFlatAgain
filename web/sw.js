@@ -1,7 +1,7 @@
 // Service worker for the regional sites: cache data, scripts, styles and images so repeat
 // visits and offline use stay fast. Data is stale-while-revalidate: the page gets the cached
 // copy immediately and the next visit gets the refreshed one.
-const VERSION = "twifa-v3";
+const VERSION = "twifa-v4";
 const CACHE = VERSION;
 const ASSET = /(?:\/|^)(?:data|js|css)\//;
 const IMAGE = /\.(?:png|jpe?g|svg|webp|gif)$/i;
