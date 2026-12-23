@@ -98,6 +98,52 @@ h1 {
   padding: 16px;
 }
 .guide-nav h2 { margin: 0 0 10px; font-size: 13px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+.guide-search { display: grid; gap: 6px; margin: 0 0 10px; }
+.guide-search input, .guide-search select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--ink);
+  padding: 8px 10px;
+  font: 13px var(--sans);
+  outline: none;
+}
+.guide-search input:focus, .guide-search select:focus { border-color: var(--gold); }
+.search-results { display: grid; gap: 8px; margin: 0 0 10px; }
+.search-hd { margin: 2px 0 0; color: var(--dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.search-result {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--ink);
+  padding: 9px 10px;
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+.search-result:hover { border-color: var(--gold); }
+.search-result .sr-guide { font-weight: 650; font-size: 13px; color: var(--gold-soft); }
+.search-result .sr-hit { color: var(--dim); font-size: 12px; line-height: 1.4; }
+.search-result mark { background: rgba(201, 164, 92, .35); color: #fff; border-radius: 2px; padding: 0 1px; }
+.empty-search { margin: 0; color: var(--dim); font-size: 12px; }
+.guide-toc {
+  display: flex;
+  gap: 8px 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(23, 37, 49, .42);
+  padding: 10px 12px;
+  margin: 0 0 18px;
+}
+.toc-label { color: var(--gold-soft); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.toc-links { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.toc-link { font-size: 12px; }
+.guide h3[id] { scroll-margin-top: 90px; }
 .guide-list { display: grid; gap: 8px; }
 .guide-btn {
   width: 100%;
@@ -269,7 +315,7 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 
 @media print {
   body { background: #fff; color: #000; }
-  .bar, .hero, .guide-nav, .guide-actions, .foot, .link-btn, .doc-actions, .timeline-controls, .form-note-inline { display: none !important; }
+  .bar, .hero, .guide-nav, .guide-actions, .guide-toc, .foot, .link-btn, .doc-actions, .timeline-controls, .form-note-inline { display: none !important; }
   main { max-width: none; padding: 0; }
   .guide { border: none; background: #fff; padding: 0; }
   .guide h2, .guide h3, .guide .g-summary, .guide .g-meta, .guide .g-sub { color: #000; }

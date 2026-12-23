@@ -38,7 +38,15 @@
     checklistNote: { zh: "勾选仅保存在本浏览器，便于准备材料，不会上传。", en: "Ticks are stored only in this browser to help prepare documents; nothing is uploaded." },
     clearChecks: { zh: "清除勾选", en: "Clear ticks" },
     printBtn: { zh: "打印 / 保存 PDF", en: "Print / Save PDF" },
-    exportTxt: { zh: "导出清单 (.txt)", en: "Export checklist (.txt)" },
+    exportTxt: { zh: "导出 .txt", en: "Export .txt" },
+    exportMd: { zh: "导出 Markdown", en: "Export Markdown" },
+    exportHtml: { zh: "导出 HTML", en: "Export HTML" },
+    toc: { zh: "本页目录", en: "On this page" },
+    searchPlaceholder: { zh: "搜索签证类别、材料、步骤或 FAQ", en: "Search categories, documents, steps or FAQs" },
+    filterAll: { zh: "全部地区", en: "All regions" },
+    searchResults: { zh: "搜索结果", en: "Search results" },
+    noSearchResults: { zh: "没有匹配的指南内容。", en: "No matching guide content." },
+    sectionSummary: { zh: "摘要", en: "Summary" },
     timeline: { zh: "办理时间线", en: "Application timeline" },
     timelineDate: { zh: "计划出行/入境日期", en: "Planned travel / entry date" },
     timelineLead: { zh: "提前准备周数", en: "Weeks to prepare in advance" },
@@ -56,7 +64,10 @@
   const disclaimerEl = document.getElementById("disclaimer");
   const listEl = document.getElementById("guide-list");
   const guideEl = document.getElementById("guide");
-  const state = { data: null, universities: null, guideId: null };
+  const searchInput = document.getElementById("guide-search");
+  const regionFilter = document.getElementById("guide-region-filter");
+  const searchResultsEl = document.getElementById("search-results");
+  const state = { data: null, universities: null, guideId: null, query: "", filterRegion: "" };
 
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -161,14 +172,44 @@
     }
     langButton.textContent = lang === "zh" ? "EN" : "中文";
     langButton.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切换到中文");
+    if (searchInput) {
+      searchInput.placeholder = L("searchPlaceholder");
+      searchInput.setAttribute("aria-label", L("searchPlaceholder"));
+    }
+    if (regionFilter) regionFilter.setAttribute("aria-label", lang === "zh" ? "按地区筛选" : "Filter by region");
     if (state.data) {
       disclaimerEl.textContent = lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en;
     }
   }
 
+  function guideSearchTitles() {
+    return state.data ? state.data.guides : [];
+  }
+
+  function renderRegionFilter() {
+    if (!state.data || !regionFilter) return;
+    const keep = state.filterRegion;
+    regionFilter.textContent = "";
+    const all = document.createElement("option");
+    all.value = "";
+    all.textContent = L("filterAll");
+    regionFilter.append(all);
+    for (const g of guideSearchTitles()) {
+      const opt = document.createElement("option");
+      opt.value = g.id;
+      opt.textContent = guideTitle(g);
+      regionFilter.append(opt);
+    }
+    regionFilter.value = state.data.guides.some((g) => g.id === keep) ? keep : "";
+    state.filterRegion = regionFilter.value;
+  }
+
   function renderList() {
     listEl.textContent = "";
-    for (const g of state.data.guides) {
+    const query = state.query.trim();
+    const guides = state.data.guides.filter((g) => !state.filterRegion || g.id === state.filterRegion);
+    listEl.hidden = Boolean(query);
+    for (const g of guides) {
       const button = node("button", "guide-btn");
       button.type = "button";
       button.setAttribute("role", "listitem");
@@ -180,6 +221,108 @@
       );
       button.addEventListener("click", () => selectGuide(g.id));
       listEl.append(button);
+    }
+  }
+
+  function searchHits(g, q) {
+    const alt = lang === "zh" ? "en" : "zh";
+    const out = [];
+    const add = (label, current, other) => {
+      const cur = String(current || "");
+      const altText = String(other || "");
+      if (cur.toLowerCase().includes(q)) out.push({ label, text: cur });
+      else if (altText.toLowerCase().includes(q)) out.push({ label, text: altText });
+    };
+    add(L("sectionSummary"), g[`summary_${lang}`], g[`summary_${alt}`]);
+    for (const item of g.eligibility || []) add(L("eligibility"), item[lang], item[alt]);
+    for (const item of g.types || []) {
+      add(L("types"), item[`name_${lang}`], item[`name_${alt}`]);
+      add(L("types"), item[`desc_${lang}`], item[`desc_${alt}`]);
+    }
+    for (const step of g.steps || []) {
+      add(L("steps"), step[`title_${lang}`], step[`title_${alt}`]);
+      add(L("steps"), step[`detail_${lang}`], step[`detail_${alt}`]);
+    }
+    for (const doc of g.documents || []) {
+      add(L("documents"), doc[`name_${lang}`], doc[`name_${alt}`]);
+      add(L("documents"), doc[`detail_${lang}`], doc[`detail_${alt}`]);
+    }
+    if (g.fees) add(L("fees"), g.fees[lang], g.fees[alt]);
+    if (g.timing) add(L("timing"), g.timing[lang], g.timing[alt]);
+    for (const item of g.after_arrival || []) add(L("afterArrival"), item[lang], item[alt]);
+    for (const item of g.faq || []) {
+      add(L("faq"), item[`q_${lang}`], item[`q_${alt}`]);
+      add(L("faq"), item[`a_${lang}`], item[`a_${alt}`]);
+    }
+    for (const note of g.notes || []) add(L("notes"), note[lang], note[alt]);
+    for (const link of g.official_links || []) add(L("official"), link[`label_${lang}`], link[`label_${alt}`]);
+    for (const link of g.extended_links || []) add(L("extended"), link[`label_${lang}`], link[`label_${alt}`]);
+    for (const portal of g.country_portals || []) {
+      add(L("portals"), portal[`name_${lang}`], portal[`name_${alt}`]);
+      add(L("portals"), portal[`notes_${lang}`], portal[`notes_${alt}`]);
+      for (const link of portal.links || []) add(L("portals"), link[`label_${lang}`], link[`label_${alt}`]);
+    }
+    return out;
+  }
+
+  function appendHighlighted(parent, text, q) {
+    const lower = text.toLowerCase();
+    let start = 0;
+    while (start < text.length) {
+      const idx = lower.indexOf(q, start);
+      if (idx < 0) {
+        parent.append(document.createTextNode(text.slice(start)));
+        return;
+      }
+      if (idx > start) parent.append(document.createTextNode(text.slice(start, idx)));
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(idx, idx + q.length);
+      parent.append(mark);
+      start = idx + q.length;
+    }
+  }
+
+  function renderSearch() {
+    if (!searchResultsEl) return;
+    const q = state.query.trim().toLowerCase();
+    if (!q) {
+      searchResultsEl.hidden = true;
+      searchResultsEl.textContent = "";
+      return;
+    }
+    searchResultsEl.hidden = false;
+    searchResultsEl.textContent = "";
+    searchResultsEl.append(node("p", "search-hd", L("searchResults")));
+    const matches = [];
+    for (const g of state.data.guides) {
+      if (state.filterRegion && g.id !== state.filterRegion) continue;
+      const hits = searchHits(g, q);
+      if (hits.length) matches.push({ g, hits });
+    }
+    if (!matches.length) {
+      searchResultsEl.append(node("p", "empty-search", L("noSearchResults")));
+      return;
+    }
+    for (const { g, hits } of matches) {
+      const item = node("button", "search-result");
+      item.type = "button";
+      item.append(node("span", "sr-guide", guideTitle(g)));
+      for (const hit of hits.slice(0, 3)) {
+        const line = node("span", "sr-hit");
+        if (hit.label) line.append(node("b", "", `${hit.label}: `));
+        appendHighlighted(line, hit.text, q);
+        item.append(line);
+      }
+      item.addEventListener("click", () => {
+        state.query = "";
+        if (searchInput) searchInput.value = "";
+        state.guideId = g.id;
+        renderList();
+        renderSearch();
+        renderGuide();
+        updateUrl();
+      });
+      searchResultsEl.append(item);
     }
   }
 
@@ -365,16 +508,145 @@
     return lines.join("\n");
   }
 
-  function downloadText(g) {
-    const blob = new Blob([buildChecklistText(g)], { type: "text/plain;charset=utf-8" });
+  function downloadFile(filename, text, mime) {
+    const blob = new Blob([text], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `visa-checklist-${g.id}-${lang}.txt`;
+    a.download = filename;
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function downloadText(g) {
+    downloadFile(`visa-checklist-${g.id}-${lang}.txt`, buildChecklistText(g), "text/plain;charset=utf-8");
+  }
+
+  function downloadMarkdown(g) {
+    downloadFile(`visa-checklist-${g.id}-${lang}.md`, buildChecklistMarkdown(g), "text/markdown;charset=utf-8");
+  }
+
+  function downloadHtml(g) {
+    downloadFile(`visa-checklist-${g.id}-${lang}.html`, buildChecklistHtml(g), "text/html;charset=utf-8");
+  }
+
+  function buildChecklistMarkdown(g) {
+    const checked = new Set(readChecks(`${CHECK_PREFIX}${g.id}`));
+    const lines = [
+      `# ${guideTitle(g)}`,
+      "",
+      `*${guideSub(g)}*`,
+      "",
+      g[`updated_${zh()}`] || g.updated_zh || "",
+      "",
+      `## ${L("documents")}`,
+      "",
+    ];
+    (g.documents || []).forEach((doc, index) => {
+      const name = doc[`name_${zh()}`] || doc.name_zh || "";
+      const detail = doc[`detail_${zh()}`] || doc.detail_zh || "";
+      lines.push(`- [${checked.has(index) ? "x" : " "}] **${name}**${detail ? ` — ${detail}` : ""}`);
+    });
+    const tl = readTimeline(g.id);
+    const rows = computeTimeline(g, tl.date, tl.lead);
+    if (rows.length) {
+      lines.push(
+        "",
+        `## ${L("timeline")}`,
+        "",
+        `- ${L("timelineDate")}: ${formatDate(parseDate(tl.date))}`,
+        `- ${L("timelineLead")}: ${tl.lead}`,
+        "",
+        `| ${lang === "zh" ? "日期" : "Date"} | ${lang === "zh" ? "步骤" : "Step"} | ${lang === "zh" ? "提前" : "Lead"} |`,
+        "|---|---|---|",
+      );
+      for (const row of rows) {
+        const title = row.step[`title_${zh()}`] || row.step.title_zh || "";
+        lines.push(`| ${formatDate(row.date)} | ${title} | ${row.weeksBefore} ${L("timelineWeeks")} |`);
+      }
+    }
+    if (Array.isArray(g.official_links) && g.official_links.length) {
+      lines.push("", `## ${L("official")}`, "");
+      for (const link of g.official_links) {
+        lines.push(`- [${link[`label_${zh()}`] || link.label_zh || link.url}](${link.url})`);
+      }
+    }
+    const disclaimer = state.data ? (lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en) : "";
+    if (disclaimer) lines.push("", "---", "", `> ${disclaimer}`);
+    return lines.join("\n") + "\n";
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+  }
+
+  function buildChecklistHtml(g) {
+    const checked = new Set(readChecks(`${CHECK_PREFIX}${g.id}`));
+    const title = escapeHtml(guideTitle(g));
+    const sub = escapeHtml(guideSub(g));
+    const updated = escapeHtml(g[`updated_${zh()}`] || g.updated_zh || "");
+    const disclaimer = escapeHtml(state.data ? (lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en) : "");
+    const docs = (g.documents || []).map((doc, index) => {
+      const name = escapeHtml(doc[`name_${zh()}`] || doc.name_zh || "");
+      const detail = escapeHtml(doc[`detail_${zh()}`] || doc.detail_zh || "");
+      return `<li><label><input type="checkbox" disabled${checked.has(index) ? " checked" : ""}> <strong>${name}</strong>${detail ? ` — <span>${detail}</span>` : ""}</label></li>`;
+    }).join("\n");
+    const tl = readTimeline(g.id);
+    const rows = computeTimeline(g, tl.date, tl.lead);
+    const timelineHtml = rows.length
+      ? `<h2>${escapeHtml(L("timeline"))}</h2><p>${escapeHtml(L("timelineDate"))}: ${escapeHtml(formatDate(parseDate(tl.date)))} · ${escapeHtml(L("timelineLead"))}: ${escapeHtml(tl.lead)}</p><ol>${rows.map((row) => {
+          const stepTitle = escapeHtml(row.step[`title_${zh()}`] || row.step.title_zh || "");
+          return `<li><strong>${escapeHtml(formatDate(row.date))}</strong> — ${stepTitle} (${escapeHtml(row.weeksBefore)} ${escapeHtml(L("timelineWeeks"))})</li>`;
+        }).join("")}</ol>`
+      : "";
+    const links = Array.isArray(g.official_links) && g.official_links.length
+      ? `<h2>${escapeHtml(L("official"))}</h2><ul>${g.official_links.map((link) => {
+          const label = escapeHtml(link[`label_${zh()}`] || link.label_zh || link.url);
+          return `<li><a href="${escapeHtml(link.url)}">${label}</a></li>`;
+        }).join("")}</ul>`
+      : "";
+    return `<!doctype html>
+<html lang="${lang === "zh" ? "zh-CN" : "en"}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} — ${escapeHtml(L("documents"))}</title>
+<style>
+body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 820px; margin: 32px auto; padding: 0 18px; color: #111; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { margin: 22px 0 8px; font-size: 17px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+p { margin: 6px 0; }
+.sub { color: #555; }
+.meta { color: #666; font-size: 12px; }
+ul, ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+li span { color: #555; }
+input[type=checkbox] { margin-right: 6px; }
+blockquote { border-left: 3px solid #c9a45c; margin: 18px 0 0; padding: 8px 12px; color: #555; background: #faf7ef; }
+</style>
+</head>
+<body>
+<h1>${title}</h1>
+<p class="sub">${sub}</p>
+<p class="meta">${updated}</p>
+<h2>${escapeHtml(L("documents"))}</h2>
+<ul>
+${docs}
+</ul>
+${timelineHtml}
+${links}
+<blockquote>${disclaimer}</blockquote>
+</body>
+</html>
+`;
   }
 
   function renderDocuments(g) {
@@ -397,8 +669,14 @@
     const exportBtn = node("button", "link-btn", L("exportTxt"));
     exportBtn.type = "button";
     exportBtn.addEventListener("click", () => downloadText(g));
+    const mdBtn = node("button", "link-btn", L("exportMd"));
+    mdBtn.type = "button";
+    mdBtn.addEventListener("click", () => downloadMarkdown(g));
+    const htmlBtn = node("button", "link-btn", L("exportHtml"));
+    htmlBtn.type = "button";
+    htmlBtn.addEventListener("click", () => downloadHtml(g));
     const docActions = node("div", "doc-actions");
-    docActions.append(printBtn, exportBtn);
+    docActions.append(printBtn, exportBtn, mdBtn, htmlBtn);
     guideEl.append(head, node("p", "form-note-inline", L("checklistNote")), docActions);
     const ul = node("ul", "doc-list");
     g.documents.forEach((doc, index) => {
@@ -432,6 +710,26 @@
     });
     update();
     guideEl.append(ul);
+  }
+
+  function buildToc() {
+    const headings = [...guideEl.querySelectorAll("h3")].filter((h) => h.textContent.trim());
+    if (headings.length < 2) return;
+    const nav = node("nav", "guide-toc");
+    nav.setAttribute("aria-label", L("toc"));
+    nav.append(node("span", "toc-label", L("toc")));
+    const links = node("div", "toc-links");
+    headings.forEach((heading, index) => {
+      const id = `sec-${state.guideId}-${index}`;
+      heading.id = id;
+      const a = node("a", "toc-link", heading.textContent.trim());
+      a.href = `#${id}`;
+      links.append(a);
+    });
+    nav.append(links);
+    const actions = guideEl.querySelector(".guide-actions");
+    if (actions && actions.parentNode === guideEl) actions.after(nav);
+    else guideEl.prepend(nav);
   }
 
   function renderGuide() {
@@ -571,6 +869,8 @@
 
     renderUniversities(g);
 
+    buildToc();
+
     if (g.region_id) {
       const a = node("a", "region-link", L("region"));
       a.href = `../${g.region_id}/`;
@@ -600,12 +900,28 @@
     history.replaceState(null, "", url.toString().replace(location.origin, ""));
     applyStatic();
     if (state.data) {
+      renderRegionFilter();
       renderList();
+      renderSearch();
       renderGuide();
     }
   }
 
   langButton.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      renderList();
+      renderSearch();
+    });
+  }
+  if (regionFilter) {
+    regionFilter.addEventListener("change", () => {
+      state.filterRegion = regionFilter.value;
+      renderList();
+      renderSearch();
+    });
+  }
 
   function init(data, universities) {
     state.data = data;
@@ -615,7 +931,9 @@
       ? requested
       : (data.guides[0] && data.guides[0].id) || null;
     applyStatic();
+    renderRegionFilter();
     renderList();
+    renderSearch();
     renderGuide();
   }
 

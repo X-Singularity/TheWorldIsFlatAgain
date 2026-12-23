@@ -28,7 +28,7 @@
 
 **世界全体マップ：** [地図を開く](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —— 175 か国と 20 の地域ビジュアライザーを1枚のWinkel Tripel 投影図に。ソースは [`world/`](../../world/)、`uv run python tools/build_world.py` で再生成。
 
-**ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・適用条件・一般的な種類・手続き手順・逆算タイムライン・書類チェックリスト（ローカルでチェック/印刷/エクスポート可）・費用/処理時間の説明・入国後の注意・FAQ をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本、韓国、香港、シンガポール）。ソース: [`visa/`](../../visa/)。
+**ビザガイド：** [ガイドを開く](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —— 中国本土在住者向けに、ビザ地域別の公式入口・適用条件・一般的な種類・手続き手順・逆算タイムライン・ページ内目次と横断検索・書類チェックリスト（ローカルでチェック/印刷/エクスポート可 txt/Markdown/HTML）・費用/処理時間の説明・入国後の注意・FAQ をまとめました（MVP：アメリカ、カナダ、イギリス、EUシェンゲン、オーストラリア、ニュージーランド、日本、韓国、香港、シンガポール）。ソース: [`visa/`](../../visa/)。
 
 米国ガイドの「参考資料」には [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) も掲載しています。
 
