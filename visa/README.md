@@ -2,10 +2,10 @@
 
 Standalone static pages at `/visa/`:
 
-- `index.html` — visa application guides for mainland Chinese residents (10
-  regions: US, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South
-  Korea, Hong Kong, Singapore, plus a Chinese passport and exit-entry documents
-  guide)
+- `index.html` — 14 visa/exit-entry guides for mainland Chinese residents:
+  US, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea,
+  Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and
+  exit-entry documents guide.
 - `plan.html` — local-only information self-check for study/work/skilled/family
   pathways (Canada, Australia, United Kingdom, EU Schengen, New Zealand, Japan,
   South Korea, United States, Hong Kong, Singapore)

@@ -2569,6 +2569,598 @@
         "notes_zh": "预约平台、材料和受理点会调整；未成年人、登记备案人员等按当地要求补充材料；出入境证件与目的地签证分别办理。",
         "notes_en": "Platforms, documents and offices change; minors and registered personnel may need extra documents; exit-entry documents and destination visas are separate."
       }
+    },
+    {
+      "id": "my",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": true,
+      "university_country": "Malaysia",
+      "title_zh": "马来西亚签证",
+      "title_en": "Malaysia visa",
+      "subtitle_zh": "旅游、电子签证、留学与工作准证",
+      "subtitle_en": "Visit, eVisa, study and work passes",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
+      "summary_zh": "中国内地居民赴马来西亚需按目的确认适用的签证、免签/落地签或准证类别；旅游可核对马来西亚 eVisa 及官方最新入境政策，留学和工作等长期目的通常需要学校或雇主/担保方配合。入境卡（MDAC）、免签名单和停留条件会调整，请以马来西亚移民局和官方渠道最新说明为准。",
+      "summary_en": "Mainland Chinese travellers to Malaysia should confirm the applicable visa, visa-free/visa-on-arrival arrangement or pass for their purpose. Tourists can check Malaysia eVisa and current official entry rules; study and work usually involve the school, employer or sponsor. Arrival-card (MDAC), visa-free lists and stay conditions change—follow the Immigration Department and official channels.",
+      "official_links": [
+        {
+          "label_zh": "马来西亚 eVisa 官方申请入口",
+          "label_en": "Malaysia eVisa official application portal",
+          "url": "https://malaysiavisa.imi.gov.my/evisa/evisa.jsp"
+        },
+        {
+          "label_zh": "Education Malaysia（留学信息）",
+          "label_en": "Education Malaysia (study information)",
+          "url": "https://educationmalaysia.gov.my/"
+        },
+        {
+          "label_zh": "马来西亚政府门户",
+          "label_en": "Malaysia Government portal",
+          "url": "https://www.malaysia.gov.my/portal/index"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴马目的（旅游、商务、留学、工作、探亲等）与签证/准证或免签政策相符；先核对马来西亚移民局最新类别。",
+          "en": "Your purpose (tourism, business, study, work, visiting family) matches the visa/pass or visa-free policy; check current Immigration Department categories first."
+        },
+        {
+          "zh": "准备有效护照、行程和住宿、返程或续程安排及足够资金；按类别提供录取、雇主或邀请材料。",
+          "en": "Prepare a valid passport, itinerary and accommodation, return/onward arrangements and sufficient funds; provide admission, employer or invitation documents as required."
+        },
+        {
+          "zh": "部分长期签证/准证需学校、雇主或马来西亚担保方先提交申请或提供支持；按官方要求体检/保险等。",
+          "en": "Some long-stay visas/passes require the school, employer or Malaysian sponsor to apply or support first; complete medicals/insurance where required."
+        },
+        {
+          "zh": "入境前确认是否需要填写马来西亚电子入境卡（MDAC）等通关手续，并核对护照有效期要求。",
+          "en": "Before travel check whether Malaysia's digital arrival card (MDAC) or other entry steps apply and confirm passport validity rules."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游签证 / eVisa",
+          "name_en": "Tourist visa / eVisa",
+          "desc_zh": "短期旅游/探亲等；是否符合免签或落地签以及停留天数按马来西亚官方最新政策核对。",
+          "desc_en": "Short tourism/family visits; check whether visa-free or visa-on-arrival rules apply and the permitted stay under current official policy."
+        },
+        {
+          "name_zh": "学生签证/学生准证",
+          "name_en": "Student visa / student pass",
+          "desc_zh": "在马来西亚认可教育机构就读通常由学校或通过官方系统申请学生准证，需录取和资金等材料。",
+          "desc_en": "Study at a recognised Malaysian institution usually requires a student pass through the institution or official system, with admission and funds evidence."
+        },
+        {
+          "name_zh": "工作/专业访问准证",
+          "name_en": "Work / professional visit pass",
+          "desc_zh": "受雇或专业访问通常需要马来西亚雇主/担保方申请对应工作准证；短期商务需核对商务签证或专业访问准证要求。",
+          "desc_en": "Employment or professional visits usually need a Malaysian employer/sponsor to apply for the relevant pass; short business visits should be matched to business visa/professional visit rules."
+        },
+        {
+          "name_zh": "家属/长期访问",
+          "name_en": "Dependant / long-term visit",
+          "desc_zh": "符合条件的学生/工作准证持有人可为家属申请相应准证；长期居留类别以移民局最新规定为准。",
+          "desc_en": "Eligible student/work pass holders may sponsor dependants under the relevant pass; long-term residence categories follow current Immigration Department rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认政策与签证/准证类别",
+          "title_en": "Confirm policy and visa/pass category",
+          "detail_zh": "查看马来西亚移民局/eVisa 和使领馆最新说明，确认免签、eVisa、落地签或长期准证是否适用及停留条件。",
+          "detail_en": "Check the Immigration Department/eVisa and mission notices for whether visa-free, eVisa, visa-on-arrival or a long-stay pass applies and the stay conditions."
+        },
+        {
+          "title_zh": "在线申请或由学校/雇主提交",
+          "title_en": "Apply online or through school/employer",
+          "detail_zh": "旅游类按 eVisa/官方渠道申请；留学或工作按学校和移民主管部门要求提交，保留申请编号和批准文件。",
+          "detail_en": "Tourism applications use eVisa/official channels; study/work applications follow school and immigration requirements; keep reference numbers and approval documents."
+        },
+        {
+          "title_zh": "准备材料并缴费",
+          "title_en": "Prepare documents and pay",
+          "detail_zh": "按清单提供护照、照片、行程/住宿、资金、录取/雇佣或邀请材料，并按官方方式缴费。",
+          "detail_en": "Provide passport, photo, itinerary/accommodation, funds and admission/employment/invitation documents per the checklist, and pay through official channels."
+        },
+        {
+          "title_zh": "核对批准与入境手续",
+          "title_en": "Check approval and arrival formalities",
+          "detail_zh": "确认电子签证/准证有效期和入境次数，按要求填写 MDAC（如适用），准备回程/续程和住宿证明。",
+          "detail_en": "Check the eVisa/pass validity and entries, complete MDAC where applicable, and prepare return/onward and accommodation evidence."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "护照有效期和空白页按马来西亚官方要求核对。",
+          "detail_en": "Check passport validity and blank-page requirements with Malaysian official guidance."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 eVisa 或准证系统要求上传近期照片并保存确认页。",
+          "detail_en": "Upload a recent photo as required by eVisa/pass systems and save the confirmation page."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类按清单准备往返交通、住宿和资金材料；长期类别按学校/雇主要求提供。",
+          "detail_en": "For visits prepare return transport, accommodation and funds per the checklist; long-stay categories follow school/employer requirements."
+        },
+        {
+          "name_zh": "录取/雇佣/邀请材料（如适用）",
+          "name_en": "Admission/employment/invitation (if applicable)",
+          "detail_zh": "学校录取或在学证明、雇主合同/职位证明、邀请函或担保人材料等。",
+          "detail_en": "School admission/enrolment, employer contract/role evidence, invitation letter or sponsor documents."
+        }
+      ],
+      "fees": {
+        "zh": "签证、eVisa、落地签和长期准证的费用按马来西亚移民局及官方系统标准收取，可能另计保险、体检、学校/雇主或服务费；具体金额和支付方式以官方最新说明为准。",
+        "en": "Visa, eVisa, visa-on-arrival and long-stay pass fees follow Malaysian Immigration Department and official system schedules, with possible insurance, medical, school/employer or service costs; check current amounts and payment methods officially."
+      },
+      "timing": {
+        "zh": "审理时间按签证/准证类别、材料完整度和是否补件而异；免签/落地签以入境时政策为准，学生/工作准证可能需要学校和雇主流程。请预留时间并核对官方公告。",
+        "en": "Processing varies by visa/pass type, completeness and document requests; visa-free/visa-on-arrival rules apply at entry, while student/work passes may involve school and employer steps. Allow time and check official notices."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对护照上的入境章/电子记录、准证类型和获准停留期限；旅游免签/落地签不等于可工作或长期居留。",
+          "en": "At entry check the entry stamp/electronic record, pass type and granted stay; visa-free/visa-on-arrival entry does not authorise work or long-term residence."
+        },
+        {
+          "zh": "学生/工作准证需遵守学校、雇主和移民局条件，按要求办理准证卡/体检/保险和续签。",
+          "en": "Student/work passes must follow school, employer and immigration conditions, including pass card, medical/insurance and renewal requirements."
+        },
+        {
+          "zh": "需要延期、转换准证或家属随行时，在到期前向移民局/学校/雇主确认流程，不要逾期停留。",
+          "en": "For extensions, pass changes or dependants, confirm procedures with immigration/school/employer before expiry and avoid overstaying."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去马来西亚需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Malaysia?",
+          "a_zh": "取决于马来西亚最新免签/签证政策、停留天数和访问目的；请以移民局/eVisa 与使领馆最新说明为准，并核对护照有效期和可能要求的 MDAC。",
+          "a_en": "It depends on Malaysia's current visa-free/visa policy, stay length and purpose; check the Immigration Department/eVisa and mission notices, passport validity and any MDAC requirement."
+        },
+        {
+          "q_zh": "旅游可以工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa/visa-free entry?",
+          "a_zh": "不可以。工作通常需要雇主申请工作准证，长期学习需要学生准证；短期商务/学习活动需按官方类别核对。",
+          "a_en": "No. Work usually needs an employer-sponsored work pass and long-term study needs a student pass; short business/study activities must match official categories."
+        },
+        {
+          "q_zh": "留学需要准备什么？",
+          "q_en": "What do I need for study in Malaysia?",
+          "a_zh": "通常需要认可院校录取、资金/住宿证明、护照照片等，并由学校/官方系统办理学生准证；具体清单以 Education Malaysia 和移民局为准。",
+          "a_en": "Usually admission from a recognised institution, funds/accommodation evidence, passport/photo and a student pass via the school/official system; follow Education Malaysia and immigration checklists."
+        },
+        {
+          "q_zh": "入境前需要填 MDAC 吗？",
+          "q_en": "Do I need to complete MDAC before arrival?",
+          "a_zh": "马来西亚电子入境卡要求可能调整，请在出发前查看移民局/官方渠道是否要求填写并保存确认。",
+          "a_en": "Malaysia's digital arrival card requirements can change; check official immigration channels before departure and save any confirmation."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "免签/落地签、MDAC 和长期准证政策会调整，请在购票和出发前查看马来西亚移民局及官方渠道最新公告。",
+          "en": "Visa-free/visa-on-arrival, MDAC and long-stay pass rules change; check the Immigration Department and official channels before booking and departure."
+        },
+        {
+          "zh": "不要通过非官方中介购买虚假录取或准证；护照和签证/准证信息要一致。",
+          "en": "Avoid unofficial agents selling false admission or passes; passport and visa/pass details must be consistent."
+        },
+        {
+          "zh": "入境后遵守准证条件和停留期限；逾期或违规工作可能影响后续签证。",
+          "en": "Follow pass conditions and stay limits after entry; overstaying or unauthorised work may affect future applications."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "马来西亚签证/准证主要通过移民局在线系统（eVisa/学生或工作准证系统）及学校/雇主办理；短期旅游一般无需到使领馆面交，具体按官方渠道。",
+        "districts_en": "Malaysian visas/passes are mainly processed through Immigration Department online systems (eVisa/student or work pass systems) and schools/employers; short visits generally do not require an in-person mission submission.",
+        "booking_zh": "在马来西亚 eVisa 官网或移民局指定平台申请，长期准证由学校/雇主按系统提交，保存申请编号和批准文件。",
+        "booking_en": "Apply on the Malaysia eVisa site or Immigration Department platform; long-stay passes are submitted by the school/employer in the relevant system; keep reference numbers and approvals.",
+        "notes_zh": "官方平台、注册流程和入境要求可能调整；以马来西亚移民局、Visa 系统和 Education Malaysia 最新说明为准。",
+        "notes_en": "Official platforms, registration and entry rules can change; follow the Immigration Department, eVisa and Education Malaysia notices."
+      }
+    },
+    {
+      "id": "th",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "泰国签证",
+      "title_en": "Thailand visa",
+      "subtitle_zh": "旅游、电子签证、留学与工作签证",
+      "subtitle_en": "Tourism, e-Visa, study and work visas",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
+      "summary_zh": "中国内地居民赴泰国需按目的确认免签/落地签、旅游签证或长期签证（学生、工作、商务、退休等）；泰国签证和免签政策、电子签证（Thai e-Visa）及入境卡要求会调整。请以泰国外交部、Thai e-Visa、泰国移民局及使领馆最新说明为准。",
+      "summary_en": "Mainland Chinese travellers to Thailand should confirm whether visa-free/visa-on-arrival, a tourist visa or a long-stay visa (study, work, business, retirement, etc.) applies; visa/visa-free policy, Thai e-Visa and arrival-card rules change. Follow the Thai Ministry of Foreign Affairs, Thai e-Visa, Immigration Bureau and mission notices.",
+      "official_links": [
+        {
+          "label_zh": "泰国外交部（签证信息）",
+          "label_en": "Thailand Ministry of Foreign Affairs (visa information)",
+          "url": "https://www.mfa.go.th/en/"
+        },
+        {
+          "label_zh": "泰国电子签证（Thai e-Visa）",
+          "label_en": "Thai e-Visa official portal",
+          "url": "https://www.thaievisa.go.th/"
+        },
+        {
+          "label_zh": "泰国移民局",
+          "label_en": "Thailand Immigration Bureau",
+          "url": "https://www.immigration.go.th/en/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴泰目的与签证/免签/落地签类别相符；先查看泰国外交部和 Thai e-Visa 的当前政策及停留条件。",
+          "en": "Your purpose matches the visa/visa-free/visa-on-arrival category; check current policy and stay conditions on the Thai MFA and Thai e-Visa."
+        },
+        {
+          "zh": "准备护照、行程/住宿、返程或续程、资金和类别所需的录取/雇主/邀请材料。",
+          "en": "Prepare passport, itinerary/accommodation, return/onward travel, funds and category-specific admission/employer/invitation documents."
+        },
+        {
+          "zh": "长期签证/留学者通常需要学校或雇主材料，部分类别可能需要泰国官方批准或财务/保险证明。",
+          "en": "Long-stay visas/study usually need school or employer documents; some categories may need Thai approvals or financial/insurance evidence."
+        },
+        {
+          "zh": "核对护照有效期、入境卡/电子入境手续和是否需要签证；不要依赖非官方代办承诺。",
+          "en": "Check passport validity, arrival card/electronic entry steps and whether a visa is required; do not rely on unofficial agent promises."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "免签/落地签/旅游签证",
+          "name_en": "Visa-free / visa-on-arrival / tourist visa",
+          "desc_zh": "短期旅游/探亲等；是否符合免签或落地签、停留天数和延期条件以泰国官方最新政策为准。",
+          "desc_en": "Short tourism/family visits; check current official policy for visa-free/visa-on-arrival eligibility, stay and extension rules."
+        },
+        {
+          "name_zh": "留学签证（Non-Immigrant ED）",
+          "name_en": "Study visa (Non-Immigrant ED)",
+          "desc_zh": "在泰国认可教育机构就读通常需要 Non-Immigrant ED 签证，需学校录取/证明及相关材料。",
+          "desc_en": "Study at a recognised Thai institution usually requires a Non-Immigrant ED visa with school admission/evidence and related documents."
+        },
+        {
+          "name_zh": "工作/商务签证（Non-Immigrant B 等）",
+          "name_en": "Work/business visa (Non-Immigrant B, etc.)",
+          "desc_zh": "受雇工作通常需要 Non-Immigrant B 等类别及泰国雇主/工作许可相关流程；短期商务需核对类别。",
+          "desc_en": "Employment usually needs a Non-Immigrant B or similar category plus Thai employer/work-permit steps; check the category for short business visits."
+        },
+        {
+          "name_zh": "长期居留/退休/家属",
+          "name_en": "Long-stay / retirement / dependants",
+          "desc_zh": "退休、长期居留、家属等有专门签证类别和财务/保险要求，按泰国使领馆和移民局最新说明准备。",
+          "desc_en": "Retirement, long-stay and dependant routes have specific categories and financial/insurance requirements; follow Thai mission and immigration notices."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认签证/免签政策与类别",
+          "title_en": "Confirm visa-free policy and category",
+          "detail_zh": "查看泰国外交部、Thai e-Visa 和使领馆最新说明，确认免签/落地签、旅游签或长期签证是否适用及停留期限。",
+          "detail_en": "Check the Thai MFA, Thai e-Visa and mission notices for whether visa-free/visa-on-arrival, a tourist visa or a long-stay visa applies and the permitted stay."
+        },
+        {
+          "title_zh": "准备材料并申请",
+          "title_en": "Prepare documents and apply",
+          "detail_zh": "按类别在线使用 Thai e-Visa 或向泰国驻华使领馆递交；留学/工作按学校或雇主清单准备额外材料。",
+          "detail_en": "Apply online via Thai e-Visa or at the Thai mission in China by category; prepare extra school/employer documents for study/work."
+        },
+        {
+          "title_zh": "缴费、等待审批与核对签证",
+          "title_en": "Pay, wait and check the visa",
+          "detail_zh": "按官方渠道缴费并保存回执；获批后核对签证类型、有效期、停留天数和入境次数。",
+          "detail_en": "Pay through official channels and keep receipts; after approval check visa type, validity, permitted stay and entries."
+        },
+        {
+          "title_zh": "出发前准备入境材料",
+          "title_en": "Prepare arrival documents",
+          "detail_zh": "准备返程/续程、住宿和资金证明，核对是否需要填写泰国入境卡/电子入境手续；入境时按移民官核定停留期。",
+          "detail_en": "Prepare return/onward travel, accommodation and funds, check whether the Thai arrival card/electronic entry applies, and note the stay granted by the immigration officer."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "护照有效期和空白页按泰国使馆/移民局要求核对。",
+          "detail_en": "Check passport validity and blank pages against Thai mission/immigration rules."
+        },
+        {
+          "name_zh": "签证申请表与照片",
+          "name_en": "Application form and photo",
+          "detail_zh": "按 e-Visa 或使领馆要求提交表格和近期照片。",
+          "detail_en": "Submit the form and recent photo as required by e-Visa or the mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返交通、住宿和资金材料；长期类别按官方要求提供。",
+          "detail_en": "For visits prepare return transport, accommodation and funds; long-stay categories follow official requirements."
+        },
+        {
+          "name_zh": "录取/雇佣/邀请材料（如适用）",
+          "name_en": "Admission/employment/invitation (if applicable)",
+          "detail_zh": "学校录取或在学证明、泰国雇主/工作许可材料、邀请函等。",
+          "detail_en": "School admission/enrolment, Thai employer/work-permit documents, invitation letter, etc."
+        }
+      ],
+      "fees": {
+        "zh": "签证费和落地签费用按泰国使领馆、Thai e-Visa 及官方标准收取，可能另计保险、体检、服务或加急费用；免签/落地签政策可能变化，具体以泰国官方最新说明为准。",
+        "en": "Visa and visa-on-arrival fees follow Thai mission, Thai e-Visa and official standards, with possible insurance, medical, service or expedited costs; visa-free/visa-on-arrival policy can change—check official Thai guidance."
+      },
+      "timing": {
+        "zh": "审理时间按签证类别、申请渠道、是否补件和使领馆/系统工作量而异；电子签证和长期类别请预留时间，出发前不要只看非官方中介承诺。",
+        "en": "Processing varies by visa type, channel, document requests and mission/system workload; allow time for e-Visa and long-stay categories and rely on official rather than unofficial agent promises."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对护照上的入境章/停留许可和签证类型；停留期限由移民官核定，免签/落地签不代表可工作。",
+          "en": "At entry check the stamp/stay permission and visa type; the immigration officer sets the stay, and visa-free/visa-on-arrival entry does not authorize work."
+        },
+        {
+          "zh": "学生/工作类需遵守签证条件、学校/雇主和泰国工作许可等要求，按要求办理延期/90 天报告等手续。",
+          "en": "Students/workers must follow visa, school/employer and Thai work-permit conditions, including extensions and any required reporting."
+        },
+        {
+          "zh": "需要延期或转换类别时在到期前向泰国移民局申请；逾期停留会产生罚款并影响未来入境。",
+          "en": "Apply to Thai Immigration for extensions or category changes before expiry; overstaying leads to fines and can affect future entry."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去泰国免签吗？",
+          "q_en": "Are Chinese passport holders visa-free for Thailand?",
+          "a_zh": "泰国免签/落地签政策可能调整，取决于最新官方名单和停留天数；请出发前查看泰国外交部、Thai e-Visa 和使领馆公告。",
+          "a_en": "Thai visa-free/visa-on-arrival policy can change with the latest official list and stay length; check the Thai MFA, Thai e-Visa and mission notices before departure."
+        },
+        {
+          "q_zh": "旅游签证可以工作或留学吗？",
+          "q_en": "Can I work or study on a tourist visa?",
+          "a_zh": "一般不可以；工作需 Non-Immigrant B 等相应签证和工作许可，留学需 Non-Immigrant ED 等学生签证。",
+          "a_en": "Generally no; work needs a Non-Immigrant B or similar visa/work permit, and study needs a Non-Immigrant ED or similar student visa."
+        },
+        {
+          "q_zh": "可以用 Thai e-Visa 申请吗？",
+          "q_en": "Can I apply through Thai e-Visa?",
+          "a_zh": "泰国提供电子签证服务，适用国家和签证类别以 Thai e-Visa 官网为准；提交前核对所需材料和审理时间。",
+          "a_en": "Thailand offers e-Visa; eligible nationalities and categories follow the Thai e-Visa site—check required documents and processing time before applying."
+        },
+        {
+          "q_zh": "入境需要返程机票和住宿证明吗？",
+          "q_en": "Do I need return flights and accommodation proof?",
+          "a_zh": "旅游/免签入境通常会被要求出示返程或续程、住宿和资金证明；请随身准备电子或纸质材料。",
+          "a_en": "Tourists/visa-free arrivals are commonly asked for return/onward travel, accommodation and funds; keep electronic or printed evidence with you."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "免签、落地签、e-Visa 和入境卡政策会调整，请在购票和出发前核对泰国外交部、Thai e-Visa 与移民局最新说明。",
+          "en": "Visa-free, visa-on-arrival, e-Visa and arrival-card policies change; check the Thai MFA, Thai e-Visa and Immigration Bureau before booking and departure."
+        },
+        {
+          "zh": "不要向非官方中介提交护照或购买虚假工作/留学材料；工作许可和签证条件需分别遵守。",
+          "en": "Do not hand passports to unofficial agents or buy false work/study documents; visa and work-permit conditions both apply."
+        },
+        {
+          "zh": "逾期停留或违规工作会带来罚款、遣返或入境限制；需要延期时提前向移民局办理。",
+          "en": "Overstaying or unauthorised work can lead to fines, deportation or entry bans; apply to Immigration in advance for extensions."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "泰国签证按长期居住地所属领区向泰国驻华使领馆申请，也可核对 Thai e-Visa 在线申请；留学/工作等类别由学校/雇主配合。",
+        "districts_en": "Thai visas use the Thai mission covering your consular district in China or Thai e-Visa online; study/work categories involve the school/employer.",
+        "booking_zh": "在 Thai e-Visa 官网在线申请或按泰国使领馆要求预约递交；长期签证按学校/雇主和使领馆清单准备。",
+        "booking_en": "Apply online via Thai e-Visa or book/submit as required by the Thai mission; long-stay categories follow school/employer and mission checklists.",
+        "notes_zh": "各领区使领馆和电子签证适用范围可能不同；以泰国外交部、Thai e-Visa 和使领馆最新说明为准。",
+        "notes_en": "Mission districts and e-Visa availability can differ; follow the Thai MFA, Thai e-Visa and mission notices."
+      }
+    },
+    {
+      "id": "ae",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "阿联酋签证",
+      "title_en": "UAE visa",
+      "subtitle_zh": "旅游、访问、留学与工作居留",
+      "subtitle_en": "Tourism, visit, study and work residence",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
+      "summary_zh": "中国内地居民赴阿联酋（迪拜、阿布扎比等）需按目的确认旅游/访问、学生、工作/就业或家庭居留类别；签证通常通过航空公司、酒店、担保人/雇主、GDRFA Dubai 或 ICP 等官方渠道办理。免签/落地签和停留规则按阿联酋官方最新政策为准，入境后还需遵守 Emirates ID/居留签证规定。",
+      "summary_en": "Mainland Chinese travellers to the UAE (Dubai, Abu Dhabi, etc.) should confirm the tourism/visit, student, work/employment or family residence category for their purpose; visas are usually handled through airlines, hotels, sponsors/employers, GDRFA Dubai or ICP official channels. Visa-free/visa-on-arrival and stay rules follow current UAE policy, and residence/Emirates ID rules apply after entry.",
+      "official_links": [
+        {
+          "label_zh": "阿联酋政府门户：签证与 Emirates ID",
+          "label_en": "UAE Government portal — visas and Emirates ID",
+          "url": "https://u.ae/en/information-and-services/visa-and-emirates-id"
+        },
+        {
+          "label_zh": "阿联酋政府门户",
+          "label_en": "UAE Government portal",
+          "url": "https://u.ae/en"
+        },
+        {
+          "label_zh": "迪拜居留与外国人事务局（GDRFA Dubai）",
+          "label_en": "General Directorate of Residency and Foreigners Affairs — Dubai",
+          "url": "https://gdrfad.gov.ae/en"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴阿联酋目的与签证类别相符（旅游/访问、学习、工作、家庭等），并核对阿联酋政府门户/ICP/GDRFA 最新规则。",
+          "en": "Your purpose matches the visa category (tourism/visit, study, work, family, etc.) and current UAE portal/ICP/GDRFA rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、行程/住宿、往返或续程以及资金证明；部分申请人需由航空公司/酒店/担保人提交。",
+          "en": "Tourism/visit categories usually need a valid passport, itinerary/accommodation, return/onward travel and funds; some applicants are sponsored by an airline/hotel/sponsor."
+        },
+        {
+          "zh": "工作/学生/家庭类通常需要阿联酋雇主、学校或担保人支持，并按要求体检、保险和办理 Emirates ID/居留。",
+          "en": "Work/study/family categories normally need a UAE employer, school or sponsor plus medicals, insurance and Emirates ID/residence steps."
+        },
+        {
+          "zh": "入境前核对护照有效期、签证/入境许可和免签/落地签适用条件，不要逾期停留。",
+          "en": "Before travel check passport validity, visa/entry permit and visa-free/visa-on-arrival eligibility, and avoid overstaying."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问签证",
+          "name_en": "Tourist / visit visa",
+          "desc_zh": "短期旅游/探亲/商务访问等；可由航空公司、酒店、担保人或官方渠道申请，具体类别和停留天数按官方为准。",
+          "desc_en": "Short tourism/family/business visits; may be sponsored by an airline, hotel, sponsor or official channel, with category and stay length set officially."
+        },
+        {
+          "name_zh": "学生签证",
+          "name_en": "Student visa",
+          "desc_zh": "在阿联酋认可教育机构就读通常由学校/担保人申请学生居留，需录取、资金/保险和体检等材料。",
+          "desc_en": "Study at a recognised UAE institution usually requires the school/sponsor to apply for student residence, with admission, funds/insurance and medical evidence."
+        },
+        {
+          "name_zh": "工作/就业签证",
+          "name_en": "Work / employment visa",
+          "desc_zh": "受雇工作由阿联酋雇主申请工作许可和居留，需合同、资格/体检/保险等并按官方流程办理。",
+          "desc_en": "Employment is sponsored by a UAE employer for a work permit and residence, with contract, qualifications/medicals/insurance and official steps."
+        },
+        {
+          "name_zh": "家庭/家属居留",
+          "name_en": "Family / dependant residence",
+          "desc_zh": "符合条件的阿联酋居民可为配偶、子女等申请家属居留，需关系、收入和担保人材料。",
+          "desc_en": "Eligible UAE residents may sponsor spouses, children and similar dependants with relationship, income and sponsor evidence."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证/担保渠道",
+          "title_en": "Confirm purpose and visa/sponsor channel",
+          "detail_zh": "查看阿联酋政府门户/ICP/GDRFA，确认旅游、访问、学生、工作或家庭类别及由谁提交。",
+          "detail_en": "Check the UAE portal/ICP/GDRFA for the visit, study, work or family category and who submits the application."
+        },
+        {
+          "title_zh": "准备材料并由担保方/官方渠道申请",
+          "title_en": "Prepare documents and apply via sponsor/official channel",
+          "detail_zh": "旅游可由航空公司/酒店/担保人协助，工作和学生通常由雇主/学校办理；保留申请编号和批准文件。",
+          "detail_en": "Tourism may be arranged by an airline/hotel/sponsor; work/study are usually handled by the employer/school; keep reference numbers and approval documents."
+        },
+        {
+          "title_zh": "缴费、体检与入境许可",
+          "title_en": "Pay, complete medicals and obtain entry permission",
+          "detail_zh": "按官方要求缴费、体检/保险并取得电子签证或入境许可；长期居留入境后完成居留签证/Emirates ID 手续。",
+          "detail_en": "Pay, complete medicals/insurance and obtain the eVisa/entry permit; long-stay residents complete residence/Emirates ID steps after entry."
+        },
+        {
+          "title_zh": "核对有效期与入境停留",
+          "title_en": "Check validity and entry stay",
+          "detail_zh": "核对签证/入境许可类型、有效期、停留天数和入境次数；免签/落地签按官方规则办理。",
+          "detail_en": "Check visa/permit type, validity, permitted stay and entries; follow official rules for visa-free/visa-on-arrival entry."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "护照有效期和空白页按阿联酋官方/航空公司和签证渠道要求核对。",
+          "detail_en": "Check passport validity and blank pages with UAE/airline/visa-channel requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按电子签证或担保渠道要求提交照片和申请信息。",
+          "detail_en": "Submit photos and application details as required by the eVisa or sponsor channel."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返/续程、酒店/住宿和资金材料。",
+          "detail_en": "For visits prepare return/onward travel, hotel/accommodation and funds."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料（如适用）",
+          "name_en": "Admission/employment/sponsor documents (if applicable)",
+          "detail_zh": "学校录取、雇主合同和工作许可材料、家庭关系及担保人收入/居留证明等。",
+          "detail_en": "School admission, employer contract/work-permit documents, family relationship and sponsor income/residence evidence."
+        }
+      ],
+      "fees": {
+        "zh": "签证、入境许可、学生/工作居留和 Emirates ID 等费用按阿联酋联邦/各酋长国（如 GDRFA Dubai）标准收取，可能另计体检、保险、担保或服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "Visa, entry-permit, study/work residence and Emirates ID fees follow UAE federal/emirate (e.g. GDRFA Dubai) standards, with possible medical, insurance, sponsor or service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "审理时间按类别、担保渠道、补件和酋长国/官方系统而异；旅游电子签证通常由航空公司/酒店/担保人提交，工作/学生居留涉及入境后体检和 ID 步骤。请预留时间并核对官方说明。",
+        "en": "Processing varies by category, sponsor channel, document requests and emirate/system; tourist eVisas are often submitted by airlines/hotels/sponsors, while work/study residence involves post-arrival medicals and ID steps. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对签证/入境许可类型、有效期和获准停留期；免签/落地签按阿联酋官方规定，不等于可工作。",
+          "en": "At entry check the visa/permit type, validity and granted stay; visa-free/visa-on-arrival rules follow UAE policy and do not authorise work."
+        },
+        {
+          "zh": "工作/学生/家属居留者按官方要求完成体检、保险、Emirates ID 和居留签证手续，并随身携带身份证明。",
+          "en": "Work/study/family residents complete medicals, insurance, Emirates ID and residence formalities and carry identification."
+        },
+        {
+          "zh": "需要延期或转换身份时在到期前向 GDRFA/ICP/担保方确认流程；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions or status changes confirm procedures with GDRFA/ICP/sponsor before expiry; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去阿联酋需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for the UAE?",
+          "a_zh": "取决于阿联酋最新签证/免签政策、目的和停留天数；请查看阿联酋政府门户 u.ae 及航空公司/担保渠道最新说明。",
+          "a_en": "It depends on current UAE visa/visa-free policy, purpose and stay length; check the UAE Government portal u.ae and airline/sponsor guidance."
+        },
+        {
+          "q_zh": "旅游可以工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa?",
+          "a_zh": "不可以。工作需雇主担保的工作许可和居留，学习需学生居留/担保；旅游签证只能从事允许的旅游/访问活动。",
+          "a_en": "No. Work requires an employer-sponsored work permit/residence and study requires student residence/sponsorship; a tourist visa covers permitted tourism/visit activities only."
+        },
+        {
+          "q_zh": "迪拜和阿布扎比的签证由谁审理？",
+          "q_en": "Who processes Dubai and Abu Dhabi visas?",
+          "a_zh": "不同酋长国和类别由 GDRFA（迪拜）或 ICP/联邦渠道等审理；旅游/访问常通过航空公司、酒店或担保人提交，以官方渠道为准。",
+          "a_en": "Different emirates/categories involve GDRFA (Dubai) or ICP/federal channels; tourism/visit is often submitted via airlines, hotels or sponsors—follow official channels."
+        },
+        {
+          "q_zh": "入境后还需要做什么？",
+          "q_en": "What happens after arrival?",
+          "a_zh": "旅游/访问按获准停留期离境或按期延期；工作/学生/家属居留者通常需完成体检、Emirates ID 和居留签证手续。",
+          "a_en": "Visitors leave within the granted stay or extend in time; work/student/family residents usually complete medicals, Emirates ID and residence visa steps."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "免签/落地签、签证费和居留规则会调整，请在购票和出发前查看阿联酋政府门户、GDRFA/ICP 及航空公司/担保渠道最新说明。",
+          "en": "Visa-free/visa-on-arrival, fees and residence rules change; check the UAE portal, GDRFA/ICP and airline/sponsor guidance before booking and departure."
+        },
+        {
+          "zh": "不要通过非官方中介购买虚假工作/居留材料；旅游签证不得工作，工作/学生居留需按官方流程办理。",
+          "en": "Do not buy false work/residence documents from unofficial agents; tourist visas do not permit work, and work/study residence follows official procedures."
+        },
+        {
+          "zh": "逾期停留、未办理解除/更新或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, failing to cancel/renew or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "阿联酋签证不按中国使领馆领区递交；旅游/访问通常通过航空公司、酒店、担保人或官方电子签证渠道，工作/学生/家庭由阿联酋雇主、学校或担保人向 GDRFA/ICP 申请。",
+        "districts_en": "UAE visas are not submitted by Chinese consular districts; tourism/visit is usually via airlines, hotels, sponsors or official eVisa channels, while work/study/family applications go through the UAE employer, school or sponsor via GDRFA/ICP.",
+        "booking_zh": "通过阿联酋政府门户/官方电子签证渠道或由航空公司/酒店/雇主/担保人提交；保存签证/入境许可和批准编号。",
+        "booking_en": "Apply through the UAE portal/official eVisa channel or via the airline/hotel/employer/sponsor; keep the visa/permit and reference number.",
+        "notes_zh": "不同酋长国和类别由 GDRFA Dubai 或 ICP 等办理；以阿联酋政府门户和官方渠道为准，警惕非官方代办。",
+        "notes_en": "Emirates and categories use GDRFA Dubai or ICP channels; follow the UAE portal and official channels and avoid unofficial agents."
+      }
     }
   ]
 }
