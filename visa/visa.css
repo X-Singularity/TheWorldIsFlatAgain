@@ -272,6 +272,8 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 .doc-item.checked { border-color: rgba(133, 201, 143, .5); background: rgba(133, 201, 143, .06); }
 .doc-item.checked .doc-text b { color: var(--dim); text-decoration: line-through; }
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.appointment-note { margin: 10px 0 0; color: var(--dim); font-size: 12px; line-height: 1.5; }
+.appointment-links { margin-top: 10px; }
 .info-card { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; background: rgba(23, 37, 49, .42); }
 .info-card b { display: block; color: var(--gold-soft); font-size: 13px; margin-bottom: 4px; }
 .info-card p { margin: 0; color: var(--dim); font-size: 13px; }
@@ -321,6 +323,6 @@ ol.steps span { color: var(--dim); font-size: 14px; }
   .guide h2, .guide h3, .guide .g-summary, .guide .g-meta, .guide .g-sub { color: #000; }
   .doc-item, .info-card, .faq-item, .type-card, .uni-table-wrap, .timeline-panel, .portal-card { border-color: #bbb; background: #fff; color: #000; }
   .doc-check input { display: inline-block; accent-color: #000; }
-  .doc-text b, .doc-text span, .info-card p, .faq-item p, .timeline-list strong, .timeline-list li > span, .timeline-head time, .timeline-week, .timeline-note, .eligibility-list, .notes, .muted { color: #000; }
+  .doc-text b, .doc-text span, .info-card p, .faq-item p, .timeline-list strong, .timeline-list li > span, .timeline-head time, .timeline-week, .timeline-note, .appointment-note, .eligibility-list, .notes, .muted { color: #000; }
   a { color: #000; }
 }

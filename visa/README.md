@@ -72,10 +72,12 @@ Rules for adding or updating a guide:
   `"plan_region": null` and `"show_universities": false` to hide the planning
   CTA and QS list.
 - Every guide needs at least one `https://` official link, bilingual title,
-  summary, eligibility, types, steps, documents, fees, timing, after-arrival
-  points, FAQ, notes and a review/update stamp. Fees and processing-time notes
-  keep to general rules and link to official sources rather than volatile
-  amounts or fixed durations.
+  summary, appointment, eligibility, types, steps, documents, fees, timing,
+  after-arrival points, FAQ, notes and a review/update stamp. Fees and
+  processing-time notes keep to general rules and link to official sources
+  rather than volatile amounts or fixed durations. `appointment` carries
+  bilingual `districts_*`, `booking_*` and `notes_*` guidance for consular
+  districts and booking channels.
 - `extended_links` may point to a local file under `visa/files/` (for example
   the US guide's `files/VisitTheUSA.pdf`); these files are copied into
   `/visa/files/` when the site is assembled.

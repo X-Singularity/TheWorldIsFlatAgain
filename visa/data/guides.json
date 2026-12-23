@@ -214,7 +214,15 @@
           "a_zh": "可以重新申请并缴纳费用，但需如实说明情况变化或补充材料；再次申请不保证获批。",
           "a_en": "You can reapply and pay the fee again, but must truthfully explain new circumstances or evidence; reapplying does not guarantee approval."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "美国驻华使领馆按领区受理签证面谈，常见受理地点包括北京、上海、广州、沈阳、武汉等；具体辖区、开放状态和可预约日期以官方预约系统为准。",
+        "districts_en": "U.S. missions in China handle visa interviews by consular district, commonly including Beijing, Shanghai, Guangzhou, Shenyang and Wuhan; districts, openings and available dates follow the official appointment system.",
+        "booking_zh": "在 ustraveldocs 注册、缴费并预约面谈，携带 DS-160 确认页和预约确认；部分类别可能符合免面谈条件，按系统提示核对。",
+        "booking_en": "Register, pay and book an interview on ustraveldocs, bringing the DS-160 confirmation and appointment confirmation; some categories may qualify for an interview waiver, as indicated by the system.",
+        "notes_zh": "按长期居住地选择领区；如近期更换居住地或属于特殊类别，按官方说明确认能否跨区或免面谈；预约名额会动态变化。",
+        "notes_en": "Choose the district of your long-term residence; if you recently moved or have a special category, confirm cross-district or waiver rules officially; appointment slots change dynamically."
+      }
     },
     {
       "id": "ca",
@@ -407,7 +415,15 @@
           "a_zh": "可以基于新的材料或情况重新申请并缴费，但需针对拒签理由诚实补充说明，结果不保证。",
           "a_en": "You may reapply with new evidence or changed circumstances and pay the fee again; address the refusal reasons honestly, with no guarantee of approval."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "加拿大签证申请中心按领区提供生物信息采集、护照递送等服务（如北京、上海、广州、重庆等中心，具体名单以 VFS 官方为准）。",
+        "districts_en": "Canadian visa application centres provide biometrics and passport delivery by district (such as Beijing, Shanghai, Guangzhou and Chongqing; check VFS for the current list).",
+        "booking_zh": "在 IRCC 官网在线递交申请并缴费；收到生物信息通知后，按 VFS 签证中心预约采集，纸质或护照递送按通知办理。",
+        "booking_en": "Apply and pay online with IRCC; after a biometrics request, book a VFS centre according to instructions, and follow notices for paper/passport delivery.",
+        "notes_zh": "签证中心城市、服务费和预约方式可能调整；以 IRCC 账户消息和 VFS 官网为准；旅游签证通常在线申请，不需要面谈。",
+        "notes_en": "Visa-centre cities, service fees and booking methods can change; follow IRCC account messages and VFS; visitor visas are usually applied for online without an interview."
+      }
     },
     {
       "id": "uk",
@@ -600,7 +616,15 @@
           "a_zh": "部分路线有行政复核或上诉权，其他情况可重新申请；先阅读拒签信上的权利和时限。",
           "a_en": "Some routes have administrative review or appeal rights; others allow reapplication. Read the rights and deadlines stated in the refusal letter first."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "英国签证申请中心按领区受理生物信息和护照递交（常见城市包括北京、上海、广州、重庆、成都等，具体中心和服务以 GOV.UK 和签证中心官网为准）。",
+        "districts_en": "UK visa application centres handle biometrics and passport submission by district (commonly Beijing, Shanghai, Guangzhou, Chongqing and Chengdu; check GOV.UK and the centre site for current locations/services).",
+        "booking_zh": "在 GOV.UK 在线填表、缴费并预约签证中心；按预约时间采集生物信息并提交所需护照/材料，部分服务可选加急。",
+        "booking_en": "Complete the form, pay and book a visa centre on GOV.UK; attend for biometrics and required passport/documents, with priority services where offered.",
+        "notes_zh": "领区和中心安排会调整，预约前核对 GOV.UK；eVisa/BRP 等身份证明流程按官方通知办理。",
+        "notes_en": "Districts and centres change; check GOV.UK before booking. Follow official notices for eVisa/BRP and other status-proving steps."
+      }
     },
     {
       "id": "eu",
@@ -1079,7 +1103,15 @@
           "notes_zh": "丹麦是申根区成员国；短期申根签证通过丹麦驻华使领馆和 VFS 签证中心按领区办理，长期学习/工作/家庭居留需按丹麦移民局和使领馆要求申请。",
           "notes_en": "Denmark is a Schengen member; short-stay Schengen visas use Danish missions in China and VFS centres by district, while long-stay study/work/family residence follows Danish immigration and mission requirements."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "申根短期签证按主要目的地国（停留最久或首次入境规则）向该国使领馆/签证中心递交；长期学习、工作或家庭签证按目的国领区办理。",
+        "districts_en": "Apply for a Schengen short-stay visa at the main destination country's mission/visa centre (longest stay, or first-entry rule); long-stay study, work or family visas follow the destination country's district rules.",
+        "booking_zh": "先确定主要目的地国，再通过该国官方入口预约签证中心（各国可能使用 VFS、TLScontact、BLS 或本国系统，见上方主要目的国入口）。",
+        "booking_en": "First identify the main destination, then book through its official portal (countries may use VFS, TLScontact, BLS or national systems—see the main destination-country portals above).",
+        "notes_zh": "不同国家的预约平台、领区划分和预约窗口不同；跨区递交可能不被接受，以目的国使领馆/签证中心官网为准。",
+        "notes_en": "Booking platforms, districts and windows differ by country; cross-district submissions may not be accepted—follow the destination mission/centre website."
+      }
     },
     {
       "id": "au",
@@ -1272,7 +1304,15 @@
           "a_zh": "查看拒签/取消信中的复核、上诉或部长干预途径及截止日期，必要时咨询注册移民代理。",
           "a_en": "Read the refusal/cancellation letter for review, appeal or ministerial-intervention options and deadlines, and consider a registered migration agent."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "澳大利亚签证主要通过 ImmiAccount 在线递交，一般不需要按使领馆领区面交；生物信息、体检和护照/材料提交按内政部通知到指定中心/医院办理。",
+        "districts_en": "Australian visas are mostly lodged online via ImmiAccount and generally do not require an in-person mission submission; biometrics, medicals and passport/document requests follow Home Affairs instructions at designated centres/hospitals.",
+        "booking_zh": "在 ImmiAccount 创建账户、填写申请、上传材料并缴费；如需生物信息或体检，按系统/邮件指示预约指定地点。",
+        "booking_en": "Create an ImmiAccount, complete the application, upload documents and pay; if biometrics or medicals are requested, book the designated location as instructed.",
+        "notes_zh": "在线申请不按城市领区选择，但生物信息/体检地点按通知；以 ImmiAccount 消息和 Home Affairs 官网为准。",
+        "notes_en": "Online applications are not assigned by city district, but biometrics/medical locations follow notices; use ImmiAccount messages and the Home Affairs website."
+      }
     },
     {
       "id": "nz",
@@ -1465,7 +1505,15 @@
           "a_zh": "部分决定可向移民与保护法庭（IPT）上诉，其他情况可重新申请；先看拒签信列明的权利和期限。",
           "a_en": "Some decisions can be appealed to the Immigration and Protection Tribunal (IPT); others allow reapplication. Check the rights and deadlines in the letter."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "新西兰签证以 Immigration New Zealand 在线系统为主；如需纸质递交、生物信息或签证中心服务，按 INZ 指定中心和领区办理。",
+        "districts_en": "New Zealand visas mainly use Immigration New Zealand's online system; if paper submission, biometrics or visa-centre services are requested, follow INZ designated centres and districts.",
+        "booking_zh": "在 INZ 网站创建账户并在线申请，上传材料、缴费；按通知完成生物信息、体检或护照提交。",
+        "booking_en": "Create an account and apply online with INZ, uploading documents and paying; complete biometrics, medicals or passport submission as instructed.",
+        "notes_zh": "在线系统为主，签证中心和服务费以 INZ 官网最新列表为准；提交前确认签证类别和材料清单。",
+        "notes_en": "Online is the main channel; check INZ for current centres and service fees, and confirm the visa category and checklist before submitting."
+      }
     },
     {
       "id": "jp",
@@ -1658,7 +1706,15 @@
           "a_zh": "在留卡是中长期在留者的身份和在留资格证明，入境时发给并需随身携带；住址变更等需按规定更新。",
           "a_en": "A residence card certifies identity and status for mid/long-term residents, is issued at entry and should be carried; update it for address changes and similar events."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "日本签证按长期居住地所属领区向日本驻华使领馆申请；个人旅游、探亲等通常通过使领馆指定的代办机构递交。",
+        "districts_en": "Japanese visas are applied for at the mission covering your long-term residence; individual tourism and family visits usually go through designated agencies.",
+        "booking_zh": "查看所属领区日本驻华使领馆官网的受理窗口/指定代办机构名单与材料要求；部分长期类别需先取得日方在留资格认定证明书（COE）。",
+        "booking_en": "Check the mission website for your district for counters/designated agencies and documents; some long-stay categories require a Japanese Certificate of Eligibility (COE) first.",
+        "notes_zh": "各领区代办机构名单与受理范围不同，不要向非指定机构递交；签证申请不等于在留资格。",
+        "notes_en": "Designated agencies and acceptance scope differ by district—do not use non-designated agents; a visa application is not the same as status of residence."
+      }
     },
     {
       "id": "kr",
@@ -1851,7 +1907,15 @@
           "a_zh": "适用国家和地区名单会调整；中国大陆普通护照持有人通常仍需按目的申请签证，请以官方 K-ETA 名单和使领馆说明为准。",
           "a_en": "The eligible country/region list changes; mainland Chinese ordinary passport holders generally still need a visa for their purpose; check the official K-ETA list and mission guidance."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "韩国签证按长期居住地所属领区向韩国驻华使领馆或指定签证申请中心递交（领区与受理中心以韩国使领馆公告为准）。",
+        "districts_en": "Korean visas are submitted to the Korean mission or designated visa application centre for your consular district (check mission notices for districts and centres).",
+        "booking_zh": "通过韩国签证申请中心或使领馆官网确认预约方式、受理时间和所需材料；部分类别需先在韩方办理认定/邀请材料。",
+        "booking_en": "Check the visa centre/mission website for appointment methods, hours and documents; some categories need prior Korean-side recognition/invitation documents.",
+        "notes_zh": "领区、签证申请中心和预约要求可能调整；以使领馆/签证中心最新公告为准，警惕非官方代办。",
+        "notes_en": "Districts, centres and appointment rules may change; follow mission/centre notices and avoid unofficial agents."
+      }
     },
     {
       "id": "hk",
@@ -2066,7 +2130,15 @@
           "a_en": "Usually spouses, minor children and other qualifying relationships, with a sponsor lawfully residing in Hong Kong and able to provide support; check Immigration Department requirements."
         }
       ],
-      "university_country": "Hong Kong SAR China"
+      "university_country": "Hong Kong SAR China",
+      "appointment": {
+        "districts_zh": "香港入境事务处在线/邮寄受理相关计划申请；内地居民还需按常住地/户籍向内地公安出入境管理部门办理往来港澳通行证及逗留签注。",
+        "districts_en": "The Hong Kong Immigration Department accepts scheme applications online/by post; mainland residents also obtain the Exit-Entry Permit and stay endorsement from mainland exit-entry authorities.",
+        "booking_zh": "先在香港入境事务处官网按计划递交申请（多数可在线），获批后按内地出入境管理部门预约/申请逗留签注。",
+        "booking_en": "Apply to the Hong Kong Immigration Department for the relevant scheme (mostly online), then book/apply for the mainland stay endorsement after approval.",
+        "notes_zh": "香港入境许可与内地签注是两个独立环节；各城市出入境预约平台和材料要求不同，以官方为准。",
+        "notes_en": "Hong Kong entry permission and the mainland endorsement are separate steps; local appointment platforms and documents differ—follow official guidance."
+      }
     },
     {
       "id": "sg",
@@ -2281,7 +2353,15 @@
           "a_en": "Eligible EP/S Pass holders can sponsor spouses, children and similar family members for DP; other family members may use an LTVP, subject to MOM assessment."
         }
       ],
-      "university_country": "Singapore"
+      "university_country": "Singapore",
+      "appointment": {
+        "districts_zh": "新加坡签证/准证由 ICA（学生准证、PR、短期签证）或 MOM（EP/S Pass/家属准证）在线受理，不按中国使领馆领区递交。",
+        "districts_en": "Singapore visas/passes are handled online by ICA (Student's Pass, PR, short-visit visa) or MOM (EP/S Pass/family passes), not by Chinese consular districts.",
+        "booking_zh": "通过 ICA/MOM 官方网站在线申请，学生准证通常由学校参与，EP/S Pass 由雇主提交；短期签证如需办理，按 ICA 要求通过授权渠道申请。",
+        "booking_en": "Apply online via ICA/MOM: Student's Pass usually involves the school and EP/S Pass is employer-submitted; short-visit visas, where required, use ICA-authorised channels.",
+        "notes_zh": "新加坡不按使领馆领区递交签证申请；警惕非官方代办；以 ICA/MOM 官网为准。",
+        "notes_en": "Singapore does not use consular-district visa submission; avoid unofficial agents and follow ICA/MOM official sites."
+      }
     },
     {
       "id": "cn",
@@ -2480,7 +2560,15 @@
           "zh": "出国签证、港澳台入境许可与本页出入境证件相互独立，出行前请同时核对所有证件和签注有效期。",
           "en": "Destination visas, Hong Kong/Macao/Taiwan entry permissions and mainland exit-entry documents are separate; check all documents and endorsements before travel."
         }
-      ]
+      ],
+      "appointment": {
+        "districts_zh": "普通护照、往来港澳/台湾通行证等出入境证件由国家移民管理局及地方出入境管理机构受理；可在户籍地或符合条件的居住地办理（跨省通办要求以当地公告为准）。",
+        "districts_en": "Ordinary passports and Hong Kong/Macao/Taiwan permits are handled by the National Immigration Administration and local exit-entry offices; apply at your household-registration or eligible residence location (check local out-of-region rules).",
+        "booking_zh": "通过国家移民管理局政务服务平台、国家政务服务平台或当地出入境预约渠道预约，按预约时间到受理窗口办理。",
+        "booking_en": "Book via the National Immigration Administration service platform, National Government Service Platform or local exit-entry channel, then attend the appointment.",
+        "notes_zh": "预约平台、材料和受理点会调整；未成年人、登记备案人员等按当地要求补充材料；出入境证件与目的地签证分别办理。",
+        "notes_en": "Platforms, documents and offices change; minors and registered personnel may need extra documents; exit-entry documents and destination visas are separate."
+      }
     }
   ]
 }

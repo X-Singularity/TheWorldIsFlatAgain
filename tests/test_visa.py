@@ -54,6 +54,10 @@ class VisaGuideDataTest(unittest.TestCase):
                 self.assertTrue(g.get(section), f"{rid}: {section}")
             for key in ("fees", "timing"):
                 self.assertTrue(g.get(key, {}).get("zh") and g.get(key, {}).get("en"), (rid, key))
+            appt = g.get("appointment")
+            self.assertTrue(appt, f"{rid}: appointment")
+            for key in ("districts_zh", "districts_en", "booking_zh", "booking_en", "notes_zh", "notes_en"):
+                self.assertTrue(appt.get(key), (rid, key))
             for item in g["eligibility"] + g["after_arrival"]:
                 self.assertTrue(item.get("zh") and item.get("en"), rid)
             for step in g["steps"]:
@@ -227,6 +231,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("twifa.timeline.v1.", visa_js)
         self.assertIn("computeTimeline", visa_js)
         self.assertIn("renderPortals", visa_js)
+        self.assertIn("renderAppointment", visa_js)
         self.assertIn("buildToc", visa_js)
         self.assertIn("searchHits", visa_js)
         self.assertIn("renderSearch", visa_js)
