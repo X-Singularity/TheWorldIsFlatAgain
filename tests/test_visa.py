@@ -72,6 +72,17 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
         self.assertTrue((VISA / "data" / "universities.json").is_file())
 
+        portals = by_id["eu"].get("country_portals")
+        self.assertTrue(portals)
+        self.assertEqual(len({p["id"] for p in portals}), len(portals))
+        for portal in portals:
+            for key in ("id", "name_zh", "name_en", "notes_zh", "notes_en", "links"):
+                self.assertTrue(portal.get(key), (portal.get("id"), key))
+            self.assertTrue(portal["links"], portal["id"])
+            for link in portal["links"]:
+                self.assertTrue(link.get("url", "").startswith("https://"), link)
+                self.assertTrue(link.get("label_zh") and link.get("label_en"), link)
+
     def test_page_is_self_contained_and_has_disclaimer(self):
         page = (VISA / "index.html").read_text(encoding="utf-8")
         script = (VISA / "visa.js").read_text(encoding="utf-8")
@@ -199,6 +210,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("twifa.checklist.v1.", visa_js)
         self.assertIn("twifa.timeline.v1.", visa_js)
         self.assertIn("computeTimeline", visa_js)
+        self.assertIn("renderPortals", visa_js)
         self.assertIn("window.print()", visa_js)
         self.assertIn("downloadText", visa_js)
         self.assertIn("Blob", visa_js)

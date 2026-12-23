@@ -787,6 +787,203 @@
           "a_zh": "拒签信通常会说明理由和申诉/重新申请途径；注意各国申诉时限不同，也可在补充材料后重新申请。",
           "a_en": "The refusal letter usually states reasons and appeal/reapplication routes; appeal deadlines differ by country, and you may reapply with stronger evidence."
         }
+      ],
+      "country_portals": [
+        {
+          "id": "fr",
+          "name_zh": "法国",
+          "name_en": "France",
+          "links": [
+            {
+              "label_zh": "France-Visas 官方签证门户",
+              "label_en": "France-Visas official visa portal",
+              "url": "https://france-visas.gouv.fr/en/"
+            },
+            {
+              "label_zh": "TLScontact 法国签证受理中心（按领区）",
+              "label_en": "TLScontact France visa centre (by district)",
+              "url": "https://fr.tlscontact.com/"
+            }
+          ],
+          "notes_zh": "法国短期申根和长期签证通常通过 France-Visas 在线填写并由指定签证中心受理；按长期居住地所属领区预约，清单和费用以 France-Visas 显示为准。",
+          "notes_en": "French short-stay and long-stay applications generally use France-Visas and a designated visa centre; apply through the consular district of your residence and follow the checklist/fees shown by France-Visas."
+        },
+        {
+          "id": "de",
+          "name_zh": "德国",
+          "name_en": "Germany",
+          "links": [
+            {
+              "label_zh": "德国驻华使领馆签证信息",
+              "label_en": "German missions in China — visa information",
+              "url": "https://www.auswaertiges-amt.de/en/visa-service"
+            },
+            {
+              "label_zh": "VFS Global 德国签证申请中心（中国）",
+              "label_en": "VFS Global Germany visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/deu/"
+            }
+          ],
+          "notes_zh": "德国申根签证通常通过 VFS Global 德国签证申请中心按领区预约递交；旅游/商务、留学、工作等材料清单不同，以德国使领馆和 VFS 官方清单为准。",
+          "notes_en": "German Schengen applications usually go through VFS Global Germany centres by consular district; tourism/business, study and work checklists differ—follow the German missions and VFS official lists."
+        },
+        {
+          "id": "it",
+          "name_zh": "意大利",
+          "name_en": "Italy",
+          "links": [
+            {
+              "label_zh": "意大利驻华大使馆",
+              "label_en": "Embassy of Italy in China",
+              "url": "https://ambpechino.esteri.it/zh/"
+            },
+            {
+              "label_zh": "VFS Global 意大利签证申请中心（中国）",
+              "label_en": "VFS Global Italy visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/ita/"
+            }
+          ],
+          "notes_zh": "意大利申根签证通过意大利驻华使领馆及 VFS 签证中心按领区预约；长期签证（学习/工作/家庭）按使领馆和签证中心要求单独准备，部分类别需先获得 nulla osta 等批文。",
+          "notes_en": "Italian Schengen visas are handled by Italian missions in China and VFS centres by district; long-stay study/work/family applications have separate requirements and some categories may need prior clearance such as nulla osta."
+        },
+        {
+          "id": "es",
+          "name_zh": "西班牙",
+          "name_en": "Spain",
+          "links": [
+            {
+              "label_zh": "西班牙外交部（签证信息）",
+              "label_en": "Spain Ministry of Foreign Affairs (visa information)",
+              "url": "https://www.exteriores.gob.es/en/Paginas/index.aspx"
+            },
+            {
+              "label_zh": "BLS 西班牙签证申请中心（中国）",
+              "label_en": "BLS Spain visa application centres (China)",
+              "url": "https://web.blscn.cn/"
+            }
+          ],
+          "notes_zh": "西班牙申根签证通常由 BLS 西班牙签证申请中心按领区受理；旅游/探亲/商务与留学、工作、家庭团聚等长期签证材料和流程不同，以 BLS 和西班牙使领馆清单为准。",
+          "notes_en": "Spanish Schengen visas are usually handled by BLS Spain visa centres by district; short visits and long-stay study/work/family routes differ—follow BLS and Spanish mission checklists."
+        },
+        {
+          "id": "nl",
+          "name_zh": "荷兰",
+          "name_en": "Netherlands",
+          "links": [
+            {
+              "label_zh": "Netherlands Worldwide（签证与护照信息）",
+              "label_en": "Netherlands Worldwide (visas and passports)",
+              "url": "https://www.netherlandsworldwide.nl/"
+            },
+            {
+              "label_zh": "VFS Global 荷兰签证申请中心（中国）",
+              "label_en": "VFS Global Netherlands visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/nld/"
+            }
+          ],
+          "notes_zh": "荷兰申根签证通过荷兰驻华使领馆和 VFS 签证中心按领区办理；旅游/商务、留学、工作及家庭类别材料不同，部分长期申请需由荷兰担保方先提交材料。",
+          "notes_en": "Dutch Schengen applications use Dutch missions in China and VFS centres by district; visit/business, study, work and family checklists differ, and some long-stay routes need the Dutch sponsor to start the process."
+        },
+        {
+          "id": "ch",
+          "name_zh": "瑞士",
+          "name_en": "Switzerland",
+          "links": [
+            {
+              "label_zh": "瑞士联邦外交部（签证信息）",
+              "label_en": "Swiss Federal Department of Foreign Affairs (visas)",
+              "url": "https://www.eda.admin.ch/eda/en/fdfa/visa.html"
+            },
+            {
+              "label_zh": "VFS Global 瑞士签证申请中心（中国）",
+              "label_en": "VFS Global Switzerland visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/che/"
+            }
+          ],
+          "notes_zh": "瑞士属于申根区但非欧盟成员国；短期申根签证通过 VFS 瑞士签证中心按领区办理，长期学习/工作/家庭签证需向瑞士使领馆申请并核对州或联邦要求。",
+          "notes_en": "Switzerland is in the Schengen area but not the EU; short-stay Schengen visas use VFS Switzerland centres by district, while long-stay study/work/family visas go through Swiss missions with cantonal/federal requirements."
+        },
+        {
+          "id": "be",
+          "name_zh": "比利时",
+          "name_en": "Belgium",
+          "links": [
+            {
+              "label_zh": "比利时外交部（签证信息）",
+              "label_en": "Belgium Federal Public Service Foreign Affairs (visas)",
+              "url": "https://diplomatie.belgium.be/en"
+            },
+            {
+              "label_zh": "VFS Global 比利时签证申请中心（中国）",
+              "label_en": "VFS Global Belgium visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/bel/"
+            }
+          ],
+          "notes_zh": "比利时短期申根与长期签证（学习/工作/家庭）按领区通过使领馆和 VFS 中心办理；长期签证可能需额外材料或行政审查，材料清单以比利时官方为准。",
+          "notes_en": "Belgian short-stay Schengen and long-stay study/work/family applications use missions and VFS centres by district; long-stay cases may need extra documents or administrative review—follow Belgian official lists."
+        },
+        {
+          "id": "pt",
+          "name_zh": "葡萄牙",
+          "name_en": "Portugal",
+          "links": [
+            {
+              "label_zh": "VFS Global 葡萄牙签证申请中心（中国）",
+              "label_en": "VFS Global Portugal visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/prt/"
+            }
+          ],
+          "notes_zh": "葡萄牙申根签证通过 VFS 葡萄牙签证申请中心按领区预约；黄金签证、留学、工作等长期类别另有专门流程，具体入口和材料以葡萄牙官方渠道为准。",
+          "notes_en": "Portuguese Schengen visas use VFS Portugal visa centres by district; long-stay routes such as study, work or investment have separate processes—follow official Portuguese channels for entry and documents."
+        },
+        {
+          "id": "gr",
+          "name_zh": "希腊",
+          "name_en": "Greece",
+          "links": [
+            {
+              "label_zh": "GVC World 希腊签证中心（中国）",
+              "label_en": "GVC World Greek visa centres (China)",
+              "url": "https://cn-gr.gvcworld.eu/en"
+            },
+            {
+              "label_zh": "希腊外交部（签证信息）",
+              "label_en": "Greek Ministry of Foreign Affairs (visa information)",
+              "url": "https://www.mfa.gr/en/visas/"
+            }
+          ],
+          "notes_zh": "希腊申根签证通过 GVC World 希腊签证中心按领区受理；旅游/探亲与留学、工作、家庭等长期签证要求不同，以希腊使领馆和签证中心官方清单为准。",
+          "notes_en": "Greek Schengen visas are handled by GVC World centres by district; short visits and long-stay study/work/family routes differ—follow Greek mission and visa-centre checklists."
+        },
+        {
+          "id": "nordic",
+          "name_zh": "北欧（示例入口）",
+          "name_en": "Nordics (sample portals)",
+          "links": [
+            {
+              "label_zh": "瑞典移民局（Migrationsverket）",
+              "label_en": "Sweden Migration Agency (Migrationsverket)",
+              "url": "https://www.migrationsverket.se/English/Startpage.html"
+            },
+            {
+              "label_zh": "挪威移民局（UDI）",
+              "label_en": "Norway Directorate of Immigration (UDI)",
+              "url": "https://www.udi.no/en/"
+            },
+            {
+              "label_zh": "芬兰移民局（Migri）",
+              "label_en": "Finland Immigration Service (Migri)",
+              "url": "https://migri.fi/en/home"
+            },
+            {
+              "label_zh": "冰岛移民局（Útlendingastofnun）",
+              "label_en": "Iceland Directorate of Immigration",
+              "url": "https://utl.is/index.php/en/"
+            }
+          ],
+          "notes_zh": "北欧各国签证与居留规则分别由本国移民局和使领馆管理；短期申根签证通常通过各国签证中心/使领馆按领区申请，长期学习、工作和家庭类以各国移民局官网为准（丹麦请查 New to Denmark）。",
+          "notes_en": "Each Nordic country manages visas and residence under its own immigration authority and missions; short-stay Schengen applications go through the relevant centre/mission by district, and long-stay study/work/family rules follow each immigration authority (Denmark: see New to Denmark)."
+        }
       ]
     },
     {
