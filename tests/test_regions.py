@@ -98,6 +98,9 @@ class SiteAssemblyTest(unittest.TestCase):
             self.assertIn('href="./us/"', doc)
             self.assertIn('href="./uk/"', doc)
             self.assertIn('href="./china/"', doc)
+            self.assertIn('class="topsearch"', doc)
+            self.assertIn('action="./visa/" method="get"', doc)
+            self.assertIn('name="q"', doc)
 
     def test_rewrite_brand_adds_language_attributes(self):
         from pipeline.site import rewrite_brand

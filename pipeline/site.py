@@ -376,6 +376,17 @@ body { margin: 0; background: #10161c; color: #e7edf3;
 .topnav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .topnav a { color: #9fb0c0; font-size: 13px; text-decoration: none; white-space: nowrap; }
 .topnav a:hover { color: #e7edf3; }
+.topsearch { display: flex; align-items: center; gap: 6px; }
+.topsearch input {
+  width: 170px; border: 1px solid #26333f; background: #17212b; color: #e7edf3;
+  border-radius: 7px; padding: 5px 8px; font: 12px ui-sans-serif, system-ui, sans-serif; outline: none;
+}
+.topsearch input:focus { border-color: #c9a45c; }
+.topsearch button {
+  border: 1px solid #26333f; background: #17212b; color: #d6c08a; border-radius: 7px;
+  padding: 5px 8px; font: 600 12px/1 ui-sans-serif, system-ui, sans-serif; cursor: pointer;
+}
+.topsearch button:hover { border-color: #c9a45c; }
 .lang { border: 1px solid #26333f; background: #17212b; color: #d6c08a; border-radius: 7px;
         padding: 5px 10px; font: 600 12px/1 ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
 .lang:hover { border-color: #c9a45c; }
@@ -419,6 +430,12 @@ LANDING_JS = """
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     for (const el of document.querySelectorAll("[data-zh][data-en]")) {
       el.textContent = lang === "zh" ? el.dataset.zh : el.dataset.en;
+    }
+    for (const el of document.querySelectorAll("[data-zh-placeholder][data-en-placeholder]")) {
+      el.placeholder = lang === "zh" ? el.dataset.zhPlaceholder : el.dataset.enPlaceholder;
+    }
+    for (const el of document.querySelectorAll("[data-zh-aria][data-en-aria]")) {
+      el.setAttribute("aria-label", lang === "zh" ? el.dataset.zhAria : el.dataset.enAria);
     }
     button.textContent = lang === "zh" ? "EN" : "中文";
     const label = lang === "zh" ? "Switch to English" : "切换到中文";
@@ -487,6 +504,13 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     <a href="./world/" data-zh="世界总图" data-en="World overview">世界总图</a>
     <a href="./visa/" data-zh="签证指南" data-en="Visa guides">签证指南</a>
     <a href="./visa/plan.html" data-zh="规划自测" data-en="Planning check">规划自测</a>
+    <form class="topsearch" action="./visa/" method="get" role="search">
+      <input type="search" name="q" autocomplete="off" spellcheck="false"
+             placeholder="搜索签证指南" aria-label="搜索签证指南"
+             data-zh-placeholder="搜索签证指南" data-en-placeholder="Search visa guides"
+             data-zh-aria="搜索签证指南" data-en-aria="Search visa guides">
+      <button type="submit" data-zh="搜索" data-en="Search">搜索</button>
+    </form>
     <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
   </nav>
 </header>

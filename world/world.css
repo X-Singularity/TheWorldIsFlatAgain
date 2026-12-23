@@ -46,6 +46,17 @@ a:hover { text-decoration: underline; }
 }
 .brand:hover { text-decoration: none; color: #fff; }
 .bar-actions { display: flex; align-items: center; gap: 14px; }
+.bar-search { display: flex; align-items: center; gap: 6px; }
+.bar-search input {
+  width: 150px; border: 1px solid var(--line); background: #17212b; color: var(--ink);
+  border-radius: 6px; padding: 5px 8px; font: 12px var(--sans); outline: none;
+}
+.bar-search input:focus { border-color: var(--gold); }
+.bar-search button {
+  border: 1px solid var(--line); background: #17212b; color: var(--gold);
+  border-radius: 6px; padding: 5px 8px; font: 600 12px/1 var(--sans); cursor: pointer;
+}
+.bar-search button:hover { border-color: var(--gold); }
 .bar-link { color: var(--dim); font-size: 13px; white-space: nowrap; }
 .bar-link:hover { color: var(--ink); text-decoration: none; }
 .star { color: var(--gold); margin-right: 4px; }

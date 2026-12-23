@@ -29,6 +29,14 @@ class WorldDataTests(unittest.TestCase):
             else:
                 self.assertEqual(region["href"], f"../{region['id']}/")
 
+    def test_world_has_visa_quick_search(self):
+        page = (WORLD / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="bar-search"', page)
+        self.assertIn('action="../visa/" method="get"', page)
+        self.assertIn('name="q"', page)
+        self.assertIn(".bar-search", (WORLD / "world.css").read_text(encoding="utf-8"))
+        self.assertIn("data-zh-placeholder", (WORLD / "world.js").read_text(encoding="utf-8"))
+
     def test_projection_is_winkel_tripel(self):
         self.assertEqual(DATA["projection"], "Winkel Tripel")
         self.assertEqual(DATA["viewBox"], "0 0 1000 520")
