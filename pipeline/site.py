@@ -467,10 +467,10 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     visa_card = (
         '<a class="card visa" href="./visa/">'
         '<span class="t" data-zh="签证申请指南" data-en="Visa guides">签证申请指南</span>'
-        '<span class="n" data-zh="11 个指南" data-en="11 guides">11 个指南</span>'
-        '<span class="d" data-zh="按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡，另含中国护照与出入境证件指南。" '
-        'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong and Singapore, plus a Chinese passport and exit-entry documents guide.">'
-        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡，另含中国护照与出入境证件指南。</span></a>'
+        '<span class="n" data-zh="14 个指南" data-en="14 guides">14 个指南</span>'
+        '<span class="d" data-zh="按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。" '
+        'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and exit-entry documents guide.">'
+        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。</span></a>'
     )
     doc = f"""<!doctype html>
 <html lang="zh-CN">
