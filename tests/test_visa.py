@@ -168,6 +168,7 @@ class VisaGuideDataTest(unittest.TestCase):
         }
         self.assertIn("visa/data/plan.json", source_files)
         self.assertNotIn("visa/files/VisitTheUSA.pdf", source_files)
+        self.assertNotIn("visa/files/us/i-765.pdf", source_files)
 
         # The release is split into site zip + source zip + PDF; the PDF stays out of both zips.
         pdf_rel = ("visa", "files", "VisitTheUSA.pdf")

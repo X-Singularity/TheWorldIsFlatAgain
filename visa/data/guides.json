@@ -147,6 +147,36 @@
           "label_zh": "VisitTheUSA PDF（扩展资料）",
           "label_en": "VisitTheUSA PDF (further reading)",
           "url": "files/VisitTheUSA.pdf"
+        },
+        {
+          "label_zh": "I-765 表格（就业授权申请）",
+          "label_en": "Form I-765 (Application for Employment Authorization)",
+          "url": "files/us/i-765.pdf"
+        },
+        {
+          "label_zh": "I-765 填表说明",
+          "label_en": "Form I-765 instructions",
+          "url": "files/us/i-765-instructions.pdf"
+        },
+        {
+          "label_zh": "I-765WS 经济需求工作表",
+          "label_en": "Form I-765WS worksheet",
+          "url": "files/us/i-765ws.pdf"
+        },
+        {
+          "label_zh": "更改 DS-160 条形码说明（中文）",
+          "label_en": "Changing the DS-160 barcode — instructions (Chinese)",
+          "url": "files/us/ds-160-change-barcode-cn.pdf"
+        },
+        {
+          "label_zh": "EducationUSA：美国本科留学指南",
+          "label_en": "EducationUSA — If You Want to Study in the United States: Undergraduate Study",
+          "url": "files/us/educationusa-undergraduate-study.pdf"
+        },
+        {
+          "label_zh": "EducationUSA：短期留学优先事项工作表",
+          "label_en": "EducationUSA — Define Your Priorities (short-term study)",
+          "url": "files/us/educationusa-define-priorities-short-term.pdf"
         }
       ],
       "eligibility": [
