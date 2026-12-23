@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.7 — 2026-12-23
+
+- Added an **Application timeline / 办理时间线** panel to every visa guide:
+  choose a planned travel date and lead time to lay the guide steps backwards
+  as a local example schedule (saved only in the browser).
+- Added **Print / Save PDF** and **Export checklist (.txt)** actions to the
+  document checklist; exports include ticked documents, the timeline (if set),
+  official links and the disclaimer, with print-specific styles.
+- Updated README descriptions, visa documentation, tests and the guide
+  screenshot.
+
 ## v0.5.6 — 2026-12-23
 
 - Deepened every regional visa guide with eligibility, fees, processing time,
