@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.12 — 2026-12-23
+
+- Added a **Chinese passport and exit-entry documents** guide (11th guide):
+  ordinary passports, Hong Kong/Macao/Taiwan permits and endorsements,
+  renewal/replacement, fees/timing notes, after-travel and lost-passport steps,
+  FAQ, and official links (National Immigration Administration, National
+  Government Service Platform, China Consular Service).
+- Standalone guide hides region map, planning CTA and QS universities; it is
+  included in cross-guide search, TOC, checklists, timeline and exports.
+- Updated landing guide count (11), READMEs and tests.
+
 ## v0.5.11 — 2026-12-23
 
 - Added five more Schengen destination portal groups to the EU guide:
