@@ -1,0 +1,27 @@
+name: Link check
+
+on:
+  schedule:
+    # Every Monday at 06:30 UTC.
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check official links in visa guides and planning data
+        run: python tools/check_links.py

@@ -119,6 +119,7 @@ visa guide page links to the matching region. It never sends or stores answers.
 python3 -m pipeline site build
 python3 tools/check_site.py _site
 python3 tools/check_live.py            # after deploy
+python3 tools/check_links.py           # official links in guides/plan data
 python3 -m pytest -q tests/test_visa.py
 ```
 
