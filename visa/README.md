@@ -84,6 +84,8 @@ Rules for adding or updating a guide:
   `{id, name_zh, name_en, notes_zh, notes_en, links:[{label_zh,label_en,url}]}`
   cards for main destination countries. Their URLs are included in
   `tools/check_links.py`.
+
+![Schengen country portals](../docs/images/screens/schengen.jpg)
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date

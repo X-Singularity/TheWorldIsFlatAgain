@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.5.8 — 2026-12-23
+
+- Added `tools/check_links.py` and the weekly **Link check** GitHub Actions
+  workflow (Monday 06:30 UTC + manual dispatch): checks official links in
+  `visa/data/guides.json` (including Schengen country portals) and
+  `visa/data/plan.json`, fails on dead links (404/410), reports bot-protection
+  and timeout warnings, and fixed the dead Japan Shanghai consulate URL found by
+  the checker.
+- Added **Main destination-country portals / 主要目的国官方入口** to the EU
+  Schengen guide: France, Germany, Italy, Spain, Netherlands, Switzerland,
+  Belgium, Portugal, Greece and a Nordic sample group, each with official links
+  and bilingual notes.
+- Updated visa documentation, tests and screenshots.
+
 ## v0.5.7 — 2026-12-23
 
 - Added an **Application timeline / 办理时间线** panel to every visa guide:
