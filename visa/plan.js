@@ -29,6 +29,8 @@
     empty: { zh: "这个地区暂无对应目标的路径信息。", en: "No pathways for this destination and goal yet." },
     signalCount: { zh: "项参考信号", en: "reference signals" },
     scoreNote: { zh: "匹配度仅供信息筛选，不代表资格或获签概率", en: "Screen only — not eligibility or a visa probability" },
+    compare: { zh: "其他地区同目标参考", en: "Other destinations for the same goal" },
+    compareNote: { zh: "按当前回答对同一目标的其他地区路径做横向信息筛选，仅供比较；点击可切换地区查看详情。", en: "Cross-destination screen for the same goal using your current answers — for comparison only. Click to switch destinations." },
   };
   const DEFAULTS = {
     region: "ca",
@@ -100,6 +102,49 @@
     if (score >= 75) return { text: L("match"), cls: "high" };
     if (score >= 50) return { text: L("explore"), cls: "mid" };
     return { text: L("check"), cls: "low" };
+  }
+
+  function regionName(region) {
+    return region[`name_${lang}`] || region.name_zh || region.name_en || "";
+  }
+
+  function compareSection(currentRegionId, goal) {
+    const rows = [];
+    for (const [rid, region] of Object.entries(state.data.regions)) {
+      if (rid === currentRegionId) continue;
+      const pathways = (region.pathways || []).filter((p) => p.goal === goal);
+      if (!pathways.length) continue;
+      let best = null;
+      for (const pathway of pathways) {
+        const evaluated = { pathway, ...evaluate(pathway) };
+        if (!best || evaluated.score > best.score) best = evaluated;
+      }
+      rows.push({ rid, region, ...best });
+    }
+    if (!rows.length) return null;
+    rows.sort((a, b) => b.score - a.score || regionName(a.region).localeCompare(regionName(b.region)));
+    const section = node("section", "compare");
+    section.append(
+      node("h3", "", L("compare")),
+      node("p", "form-note", L("compareNote")),
+    );
+    const ul = node("ul", "compare-list");
+    for (const row of rows.slice(0, 3)) {
+      const li = node("li", "compare-item");
+      const badge = matchLabel(row.score);
+      const link = node("a", "compare-link", `${regionName(row.region)} · ${pick(row.pathway, "title")}`);
+      link.href = `?region=${encodeURIComponent(row.rid)}&goal=${encodeURIComponent(goal)}`;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        state.answers.region = row.rid;
+        renderFields();
+        renderResults();
+      });
+      li.append(link, node("span", `badge ${badge.cls}`, badge.text));
+      ul.append(li);
+    }
+    section.append(ul);
+    return section;
   }
 
   function evaluate(pathway) {
@@ -190,6 +235,8 @@
       card.append(node("p", "form-note", L("scoreNote")));
       resultsEl.append(card);
     }
+    const compare = compareSection(regionId, goal);
+    if (compare) resultsEl.append(compare);
   }
 
   function setLang(next) {
@@ -216,6 +263,10 @@
     })
     .then((data) => {
       state.data = data;
+      const wantedRegion = qp.get("region");
+      const wantedGoal = qp.get("goal");
+      if (wantedRegion && data.regions && data.regions[wantedRegion]) state.answers.region = wantedRegion;
+      if (wantedGoal && (data.questions.goal.options || []).some((o) => o.id === wantedGoal)) state.answers.goal = wantedGoal;
       applyStatic();
       renderFields();
       renderResults();

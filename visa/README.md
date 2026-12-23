@@ -2,9 +2,12 @@
 
 Standalone static pages at `/visa/`:
 
-- `index.html` — visa application guides for mainland Chinese residents
+- `index.html` — visa application guides for mainland Chinese residents (10
+  regions: US, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South
+  Korea, Hong Kong, Singapore)
 - `plan.html` — local-only information self-check for study/work/skilled/family
-  pathways (Canada, Australia, United Kingdom, New Zealand, Japan, South Korea, United States, Hong Kong, Singapore)
+  pathways (Canada, Australia, United Kingdom, EU Schengen, New Zealand, Japan,
+  South Korea, United States, Hong Kong, Singapore)
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map
@@ -38,6 +41,7 @@ engine.
       "extended_links": [
         {"label_zh": "VisitTheUSA PDF（扩展资料）", "label_en": "VisitTheUSA PDF (further reading)", "url": "files/VisitTheUSA.pdf"}
       ],
+      "eligibility": [{"zh": "…", "en": "…"}],
       "types": [
         {"name_zh": "…", "name_en": "…", "desc_zh": "…", "desc_en": "…"}
       ],
@@ -47,6 +51,10 @@ engine.
       "documents": [
         {"name_zh": "…", "name_en": "…", "detail_zh": "…", "detail_en": "…"}
       ],
+      "fees": {"zh": "…", "en": "…"},
+      "timing": {"zh": "…", "en": "…"},
+      "after_arrival": [{"zh": "…", "en": "…"}],
+      "faq": [{"q_zh": "…", "q_en": "…", "a_zh": "…", "a_en": "…"}],
       "notes": [{"zh": "…", "en": "…"}]
     }
   ]
@@ -61,10 +69,19 @@ Rules for adding or updating a guide:
 - Standalone guides (currently `hk` and `sg`, which have no public region site)
   set `"region_id": null` so no map link is rendered.
 - Every guide needs at least one `https://` official link, bilingual title,
-  summary, steps, documents and notes, plus a review/update stamp.
+  summary, eligibility, types, steps, documents, fees, timing, after-arrival
+  points, FAQ, notes and a review/update stamp. Fees and processing-time notes
+  keep to general rules and link to official sources rather than volatile
+  amounts or fixed durations.
 - `extended_links` may point to a local file under `visa/files/` (for example
   the US guide's `files/VisitTheUSA.pdf`); these files are copied into
   `/visa/files/` when the site is assembled.
+- `data/universities.json` is a copy of the QS top-100 snapshot written by
+  `tools/build_universities.py`. The guide page filters it by `region_id`
+  (map-backed guides), or by `university_country` for standalone guides such as
+  `hk` and `sg`.
+- Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
+  clearing ticks removes the key. No checklist data is uploaded.
 - Keep entries as general information with official links and a clear
   disclaimer. Do not promise approval or present the page as legal advice.
 - After adding a guide, rebuild the site; the regional map top bars
@@ -85,8 +102,10 @@ contains:
   eligibility assessment, legal advice or a promise of any outcome.
 
 The page calculates a qualitative match label from the selected answers and
-shows matched signals and items still to verify. It never sends or stores
-answers.
+shows matched signals and items still to verify. It also offers a comparison
+strip of up to three other destinations for the same goal, using the current
+answers. Deep links like `plan.html?region=eu&goal=study` prefill the form; the
+visa guide page links to the matching region. It never sends or stores answers.
 
 ## Build and checks
 

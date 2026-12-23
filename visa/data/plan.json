@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "disclaimer_zh": "本自测只根据你选择的少量条件给出信息筛选建议，不构成资格评估、法律意见、录取或签证结果承诺。各国规则、配额、职业清单、分数线和费用会变化，最终请以官方移民/教育机构和持牌专业人士的意见为准。页面在浏览器本地计算，不会上传或保存你的答案。",
   "disclaimer_en": "This self-check only suggests information paths from a few selected inputs. It is not an eligibility assessment, legal advice, or a promise of admission, a visa or any outcome. Rules, quotas, occupation lists, points thresholds and fees change; rely on official immigration/education authorities and licensed professionals. Calculations happen locally in your browser; answers are not uploaded or saved.",
   "questions": {
@@ -22,6 +22,11 @@
           "id": "uk",
           "label_zh": "英国",
           "label_en": "United Kingdom"
+        },
+        {
+          "id": "eu",
+          "label_zh": "欧盟申根",
+          "label_en": "EU Schengen"
         },
         {
           "id": "nz",
@@ -2520,6 +2525,264 @@
             "Marriage/birth relationship evidence",
             "Which category fits: DP or LTVP",
             "Pass length, renewal and work eligibility"
+          ]
+        }
+      ]
+    },
+    "eu": {
+      "name_zh": "欧盟申根",
+      "name_en": "EU Schengen",
+      "map_region": "eu",
+      "pathways": [
+        {
+          "id": "eu-study",
+          "goal": "study",
+          "title_zh": "申根国别学习签证/居留许可",
+          "title_en": "Schengen national study visa / residence permit",
+          "summary_zh": "申根短期签证通常不用于长期留学；需被目的国院校录取，并向该国申请国别学习签证或居留许可。语言、资金、保险和住宿要求按目的国而定。",
+          "summary_en": "A Schengen short-stay visa is usually not for long-term study; get admitted by the destination-country institution and apply for a national study visa or residence permit there. Language, funds, insurance and accommodation rules depend on the country.",
+          "official_url": "https://education.ec.europa.eu/study-in-europe",
+          "signals": [
+            {
+              "field": "education",
+              "in": [
+                "college",
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 15,
+              "note_zh": "已有大专/本科及以上学历，便于申请学校",
+              "note_en": "College/bachelor or above helps with admission"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力达到中等及以上，满足课程申请基础",
+              "note_en": "Intermediate+ language supports program application"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 15,
+              "note_zh": "预算可覆盖学费和生活费更有利于材料准备",
+              "note_en": "Moderate+ budget helps cover tuition and living costs"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34"
+              ],
+              "points": 5,
+              "note_zh": "年龄段与常见留学申请阶段相符",
+              "note_en": "Age band fits a common study stage"
+            }
+          ],
+          "verify_zh": [
+            "目的国学习签证/居留许可类型和申请窗口",
+            "学校录取、学费和语言要求",
+            "资金、住宿和旅行医疗保险",
+            "学历认证/APS 等目的国特殊材料"
+          ],
+          "verify_en": [
+            "Destination-country study visa/residence permit type and appointment window",
+            "Admission, tuition and language requirements",
+            "Funds, accommodation and travel medical insurance",
+            "Country-specific steps such as credential recognition or APS"
+          ]
+        },
+        {
+          "id": "eu-work",
+          "goal": "work",
+          "title_zh": "欧盟蓝卡 / 目的国工作许可",
+          "title_en": "EU Blue Card / national work permit",
+          "summary_zh": "欧盟蓝卡面向高技能非欧盟工作者，通常需要雇主 offer 并满足薪资和学历要求；普通工作许可由各国按本国规则审理，资格和雇主责任差异很大。",
+          "summary_en": "The EU Blue Card targets highly qualified non-EU workers and usually requires an employer offer plus salary and qualification thresholds; ordinary work permits follow national rules, so eligibility and employer duties vary widely.",
+          "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+          "signals": [
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 20,
+              "note_zh": "已有 3 年以上相关经验，更容易匹配岗位",
+              "note_en": "3+ years of relevant experience helps match roles"
+            },
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 15,
+              "note_zh": "语言能力有助于雇主申请和职场沟通",
+              "note_en": "Language helps with employer and workplace communication"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 10,
+              "note_zh": "本科及以上学历对专业岗位有帮助",
+              "note_en": "Bachelor+ supports professional roles"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "25_34",
+                "35_44"
+              ],
+              "points": 5,
+              "note_zh": "处于常见工作年龄段",
+              "note_en": "Within a common working-age band"
+            }
+          ],
+          "verify_zh": [
+            "目的国雇主 offer 与岗位职责",
+            "蓝卡/工作许可的薪资与学历门槛",
+            "学历认证、劳动合同和雇主资质",
+            "语言、居留期限和家属随行安排"
+          ],
+          "verify_en": [
+            "Destination-country job offer and duties",
+            "Blue Card/work permit salary and qualification thresholds",
+            "Credential recognition, contract and employer status",
+            "Language, residence duration and family options"
+          ]
+        },
+        {
+          "id": "eu-skilled",
+          "goal": "skilled",
+          "title_zh": "欧盟蓝卡 / 长期居留与永居路径",
+          "title_en": "EU Blue Card / long-term residence and permanent residence",
+          "summary_zh": "技术人才通常先通过欧盟蓝卡或目的国技术/工作路径居留，满足当地居留年限、语言和收入等条件后再申请长期居留或永居；各国规则差异较大。",
+          "summary_en": "Skilled workers often start with an EU Blue Card or a national skilled/work route, then apply for long-term or permanent residence after meeting local residence, language and income conditions; country rules differ significantly.",
+          "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+          "signals": [
+            {
+              "field": "age",
+              "in": [
+                "25_34"
+              ],
+              "points": 20,
+              "note_zh": "25–34 岁通常能获得较好的年龄分数",
+              "note_en": "Age 25–34 usually scores well"
+            },
+            {
+              "field": "age",
+              "in": [
+                "18_24",
+                "35_44"
+              ],
+              "points": 10,
+              "note_zh": "年龄段在常见申请区间内",
+              "note_en": "Age band is within a common application range"
+            },
+            {
+              "field": "education",
+              "in": [
+                "bachelor",
+                "master",
+                "phd"
+              ],
+              "points": 20,
+              "note_zh": "本科及以上学历是技术路径的重要基础",
+              "note_en": "Bachelor+ is an important base for skilled routes"
+            },
+            {
+              "field": "language",
+              "in": [
+                "proficient",
+                "native"
+              ],
+              "points": 20,
+              "note_zh": "语言熟练对就业和长期居留申请很重要",
+              "note_en": "Strong language supports employment and long-term residence applications"
+            },
+            {
+              "field": "experience",
+              "in": [
+                "3_5",
+                "6plus"
+              ],
+              "points": 15,
+              "note_zh": "3 年以上相关经验有助于蓝卡或技术岗位申请",
+              "note_en": "3+ years of relevant experience helps with Blue Card or skilled roles"
+            }
+          ],
+          "verify_zh": [
+            "目的国长期居留/永居居留年限和语言要求",
+            "蓝卡或工作许可的资格与续签条件",
+            "收入、纳税和社会保险记录",
+            "入籍与双重国籍规则（如适用）"
+          ],
+          "verify_en": [
+            "Destination-country long-term/permanent residence years and language rules",
+            "Blue Card or work permit eligibility and renewal conditions",
+            "Income, tax and social-insurance records",
+            "Citizenship and dual-nationality rules where applicable"
+          ]
+        },
+        {
+          "id": "eu-family",
+          "goal": "family",
+          "title_zh": "家庭团聚/配偶居留许可",
+          "title_en": "Family reunification / spouse residence permit",
+          "summary_zh": "非欧盟公民的家庭团聚通常按目的国规则申请居留许可，需满足家庭关系、担保人身份/居留、收入和住房等要求；部分成员国还要求基础语言或融入测试。",
+          "summary_en": "Family reunification for non-EU citizens generally follows national residence-permit rules, requiring family relationship, sponsor status/residence, income and housing evidence; some member states also require basic language or integration tests.",
+          "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en",
+          "signals": [
+            {
+              "field": "language",
+              "in": [
+                "intermediate",
+                "proficient",
+                "native"
+              ],
+              "points": 10,
+              "note_zh": "语言能力有助于申请及在目的国生活",
+              "note_en": "Language helps with the application and daily life"
+            },
+            {
+              "field": "funds",
+              "in": [
+                "moderate",
+                "strong",
+                "high"
+              ],
+              "points": 10,
+              "note_zh": "一定资金准备有助于满足生活与住房要求",
+              "note_en": "Some funds help with living and housing requirements"
+            }
+          ],
+          "verify_zh": [
+            "担保人身份/居留与收入要求",
+            "婚姻/亲属关系证明及认证",
+            "住房、保险和资金证明",
+            "目的国语言/融入测试与居留期限"
+          ],
+          "verify_en": [
+            "Sponsor status/residence and income requirements",
+            "Relationship evidence and legalisation",
+            "Housing, insurance and funds evidence",
+            "Destination-country language/integration tests and permit duration"
           ]
         }
       ]

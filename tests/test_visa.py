@@ -50,16 +50,27 @@ class VisaGuideDataTest(unittest.TestCase):
                 self.assertTrue(link.get("label_zh") and link.get("label_en"), (rid, link))
                 self.assertTrue((VISA / link["url"]).resolve().is_relative_to(VISA.resolve()), (rid, link))
                 self.assertTrue((VISA / link["url"]).is_file(), (rid, link))
-            for section in ("types", "steps", "documents", "notes"):
+            for section in ("eligibility", "types", "steps", "documents", "after_arrival", "faq", "notes"):
                 self.assertTrue(g.get(section), f"{rid}: {section}")
+            for key in ("fees", "timing"):
+                self.assertTrue(g.get(key, {}).get("zh") and g.get(key, {}).get("en"), (rid, key))
+            for item in g["eligibility"] + g["after_arrival"]:
+                self.assertTrue(item.get("zh") and item.get("en"), rid)
             for step in g["steps"]:
                 for key in ("title_zh", "title_en", "detail_zh", "detail_en"):
                     self.assertTrue(step.get(key), (rid, key))
             for doc in g["documents"]:
                 for key in ("name_zh", "name_en", "detail_zh", "detail_en"):
                     self.assertTrue(doc.get(key), (rid, key))
+            for item in g["faq"]:
+                for key in ("q_zh", "q_en", "a_zh", "a_en"):
+                    self.assertTrue(item.get(key), (rid, key))
             for note in g["notes"]:
                 self.assertTrue(note.get("zh") and note.get("en"), rid)
+        by_id = {g["id"]: g for g in guides()}
+        self.assertEqual(by_id["hk"].get("university_country"), "Hong Kong SAR China")
+        self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
+        self.assertTrue((VISA / "data" / "universities.json").is_file())
 
     def test_page_is_self_contained_and_has_disclaimer(self):
         page = (VISA / "index.html").read_text(encoding="utf-8")
@@ -160,7 +171,7 @@ class VisaGuideDataTest(unittest.TestCase):
         plan = json.loads((VISA / "data" / "plan.json").read_text(encoding="utf-8"))
         self.assertTrue(plan["disclaimer_zh"].strip())
         self.assertTrue(plan["disclaimer_en"].strip())
-        self.assertEqual(set(plan["regions"]), {"ca", "au", "uk", "nz", "jp", "kr", "us", "hk", "sg"})
+        self.assertEqual(set(plan["regions"]), {"ca", "au", "uk", "nz", "jp", "kr", "us", "hk", "sg", "eu"})
         self.assertEqual({o["id"] for o in plan["questions"]["region"]["options"]}, set(plan["regions"]))
         for rid, region in plan["regions"].items():
             goals = {p["goal"] for p in region["pathways"]}
@@ -181,6 +192,13 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('fetch("data/plan.json")', script)
         self.assertNotIn("innerHTML", script)
         self.assertIn('href="plan.html"', (VISA / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("compareSection", script)
+        self.assertIn('qp.get("region")', script)
+        visa_js = (VISA / "visa.js").read_text(encoding="utf-8")
+        self.assertIn("fetch(\"data/universities.json\")", visa_js)
+        self.assertIn("twifa.checklist.v1.", visa_js)
+        self.assertIn('plan.html?region=', visa_js)
+        self.assertNotIn("innerHTML", visa_js)
 
 
 if __name__ == "__main__":
