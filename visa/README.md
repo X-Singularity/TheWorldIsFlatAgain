@@ -110,6 +110,9 @@ contains:
   `skilled`, `family`), bilingual titles/summaries, an official URL, reference
   `signals` (`field`, accepted option ids, `points`, bilingual note), and
   bilingual `verify_zh`/`verify_en` lists.
+- `regions.*.graduate_routes`: post-study work and long-term residence steps
+  (`id`, bilingual `title`/`summary`, `official_url`) plus bilingual title/note;
+  shown for the `study` and `work` goals and checked by `tools/check_links.py`.
 - A disclaimer making clear that results are an information screen, not an
   eligibility assessment, legal advice or a promise of any outcome.
 

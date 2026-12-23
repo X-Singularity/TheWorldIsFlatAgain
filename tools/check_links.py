@@ -53,6 +53,10 @@ def urls_from_plan(data: dict) -> dict[str, set[str]]:
             url = pathway.get("official_url")
             if isinstance(url, str) and url.startswith(("http://", "https://")):
                 out.setdefault(url, set()).add(f"plan:{rid}:{pathway.get('id', '?')}")
+        for step in (region.get("graduate_routes") or {}).get("steps", []):
+            url = step.get("official_url")
+            if isinstance(url, str) and url.startswith(("http://", "https://")):
+                out.setdefault(url, set()).add(f"plan:{rid}:graduate:{step.get('id', '?')}")
     return out
 
 

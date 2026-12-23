@@ -23,11 +23,14 @@ class LinkCheckTest(unittest.TestCase):
         }
         plan = {
             "regions": {
-                "cc": {"pathways": [{"id": "cc-study", "official_url": "https://example.org/a"}]},
+                "cc": {
+                    "pathways": [{"id": "cc-study", "official_url": "https://example.org/a"}],
+                    "graduate_routes": {"steps": [{"id": "cc-grad", "official_url": "https://example.org/grad"}]},
+                },
             }
         }
         urls = dict(check_links.collect_urls(guides, plan))
-        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b", "https://example.org/portal"})
+        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b", "https://example.org/portal", "https://example.org/grad"})
         self.assertEqual(urls["https://example.org/a"], ["guide:aa", "guide:bb", "plan:cc:cc-study"])
         self.assertEqual(urls["https://example.org/portal"], ["guide:bb:portal:fr"])
 

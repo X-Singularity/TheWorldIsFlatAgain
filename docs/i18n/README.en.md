@@ -48,7 +48,7 @@ States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, Sout
 **Regional universities:** every regional map's top bar has a **Universities** entry that opens an Almanac page listing the universities located in that region that rank in the QS World University Rankings 2027 global top 100, with global rank, city and official QS links. Snapshot and rebuild script: [`universities/`](../../universities/).
 
 **Planning self-check:** [open the self-check](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —
-a local-only information screen for study, work, skilled-migration and family
+a local-only information screen (including post-study work and long-term residence routes) for study, work, skilled-migration and family
 pathways in Canada, Australia, the UK, EU Schengen, New Zealand, Japan, South Korea, the United States, Hong Kong and Singapore, using age, education, language,
 experience and budget. Results point to official pages and are not eligibility
 or legal advice; answers stay in the browser.

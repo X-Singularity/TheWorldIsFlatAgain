@@ -161,6 +161,35 @@
     return { score, matched, total: signals.length };
   }
 
+  function renderGraduate(region, regionId, goal) {
+    if (goal !== "study" && goal !== "work") return null;
+    const routes = region && region.graduate_routes;
+    if (!routes || !Array.isArray(routes.steps) || !routes.steps.length) return null;
+    const section = node("section", "graduate");
+    section.append(node("h3", "", lang === "zh" ? (routes.title_zh || routes.title_en || "") : (routes.title_en || routes.title_zh || "")));
+    const note = lang === "zh" ? (routes.note_zh || routes.note_en || "") : (routes.note_en || routes.note_zh || "");
+    if (note) section.append(node("p", "form-note", note));
+    const ol = node("ol", "graduate-steps");
+    for (const step of routes.steps) {
+      const li = node("li", "graduate-step");
+      const link = node("a", "official-link", L("official"));
+      link.href = step.official_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      li.append(
+        node("strong", "", lang === "zh" ? (step.title_zh || step.title_en || "") : (step.title_en || step.title_zh || "")),
+        node("span", "", lang === "zh" ? (step.summary_zh || step.summary_en || "") : (step.summary_en || step.summary_zh || "")),
+        link,
+      );
+      ol.append(li);
+    }
+    section.append(ol);
+    const guide = node("a", "region-link", L("guide"));
+    guide.href = `index.html?guide=${encodeURIComponent(regionId)}${lang === "en" ? "&lang=en" : ""}`;
+    section.append(guide);
+    return section;
+  }
+
   function renderResults() {
     if (!state.data) return;
     resultsEl.textContent = "";
@@ -235,6 +264,8 @@
       card.append(node("p", "form-note", L("scoreNote")));
       resultsEl.append(card);
     }
+    const graduate = renderGraduate(region, regionId, goal);
+    if (graduate) resultsEl.append(graduate);
     const compare = compareSection(regionId, goal);
     if (compare) resultsEl.append(compare);
   }
