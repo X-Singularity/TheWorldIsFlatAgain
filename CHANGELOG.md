@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.11 — 2026-12-23
+
+- Added five more Schengen destination portal groups to the EU guide:
+  Austria, Czechia, Hungary, Poland and Denmark, with official mission/ministry
+  and VFS centre links plus bilingual notes (EU guide now has 15 portal groups).
+- Included all new links in the weekly link checker.
+
 ## v0.5.10 — 2026-12-23
 
 - Added generated **On this page / 本页目录** anchor navigation to every visa
