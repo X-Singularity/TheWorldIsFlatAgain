@@ -487,7 +487,39 @@
             "Medical, police and other checks"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：先确认毕业后工作许可，再规划工作签证与技术移民/永居；资格、时长和申请窗口以官方最新说明为准。",
+        "note_en": "Common transition example: confirm post-study work eligibility, then plan work and skilled/permanent residence routes; eligibility, durations and windows follow official guidance.",
+        "steps": [
+          {
+            "id": "ca-pgwp",
+            "title_zh": "毕业后工作许可（PGWP）",
+            "title_en": "Post-Graduation Work Permit (PGWP)",
+            "summary_zh": "在指定学习机构完成符合要求的课程后，可申请毕业后工作许可；需核对学校/课程资格、语言或专业领域要求及申请时限。",
+            "summary_en": "After completing an eligible program at a designated learning institution, you may apply for a post-graduation work permit; check school/program eligibility, language/field requirements and application deadlines.",
+            "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html"
+          },
+          {
+            "id": "ca-express",
+            "title_zh": "工作积累与技术移民",
+            "title_en": "Work experience and skilled migration",
+            "summary_zh": "积累加拿大工作经验后，核对 Express Entry（联邦技术/经验/技工）或省提名等路径的资格、语言和职业要求。",
+            "summary_en": "After gaining Canadian work experience, check Express Entry (federal skilled/Canadian experience/trades) or provincial nomination requirements for language, occupation and eligibility.",
+            "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+          },
+          {
+            "id": "ca-pr",
+            "title_zh": "永久居民申请",
+            "title_en": "Permanent residence application",
+            "summary_zh": "获得邀请或省提名后递交永久居民申请；保持身份、如实申报工作与居住信息。",
+            "summary_en": "After an invitation or provincial nomination, submit the permanent residence application; maintain status and declare work and residence information truthfully.",
+            "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada.html"
+          }
+        ]
+      }
     },
     "au": {
       "name_zh": "澳大利亚",
@@ -744,7 +776,39 @@
             "Health, character and English requirements"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：先确认毕业生临时签证资格，再规划技术工作与永居路径；资格、时长和分数以官方最新说明为准。",
+        "note_en": "Common transition example: confirm temporary graduate visa eligibility, then plan skilled work and permanent residence; eligibility, durations and points follow official guidance.",
+        "steps": [
+          {
+            "id": "au-485",
+            "title_zh": "临时毕业生签证（485）",
+            "title_en": "Temporary Graduate visa (subclass 485)",
+            "summary_zh": "在符合要求的澳大利亚课程毕业后，可核对 Temporary Graduate 485 签证；具体 stream、专业和地区要求以官方为准。",
+            "summary_en": "After an eligible Australian qualification, check the Temporary Graduate 485 visa; stream, field and regional requirements follow official guidance.",
+            "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485"
+          },
+          {
+            "id": "au-skilled-work",
+            "title_zh": "技术工作与独立技术移民",
+            "title_en": "Skilled work and independent migration",
+            "summary_zh": "积累相关工作经验后，核对技能独立/州担保/雇主担保等签证的职业清单、技能评估和打分要求。",
+            "summary_en": "After gaining relevant work experience, check occupation lists, skills assessment and points for skilled independent/state-nominated/employer-sponsored visas.",
+            "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189"
+          },
+          {
+            "id": "au-pr",
+            "title_zh": "永久居留路径",
+            "title_en": "Permanent residence pathways",
+            "summary_zh": "通过技术移民、雇主担保或偏远地区等路径申请永居；需满足职业、分数、健康和品行等要求。",
+            "summary_en": "Apply for permanent residence through skilled, employer-sponsored or regional pathways; occupation, points, health and character requirements must be met.",
+            "official_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"
+          }
+        ]
+      }
     },
     "uk": {
       "name_zh": "英国",
@@ -981,7 +1045,39 @@
             "Visa length and extension/settlement path"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：先确认 Graduate Route，再规划雇主担保工作与永居；资格、薪资和居住年限以官方最新说明为准。",
+        "note_en": "Common transition example: confirm Graduate Route eligibility, then plan sponsored work and settlement; eligibility, salary and residence thresholds follow official guidance.",
+        "steps": [
+          {
+            "id": "uk-graduate",
+            "title_zh": "毕业生签证（Graduate Route）",
+            "title_en": "Graduate Route",
+            "summary_zh": "在英国高校完成符合要求的学位后，可申请 Graduate Route 临时居留和工作；需核对学校/课程、申请时间和签证要求。",
+            "summary_en": "After an eligible UK degree, you may apply for the Graduate Route for temporary residence and work; check institution/course, timing and visa requirements.",
+            "official_url": "https://www.gov.uk/graduate-visa"
+          },
+          {
+            "id": "uk-skilled-worker",
+            "title_zh": "技术工人签证（Skilled Worker）",
+            "title_en": "Skilled Worker visa",
+            "summary_zh": "毕业后找到符合条件的雇主担保岗位，可申请 Skilled Worker；需满足雇主担保、岗位和薪资等要求。",
+            "summary_en": "Find an eligible employer-sponsored role after graduation and apply for Skilled Worker; sponsorship, role and salary requirements apply.",
+            "official_url": "https://www.gov.uk/skilled-worker-visa"
+          },
+          {
+            "id": "uk-settle",
+            "title_zh": "长期居留与永居（ILR）",
+            "title_en": "Long-term residence and settlement (ILR)",
+            "summary_zh": "持工作等符合条件签证在英长期居住并满足连续居住、语言/生活知识等要求后，可核对申请永居（ILR）。",
+            "summary_en": "After qualifying residence on an eligible visa and meeting continuous-residence, language/life-knowledge and other requirements, check indefinite leave to remain (ILR).",
+            "official_url": "https://www.gov.uk/settle-in-the-uk"
+          }
+        ]
+      }
     },
     "nz": {
       "name_zh": "新西兰",
@@ -1238,7 +1334,39 @@
             "Temporary/resident category and processing time"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：先确认 Post Study Work 签证，再规划技术工作与居民签证；学历、雇主和打分要求以官方最新说明为准。",
+        "note_en": "Common transition example: confirm the Post Study Work Visa, then plan skilled work and residence; qualification, employer and points requirements follow official guidance.",
+        "steps": [
+          {
+            "id": "nz-post-study",
+            "title_zh": "毕业后工作签证（Post Study Work）",
+            "title_en": "Post Study Work Visa",
+            "summary_zh": "在符合要求的院校完成课程后，可核对 Post Study Work Visa；需确认学历/院校资格及申请条件。",
+            "summary_en": "After completing an eligible qualification, check the Post Study Work Visa; qualification, institution and application requirements apply.",
+            "official_url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/post-study-work-visa"
+          },
+          {
+            "id": "nz-skilled",
+            "title_zh": "技术工作与 Skilled Migrant",
+            "title_en": "Skilled work and Skilled Migrant Category",
+            "summary_zh": "获得技能工作或满足 Skilled Migrant Category 要求后，可申请工作或居民签证；核对职业、薪资、语言和打分要求。",
+            "summary_en": "With skilled work or an eligible profile, check work or residence under the Skilled Migrant Category; occupation, salary, language and points requirements apply.",
+            "official_url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/skilled-migrant-category-resident-visa"
+          },
+          {
+            "id": "nz-residence",
+            "title_zh": "居民签证与长期居留",
+            "title_en": "Residence visa and long-term stay",
+            "summary_zh": "满足居民签证条件后递交申请；后续永久居留/公民路径按移民局要求另行确认。",
+            "summary_en": "Apply for a resident visa when requirements are met; check subsequent permanent-residence/citizenship routes with Immigration New Zealand.",
+            "official_url": "https://www.immigration.govt.nz/"
+          }
+        ]
+      }
     },
     "jp": {
       "name_zh": "日本",
@@ -1495,7 +1623,39 @@
             "Embassy checklist and visa length"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：毕业后就职活动、工作类在留资格与永住；具体在留资格和期限以出入国在留管理厅最新说明为准。",
+        "note_en": "Common transition example: post-graduation job hunting, work status and permanent residence; specific statuses and durations follow the Immigration Services Agency.",
+        "steps": [
+          {
+            "id": "jp-job-hunting",
+            "title_zh": "毕业后就职活动（特定活动等）",
+            "title_en": "Post-graduation job hunting (Designated Activities, etc.)",
+            "summary_zh": "日本毕业后可申请就职活动等在留资格（如「特定活動」），通常需要学校推荐/证明；具体资格和期限以出入国在留管理厅为准。",
+            "summary_en": "After graduation in Japan, you may apply for a job-hunting status such as Designated Activities, usually with school recommendation/evidence; eligibility and duration follow the Immigration Services Agency.",
+            "official_url": "https://www.moj.go.jp/isa/index.html"
+          },
+          {
+            "id": "jp-work",
+            "title_zh": "工作类在留资格",
+            "title_en": "Work status of residence",
+            "summary_zh": "找到工作后申请与岗位匹配的在留资格（如「技術・人文知識・国際業務」等），需核对学历、工作内容和雇主材料。",
+            "summary_en": "After finding a job, apply for the matching work status (such as Engineer/Specialist in Humanities/International Services); qualifications, duties and employer documents are checked.",
+            "official_url": "https://www.moj.go.jp/isa/index.html"
+          },
+          {
+            "id": "jp-pr",
+            "title_zh": "长期居留与永住",
+            "title_en": "Long-term residence and permanent residence",
+            "summary_zh": "持长期在留资格并满足在留年限、纳税/社保和守法等要求后，可申请永住或定住；以法务省/出入国在留管理厅为准。",
+            "summary_en": "With long-term status and the required years of residence, tax/social-insurance and compliance record, you may apply for permanent residence; follow Ministry of Justice/Immigration Services Agency guidance.",
+            "official_url": "https://www.moj.go.jp/isa/index.html"
+          }
+        ]
+      }
     },
     "kr": {
       "name_zh": "韩国",
@@ -1752,7 +1912,39 @@
             "Visa length and residence renewal path"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：毕业后求职/工作签证与长期居留；具体在留资格、材料和期限以韩国法务部/使领馆最新说明为准。",
+        "note_en": "Common transition example: post-graduation job seeking/work visas and long-term residence; statuses, documents and durations follow Korean immigration/mission guidance.",
+        "steps": [
+          {
+            "id": "kr-job-seeking",
+            "title_zh": "毕业后求职/工作签证",
+            "title_en": "Post-graduation job seeking / work visa",
+            "summary_zh": "韩国毕业生可核对求职签证（如 D-10）或转为工作签证的路径，需满足出入境/使领馆要求。",
+            "summary_en": "Korean graduates can check job-seeking visas (such as D-10) or paths to work visas under immigration/mission requirements.",
+            "official_url": "https://www.visa.go.kr/"
+          },
+          {
+            "id": "kr-work",
+            "title_zh": "雇主担保工作",
+            "title_en": "Employer-sponsored work",
+            "summary_zh": "找到韩国雇主后申请对应工作签证，需核对雇用合同、学历/经验和雇主材料。",
+            "summary_en": "After finding a Korean employer, apply for the matching work visa; check the employment contract, qualifications/experience and employer documents.",
+            "official_url": "https://www.overseas.mofa.go.kr/cn-zh/index.do"
+          },
+          {
+            "id": "kr-residence",
+            "title_zh": "长期居留与永住",
+            "title_en": "Long-term residence and permanent residence",
+            "summary_zh": "满足居住、收入、语言/守法等条件后可申请永住或长期居留，具体以韩国法务部/出入境为准。",
+            "summary_en": "After meeting residence, income, language/compliance and other conditions, you may apply for permanent or long-term residence; follow Korean immigration guidance.",
+            "official_url": "https://www.visa.go.kr/"
+          }
+        ]
+      }
     },
     "us": {
       "name_zh": "美国",
@@ -2009,7 +2201,39 @@
             "Priority dates, visa category and processing time"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：F-1 毕业后 OPT、雇主担保工作签证与绿卡；资格、名额和排期以 USCIS/国务院最新说明为准。",
+        "note_en": "Common transition example: F-1 OPT, employer-sponsored work visas and green cards; eligibility, caps and visa bulletin dates follow USCIS/State Department guidance.",
+        "steps": [
+          {
+            "id": "us-opt",
+            "title_zh": "OPT 实习工作许可",
+            "title_en": "Optional Practical Training (OPT)",
+            "summary_zh": "F-1 学生完成学业前后可核对 Optional Practical Training（OPT）及 STEM 延期等资格，工作需与专业相关并遵守 USCIS 规定。",
+            "summary_en": "F-1 students can check Optional Practical Training (OPT) and STEM extension eligibility before/after completing studies; work must relate to the major and follow USCIS rules.",
+            "official_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+          },
+          {
+            "id": "us-h1b",
+            "title_zh": "雇主担保工作签证（如 H-1B）",
+            "title_en": "Employer-sponsored work visa (such as H-1B)",
+            "summary_zh": "OPT 期间或之后，雇主可尝试申请 H-1B 等工作签证；需关注名额、抽签、雇主和岗位要求。",
+            "summary_en": "During or after OPT, an employer may sponsor an H-1B or other work visa; check caps, lotteries, employer and role requirements.",
+            "official_url": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+          },
+          {
+            "id": "us-green-card",
+            "title_zh": "长期居留/绿卡",
+            "title_en": "Long-term residence / green card",
+            "summary_zh": "雇主担保、家庭或其他移民类别可申请绿卡；排期、资格和配额以 USCIS/国务院官方为准。",
+            "summary_en": "Employer-sponsored, family or other immigrant categories may lead to a green card; priority dates, eligibility and quotas follow USCIS/State Department guidance.",
+            "official_url": "https://www.uscis.gov/green-card"
+          }
+        ]
+      }
     },
     "hk": {
       "name_zh": "香港",
@@ -2269,7 +2493,39 @@
             "Dependant stay length and renewal"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：非本地毕业生留港（IANG）、工作/人才计划与永久居民；具体资格和逗留条件以入境事务处最新说明为准。",
+        "note_en": "Common transition example: IANG for non-local graduates, work/talent schemes and permanent residence; eligibility and stay conditions follow the Immigration Department.",
+        "steps": [
+          {
+            "id": "hk-iang",
+            "title_zh": "非本地毕业生留港安排（IANG）",
+            "title_en": "Immigration Arrangements for Non-local Graduates (IANG)",
+            "summary_zh": "在港认可院校毕业的非本地毕业生（符合条件）可申请 IANG 留港工作；需核对毕业院校/课程及入境处要求。",
+            "summary_en": "Eligible non-local graduates of recognised Hong Kong institutions may apply for IANG to stay and work; check institution/programme and Immigration Department requirements.",
+            "official_url": "https://www.immd.gov.hk/eng/services/visas/IANG.html"
+          },
+          {
+            "id": "hk-work",
+            "title_zh": "工作/人才计划",
+            "title_en": "Work and talent schemes",
+            "summary_zh": "在港工作可由雇主申请 ASMTP 等，或按优才 QMAS/高才通 TTPS 等人才计划申请；按个人情况选择。",
+            "summary_en": "For work in Hong Kong, an employer may apply under ASMTP or you may consider talent schemes such as QMAS/TTPS; choose according to your situation.",
+            "official_url": "https://www.immd.gov.hk/eng/services/visas/ASMTP.html"
+          },
+          {
+            "id": "hk-pr",
+            "title_zh": "香港永久居民",
+            "title_en": "Hong Kong permanent residence",
+            "summary_zh": "通常连续通常居住满 7 年可申请香港永久居留权，需符合入境事务处审核和其他条件。",
+            "summary_en": "Seven years of ordinary continuous residence may support a Hong Kong permanent residence application, subject to Immigration Department assessment and other conditions.",
+            "official_url": "https://www.immd.gov.hk/eng/"
+          }
+        ]
+      }
     },
     "sg": {
       "name_zh": "新加坡",
@@ -2527,7 +2783,31 @@
             "Pass length, renewal and work eligibility"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：毕业后由雇主申请工作准证，再规划 PR；没有自动毕业生工作准证，资格和配额以 MOM/ICA 最新说明为准。",
+        "note_en": "Common transition example: post-study employer-sponsored work pass, then PR; there is no automatic post-study work pass—eligibility and quotas follow MOM/ICA guidance.",
+        "steps": [
+          {
+            "id": "sg-work",
+            "title_zh": "毕业后转工作准证（EP/S Pass）",
+            "title_en": "Post-study work pass (EP/S Pass)",
+            "summary_zh": "新加坡毕业生通常需获得雇主 offer 并由雇主申请 EP 或 S Pass；学生准证不会自动转为工作准证。",
+            "summary_en": "Singapore graduates usually need an employer offer and employer-sponsored EP or S Pass; a Student's Pass does not automatically convert to a work pass.",
+            "official_url": "https://www.mom.gov.sg/passes-and-permits/employment-pass"
+          },
+          {
+            "id": "sg-pr",
+            "title_zh": "永久居民（PR）",
+            "title_en": "Permanent Residence (PR)",
+            "summary_zh": "持工作准证并符合条件后可向 ICA 申请 PR；审理综合考虑经济贡献、家庭、居住等，不保证获批。",
+            "summary_en": "With a work pass and eligible profile, you may apply for PR with ICA; assessment considers economic contribution, family and residence, with no guarantee.",
+            "official_url": "https://www.ica.gov.sg/reside/PR"
+          }
+        ]
+      }
     },
     "eu": {
       "name_zh": "欧盟申根",
@@ -2785,7 +3065,39 @@
             "Destination-country language/integration tests and permit duration"
           ]
         }
-      ]
+      ],
+      "graduate_routes": {
+        "title_zh": "毕业后工作与长期居留路径",
+        "title_en": "Post-study work and long-term residence routes",
+        "note_zh": "常见衔接示例：毕业后求职/工作居留、蓝卡或目的国工作许可，再到长期居留/永居；毕业后的工作选项和期限由各国规定。",
+        "note_en": "Common transition example: post-study job-seeking/work residence, Blue Card or national work permit, then long-term/permanent residence; post-study options and durations vary by country.",
+        "steps": [
+          {
+            "id": "eu-graduate",
+            "title_zh": "毕业后求职/工作居留",
+            "title_en": "Post-study job-seeking / work residence",
+            "summary_zh": "许多申根国家为毕业生提供求职或工作居留选项，但名称、期限和申请条件由各国规定；请按目的国移民局核对。",
+            "summary_en": "Many Schengen countries offer post-study job-seeking or work residence options, but names, durations and conditions are set nationally; check the destination immigration authority.",
+            "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en"
+          },
+          {
+            "id": "eu-blue-card",
+            "title_zh": "欧盟蓝卡/技术工作",
+            "title_en": "EU Blue Card / skilled work",
+            "summary_zh": "找到符合薪资和学历要求的工作后，可核对欧盟蓝卡或目的国工作许可；各国门槛不同。",
+            "summary_en": "After finding a job meeting salary and qualification requirements, check the EU Blue Card or national work permit; thresholds vary by country.",
+            "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en"
+          },
+          {
+            "id": "eu-long-term",
+            "title_zh": "长期居留/永居",
+            "title_en": "Long-term / permanent residence",
+            "summary_zh": "在目的国合法居留并满足年限、语言、收入等要求后，可申请长期居留或永久居留；以各国规则为准。",
+            "summary_en": "After lawful residence meeting national years, language and income requirements, you may apply for long-term or permanent residence under national rules.",
+            "official_url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en"
+          }
+        ]
+      }
     }
   }
 }

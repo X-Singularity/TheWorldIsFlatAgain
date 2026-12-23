@@ -187,6 +187,16 @@ class VisaGuideDataTest(unittest.TestCase):
         for rid, region in plan["regions"].items():
             goals = {p["goal"] for p in region["pathways"]}
             self.assertEqual(goals, {"study", "work", "skilled", "family"}, rid)
+            graduate = region.get("graduate_routes")
+            self.assertTrue(graduate and graduate.get("title_zh") and graduate.get("title_en"), f"{rid}: graduate title")
+            self.assertTrue(graduate.get("note_zh") and graduate.get("note_en"), f"{rid}: graduate note")
+            steps = graduate.get("steps") or []
+            self.assertGreaterEqual(len(steps), 2, rid)
+            self.assertEqual(len({s["id"] for s in steps}), len(steps), f"{rid}: duplicate graduate step ids")
+            for step in steps:
+                for key in ("id", "title_zh", "title_en", "summary_zh", "summary_en"):
+                    self.assertTrue(step.get(key), (rid, key))
+                self.assertTrue(step.get("official_url", "").startswith("https://"), (rid, step.get("id")))
             for p in region["pathways"]:
                 self.assertTrue(p["official_url"].startswith("https://"), (rid, p["id"]))
                 self.assertTrue(p["title_zh"] and p["title_en"], (rid, p["id"]))
@@ -204,6 +214,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertNotIn("innerHTML", script)
         self.assertIn('href="plan.html"', (VISA / "index.html").read_text(encoding="utf-8"))
         self.assertIn("compareSection", script)
+        self.assertIn("renderGraduate", script)
         self.assertIn('qp.get("region")', script)
         visa_js = (VISA / "visa.js").read_text(encoding="utf-8")
         self.assertIn("fetch(\"data/universities.json\")", visa_js)

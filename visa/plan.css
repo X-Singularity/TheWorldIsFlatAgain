@@ -103,6 +103,13 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 .official-link:hover { border-color: var(--gold); color: #fff; }
 .official-link::after { content: "↗"; font-size: 12px; opacity: .75; }
 .region-link { font-size: 12px; }
+.graduate { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; background: linear-gradient(180deg, var(--panel), #0f1922); }
+.graduate h3 { margin: 0 0 4px; font-size: 15px; color: var(--gold-soft); letter-spacing: .04em; }
+.graduate-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.graduate-step { border-left: 2px solid var(--gold); padding: 2px 0 2px 12px; display: grid; gap: 4px; }
+.graduate-step strong { color: var(--ink); font-size: 14px; }
+.graduate-step span { color: var(--dim); font-size: 13px; }
+.graduate-step .official-link { justify-self: start; }
 .compare { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; background: var(--panel); }
 .compare h3 { margin: 0 0 4px; font-size: 14px; color: var(--gold-soft); letter-spacing: .04em; }
 .compare-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
