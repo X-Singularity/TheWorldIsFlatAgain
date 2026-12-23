@@ -79,8 +79,10 @@ Rules for adding or updating a guide:
   bilingual `districts_*`, `booking_*` and `notes_*` guidance for consular
   districts and booking channels.
 - `extended_links` may point to a local file under `visa/files/` (for example
-  the US guide's `files/VisitTheUSA.pdf`); these files are copied into
-  `/visa/files/` when the site is assembled.
+  the US guide's `files/VisitTheUSA.pdf` and public reference PDFs under
+  `visa/files/us/` such as the I-765 packet, DS-160 change instructions and
+  EducationUSA handbooks); these files are copied into `/visa/files/` when the
+  site is assembled. Personal documents must never be added to the repo.
 - `data/universities.json` is a copy of the QS top-100 snapshot written by
   `tools/build_universities.py`. The guide page filters it by `region_id`
   (map-backed guides), or by `university_country` for standalone guides such as

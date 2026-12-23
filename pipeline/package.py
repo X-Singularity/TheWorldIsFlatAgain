@@ -58,8 +58,18 @@ SOURCE_ITEMS = [
 SKIP_NAMES = {"__pycache__", ".DS_Store", ".venv"}
 SKIP_SUFFIXES = {".pyc", ".part"}
 # Per-prefix exclusions for material packaged separately. The 66.7 MB VisitTheUSA.pdf is
-# uploaded as its own release asset; keep it out of both zips to keep them small.
-SKIP_PATHS: set[tuple[str, ...]] = {PDF_REL}
+# uploaded as its own release asset; keep it out of both zips to keep them small. The
+# other reference PDFs under visa/files are part of the assembled site; exclude them
+# from the source archive so they are not duplicated there.
+SKIP_PATHS: set[tuple[str, ...]] = {
+    PDF_REL,
+    ("visa", "files", "us", "i-765.pdf"),
+    ("visa", "files", "us", "i-765-instructions.pdf"),
+    ("visa", "files", "us", "i-765ws.pdf"),
+    ("visa", "files", "us", "ds-160-change-barcode-cn.pdf"),
+    ("visa", "files", "us", "educationusa-undergraduate-study.pdf"),
+    ("visa", "files", "us", "educationusa-define-priorities-short-term.pdf"),
+}
 SITE_SKIP_PATHS: set[tuple[str, ...]] = {PDF_REL}
 
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
