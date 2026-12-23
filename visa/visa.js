@@ -336,6 +336,7 @@
   }
 
   function renderUniversities(g) {
+    if (g.show_universities === false) return;
     guideEl.append(node("h3", "", L("universities")));
     const unis = guideUniversities(g);
     if (!unis.length) {
@@ -749,9 +750,12 @@ ${links}
       node("p", "g-summary", g[`summary_${zh()}`] || g.summary_zh || ""),
     );
 
-    const planLink = node("a", "official-link plan-link", L("planCta"));
-    planLink.href = `plan.html?region=${encodeURIComponent(g.id)}${lang === "en" ? "&lang=en" : ""}`;
-    guideEl.append(node("p", "guide-actions"), planLink);
+    const planRegion = g.plan_region === null ? null : (g.plan_region || g.id);
+    if (planRegion) {
+      const planLink = node("a", "official-link plan-link", L("planCta"));
+      planLink.href = `plan.html?region=${encodeURIComponent(planRegion)}${lang === "en" ? "&lang=en" : ""}`;
+      guideEl.append(node("p", "guide-actions"), planLink);
+    }
 
     if (Array.isArray(g.official_links) && g.official_links.length) {
       guideEl.append(node("h3", "", L("official")));
