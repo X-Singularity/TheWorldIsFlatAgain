@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.10 — 2026-12-23
+
+- Added generated **On this page / 本页目录** anchor navigation to every visa
+  guide.
+- Added sidebar cross-guide search with highlighted snippets, no-results state
+  and region filter; results jump directly to the matching guide.
+- Added **Export Markdown** and standalone **Export HTML** checklist exports
+  (alongside txt/print), including ticked documents, timeline, official links
+  and disclaimer.
+- Updated READMEs, visa documentation, styles and tests.
+
 ## v0.5.9 — 2026-12-23
 
 - Added post-study work and long-term residence routes (`graduate_routes`) for
