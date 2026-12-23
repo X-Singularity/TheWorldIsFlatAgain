@@ -143,6 +143,24 @@ class VisaGuideDataTest(unittest.TestCase):
         }
         self.assertIn("visa/data/plan.json", source_files)
         self.assertNotIn("visa/files/VisitTheUSA.pdf", source_files)
+
+        # The release is split into site zip + source zip + PDF; the PDF stays out of both zips.
+        pdf_rel = ("visa", "files", "VisitTheUSA.pdf")
+        self.assertEqual(package.SITE_ZIP, "theworldisflatagain-site.zip")
+        self.assertEqual(package.SOURCE_ZIP, "theworldisflatagain-source.zip")
+        self.assertIn(pdf_rel, package.SKIP_PATHS)
+        self.assertIn(pdf_rel, package.SITE_SKIP_PATHS)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "visa" / "files").mkdir(parents=True)
+            (base / "visa" / "data").mkdir(parents=True)
+            (base / "visa" / "files" / "VisitTheUSA.pdf").write_bytes(b"pdf")
+            (base / "visa" / "data" / "guides.json").write_text("{}", encoding="utf-8")
+            site_names = {
+                f.relative_to(base).as_posix()
+                for f in package._files(base, ["."], package.SITE_SKIP_PATHS)
+            }
+            self.assertEqual(site_names, {"visa/data/guides.json"})
         live = (ROOT / "tools" / "check_live.py").read_text(encoding="utf-8")
         self.assertIn('"/visa/"', live)
         self.assertIn('"/visa/data/guides.json"', live)

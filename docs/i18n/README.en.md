@@ -30,8 +30,10 @@ included GitHub Pages workflow.
 — v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
 a Winkel Tripel world overview, 10 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
 study/migration planning self-check, the translated region-neutral Almanac and the
-project slogan. Releases include a
-`theworldisflatagain.zip` bundle (site + source).
+project slogan. Releases attach
+`theworldisflatagain-site.zip` (the assembled site, without the large PDF),
+`theworldisflatagain-source.zip` (source code), and `VisitTheUSA.pdf` separately; place the PDF under
+`visa/files/` in the extracted site to open the US guide link offline.
 
 **World overview:** [open the map](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) —
 175 countries and the visa-region visualizers on one Winkel Tripel map. Scroll or pinch to zoom,
