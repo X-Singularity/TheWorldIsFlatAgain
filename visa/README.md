@@ -4,7 +4,8 @@ Standalone static pages at `/visa/`:
 
 - `index.html` — visa application guides for mainland Chinese residents (10
   regions: US, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South
-  Korea, Hong Kong, Singapore)
+  Korea, Hong Kong, Singapore, plus a Chinese passport and exit-entry documents
+  guide)
 - `plan.html` — local-only information self-check for study/work/skilled/family
   pathways (Canada, Australia, United Kingdom, EU Schengen, New Zealand, Japan,
   South Korea, United States, Hong Kong, Singapore)
@@ -66,8 +67,10 @@ Rules for adding or updating a guide:
 - For map-backed guides, the guide `id` must match a public region in
   `regions/<id>/region.json` and `region_id` is that id; the guide page links
   back to `../<id>/`.
-- Standalone guides (currently `hk` and `sg`, which have no public region site)
-  set `"region_id": null` so no map link is rendered.
+- Standalone guides (currently `hk`, `sg` and `cn`, which have no public region
+  site) set `"region_id": null` so no map link is rendered. `cn` also sets
+  `"plan_region": null` and `"show_universities": false` to hide the planning
+  CTA and QS list.
 - Every guide needs at least one `https://` official link, bilingual title,
   summary, eligibility, types, steps, documents, fees, timing, after-arrival
   points, FAQ, notes and a review/update stamp. Fees and processing-time notes

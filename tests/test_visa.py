@@ -22,7 +22,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(DATA["disclaimer_en"].strip())
         ids = {g["id"] for g in guides()}
         self.assertGreaterEqual(len(ids), 3)
-        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg"} <= ids, ids)
+        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg", "cn"} <= ids, ids)
         self.assertEqual(len(ids), len(guides()), "duplicate guide ids")
 
     def test_every_guide_has_official_sources_and_core_sections(self):
@@ -33,7 +33,7 @@ class VisaGuideDataTest(unittest.TestCase):
             rid = g["id"]
             region_id = g.get("region_id")
             if region_id is None:
-                self.assertIn(rid, {"hk", "sg"}, rid)
+                self.assertIn(rid, {"hk", "sg", "cn"}, rid)
             else:
                 self.assertEqual(rid, region_id, rid)
                 self.assertIn(region_id, metas, rid)
@@ -70,6 +70,8 @@ class VisaGuideDataTest(unittest.TestCase):
         by_id = {g["id"]: g for g in guides()}
         self.assertEqual(by_id["hk"].get("university_country"), "Hong Kong SAR China")
         self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
+        self.assertIsNone(by_id["cn"].get("plan_region"))
+        self.assertFalse(by_id["cn"].get("show_universities"))
         self.assertTrue((VISA / "data" / "universities.json").is_file())
 
         portals = by_id["eu"].get("country_portals")

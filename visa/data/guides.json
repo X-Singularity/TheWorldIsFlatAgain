@@ -2282,6 +2282,205 @@
         }
       ],
       "university_country": "Singapore"
+    },
+    {
+      "id": "cn",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "中国护照与出入境证件",
+      "title_en": "Chinese passport and exit-entry documents",
+      "subtitle_zh": "普通护照、往来港澳/台湾通行证与签注",
+      "subtitle_en": "Ordinary passports, Hong Kong/Macao/Taiwan permits and endorsements",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
+      "summary_zh": "中国内地居民出国或赴港澳台地区，需要持有有效的出入境证件（如普通护照、往来港澳通行证、往来台湾通行证）以及相应的签证、签注或目的地入境许可。普通护照和出入境证件由国家移民管理局及地方出入境管理机构受理；预约方式、材料、办理时限和收费标准以国家移民管理局及当地出入境管理部门最新公告为准。",
+      "summary_en": "Mainland Chinese residents travelling abroad or to Hong Kong, Macao or Taiwan need a valid exit-entry document (such as an ordinary passport, Exit-Entry Permit for Hong Kong/Macao, or Taiwan permit) plus the applicable visa, endorsement or destination entry permission. The National Immigration Administration and local exit-entry offices handle ordinary passports and permits; appointment rules, documents, timelines and fees follow their latest notices.",
+      "official_links": [
+        {
+          "label_zh": "国家移民管理局（出入境证件与政策）",
+          "label_en": "National Immigration Administration (exit-entry documents and policies)",
+          "url": "https://www.nia.gov.cn/"
+        },
+        {
+          "label_zh": "国家政务服务平台（出入境在线服务入口）",
+          "label_en": "National Government Service Platform (online exit-entry services)",
+          "url": "https://gjzwfw.www.gov.cn/"
+        },
+        {
+          "label_zh": "中国领事服务网（海外护照与领事保护）",
+          "label_en": "China Consular Service (overseas passports and consular protection)",
+          "url": "https://cs.mfa.gov.cn/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "具有中国国籍的内地居民，可按需申请普通护照、往来港澳通行证、往来台湾通行证等出入境证件；具体受理条件和身份材料以国家移民管理局及当地出入境管理机构公告为准。",
+          "en": "Mainland Chinese citizens may apply for ordinary passports, Hong Kong/Macao exit-entry permits, Taiwan permits and other exit-entry documents as needed; eligibility and identity documents follow National Immigration Administration and local office notices."
+        },
+        {
+          "zh": "未满 16 周岁的申请人通常由监护人陪同办理，并提交监护人身份及监护关系证明（如出生医学证明、户口簿等）。",
+          "en": "Applicants under 16 usually apply with a guardian and provide guardian identity and relationship evidence (such as birth certificate or household register)."
+        },
+        {
+          "zh": "登记备案的国家工作人员、现役军人等特殊身份人员，可能需要按干部管理权限提交单位意见或审批材料。",
+          "en": "Registered state personnel, active-duty military staff and similar special-status applicants may need employer/approval documents under applicable rules."
+        },
+        {
+          "zh": "换发、补发证件需说明原因并按要求提交原证件、遗失/损坏说明或报案材料等；具体材料以当地受理窗口为准。",
+          "en": "Renewals and replacements require the reason and documents such as the old document, lost/damaged explanation or police report; follow the local office checklist."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "普通护照",
+          "name_en": "Ordinary passport",
+          "desc_zh": "用于出国旅行、留学、工作、商务等；护照有效期和空白签证页要求按目的地签证规定核对。",
+          "desc_en": "Used for travel, study, work and business abroad; check destination visa rules for passport validity and blank pages."
+        },
+        {
+          "name_zh": "往来港澳通行证及签注",
+          "name_en": "Exit-Entry Permit for Hong Kong/Macao and endorsements",
+          "desc_zh": "前往香港/澳门需持有效通行证和相应签注（如旅游、探亲、商务、逗留等），部分赴港学习/工作计划还需香港入境许可。",
+          "desc_en": "Travel to Hong Kong/Macao requires a valid permit plus the matching endorsement (tourism, family visit, business, stay, etc.); some Hong Kong study/work schemes also need a Hong Kong entry permit."
+        },
+        {
+          "name_zh": "往来台湾通行证及签注",
+          "name_en": "Taiwan permit and endorsement",
+          "desc_zh": "大陆居民赴台需按两岸现行政策办理通行证、签注及入台许可；部分旅游/个人游政策可能调整，以移民管理局和官方公告为准。",
+          "desc_en": "Mainland residents travelling to Taiwan need the permit, endorsement and Taiwan entry permission under current policies; some tourism/individual-visit policies change—follow National Immigration Administration and official notices."
+        },
+        {
+          "name_zh": "证件换发、补发与加注",
+          "name_en": "Renewal, replacement and endorsements",
+          "desc_zh": "护照到期/签证页用完、证件遗失或损毁、姓名变更等可按官方条件申请换发、补发或加注。",
+          "desc_en": "Renewal, replacement or name/endorsement changes may be available when a passport expires, pages run out, the document is lost/damaged or personal details change, subject to official rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认证件类型和办理地点",
+          "title_en": "Confirm the document type and where to apply",
+          "detail_zh": "按出国/赴港澳台目的选择普通护照、往来港澳通行证或往来台湾通行证及签注；确认是否可在居住地异地办理，并在国家移民管理局或当地出入境平台预约。",
+          "detail_en": "Choose the passport or permit and endorsement for your purpose; check whether you can apply at your place of residence and book via the National Immigration Administration or local platform."
+        },
+        {
+          "title_zh": "填写申请并准备材料",
+          "title_en": "Complete the application and prepare documents",
+          "detail_zh": "在线或现场填写申请表，准备身份证、户口簿/居住证、照片回执等；特殊身份、未成年人或换补发按清单补充材料。",
+          "detail_en": "Complete the form online or in person and prepare ID, household register/residence permit, photo receipt and other items; add special-status, minor or renewal/replacement documents as listed."
+        },
+        {
+          "title_zh": "现场受理、照片与指纹采集",
+          "title_en": "Attend the office for processing and biometrics",
+          "detail_zh": "按预约时间到出入境受理窗口提交材料、采集照片/指纹（如适用）并确认申请信息；领取受理回执。",
+          "detail_en": "Attend the exit-entry office at the appointment time, submit documents, provide photo/fingerprints where required and confirm details; keep the receipt."
+        },
+        {
+          "title_zh": "缴费与领取证件",
+          "title_en": "Pay and collect the document",
+          "detail_zh": "按官方收费标准和通知缴费，选择自取或邮寄；领取时核对姓名、证件号、有效期、签注种类/次数和有效期。",
+          "detail_en": "Pay according to the official fee notice and choose pickup or delivery; check name, document number, validity, endorsement type/entries and expiry on receipt."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "居民身份证",
+          "name_en": "Resident identity card",
+          "detail_zh": "通常需提供原件及复印件/电子材料；未办理身份证的未成年人按当地要求提供户口簿等材料。",
+          "detail_en": "Original and copy/electronic version are usually required; minors without an ID card follow local rules for household-register evidence."
+        },
+        {
+          "name_zh": "户口簿或居住证等身份/居住材料",
+          "name_en": "Household register, residence permit or similar",
+          "detail_zh": "异地办理时按当地要求提供居住证、社保或就学等证明，具体以受理窗口为准。",
+          "detail_en": "For out-of-region applications, provide a residence permit, social-security or study proof as required by the local office."
+        },
+        {
+          "name_zh": "符合规定的照片及回执",
+          "name_en": "Compliant photo and receipt",
+          "detail_zh": "按出入境证件照片规格拍摄，部分城市可在受理现场拍照；以当地要求为准。",
+          "detail_en": "Follow exit-entry photo specifications; some offices take photos on site—check local requirements."
+        },
+        {
+          "name_zh": "申请表与预约信息",
+          "name_en": "Application form and appointment details",
+          "detail_zh": "按官方平台填写并保存预约号、确认页或申请表。",
+          "detail_en": "Complete the official form and keep the appointment number, confirmation or application form."
+        },
+        {
+          "name_zh": "补充材料（按身份/情形）",
+          "name_en": "Additional documents by status/situation",
+          "detail_zh": "未成年人监护关系证明、登记备案人员单位意见、旧证件或遗失报案材料等。",
+          "detail_en": "Guardian relationship proof for minors, employer approvals for registered personnel, old document or lost-document police report, etc."
+        }
+      ],
+      "fees": {
+        "zh": "护照、往来港澳/台湾通行证及签注等费用按国家移民管理局和发展改革/财政部门公布的收费标准执行，可能因证件类型、签注次数和办理方式不同；具体金额、支付方式和退费规则以国家移民管理局及当地出入境窗口最新公示为准。",
+        "en": "Passport, permit and endorsement fees follow the National Immigration Administration and pricing/finance notices; amounts may vary by document type, endorsement entries and service channel. Check current amounts, payment methods and refund rules with the National Immigration Administration or local office."
+      },
+      "timing": {
+        "zh": "办理时限因证件类型、城市、申请方式和是否需核查而不同；邮寄、节假日、补件或特殊身份审核可能延长。国家移民管理局或当地平台公布的时限为参考，建议按行程提前申请，紧急事由按官方加急/绿色通道要求办理。",
+        "en": "Processing time varies by document type, city, application channel and checks; delivery, holidays, document requests or special-status review can add time. Published times are guidance—apply early for your trip and follow official urgent/priority rules only where eligible."
+      },
+      "after_arrival": [
+        {
+          "zh": "出发前核对护照/通行证有效期、空白签证页、签注种类与次数、目的地签证或入境许可要求；不同国家对护照剩余有效期要求不同。",
+          "en": "Before travel check document validity, blank visa pages, endorsement type/entries and destination visa/entry permission; countries differ on required remaining passport validity."
+        },
+        {
+          "zh": "护照是国籍和旅行证件，不等于目的地签证；出国前仍需按目的国要求办理签证、入境许可或电子旅行授权（如适用）。",
+          "en": "A passport is a travel document, not a destination visa; obtain the required visa, entry permit or electronic travel authorisation before departure."
+        },
+        {
+          "zh": "在境外遗失护照或遇到紧急情况，先向当地警方报案/挂失，并联系中国驻当地使领馆或通过中国领事服务网了解补办/旅行证流程。",
+          "en": "If a passport is lost abroad or an emergency occurs, report to local police, contact the Chinese embassy/consulate or check China Consular Service for replacement/travel-document procedures."
+        },
+        {
+          "zh": "赴港澳台需同时核对证件、签注和目的地入境许可/政策；部分长期学习或工作需要额外入境许可，不能仅凭旅游签注入境。",
+          "en": "For Hong Kong/Macao/Taiwan check the permit, endorsement and destination entry permission/policies; long-term study or work may require extra entry permission and is not covered by tourist endorsements."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "护照快到期或签证页用完了怎么办？",
+          "q_en": "What should I do if my passport is expiring or has no blank pages?",
+          "a_zh": "可按国家移民管理局条件申请换发普通护照，提交身份证、旧护照等材料；是否可加页/换发及所需时间以当地出入境窗口为准，建议提前办理以免影响行程。",
+          "a_en": "You may apply to renew an ordinary passport under National Immigration Administration rules, submitting ID, old passport and other documents; check the local office for eligibility, timing and whether page additions are available—apply early before travel."
+        },
+        {
+          "q_zh": "不在户籍地可以办理护照或港澳通行证吗？",
+          "q_en": "Can I apply for a passport or Hong Kong/Macao permit outside my household-registration city?",
+          "a_zh": "很多地区支持异地办理（如凭居住证、社保或就学等材料），但城市和人员类别要求不同；请以国家移民管理局及当地出入境平台最新说明为准。",
+          "a_en": "Many places allow out-of-region applications with a residence permit, social-security or study evidence, but city and applicant requirements differ; follow the National Immigration Administration and local platform notices."
+        },
+        {
+          "q_zh": "港澳通行证和签注有什么区别？",
+          "q_en": "What is the difference between the Hong Kong/Macao permit and an endorsement?",
+          "a_zh": "通行证是证件本体，签注是对应赴港澳目的和次数的许可；两者都需在有效期内，赴港学习/工作等还需按规定取得香港入境许可。",
+          "a_en": "The permit is the document itself; the endorsement authorises the specific purpose/entries for Hong Kong/Macao. Both must be valid, and Hong Kong study/work routes may also need a Hong Kong entry permit."
+        },
+        {
+          "q_zh": "办了中国护照就能直接去美国/欧洲吗？",
+          "q_en": "Does a Chinese passport let me travel directly to the US/Europe?",
+          "a_zh": "不可以。护照用于证明身份和旅行资格，赴目的国仍需按该国要求申请签证、入境许可或电子旅行授权；请查看对应签证指南和官方要求。",
+          "a_en": "No. A passport proves identity and travel eligibility; you still need the destination country's visa, entry permit or electronic travel authorisation—see the relevant visa guide and official requirements."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "证件办理政策、预约方式、材料清单和收费标准会调整，请以国家移民管理局及当地出入境管理部门最新公告为准。",
+          "en": "Document policies, appointment channels, checklists and fees change; follow the latest National Immigration Administration and local exit-entry office notices."
+        },
+        {
+          "zh": "不要通过非官方中介提交个人信息或购买虚假材料；登记备案人员、未成年人等特殊身份按要求办理。",
+          "en": "Do not send personal data to unofficial agents or submit false documents; special-status applicants and minors must follow the applicable requirements."
+        },
+        {
+          "zh": "出国签证、港澳台入境许可与本页出入境证件相互独立，出行前请同时核对所有证件和签注有效期。",
+          "en": "Destination visas, Hong Kong/Macao/Taiwan entry permissions and mainland exit-entry documents are separate; check all documents and endorsements before travel."
+        }
+      ]
     }
   ]
 }
