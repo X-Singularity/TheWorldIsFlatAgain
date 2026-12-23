@@ -80,6 +80,10 @@ Rules for adding or updating a guide:
   `tools/build_universities.py`. The guide page filters it by `region_id`
   (map-backed guides), or by `university_country` for standalone guides such as
   `hk` and `sg`.
+- The EU Schengen guide may carry `country_portals`: a list of
+  `{id, name_zh, name_en, notes_zh, notes_en, links:[{label_zh,label_en,url}]}`
+  cards for main destination countries. Their URLs are included in
+  `tools/check_links.py`.
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date

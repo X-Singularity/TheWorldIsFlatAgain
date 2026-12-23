@@ -37,6 +37,12 @@ def urls_from_guides(data: dict) -> dict[str, set[str]]:
             url = link.get("url")
             if isinstance(url, str) and url.startswith(("http://", "https://")):
                 out.setdefault(url, set()).add(f"guide:{gid}")
+        for portal in guide.get("country_portals", []):
+            pid = portal.get("id", "?")
+            for link in portal.get("links", []):
+                url = link.get("url")
+                if isinstance(url, str) and url.startswith(("http://", "https://")):
+                    out.setdefault(url, set()).add(f"guide:{gid}:portal:{pid}")
     return out
 
 

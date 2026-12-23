@@ -17,7 +17,8 @@ class LinkCheckTest(unittest.TestCase):
         guides = {
             "guides": [
                 {"id": "aa", "official_links": [{"url": "https://example.org/a"}, {"url": "http://example.org/b"}]},
-                {"id": "bb", "official_links": [{"url": "https://example.org/a"}, {"url": "files/local.pdf"}]},
+                {"id": "bb", "official_links": [{"url": "https://example.org/a"}, {"url": "files/local.pdf"}],
+                 "country_portals": [{"id": "fr", "links": [{"url": "https://example.org/portal"}]}]},
             ]
         }
         plan = {
@@ -26,8 +27,9 @@ class LinkCheckTest(unittest.TestCase):
             }
         }
         urls = dict(check_links.collect_urls(guides, plan))
-        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b"})
+        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b", "https://example.org/portal"})
         self.assertEqual(urls["https://example.org/a"], ["guide:aa", "guide:bb", "plan:cc:cc-study"])
+        self.assertEqual(urls["https://example.org/portal"], ["guide:bb:portal:fr"])
 
     def test_classifies_statuses(self):
         self.assertEqual(check_links.classify(200), "ok")

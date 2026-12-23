@@ -17,6 +17,8 @@
 
   const LABEL = {
     official: { zh: "官方入口", en: "Official links" },
+    portals: { zh: "主要目的国官方入口", en: "Main destination-country portals" },
+    portalsNote: { zh: "申根区各国签证中心、预约平台和材料清单按目的国/领区不同；以下为主要目的地官方入口示例，其他国家请查其驻华使领馆官网。", en: "Visa centres, appointment platforms and checklists differ by destination country and consular district; below are sample official portals for main destinations. For other countries, check the relevant mission in China." },
     extended: { zh: "扩展资料", en: "Further reading" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
     types: { zh: "常见签证类别", en: "Common visa categories" },
@@ -234,6 +236,29 @@
       note.append(link);
     }
     guideEl.append(note);
+  }
+
+  function renderPortals(g) {
+    if (!Array.isArray(g.country_portals) || !g.country_portals.length) return;
+    guideEl.append(node("h3", "", L("portals")));
+    guideEl.append(node("p", "form-note-inline", L("portalsNote")));
+    const grid = node("div", "portal-grid");
+    for (const portal of g.country_portals) {
+      const card = node("section", "portal-card");
+      card.append(node("h4", "", lang === "zh" ? (portal.name_zh || portal.name_en) : (portal.name_en || portal.name_zh)));
+      const links = node("div", "portal-links");
+      for (const link of portal.links || []) {
+        const a = node("a", "official-link portal-link", link[`label_${zh()}`] || link.label_zh || link.url);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        links.append(a);
+      }
+      card.append(links);
+      card.append(node("p", "portal-notes", lang === "zh" ? (portal.notes_zh || portal.notes_en || "") : (portal.notes_en || portal.notes_zh || "")));
+      grid.append(card);
+    }
+    guideEl.append(grid);
   }
 
   function renderTimeline(g) {
@@ -490,6 +515,8 @@
       }
       guideEl.append(ol);
     }
+
+    renderPortals(g);
 
     renderTimeline(g);
 
