@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "disclaimer_zh": "本页是公开信息整理，不是法律意见或签证代办，也不保证签证结果。费用、材料、预约规则和审理时间会调整，请以目的地国家使领馆和官方签证网站的最新说明为准；提交前建议逐项核对官方清单。",
   "disclaimer_en": "This page is general information, not legal advice or visa representation, and does not guarantee any outcome. Fees, documents, appointment rules and processing times change; always check the destination country's embassy and official visa website before applying.",
   "guides": [
@@ -11,8 +11,8 @@
       "title_en": "United States visa",
       "subtitle_zh": "非移民签证（旅游/商务、学生、工作等）",
       "subtitle_en": "Nonimmigrant visas (visitor, student, work, exchange and more)",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "美国签证通常需要先确定签证类别、填写 DS-160、缴费并预约面谈（部分情况可能符合免面谈条件，以官方最新规则为准）。签证有效期不等于每次入境允许停留期，入境时由海关与边境保护局官员决定。",
       "summary_en": "Most U.S. visa applications start with choosing the right category, completing Form DS-160, paying the fee and scheduling an interview; interview-waiver eligibility changes and must be checked officially. Visa validity is not the same as the length of stay granted at entry, which a CBP officer decides.",
       "official_links": [
@@ -148,6 +148,72 @@
           "label_en": "VisitTheUSA PDF (further reading)",
           "url": "files/VisitTheUSA.pdf"
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴美目的与所申请的签证类别一致（旅游/商务、学习、交流、工作或家庭等），并符合该类别的非移民或移民要求。",
+          "en": "Your purpose matches the visa category you apply for (visitor, study, exchange, work, family and so on) and that category's requirements."
+        },
+        {
+          "zh": "能说明资金来源，足以支付行程、学费或生活费用，并按类别提供学校、雇主或邀请方文件。",
+          "en": "You can explain your funding for travel, tuition or living costs and provide school, employer or sponsor documents required for the category."
+        },
+        {
+          "zh": "能如实说明旅行计划、过往旅行记录和与常住地的联系；部分类别可能需要面谈或行政审查。",
+          "en": "You can truthfully explain your travel plans, travel history and ties to your home country; some cases need an interview or administrative processing."
+        },
+        {
+          "zh": "按官方要求核对是否需要生物信息、体检、SEVIS 或其他附加手续，以及是否符合免面谈条件。",
+          "en": "Check official rules for biometrics, medical exams, SEVIS or other steps, and whether you qualify for an interview waiver."
+        }
+      ],
+      "fees": {
+        "zh": "签证费用按签证类别和官方收费表收取，可能另含 SEVIS、体检、快递或预约服务等费用。具体金额、缴费币种和退款规则请以 travel.state.gov、CEAC 与 ustraveldocs 当前说明为准，缴费后预约和改期规则也可能调整。",
+        "en": "Fees follow the visa category and the official fee schedule, with possible extra costs such as SEVIS, medical exams, courier or appointment services. Check current amounts, currencies and refund rules on travel.state.gov, CEAC and ustraveldocs; appointment and rescheduling rules can also change after payment."
+      },
+      "timing": {
+        "zh": "面谈预约等待时间因使领馆和季节不同，行政审查或补件会进一步延长。官方系统显示的等待时间只是参考，建议先获签再安排不可退的机票和住宿。",
+        "en": "Interview waits vary by consulate and season; administrative processing or additional documents can take longer. Waiting times shown in official systems are estimates, so avoid non-refundable flights and hotels until the visa is issued."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对签证页上的姓名、护照号、类别、有效期和入境次数；签证有效期不等于每次获准停留期，入境时由 CBP 官员决定并在 I-94 中记录。",
+          "en": "Check your name, passport number, category, validity and entries. Visa validity is not the length of stay granted at entry; a CBP officer decides and records it on I-94."
+        },
+        {
+          "zh": "学生、交流访问和工作类别需维持身份要求（如学校/雇主报告、注册或工作许可条件），妥善保存 I-20、DS-2019 或批准文件。",
+          "en": "Student, exchange and work categories must maintain status conditions such as school/employer reporting, enrolment or work-authorisation rules; keep I-20, DS-2019 or approval documents."
+        },
+        {
+          "zh": "如需延期或转换身份，通常应在身份到期前向 USCIS 申请，并核对离境重签或自动签证重签（如适用）的影响。",
+          "en": "For extensions or changes of status, generally apply to USCIS before your authorised stay ends and check how travel and visa reissuance may be affected."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "签证有效期就是可以在美国停留的时间吗？",
+          "q_en": "Does visa validity equal how long I can stay in the U.S.?",
+          "a_zh": "不是。签证只用于申请入境，实际停留期限由入境时的 CBP 官员决定并记录在 I-94 上。",
+          "a_en": "No. A visa is for entry only; the CBP officer at entry decides the length of stay and records it on I-94."
+        },
+        {
+          "q_zh": "被行政审查（221g）怎么办？",
+          "q_en": "What should I do if I receive administrative processing (221g)?",
+          "a_zh": "按领馆要求补交材料并等待，处理时间没有固定承诺；不要重复预约或购买不可退行程，以领馆通知为准。",
+          "a_en": "Submit the requested documents and wait as instructed; there is no fixed processing time. Do not make duplicate appointments or non-refundable bookings; follow consular notices."
+        },
+        {
+          "q_zh": "非英文材料需要翻译吗？",
+          "q_en": "Do documents in languages other than English need translation?",
+          "a_zh": "按签证类别和使领馆清单准备；通常非英文文件需要翻译或认证，具体要求以官方指引和面谈通知为准。",
+          "a_en": "Follow the category checklist and consulate instructions; non-English documents are often translated or certified, as specified officially."
+        },
+        {
+          "q_zh": "拒签后可以再次申请吗？",
+          "q_en": "Can I reapply after a refusal?",
+          "a_zh": "可以重新申请并缴纳费用，但需如实说明情况变化或补充材料；再次申请不保证获批。",
+          "a_en": "You can reapply and pay the fee again, but must truthfully explain new circumstances or evidence; reapplying does not guarantee approval."
+        }
       ]
     },
     {
@@ -157,8 +223,8 @@
       "title_en": "Canada visa",
       "subtitle_zh": "访问签证、学习许可、工作许可与移民项目",
       "subtitle_en": "Visitor visas, study permits, work permits and immigration programs",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "加拿大移民、难民及公民部（IRCC）负责签证和许可审批，申请主要通过 IRCC 在线账户提交；部分申请人需要采集生物信息或在签证申请中心递交护照。不同项目的材料差异较大，先确认申请类别再准备。",
       "summary_en": "Immigration, Refugees and Citizenship Canada (IRCC) handles visas and permits, mostly through an online IRCC account; some applicants need biometrics or submit passports through a visa application centre. Requirements vary by program, so confirm the category first.",
       "official_links": [
@@ -275,6 +341,72 @@
           "zh": "审理时间按项目和国家差异较大，以 IRCC 实时查询为准。",
           "en": "Processing times vary widely by program and country; check IRCC's current tool."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "访问、学习、工作或家庭等目的与签证/许可类别匹配，并使用 IRCC 官方资格工具和清单核对。",
+          "en": "Your purpose (visit, study, work or family) matches the visa/permit category, checked with IRCC official tools and checklists."
+        },
+        {
+          "zh": "能提供身份、资金、行程、录取或雇主等材料；访问签证需让签证官相信会在获准停留期结束前离开。",
+          "en": "You can provide identity, funds, itinerary, admission or employer documents; visitors must satisfy the officer that they will leave by the end of their authorised stay."
+        },
+        {
+          "zh": "按类别核对是否需要体检、生物信息、无犯罪记录、语言或学历评估等附加要求。",
+          "en": "Check category-specific requirements such as medical exams, biometrics, police certificates, language tests or credential assessments."
+        },
+        {
+          "zh": "学习许可通常需要指定学习机构（DLI）录取；工作许可通常需要雇主 offer 并确认是否需 LMIA 或属于豁免类别。",
+          "en": "Study permits usually need an offer from a designated learning institution (DLI); work permits usually need an employer offer and confirmation of LMIA or an exemption."
+        }
+      ],
+      "fees": {
+        "zh": "申请费按签证/许可类别和 IRCC 收费表收取，生物信息、体检、无犯罪证明、语言考试和 VFS 服务可能另计。部分费用不退；金额与缴费方式以 IRCC 费用页和签证中心最新说明为准。",
+        "en": "Application fees follow the visa/permit category and IRCC fee schedule; biometrics, medical exams, police certificates, language tests and VFS services may cost extra. Some fees are non-refundable; check current amounts and payment methods on IRCC and visa centre pages."
+      },
+      "timing": {
+        "zh": "审理时间因类别、申请完整度和签证中心差异较大；补件、体检或背景调查会延长。IRCC 官网显示的时间只是参考，建议获签后再安排不可退的行程。",
+        "en": "Processing times vary widely by category, completeness and visa office; requests for documents, medicals or background checks can add time. IRCC published times are estimates; avoid non-refundable travel until approved."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对签证或访客记录/工作/学习许可上的类别、有效期、入境次数和条件；访问签证不等于获准停留期限。",
+          "en": "Check the category, validity, entries and conditions on your visa or visitor record/permit; a visitor visa does not determine the length of stay granted."
+        },
+        {
+          "zh": "学生和工作类别需遵守许可条件（如注册、出勤、雇主/学校报告、工作范围限制）。",
+          "en": "Students and workers must follow permit conditions such as enrolment, attendance, school/employer reporting and work restrictions."
+        },
+        {
+          "zh": "需要延期或转换身份时，通常在到期前向 IRCC 申请并核对 implied status、离境和再入境规则。",
+          "en": "For extensions or changes of status, generally apply to IRCC before expiry and check implied-status, travel and re-entry rules."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "申请加拿大访问签证一定要录生物信息吗？",
+          "q_en": "Do I need biometrics for a Canadian visitor visa?",
+          "a_zh": "多数临时居民申请需要，按 IRCC 通知到指定中心采集；部分申请人可豁免或在有效期内复用。",
+          "a_en": "Most temporary resident applications require them; follow IRCC instructions to enrol at a designated centre. Some applicants are exempt or can reuse valid biometrics."
+        },
+        {
+          "q_zh": "持旅游签证可以在加拿大工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a visitor visa?",
+          "a_zh": "一般不可以。工作需相应工作许可，长期学习需学习许可；短期学习/商务的例外需按 IRCC 官方说明核对。",
+          "a_en": "Generally no. Work needs a work permit and long-term study needs a study permit; short-term study or business exceptions must be checked with IRCC."
+        },
+        {
+          "q_zh": "签证和访客记录有什么区别？",
+          "q_en": "What is the difference between a visa and a visitor record?",
+          "a_zh": "签证让您抵达加拿大边境并提出入境申请；获准停留期限由入境时的访客记录或入境章/电子记录决定。",
+          "a_en": "A visa lets you travel to Canada and request entry; the length of stay is determined by the visitor record or entry stamp/electronic record."
+        },
+        {
+          "q_zh": "拒签后可以重新申请吗？",
+          "q_en": "Can I reapply after a refusal?",
+          "a_zh": "可以基于新的材料或情况重新申请并缴费，但需针对拒签理由诚实补充说明，结果不保证。",
+          "a_en": "You may reapply with new evidence or changed circumstances and pay the fee again; address the refusal reasons honestly, with no guarantee of approval."
+        }
       ]
     },
     {
@@ -284,8 +416,8 @@
       "title_en": "United Kingdom visa",
       "subtitle_zh": "标准访客、学生、工作与家庭等签证路线",
       "subtitle_en": "Standard Visitor, Student, work and family routes",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "英国签证按“访问、学习、工作、家庭”等路线分类，绝大多数申请在 GOV.UK 在线提交并在签证申请中心采集生物信息。申请前先用官方工具确认是否需要签证以及适合的路线。",
       "summary_en": "UK visas are organised by route such as visitor, study, work and family. Most applications are submitted online on GOV.UK with biometrics at a visa application centre. Use the official checker to confirm whether you need a visa and which route fits.",
       "official_links": [
@@ -402,6 +534,72 @@
           "zh": "电子签证（eVisa）和实体证件的过渡安排以官方最新通知为准。",
           "en": "Transitional arrangements for eVisa and physical documents follow the latest official guidance."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "按访问、学习、工作、家庭等目的匹配英国签证/入境许可类别，并使用 GOV.UK 的“check if you need a UK visa”确认。",
+          "en": "Match your purpose (visit, study, work, family) to the UK visa/permission route and check with GOV.UK's 'check if you need a UK visa'."
+        },
+        {
+          "zh": "能证明足够资金、住宿/行程、学费或赞助/雇佣关系（按类别），并提供真实完整的个人信息。",
+          "en": "You can evidence sufficient funds, accommodation/itinerary, tuition or sponsorship/employment as required, with truthful and complete information."
+        },
+        {
+          "zh": "访问类需证明会按期离境；学生/工签等需满足学校或雇主的赞助/许可要求及相应英语/学历条件。",
+          "en": "Visitors must show they will leave on time; students/workers need school or employer sponsorship/permission and relevant English or qualification requirements."
+        },
+        {
+          "zh": "按类别核对生物信息、TB 检测、ATAS、IHS 或护照/BRP/eVisa 等附加要求。",
+          "en": "Check required biometrics, TB testing, ATAS, IHS or passport/BRP/eVisa steps for your route."
+        }
+      ],
+      "fees": {
+        "zh": "签证费按类别和办理速度（标准、优先、加急等）不同；长期学习/工作等可能还需缴纳移民健康附加费（IHS），并可能有生物信息或服务费。以 GOV.UK 对应签证页面的当前费用与退款规则为准。",
+        "en": "Visa fees depend on the route and service speed (standard, priority, super priority and so on); long-term study/work routes may also require the Immigration Health Surcharge (IHS), plus biometrics or service fees. Check current amounts and refund rules on the relevant GOV.UK page."
+      },
+      "timing": {
+        "zh": "审理时间因路线、申请地、材料完整度和是否加急而异；旺季、补件或背景核查会延长。GOV.UK 显示的时间为参考，建议先拿到决定再预订不可退的行程。",
+        "en": "Processing times vary by route, location, completeness and priority service; peaks, requests for evidence or checks add time. GOV.UK times are estimates; wait for a decision before non-refundable bookings."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对入境许可/签证有效期、入境次数、工作或学习条件及是否需领取 BRP 或使用 eVisa/UKVI 账户。",
+          "en": "Check your permission/visa validity, entries, work or study conditions and whether you need a BRP or use an eVisa/UKVI account."
+        },
+        {
+          "zh": "赞助类学生/工签需遵守赞助、报到、课程/雇主和地址变更等条件；访问类不得超范围工作。",
+          "en": "Sponsored students/workers must meet sponsorship, enrolment, course/employer and address-change conditions; visitors must not work beyond permitted activities."
+        },
+        {
+          "zh": "延期或转换路线一般需在到期前向 UKVI 申请，并在旅行前核对再入境和电子身份要求。",
+          "en": "Extensions or route switches generally need a UKVI application before expiry; check re-entry and eVisa requirements before travelling."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "长期学习或工作一定要缴纳 IHS 吗？",
+          "q_en": "Do long-term students or workers need to pay the IHS?",
+          "a_zh": "多数长期学习/工作路线需要按年缴纳移民健康附加费，具体金额、减免和家属费用以 GOV.UK 报价为准。",
+          "a_en": "Most long-term study/work routes require the annual Immigration Health Surcharge; amounts, exemptions and dependant costs follow the GOV.UK quote."
+        },
+        {
+          "q_zh": "访问签证可以工作或学习吗？",
+          "q_en": "Can I work or study on a visitor visa?",
+          "a_zh": "一般不允许工作；短期学习、商务会议等活动有范围限制，需核对 GOV.UK 对 Standard Visitor 的具体规定。",
+          "a_en": "Work is generally not allowed; short study, business meetings and similar activities have limits, so check GOV.UK Standard Visitor rules."
+        },
+        {
+          "q_zh": "现在还需要 BRP 卡吗？",
+          "q_en": "Do I still need a BRP card?",
+          "a_zh": "英国已推行电子签证（eVisa），是否需要实体卡或如何在 UKVI 账户证明身份请以 GOV.UK 最新说明为准。",
+          "a_en": "The UK has moved to eVisas; whether a physical card is needed and how to prove status in a UKVI account depend on current GOV.UK guidance."
+        },
+        {
+          "q_zh": "被拒签后可以上诉或重新申请吗？",
+          "q_en": "Can I appeal or reapply after refusal?",
+          "a_zh": "部分路线有行政复核或上诉权，其他情况可重新申请；先阅读拒签信上的权利和时限。",
+          "a_en": "Some routes have administrative review or appeal rights; others allow reapplication. Read the rights and deadlines stated in the refusal letter first."
+        }
       ]
     },
     {
@@ -411,8 +609,8 @@
       "title_en": "EU Schengen visa",
       "subtitle_zh": "短期申根 C 类签证（90/180 天规则）",
       "subtitle_en": "Short-stay Schengen C visa (90/180-day rule)",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "申根短期签证允许在申根区内每 180 天累计停留不超过 90 天。申请人原则上向“主要目的地”（停留时间最长的国家；相同时为首次入境国）的使领馆或授权签证中心递交申请；不同国家的材料细则和预约系统不同。",
       "summary_en": "A Schengen short-stay visa allows up to 90 days in any 180-day period across the Schengen Area. In general, apply at the embassy or authorised visa centre of your main destination (the country of longest stay, or first entry if equal); document rules and booking systems differ by country.",
       "official_links": [
@@ -523,6 +721,72 @@
           "zh": "持申根签证不保证入境；边检仍可能检查资金、住宿和返程安排。",
           "en": "A Schengen visa does not guarantee admission; border officers may still check funds, accommodation and return plans."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "短期访问需符合申根短期签证范围（任意 180 天内累计停留不超过 90 天）；学习、工作或长期居留通常需向目的国申请国别签证/居留许可。",
+          "en": "Short visits must fit the Schengen short-stay rules (no more than 90 days in any 180-day period); study, work or long-term residence usually require a national visa/residence permit from the destination country."
+        },
+        {
+          "zh": "原则上向主要目的地国（停留最久）的使领馆/签证中心申请；如各国停留时长相同，按首次入境国规则判断。",
+          "en": "Apply in principle to the main destination country (longest stay); if stays are equal, the first-entry country rules determine where to apply."
+        },
+        {
+          "zh": "能提供资金、住宿、往返或续程交通、行程和旅行医疗保险等证明，以及身份/工作/家庭联系材料。",
+          "en": "You can provide proof of funds, accommodation, return or onward transport, itinerary and travel medical insurance, plus identity/employment/family ties."
+        },
+        {
+          "zh": "按目的国和签证中心要求核对生物信息、面谈、预约窗口和护照有效期/空白页要求。",
+          "en": "Check biometrics, interviews, appointment windows and passport validity/blank-page rules for the destination country and visa centre."
+        }
+      ],
+      "fees": {
+        "zh": "申根签证费按欧盟统一标准并可能有年龄/类别减免，签证中心常另收服务费；长期签证、居留许可和加急服务按各国标准收费。具体金额、币种和退款规则以提交国使领馆/签证中心为准。",
+        "en": "Schengen visa fees follow the common EU standard with possible age/category reductions; visa centres often add a service fee. Long-stay visas, residence permits and expedited services follow national fees. Check amounts, currencies and refunds with the destination embassy/visa centre."
+      },
+      "timing": {
+        "zh": "建议在官方允许的提前预约窗口内尽早预约，旺季名额紧张；不同国家/领馆的审理速度、补件和背景核查差异较大。以提交国使领馆最新说明为准，先获签再订不可退行程。",
+        "en": "Book as early as the official appointment window allows; slots are tight in peak season. Processing, document requests and checks vary by country and consulate. Follow the submitting mission's latest guidance and avoid non-refundable bookings before approval."
+      },
+      "after_arrival": [
+        {
+          "zh": "遵守获批的停留天数和 90/180 天累计规则；前往非申根欧盟国家或英国等需另行核对签证/入境要求。",
+          "en": "Respect the granted stay and the 90/180-day rule; check separate visa/entry rules for non-Schengen EU countries or the UK."
+        },
+        {
+          "zh": "按目的国要求携带护照、保险、住宿证明等，部分国家要求住宿登记或离境时核对。",
+          "en": "Carry your passport, insurance and accommodation evidence as required; some countries require accommodation registration or exit checks."
+        },
+        {
+          "zh": "学习、工作或长期居留需向目的国申请居留许可/签证；申根短期签证一般不允许就业或长期学习。",
+          "en": "Study, work or long-term residence requires the destination country's visa/residence permit; a Schengen short-stay visa generally does not allow employment or long-term study."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "我应该向哪个申根国家申请？",
+          "q_en": "Which Schengen country should I apply to?",
+          "a_zh": "按主要目的地（停留最久）申请；如各国停留时间相同，则按首次入境国规则。具体以欧盟官方说明和目的是国领馆为准。",
+          "a_en": "Apply to the main destination (longest stay); if equal, the first-entry country rule applies. Confirm with EU guidance and the destination consulate."
+        },
+        {
+          "q_zh": "90/180 天怎么计算？",
+          "q_en": "How does the 90/180-day rule work?",
+          "a_zh": "任意 180 天内累计在申根区停留不得超过 90 天；可用欧盟官方短期停留计算器核对，出入境日期均计入。",
+          "a_en": "You may spend no more than 90 days in the Schengen area within any 180-day period; use the EU short-stay calculator and count both arrival and departure days."
+        },
+        {
+          "q_zh": "申根签证可以工作或留学吗？",
+          "q_en": "Can I work or study on a Schengen visa?",
+          "a_zh": "短期申根签证一般只允许旅游、商务或探亲等短期活动；工作、长期学习需目的国的国别签证/居留许可。",
+          "a_en": "A short-stay Schengen visa generally covers tourism, business or family visits; work or long-term study requires a national visa/residence permit."
+        },
+        {
+          "q_zh": "拒签后怎么办？",
+          "q_en": "What can I do after a refusal?",
+          "a_zh": "拒签信通常会说明理由和申诉/重新申请途径；注意各国申诉时限不同，也可在补充材料后重新申请。",
+          "a_en": "The refusal letter usually states reasons and appeal/reapplication routes; appeal deadlines differ by country, and you may reapply with stronger evidence."
+        }
       ]
     },
     {
@@ -532,8 +796,8 @@
       "title_en": "Australia visa",
       "subtitle_zh": "访客、学生、工作与移民签证",
       "subtitle_en": "Visitor, student, work and migration visas",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "澳大利亚签证由内政部（Department of Home Affairs）审理，绝大多数申请通过 ImmiAccount 在线提交。访客、学生、工作和移民是不同的签证类别，需先确认类别和资格，再按清单上传材料；部分申请人会被要求做生物信息、健康或品格检查。",
       "summary_en": "Australian visas are assessed by the Department of Home Affairs and most applications are lodged online through ImmiAccount. Visitor, student, work and migration streams are separate; confirm the subclass and eligibility first, then upload documents. Some applicants are asked for biometrics, health or character checks.",
       "official_links": [
@@ -650,6 +914,72 @@
           "zh": "签证获批不保证自动获得入境许可；抵达时仍需满足边境和生物安全要求。",
           "en": "A visa grant is not an automatic right of entry; border and biosecurity requirements still apply on arrival."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "选择与目的匹配的澳大利亚签证子类（访客、学生、工作、技术移民、家庭等），用 Home Affairs 官网核对资格。",
+          "en": "Choose the Australian visa subclass matching your purpose (visitor, student, work, skilled, family and so on) and verify eligibility on the Home Affairs website."
+        },
+        {
+          "zh": "满足真实临时入境者/真实学生等要求（适用时）、健康、品行和无不良移民记录等条件。",
+          "en": "Meet genuine temporary entrant/genuine student requirements where applicable, health, character and immigration-history conditions."
+        },
+        {
+          "zh": "提供资金、英语成绩（部分类别）、学历/技能评估或雇主/担保材料（按子类）。",
+          "en": "Provide funds, English test results (for some subclasses), qualifications/skills assessments or employer/sponsor documents as required."
+        },
+        {
+          "zh": "按子类要求完成体检、生物信息、保险和无犯罪记录等附加步骤。",
+          "en": "Complete subclass-specific steps such as medicals, biometrics, insurance and police certificates."
+        }
+      ],
+      "fees": {
+        "zh": "申请费按签证子类和 Home Affairs 收费表收取，可能另计体检、生物信息、技能/职业评估、英语考试和保险等费用。费用通常不退且会调整，以 Home Affairs 官方最新金额和退款规则为准。",
+        "en": "Application charges follow the visa subclass and Home Affairs fee schedule, with possible extra costs for medicals, biometrics, skills/occupation assessments, English tests and insurance. Charges are usually non-refundable and change; check Home Affairs for current amounts and refund rules."
+      },
+      "timing": {
+        "zh": "审理时间按子类、材料完整性、背景调查和申请量差异较大；补件、体检或品格审查会延长。官网显示时间为参考，建议批准后再购买不可退的机票/住宿。",
+        "en": "Processing times vary by subclass, completeness, checks and application volume; document requests, medicals or character checks add time. Published times are estimates; wait for approval before non-refundable travel."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对签证批准信/签证记录上的子类、有效期、入境次数和签证条件（如工作/学习权限）。",
+          "en": "Check the subclass, validity, entries and conditions (such as work/study rights) on your grant notice/visa record."
+        },
+        {
+          "zh": "遵守签证条件，地址、学校、雇主或家庭情况变化时按官方要求更新信息。",
+          "en": "Comply with visa conditions and update details when your address, school, employer or family circumstances change, as required."
+        },
+        {
+          "zh": "需要延期或转换子类时在到期前申请并核对过桥签证、离境和再入境规则。",
+          "en": "For extensions or subclass changes, apply before expiry and check bridging-visa, travel and re-entry rules."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "访客签证可以工作或学习吗？",
+          "q_en": "Can I work or study on a visitor visa?",
+          "a_zh": "一般不允许工作；短期学习/商务活动有范围限制，需核对具体访客子类的条件。",
+          "a_en": "Work is generally not allowed; short study or business activities have limits, so check the conditions of your visitor subclass."
+        },
+        {
+          "q_zh": "需要体检和保险吗？",
+          "q_en": "Do I need medicals and insurance?",
+          "a_zh": "体检按子类、停留时间和背景可能要求；学生和工作类签证通常有保险要求（如 OSHC/OVHC），以官方清单为准。",
+          "a_en": "Medicals may be required by subclass, stay length and background; student/work visas often require insurance such as OSHC/OVHC; follow the official checklist."
+        },
+        {
+          "q_zh": "签证快到期了如何续签？",
+          "q_en": "How do I renew before expiry?",
+          "a_zh": "在到期前按目的选择新签证或延期，注意过桥签证条款、工作许可和离境/重新入境安排。",
+          "a_en": "Apply for a new visa or extension for your purpose before expiry, noting bridging-visa conditions, work rights and travel/re-entry arrangements."
+        },
+        {
+          "q_zh": "被拒签或取消签证怎么办？",
+          "q_en": "What if my visa is refused or cancelled?",
+          "a_zh": "查看拒签/取消信中的复核、上诉或部长干预途径及截止日期，必要时咨询注册移民代理。",
+          "a_en": "Read the refusal/cancellation letter for review, appeal or ministerial-intervention options and deadlines, and consider a registered migration agent."
+        }
       ]
     },
     {
@@ -659,8 +989,8 @@
       "title_en": "New Zealand visa",
       "subtitle_zh": "访客、学生、工作与居民签证",
       "subtitle_en": "Visitor, student, work and resident visas",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "新西兰签证由新西兰移民局（Immigration New Zealand，INZ）审理，多数申请在线提交。访客、学生、工作和居民是不同的申请路径，需先核对资格和材料清单；部分申请需要生物信息、体检或品格证明，签证通常以电子签证形式签发。",
       "summary_en": "New Zealand visas are assessed by Immigration New Zealand (INZ), mostly online. Visitor, student, work and resident pathways are separate; check eligibility and the document list first. Some applications need biometrics, medicals or character evidence, and visas are usually issued electronically.",
       "official_links": [
@@ -777,6 +1107,72 @@
           "zh": "电子签证获批不保证自动入境，入境时仍需满足移民和生物安全检查。",
           "en": "An eVisa grant is not an automatic right of entry; immigration and biosecurity checks still apply on arrival."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "按访问、学习、工作或居留目的选择对应新西兰签证类别，使用 Immigration New Zealand（INZ）官网核对。",
+          "en": "Choose the New Zealand visa category for your purpose (visit, study, work or residence) and verify on Immigration New Zealand (INZ)."
+        },
+        {
+          "zh": "满足真实目的、健康、品行、资金/住宿及返回或续程安排等要求。",
+          "en": "Meet genuine-purpose, health, character, funds/accommodation and return or onward-travel requirements."
+        },
+        {
+          "zh": "学生/工作类可能需要学校录取、雇主担保、英语或学历资格；家庭类需关系/担保人材料。",
+          "en": "Study/work categories may need school admission, employer sponsorship, English or qualifications; family categories need relationship/sponsor evidence."
+        },
+        {
+          "zh": "按类别核对是否需体检、无犯罪证明、保险或生物信息。",
+          "en": "Check category-specific medicals, police certificates, insurance or biometrics."
+        }
+      ],
+      "fees": {
+        "zh": "签证费按类别和 INZ 收费表收取，可能另计体检、无犯罪证明、保险、英语考试或签证中心服务费。以 INZ 官方最新费用和退款规则为准。",
+        "en": "Visa fees follow the category and INZ fee schedule, with possible extra costs for medicals, police certificates, insurance, English tests or visa-centre services. Check INZ for current fees and refund rules."
+      },
+      "timing": {
+        "zh": "审理时间因类别、材料完整度和申请量不同；旺季、补件或背景调查会更久。INZ 官网的处理时间为参考，建议获批后再预订不可退行程。",
+        "en": "Processing times vary by category, completeness and volume; peaks, document requests or background checks add time. INZ published times are estimates; avoid non-refundable bookings until approved."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对签证条件、有效期、入境次数及资金/保险/学习或工作要求。",
+          "en": "Check visa conditions, validity, entries and funds/insurance/study or work requirements."
+        },
+        {
+          "zh": "学生/工作类遵守课程注册、出勤、雇主担保及条件变更报告要求。",
+          "en": "Students/workers must meet enrolment, attendance, employer sponsorship and condition-change reporting rules."
+        },
+        {
+          "zh": "需延期或转换签证时在到期前向 INZ 申请，并核对临时/过渡签证、离境和再入境规则。",
+          "en": "Apply to INZ before expiry for extensions or other visas, checking interim/transitional visa, travel and re-entry rules."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "访客签证可以学习或工作吗？",
+          "q_en": "Can I study or work on a visitor visa?",
+          "a_zh": "一般不允许工作；短期学习或商务有例外，需核对具体访问签证条件。",
+          "a_en": "Work is generally not allowed; short study or business has limited exceptions, so check the visitor visa conditions."
+        },
+        {
+          "q_zh": "申请访问签证要准备机票和住宿吗？",
+          "q_en": "Do I need flights and accommodation for a visitor visa?",
+          "a_zh": "通常需说明离境安排、资金和住宿；不必在获签前购买不可退机票，可先提供行程计划和预算说明。",
+          "a_en": "You generally need to show departure plans, funds and accommodation; do not buy non-refundable flights before approval—an itinerary and budget may suffice."
+        },
+        {
+          "q_zh": "学生签证可以打工吗？",
+          "q_en": "Can I work on a student visa?",
+          "a_zh": "部分学生签证允许有限工作时长，需按课程和签证条件核对，开工前确认资格。",
+          "a_en": "Some student visas allow limited work hours; check your course and visa conditions and confirm eligibility before starting work."
+        },
+        {
+          "q_zh": "被拒签后可以上诉吗？",
+          "q_en": "Can I appeal a refusal?",
+          "a_zh": "部分决定可向移民与保护法庭（IPT）上诉，其他情况可重新申请；先看拒签信列明的权利和期限。",
+          "a_en": "Some decisions can be appealed to the Immigration and Protection Tribunal (IPT); others allow reapplication. Check the rights and deadlines in the letter."
+        }
       ]
     },
     {
@@ -786,8 +1182,8 @@
       "title_en": "Japan visa",
       "subtitle_zh": "短期访问、学生、工作与长期在留资格",
       "subtitle_en": "Short-term visit, student, work and long-term status",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "日本短期访问签证通常通过日本驻华使领馆指定的签证申请中心或代办机构递交，个人能否直接申请取决于使领馆和签证类型。留学、工作等长期停留一般先取得在留资格认定证明书（COE），再向使领馆申请签证。",
       "summary_en": "Short-term visits are usually submitted through designated visa centres or authorised agents in China; whether individuals can apply directly depends on the embassy and visa type. Long stays such as study or work generally require a Certificate of Eligibility (COE) before the embassy visa application.",
       "official_links": [
@@ -904,6 +1300,72 @@
           "zh": "签证获批不保证入境；请在出行前确认签证上的停留期限和入境次数。",
           "en": "A visa does not guarantee entry; check the permitted stay and entries before travelling."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "按赴日目的（旅游/商务/探亲、留学、工作、配偶/永住等）匹配在留资格和签证类别。",
+          "en": "Match your purpose (tourism/business/visiting family, study, work, spouse/permanent residence) to the status of residence and visa category."
+        },
+        {
+          "zh": "按长期居住地所属领区，通过日本驻华使领馆或其指定代办机构递交申请。",
+          "en": "Apply through the Japanese mission in China covering your consular district or its designated agency."
+        },
+        {
+          "zh": "提供符合类别的行程、邀请、录取、雇主、资金和身份证明；部分类别需要日方在留资格认定证明书（COE）。",
+          "en": "Provide category-specific itinerary, invitation, admission, employer, funds and identity documents; some categories need a Japanese Certificate of Eligibility (COE)."
+        },
+        {
+          "zh": "核对照片、申请表、户口/居住证明等领区细节要求，以及是否需要日语能力或学历证明。",
+          "en": "Check district-specific photos, forms, household/residence documents and any Japanese-language or qualification evidence."
+        }
+      ],
+      "fees": {
+        "zh": "签证费按日本使领馆/官方标准收取，代办机构通常另收服务费；在留资格申请、日本境内手续或加急服务可能另计。以使领馆、代办机构和出入国在留管理厅最新说明为准。",
+        "en": "Visa fees follow Japanese mission/official standards, and designated agencies usually charge a service fee; COE applications, in-Japan procedures or expedited services may cost extra. Check the mission, agency and Immigration Services Agency for current guidance."
+      },
+      "timing": {
+        "zh": "受理和签发时间因领馆、代办机构、类别及是否需要日方审查而异；在留资格认定证明书（COE）申请通常需要更长时间。旺季和补件会延长，请先确认行程再判断是否可退。",
+        "en": "Processing varies by mission, agency, category and whether Japanese-side review is needed; a Certificate of Eligibility (COE) usually takes longer. Peak seasons and document requests add time; check refundability before committing to travel."
+      },
+      "after_arrival": [
+        {
+          "zh": "中长期在留者入境时领取在留卡，核对在留资格、在留期限和工作/学习活动范围。",
+          "en": "Mid- to long-term residents receive a residence card at entry; check status of residence, period of stay and permitted work/study activities."
+        },
+        {
+          "zh": "按市区町村要求办理住址登记、住民票/保险等；地址和在留卡信息变化时及时申报。",
+          "en": "Complete municipal address registration, resident records/insurance and similar steps; report address or residence-card changes promptly."
+        },
+        {
+          "zh": "需要在留期间更新、资格变更或资格外活动许可时，事先向出入国在留管理厅申请。",
+          "en": "Apply to the Immigration Services Agency in advance for period extensions, status changes or permission for activities outside your status."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "个人旅游签证必须通过代办机构申请吗？",
+          "q_en": "Must I apply for a tourist visa through a designated agency?",
+          "a_zh": "日本驻华使领馆通常指定代办机构受理个人旅游等签证申请，具体领区和材料要求请查看所属使领馆官网。",
+          "a_en": "Japanese missions in China usually designate agencies for individual tourist visas and similar applications; check your mission's website for district and document rules."
+        },
+        {
+          "q_zh": "留学签证需要 COE 吗？",
+          "q_en": "Do students need a COE?",
+          "a_zh": "多数长期留学需要由日本学校先向出入国在留管理厅申请在留资格认定证明书（COE），拿到后再向使领馆申请签证。",
+          "a_en": "Most long-term study requires the Japanese school to apply for a Certificate of Eligibility (COE) first, then you apply for the visa at the mission."
+        },
+        {
+          "q_zh": "旅游签证可以在日本打工吗？",
+          "q_en": "Can I work in Japan on a tourist visa?",
+          "a_zh": "不可以。短期滞在/旅游签证不允许就业；打工需相应在留资格，并另行申请资格外活动许可（如适用）。",
+          "a_en": "No. Temporary visitor/tourist status does not allow employment; work requires an appropriate status of residence and, where applicable, permission for activities outside your status."
+        },
+        {
+          "q_zh": "在留卡是什么？",
+          "q_en": "What is a residence card?",
+          "a_zh": "在留卡是中长期在留者的身份和在留资格证明，入境时发给并需随身携带；住址变更等需按规定更新。",
+          "a_en": "A residence card certifies identity and status for mid/long-term residents, is issued at entry and should be carried; update it for address changes and similar events."
+        }
       ]
     },
     {
@@ -913,8 +1375,8 @@
       "title_en": "South Korea visa",
       "subtitle_zh": "短期访问、留学、工作与居住签证",
       "subtitle_en": "Short-term visit, study, work and residence visas",
-      "updated_zh": "内容整理：2026-12-21",
-      "updated_en": "Content reviewed: 2026-12-21",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "韩国签证由韩国驻华使领馆按领区受理，申请前需确认访问目的、签证类别和所属领区，并按官方清单准备材料。部分签证类别需要邀请方、学校或雇主材料；K-ETA 仅适用于部分国家和地区，是否适用请以韩国官方最新名单为准。",
       "summary_en": "South Korean visas are handled by Korean diplomatic missions in China by consular district. Confirm your purpose, visa category and district first, then prepare documents from the official checklist. Some categories need host, school or employer documents; K-ETA applies only to eligible nationalities/regions, so check the official list.",
       "official_links": [
@@ -1031,6 +1493,72 @@
           "zh": "不要提交虚假材料或与行程不符的预订；签证获批不保证自动入境。",
           "en": "Do not submit false documents or inconsistent bookings; a visa does not guarantee automatic entry."
         }
+      ],
+      "eligibility": [
+        {
+          "zh": "按赴韩目的选择签证类别，并向长期居住地所属领区的韩国驻华使领馆或指定签证申请中心申请。",
+          "en": "Choose the visa category for your purpose and apply through the Korean mission in China or designated visa application centre covering your district."
+        },
+        {
+          "zh": "准备申请表、护照、照片、资金/行程/身份证明及类别要求的邀请/录取/雇佣材料。",
+          "en": "Prepare the application form, passport, photo, funds/itinerary/identity evidence and any invitation/admission/employment documents."
+        },
+        {
+          "zh": "部分长期签证/在留资格需韩方邀请方、学校或雇主先办理相关认定材料；不同领区清单可能有差异。",
+          "en": "Some long-stay visas/statuses require a Korean host, school or employer to obtain prior documents; district checklists can differ."
+        },
+        {
+          "zh": "如实申报身份、访问目的和记录，并核对是否需要额外审查、面谈或体检。",
+          "en": "Declare identity, purpose and history truthfully and check whether additional review, interview or medicals apply."
+        }
+      ],
+      "fees": {
+        "zh": "签证费按韩国驻华使领馆和签证申请中心标准收取，可能有加急、代办或服务费；长期签证、在留资格和居留手续另计。具体金额与退款规则以使领馆/申请中心最新公布为准。",
+        "en": "Visa fees follow Korean mission and visa-centre standards, with possible expedited, agency or service fees; long-stay visas, status applications and residence steps are separate. Check the mission/centre for current amounts and refunds."
+      },
+      "timing": {
+        "zh": "审理时间按签证类别、领区、是否需补件或额外审查而不同；留学/工作类可能涉及在留资格认定。建议留足时间，获批前不要购买不可退机票/住宿。",
+        "en": "Processing varies by category, district, document requests or extra checks; study/work cases may involve status recognition. Allow enough time and avoid non-refundable flights/lodging before approval."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对签证种类、停留期限和入境条件；长期在留者按要求办理外国人登记/居留卡。",
+          "en": "Check visa type, stay period and entry conditions; longer-stay residents complete alien registration/residence-card formalities as required."
+        },
+        {
+          "zh": "遵守在留资格允许的活动；如需打工、学习或换工作，先确认是否需要许可或资格变更。",
+          "en": "Follow the activities permitted by your status; check whether a permit or status change is needed before work, study or changing jobs."
+        },
+        {
+          "zh": "在到期前办理延期或变更；离境再入境和再入国许可要求按类别确认。",
+          "en": "Apply for extensions or changes before expiry; confirm re-entry rules and re-entry permits for your status."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "应该去哪个韩国使领馆递交？",
+          "q_en": "Which Korean mission should I apply to?",
+          "a_zh": "按长期居住地所属领区选择韩国驻华使领馆或指定签证申请中心，具体辖区以韩国使领馆公告为准。",
+          "a_en": "Choose the Korean mission or designated visa centre for your consular district of residence; confirm the district map with the mission."
+        },
+        {
+          "q_zh": "留学签证需要准备什么核心材料？",
+          "q_en": "What core documents are needed for a study visa?",
+          "a_zh": "通常包括学校录取/在学证明、资金证明、学历/语言材料和申请表等，具体以所属领馆最新清单为准。",
+          "a_en": "Typically school admission/enrolment evidence, funds, academic/language documents and the application form; check the mission's current checklist."
+        },
+        {
+          "q_zh": "旅游签证可以在韩国工作吗？",
+          "q_en": "Can I work in Korea on a tourist visa?",
+          "a_zh": "不可以。旅游/短期访问不允许就业，工作需相应工作签证和资格。",
+          "a_en": "No. Tourism/short visits do not allow employment; work requires the appropriate work visa and status."
+        },
+        {
+          "q_zh": "K-ETA 适用于中国大陆护照吗？",
+          "q_en": "Does K-ETA apply to mainland Chinese passport holders?",
+          "a_zh": "适用国家和地区名单会调整；中国大陆普通护照持有人通常仍需按目的申请签证，请以官方 K-ETA 名单和使领馆说明为准。",
+          "a_en": "The eligible country/region list changes; mainland Chinese ordinary passport holders generally still need a visa for their purpose; check the official K-ETA list and mission guidance."
+        }
       ]
     },
     {
@@ -1040,8 +1568,8 @@
       "title_en": "Hong Kong visa and admission schemes",
       "subtitle_zh": "优才、高才通、留学、工作与受养人",
       "subtitle_en": "Quality Migrants, Top Talent Pass, study, work and dependants",
-      "updated_zh": "内容整理：2026-12-22",
-      "updated_en": "Content reviewed: 2026-12-22",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "内地居民赴港就读、工作或移居，需要按目的选择香港入境事务处的相应计划（如优才计划 QMAS、高才通 TTPS、输入内地人才计划 ASMTP、学生签证/进入许可或受养人签证），获批后还须按内地规定办理往来港澳通行证及相应逗留签注。各计划的资格、配额、计分和材料会调整，请以香港入境事务处最新说明为准。",
       "summary_en": "Mainland residents studying, working or moving to Hong Kong need the Hong Kong Immigration Department scheme matching their purpose (such as QMAS, the Top Talent Pass Scheme, ASMTP, a student visa/entry permit or a dependant visa), and then generally need a mainland Exit-Entry Permit and corresponding stay endorsement. Eligibility, quotas, points and documents change; always check the Immigration Department's latest guidance.",
       "official_links": [
@@ -1179,7 +1707,74 @@
           "zh": "不要提交虚假学历、收入或雇佣材料；获批不等于自动取得香港永久居留权，后续身份转换需另行申请。",
           "en": "Do not submit false academic, income or employment documents; approval does not automatically grant Hong Kong permanent residence, which is a separate application."
         }
-      ]
+      ],
+      "eligibility": [
+        {
+          "zh": "按赴港目的选择对应计划：优才 QMAS、高才通 TTPS、输入内地人才 ASMTP、学生签证/进入许可或受养人签证等。",
+          "en": "Choose the scheme matching your purpose: QMAS, TTPS, ASMTP, a student visa/entry permit or a dependant visa, and so on."
+        },
+        {
+          "zh": "符合计划的资格、计分、收入/学历/配额或担保要求；高才通还需确认所属类别。",
+          "en": "Meet the scheme's eligibility, points, income/education/quota or sponsorship requirements; check your TTPS category where relevant."
+        },
+        {
+          "zh": "提供学历/工作、收入/资产、录取或雇佣/担保等证明，并按计划要求准备体检/无犯罪记录等材料。",
+          "en": "Provide education/work, income/assets, admission or employment/sponsor evidence and any required medical/police documents."
+        },
+        {
+          "zh": "获批后按内地规定办理往来港澳通行证及相应逗留签注，再安排赴港。",
+          "en": "After approval, obtain the mainland Exit-Entry Permit and corresponding stay endorsement before travelling to Hong Kong."
+        }
+      ],
+      "fees": {
+        "zh": "香港入境事务处按申请类别收取签证/进入许可、延期等费用；内地居民还需向内地出入境管理部门缴纳往来港澳通行证及签注费用。具体金额和缴费方式以香港入境处及内地官方最新公布为准。",
+        "en": "The Hong Kong Immigration Department charges visa/entry permit and extension fees by application type; mainland residents also pay for the Exit-Entry Permit and endorsement to the mainland exit-entry administration. Check the Immigration Department and mainland authorities for current amounts and payment methods."
+      },
+      "timing": {
+        "zh": "审理时间因计划、材料完整度和是否需补件差异较大；优才、高才通、ASMTP、学生签及受养人签均以入境处公布的当前时间与通知为准。获批和内地签注办理都需预留时间，不要提前安排不可退行程。",
+        "en": "Processing varies by scheme, completeness and document requests; check the Immigration Department's current published times and notices for QMAS, TTPS, ASMTP, study and dependant applications. Allow time for both approval and the mainland endorsement; avoid non-refundable travel early."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对进入许可/签证标签、逗留期限和条件；在港期间遵守所批准计划的活动和续签/延期要求。",
+          "en": "Check the entry permit/visa label, stay period and conditions; follow the approved scheme's activity, extension and renewal requirements while in Hong Kong."
+        },
+        {
+          "zh": "按计划要求办理香港身份证、续签/延期、受养人或其他变更，及时向入境处提交真实材料。",
+          "en": "Complete Hong Kong identity card, extension, dependant or other change formalities as required by the scheme, submitting truthful documents to the Immigration Department."
+        },
+        {
+          "zh": "通常连续通常居住满 7 年可申请香港永久居留权，但仍需符合入境处审核和其他条件。",
+          "en": "Seven years of ordinary continuous residence may support a Hong Kong permanent residence application, subject to Immigration Department assessment and other conditions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "优才计划和高才通有什么区别？",
+          "q_en": "What is the difference between QMAS and TTPS?",
+          "a_zh": "优才计划通过综合/成就计分制评估；高才通按高收入或合资格大学毕业生等类别申请。具体资格、配额和材料以入境处最新说明为准。",
+          "a_en": "QMAS assesses applicants under the general or achievement-based points test; TTPS has categories such as high income or eligible university graduates. Check current eligibility, quotas and documents with the Immigration Department."
+        },
+        {
+          "q_zh": "获批后可以直接赴港工作或读书吗？",
+          "q_en": "Can I start work or study immediately after approval?",
+          "a_zh": "获批的是香港签证/进入许可；内地居民通常还需往来港澳通行证及相应逗留签注，需同时完成两地手续。",
+          "a_en": "Approval gives the Hong Kong visa/entry permit; mainland residents generally also need the Exit-Entry Permit and corresponding stay endorsement, so complete both sides."
+        },
+        {
+          "q_zh": "持学生签证可以在香港打工吗？",
+          "q_en": "Can I work in Hong Kong on a student visa?",
+          "a_zh": "学生签证有活动限制和兼职规定，需事先核对入境事务处关于学生工作的条件并按要求申请许可（如适用）。",
+          "a_en": "Student visas have activity restrictions and part-time work rules; check the Immigration Department's conditions and apply for permission where required."
+        },
+        {
+          "q_zh": "受养人签证可以给哪些家人申请？",
+          "q_en": "Which family members can apply for a dependant visa?",
+          "a_zh": "通常包括符合条件的配偶、未成年子女等关系，需担保人在港合法居留并具备支持能力，具体以入境处要求为准。",
+          "a_en": "Usually spouses, minor children and other qualifying relationships, with a sponsor lawfully residing in Hong Kong and able to provide support; check Immigration Department requirements."
+        }
+      ],
+      "university_country": "Hong Kong SAR China"
     },
     {
       "id": "sg",
@@ -1188,8 +1783,8 @@
       "title_en": "Singapore visa and passes",
       "subtitle_zh": "学生准证、工作准证、永久居民与家属准证",
       "subtitle_en": "Student's Pass, work passes, permanent residence and family passes",
-      "updated_zh": "内容整理：2026-12-22",
-      "updated_en": "Content reviewed: 2026-12-22",
+      "updated_zh": "内容整理：2026-12-23",
+      "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "赴新加坡留学通常由院校和申请人通过移民与关卡局（ICA）办理学生准证；工作准证主要由雇主向人力部（MOM）申请，常见为就业准证（EP）和 S 准证；永久居民（PR）向 ICA 申请，家属准证由 MOM 审理。短期访问是否需要签证、各准证资格和薪资门槛会调整，请以 ICA 和 MOM 最新规定为准。",
       "summary_en": "Studying in Singapore generally involves a Student's Pass with the Immigration & Checkpoints Authority (ICA); work passes are mainly employer-sponsored through the Ministry of Manpower (MOM), commonly the Employment Pass and S Pass; permanent residence is applied for with ICA, and family passes are assessed by MOM. Short-visit visa requirements and pass eligibility/salary thresholds change, so check ICA and MOM latest rules.",
       "official_links": [
@@ -1327,7 +1922,74 @@
           "zh": "短期访问是否免签取决于护照和官方名单；PR 申请不保证获批，获得 PR 后仍需遵守再入境许可等规定。",
           "en": "Short-visit visa exemption depends on your passport and official lists; PR applications are not guaranteed, and PRs must follow re-entry permit rules."
         }
-      ]
+      ],
+      "eligibility": [
+        {
+          "zh": "按目的确认受理机构：学生准证、PR 和短期签证由 ICA 受理；EP、S Pass、家属准证等主要由 MOM 受理。",
+          "en": "Identify the agency by purpose: ICA handles Student's Passes, PR and short-visit visas; MOM mainly handles EP, S Pass and family passes."
+        },
+        {
+          "zh": "满足对应准证资格，如学校录取、雇主担保与薪资/学历/经验、公司配额或家庭关系等。",
+          "en": "Meet the relevant pass criteria, such as school admission, employer sponsorship and salary/qualification/experience, company quotas or family relationships."
+        },
+        {
+          "zh": "准备护照、照片、学历、资金、雇佣或关系证明，并按 ICA/MOM 要求完成体检、保险等步骤。",
+          "en": "Prepare passport, photo, education, funds, employment or relationship evidence and complete medical/insurance steps required by ICA/MOM."
+        },
+        {
+          "zh": "短期访问是否需签证按 ICA 签证要求和护照国籍/地区核对；免签不代表可工作或长期居留。",
+          "en": "Check whether a short visit needs a visa against ICA requirements and your passport; visa-free entry does not authorise work or long-term stay."
+        }
+      ],
+      "fees": {
+        "zh": "签证、学生准证、EP/S Pass、PR 及家属准证等费用按 ICA/MOM 各自官方标准收取，可能另计体检、保险、学历认证或非官方中介服务等费用。具体金额和支付方式以 ICA/MOM 最新收费页为准。",
+        "en": "Visa, Student's Pass, EP/S Pass, PR and family-pass fees follow ICA/MOM official schedules; medicals, insurance, credential verification or unofficial agent services may add costs. Check ICA/MOM current fee pages for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "各类准证由 ICA 或 MOM 审理，时间因类型、材料完整性、配额和背景核查而不同；学生准证通常需要学校参与，EP/S Pass 由雇主提交。以官方当前公布时间为准，不要提前购买不可退行程。",
+        "en": "ICA or MOM assesses each pass type, and timing varies by type, completeness, quota and checks; Student's Pass applications usually involve the school and EP/S Pass are employer-submitted. Follow current official times and avoid non-refundable bookings early."
+      },
+      "after_arrival": [
+        {
+          "zh": "核对准证类型、有效期和条件，按要求领取实体/电子准证并办理家属或再入境许可（如适用）。",
+          "en": "Check pass type, validity and conditions, collect the physical/electronic pass and arrange family or re-entry items where applicable."
+        },
+        {
+          "zh": "地址、学校或雇主变更、续签等应按 ICA/MOM 要求及时报告或申请；工作准证不得超范围就业。",
+          "en": "Report or apply promptly for address, school or employer changes and renewals as required by ICA/MOM; work passes do not permit work outside their scope."
+        },
+        {
+          "zh": "PR 需向 ICA 递交申请并等待审核，获批后遵守再入境许可等规定，结果不保证。",
+          "en": "PR requires an application to ICA and review; after approval follow re-entry permit rules and other conditions, with no guaranteed outcome."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "学生准证和工作准证由谁申请？",
+          "q_en": "Who applies for the Student's Pass and work passes?",
+          "a_zh": "学生准证通常由学校/申请人通过 ICA 办理；EP、S Pass 由雇主向 MOM 提交，个人不能自行申请工作准证。",
+          "a_en": "Student's Pass applications generally involve the school/applicant through ICA; EP and S Pass are submitted by the employer to MOM—individuals cannot self-apply for work passes."
+        },
+        {
+          "q_zh": "EP 和 S Pass 有什么区别？",
+          "q_en": "What is the difference between EP and S Pass?",
+          "a_zh": "EP 面向专业人士、经理和行政人员，S Pass 面向中级技术岗位；薪资门槛、学历/经验要求和公司配额不同，以 MOM 最新标准为准。",
+          "a_en": "EP targets professionals, managers and executives, while S Pass targets mid-skilled roles; salary thresholds, qualification/experience rules and company quotas differ—check current MOM standards."
+        },
+        {
+          "q_zh": "申请 PR 会自动获批吗？",
+          "q_en": "Is PR approval automatic?",
+          "a_zh": "不会。PR 需向 ICA 递交申请，综合评估身份、家庭、经济贡献、融入和居住等因素，结果不保证。",
+          "a_en": "No. PR requires an ICA application assessing factors such as status, family, economic contribution, integration and residence; there is no guarantee."
+        },
+        {
+          "q_zh": "家属可以一起到新加坡吗？",
+          "q_en": "Can family members accompany me to Singapore?",
+          "a_zh": "符合条件的 EP/S Pass 持有人可为配偶、子女等申请 DP，其他家庭成员可能适用 LTVP；具体资格由 MOM 审核。",
+          "a_en": "Eligible EP/S Pass holders can sponsor spouses, children and similar family members for DP; other family members may use an LTVP, subject to MOM assessment."
+        }
+      ],
+      "university_country": "Singapore"
     }
   ]
 }

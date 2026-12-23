@@ -84,6 +84,11 @@ def build() -> None:
         print(f"{rid:8} {len(entries):2d} universities → {out.relative_to(ROOT)}")
     print(f"[universities] wrote {written} regional files")
 
+    # The visa guide page shows the same snapshot filtered by visa region.
+    visa_copy = ROOT / "visa" / "data" / "universities.json"
+    visa_copy.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[universities] wrote {visa_copy.relative_to(ROOT)}")
+
 
 if __name__ == "__main__":
     build()

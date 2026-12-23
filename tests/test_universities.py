@@ -68,6 +68,10 @@ class UniversitiesDataTest(unittest.TestCase):
         self.assertEqual(seen, sum(len(v) for v in expected.values()))
         self.assertEqual(seen, 92)
 
+        visa_copy = ROOT / "visa" / "data" / "universities.json"
+        self.assertTrue(visa_copy.is_file())
+        self.assertEqual(json.loads(visa_copy.read_text(encoding="utf-8")), data)
+
     def test_unmapped_places_are_kept_in_the_snapshot(self):
         data = canonical()
         unmapped = [u for u in data["universities"] if u.get("region_id") is None]

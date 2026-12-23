@@ -47,7 +47,7 @@ States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, Sout
 
 **Planning self-check:** [open the self-check](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) —
 a local-only information screen for study, work, skilled-migration and family
-pathways in Canada, Australia, the UK, New Zealand, Japan, South Korea, the United States, Hong Kong and Singapore, using age, education, language,
+pathways in Canada, Australia, the UK, EU Schengen, New Zealand, Japan, South Korea, the United States, Hong Kong and Singapore, using age, education, language,
 experience and budget. Results point to official pages and are not eligibility
 or legal advice; answers stay in the browser.
 
