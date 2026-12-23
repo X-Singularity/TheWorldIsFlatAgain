@@ -26,7 +26,8 @@
 **最新发布：** [Releases 与附件](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 —— v0.5.x：签证地区布局（19 个已部署站点 + 暂停的台港澳）、Winkel Tripel 世界总图、10 个双语
 签证申请指南（美国指南附 VisitTheUSA PDF 扩展资料）、本地版留学/移民规划自测、中文化的区域通用年鉴与项目 slogan。发布附件包含
-`theworldisflatagain.zip`（整站 + 源码）。
+发布附件拆分为 `theworldisflatagain-site.zip`（整站，不含大 PDF）、`theworldisflatagain-source.zip`（源码）
+和 `VisitTheUSA.pdf`（美国指南扩展资料）；将 PDF 放入解压后站点的 `visa/files/` 即可离线打开该链接。
 
 **世界总图：** [打开地图](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) ——
 175 个国家与签证地区可视化汇聚在一张 Winkel Tripel 地图上。支持滚轮/双指缩放、拖动平移、搜索

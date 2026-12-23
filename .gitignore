@@ -13,6 +13,7 @@ __pycache__/
 *.part
 dist/
 *.zip
+/VisitTheUSA.pdf
 
 # Assembled static sites for local preview and GitHub Pages (built in CI)
 _site/
