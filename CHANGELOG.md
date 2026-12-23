@@ -15,6 +15,9 @@
 - Bumped the regional service-worker cache to `twifa-v4` so returning visitors
   receive the new pages and data instead of stale cached assets.
 - Updated READMEs, data contracts, site checks, tests and screenshots.
+- Split release attachments into `theworldisflatagain-site.zip` (site, without
+  the large PDF), `theworldisflatagain-source.zip` (source) and `VisitTheUSA.pdf`
+  instead of one ~120 MB bundle.
 
 ## v0.5.4 — 2026-12-22
 

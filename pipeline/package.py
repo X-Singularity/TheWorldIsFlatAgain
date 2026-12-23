@@ -1,10 +1,15 @@
-"""Build the deploy package: one file, theworldisflatagain.zip in the project root.
+"""Build the release artifacts in the project root.
 
-It unzips to a theworldisflatagain/ folder holding every public static site (assembled
-exactly like the GitHub Pages workflow builds it) and the source code as
-theworldisflatagain-source.zip, so anyone can download, run and remix it. Both zips are
-deterministic (sorted entries, fixed timestamps): rebuilding from unchanged files gives
-byte-identical archives.
+Three separate files keep each download small:
+
+* ``theworldisflatagain-site.zip`` — the assembled public sites (same output as GitHub
+  Pages), excluding the large PDF so the website zip stays small;
+* ``theworldisflatagain-source.zip`` — the source code, without downloads/caches or the
+  PDF;
+* ``VisitTheUSA.pdf`` — the US guide's further-reading PDF, uploaded separately.
+
+All zip files are deterministic (sorted entries, fixed timestamps): rebuilding from
+unchanged files gives byte-identical archives.
 """
 
 from __future__ import annotations
@@ -17,9 +22,10 @@ from .core.paths import ROOT
 from .site import DEFAULT_OUT, cmd_build
 
 NAME = "theworldisflatagain"
-DIST = ROOT / "dist"
-SITE = DIST / NAME
+SITE_ZIP = f"{NAME}-site.zip"
 SOURCE_ZIP = f"{NAME}-source.zip"
+PDF_NAME = "VisitTheUSA.pdf"
+PDF_REL = ("visa", "files", PDF_NAME)
 
 # What goes into the source zip (relative to ROOT). Downloads, caches and build output are
 # left out: anyone can recreate them with the fetch/build commands.
@@ -51,10 +57,10 @@ SOURCE_ITEMS = [
 ]
 SKIP_NAMES = {"__pycache__", ".DS_Store", ".venv"}
 SKIP_SUFFIXES = {".pyc", ".part"}
-# Optional per-prefix exclusions for material that must not be packaged. The 66.7 MB
-# VisitTheUSA.pdf is already included in the assembled site bundle; do not carry a second
-# copy inside the source zip.
-SKIP_PATHS: set[tuple[str, ...]] = {("visa", "files", "VisitTheUSA.pdf")}
+# Per-prefix exclusions for material packaged separately. The 66.7 MB VisitTheUSA.pdf is
+# uploaded as its own release asset; keep it out of both zips to keep them small.
+SKIP_PATHS: set[tuple[str, ...]] = {PDF_REL}
+SITE_SKIP_PATHS: set[tuple[str, ...]] = {PDF_REL}
 
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
@@ -93,26 +99,26 @@ def cmd_package() -> None:
     if DEFAULT_OUT.exists():
         shutil.rmtree(DEFAULT_OUT)
     cmd_build([], DEFAULT_OUT)
-    if SITE.exists():
-        shutil.rmtree(SITE)
-    SITE.parent.mkdir(parents=True, exist_ok=True)
 
-    # 1. The sites.
-    n_site = 0
-    for f in _files(DEFAULT_OUT, ["."]):
-        dst = SITE / f.relative_to(DEFAULT_OUT)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, dst)
-        n_site += 1
+    # 1. The sites (without the separately uploaded PDF).
+    site_files = list(_files(DEFAULT_OUT, ["."], SITE_SKIP_PATHS))
+    site_zip = ROOT / SITE_ZIP
+    site_size = _zip(site_zip, site_files, DEFAULT_OUT, NAME)
 
-    # 2. The source code, served next to the sites.
+    # 2. The source code.
     src_files = list(_files(ROOT, SOURCE_ITEMS, SKIP_PATHS))
-    src_size = _zip(SITE / SOURCE_ZIP, src_files, ROOT, NAME)
+    source_zip = ROOT / SOURCE_ZIP
+    src_size = _zip(source_zip, src_files, ROOT, NAME)
 
-    # 3. The whole package as one zip, for uploading.
-    bundle = ROOT / f"{NAME}.zip"
-    site_size = _zip(bundle, _files(SITE, ["."]), SITE, NAME)
+    # 3. The US guide's PDF, as its own release asset.
+    pdf_src = ROOT.joinpath(*PDF_REL)
+    pdf_out = ROOT / PDF_NAME
+    if pdf_src.exists():
+        shutil.copy2(pdf_src, pdf_out)
 
     mb = lambda b: f"{b / 1e6:.1f} MB"
-    print(f"{bundle.name}  ({mb(site_size)})  ← upload this: it unzips to {NAME}/ ({n_site} site files + {SOURCE_ZIP})")
-    print(f"  {SOURCE_ZIP}: {len(src_files)} files, {mb(src_size)}")
+    print(f"{site_zip.name}  ({mb(site_size)})  ← upload this: it unzips to {NAME}/ ({len(site_files)} site files)")
+    print(f"{source_zip.name}  ({mb(src_size)}): {len(src_files)} files")
+    if pdf_src.exists():
+        print(f"{pdf_out.name}  ({mb(pdf_out.stat().st_size)})  ← upload this separately")
+
