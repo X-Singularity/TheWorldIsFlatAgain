@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.14 — 2026-12-23
+
+- Added **Copy summary**, **Export .txt / Markdown / HTML** and **Print result**
+  actions to the planning self-check form; exports include selected answers,
+  pathways, matched/verify items, graduate routes, comparison destinations,
+  official links and disclaimer.
+- Added a print-only result summary via `@media print` and clipboard fallback;
+  all results remain local and nothing is uploaded.
+- Updated READMEs, visa documentation and tests.
+
 ## v0.5.13 — 2026-12-23
 
 - Added a **Consular districts and appointments / 领区与预约提示** section to
