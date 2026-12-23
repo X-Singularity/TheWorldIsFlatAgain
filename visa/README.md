@@ -91,9 +91,14 @@ Rules for adding or updating a guide:
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date
   and a lead time in weeks (stored under `twifa.timeline.v1.<id>` locally) and
   lays out the guide steps backwards as an example schedule. The checklist can
-  be printed/saved as PDF (`window.print()`) or downloaded as a local `.txt`
-  file; it includes ticked documents, the timeline (if set), official links and
-  the disclaimer. Print styles live in `@media print` in `visa.css`.
+  be printed/saved as PDF (`window.print()`) or downloaded as a local `.txt`,
+  `.md` or standalone `.html` file; exports include ticked documents, the
+  timeline (if set), official links and the disclaimer. Print styles live in
+  `@media print` in `visa.css`.
+- Long guides get a generated **On this page / 本页目录** anchor bar. The sidebar
+  search box searches across all guides (current and alternate language text)
+  with highlighted snippets and an optional region filter; results jump to the
+  matching guide.
 - Keep entries as general information with official links and a clear
   disclaimer. Do not promise approval or present the page as legal advice.
 - After adding a guide, rebuild the site; the regional map top bars

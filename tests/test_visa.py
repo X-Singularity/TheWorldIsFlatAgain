@@ -91,6 +91,9 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('href="visa.css"', page)
         self.assertIn('fetch("data/guides.json")', script)
         self.assertIn('id="disclaimer"', page)
+        self.assertIn('id="guide-search"', page)
+        self.assertIn('id="guide-region-filter"', page)
+        self.assertIn('id="search-results"', page)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("<script src=\"http", page)
         for needle in (".guide-layout", ".official-link", "@media"):
@@ -222,6 +225,15 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("twifa.timeline.v1.", visa_js)
         self.assertIn("computeTimeline", visa_js)
         self.assertIn("renderPortals", visa_js)
+        self.assertIn("buildToc", visa_js)
+        self.assertIn("searchHits", visa_js)
+        self.assertIn("renderSearch", visa_js)
+        self.assertIn("appendHighlighted", visa_js)
+        self.assertIn("buildChecklistMarkdown", visa_js)
+        self.assertIn("buildChecklistHtml", visa_js)
+        self.assertIn("downloadMarkdown", visa_js)
+        self.assertIn("downloadHtml", visa_js)
+        self.assertIn("escapeHtml", visa_js)
         self.assertIn("window.print()", visa_js)
         self.assertIn("downloadText", visa_js)
         self.assertIn("Blob", visa_js)
@@ -230,6 +242,8 @@ class VisaGuideDataTest(unittest.TestCase):
         visa_css = (VISA / "visa.css").read_text(encoding="utf-8")
         self.assertIn("@media print", visa_css)
         self.assertIn(".timeline-panel", visa_css)
+        self.assertIn(".guide-toc", visa_css)
+        self.assertIn(".search-result", visa_css)
 
 
 if __name__ == "__main__":

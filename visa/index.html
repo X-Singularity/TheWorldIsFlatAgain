@@ -39,6 +39,12 @@
   <section class="guide-layout" aria-label="签证申请指南">
     <aside class="guide-nav" aria-label="签证地区">
       <h2 data-zh="签证地区" data-en="Visa regions">签证地区</h2>
+      <div class="guide-search">
+        <input id="guide-search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索签证类别、材料、步骤或 FAQ" aria-label="搜索签证指南">
+        <select id="guide-region-filter" aria-label="按地区筛选"></select>
+      </div>
+      <div id="search-results" class="search-results" hidden></div>
       <div id="guide-list" class="guide-list" role="list"></div>
       <p class="guide-note" data-zh="香港指南已单列；澳门及台湾地区暂不提供指南。"
          data-en="A Hong Kong guide is included separately; Macao and Taiwan are not covered yet.">

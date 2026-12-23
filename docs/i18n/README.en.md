@@ -41,7 +41,7 @@ drag to pan, search a country or region, and click through to its site. Source: 
 rebuild with `uv run python tools/build_world.py`.
 
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
-official portals, eligibility, common visa categories, application steps, backwards application timelines, tickable/printable/exportable document checklists,
+official portals, eligibility, common visa categories, application steps, backwards application timelines, in-page contents and cross-guide search, tickable/printable/exportable document checklists (txt/Markdown/HTML),
 fee/processing notes, after-arrival notes and FAQs by visa region for mainland Chinese residents (MVP: United
 States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
 
