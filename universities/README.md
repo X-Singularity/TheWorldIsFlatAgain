@@ -36,6 +36,8 @@ The page renders an empty state for regions without a top-100 university
 (Africa, Central Asia, South Asia, Pacific Islands, Russia/Belarus/Ukraine,
 Mongolia).
 
+![Universities page on the UK map](../docs/images/screens/universities.jpg)
+
 ## Attribution
 
 Rankings are published by **QS Quacquarelli Symonds**. This project is not

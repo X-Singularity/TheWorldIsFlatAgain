@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.5.5 — 2026-12-22
+
+- Added top-bar links from every regional map back to the world overview and
+  home page, with Chinese/English labels; made the site-navigation buttons
+  icon-only on narrower desktops so Universities/Almanac stay on screen.
+- Added bilingual Hong Kong and Singapore visa guides (10 guides in total) and
+  linked Hong Kong/Singapore planning results to their guides.
+- Added a **Universities / 大学** top-bar entry and Almanac page to every public
+  regional map, listing the region's universities in the QS World University
+  Rankings 2027 global top 100 (rank, city, country, official QS link).
+  Committed the canonical snapshot at `universities/data/qs-2027-top100.json`
+  and `tools/build_universities.py`.
+- Bumped the regional service-worker cache to `twifa-v4` so returning visitors
+  receive the new pages and data instead of stale cached assets.
+- Updated READMEs, data contracts, site checks, tests and screenshots.
+
 ## v0.5.4 — 2026-12-22
 
 - Added a top-right navigation bar and Chinese/English language toggle to the
