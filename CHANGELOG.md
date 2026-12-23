@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.15 — 2026-12-23
+
+- Added three standalone bilingual guides: **Malaysia**, **Thailand** and
+  **UAE** (14 guides total), each with official links, eligibility, types,
+  steps, documents, fees/timing notes, after-arrival notes, FAQ and
+  consular/appointment guidance.
+- Malaysia shows Universiti Malaya via the QS snapshot; Thailand/UAE hide the
+  region map, planning CTA and university sections. New guides are included in
+  search, TOC, checklists/timeline/exports and weekly link checking.
+- Updated landing guide count (14), READMEs and tests.
+
 ## v0.5.14 — 2026-12-23
 
 - Added **Copy summary**, **Export .txt / Markdown / HTML** and **Print result**
