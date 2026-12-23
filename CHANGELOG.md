@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.13 — 2026-12-23
+
+- Added a **Consular districts and appointments / 领区与预约提示** section to
+  all 11 visa guides with bilingual district/location, appointment/submission
+  and caution notes plus official link chips.
+- Included appointment guidance in cross-guide search, TOC, print and export
+  views; updated schema tests and documentation.
+
 ## v0.5.12 — 2026-12-23
 
 - Added a **Chinese passport and exit-entry documents** guide (11th guide):
