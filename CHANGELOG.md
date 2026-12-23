@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.16 — 2026-12-23
+
+- Added localized visa quick-search forms to the landing page top bar and
+  world overview header; submitting opens `/visa/?q=...`.
+- The visa guide page prefills search from `?q=` and keeps the query in the
+  URL while searching; placeholder/aria labels follow the chosen language.
+- Updated styles, tests and documentation.
+
 ## v0.5.15 — 2026-12-23
 
 - Added three standalone bilingual guides: **Malaysia**, **Thailand** and
