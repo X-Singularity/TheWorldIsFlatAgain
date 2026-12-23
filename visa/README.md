@@ -130,7 +130,10 @@ The page calculates a qualitative match label from the selected answers and
 shows matched signals and items still to verify. It also offers a comparison
 strip of up to three other destinations for the same goal, using the current
 answers. Deep links like `plan.html?region=eu&goal=study` prefill the form; the
-visa guide page links to the matching region. It never sends or stores answers.
+visa guide page links to the matching region. Results can be copied or exported
+locally as `.txt`, `.md` or standalone `.html` (and printed via `@media print`
+using a print-only result summary); nothing is uploaded. It never sends or
+stores answers.
 
 ## Build and checks
 

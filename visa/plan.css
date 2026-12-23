@@ -73,6 +73,21 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 }
 .field select:focus { border-color: var(--gold); }
 .form-note { margin: 14px 0 0; color: var(--dim); font-size: 12px; line-height: 1.5; }
+.plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.plan-btn {
+  border: 1px solid #31506a;
+  border-radius: 7px;
+  background: #142433;
+  color: #b9dcff;
+  padding: 7px 9px;
+  font: 12px var(--sans);
+  cursor: pointer;
+  text-align: left;
+}
+.plan-btn:hover:not(:disabled) { border-color: var(--gold); color: #fff; }
+.plan-btn:disabled { opacity: .45; cursor: default; }
+.plan-status { margin: 8px 0 0; min-height: 18px; color: var(--gold-soft); font-size: 12px; }
+.print-summary { display: none; white-space: pre-wrap; font: 12px/1.55 var(--sans); }
 .results { display: grid; gap: 14px; min-height: 200px; }
 .result-card {
   border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
@@ -126,4 +141,10 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
   .fields { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .form-card { padding: 16px; }
   .result-card { padding: 16px; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .bar, .hero, .plan-layout, .foot { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .print-summary { display: block; color: #000; margin: 0; }
 }
