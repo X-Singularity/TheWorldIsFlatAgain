@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.9 — 2026-12-23
+
+- Added post-study work and long-term residence routes (`graduate_routes`) for
+  all 10 planning destinations: post-study work permit → skilled work → long-term
+  or permanent residence, with bilingual notes and official links.
+- Planning results show the graduate route card for the `study` and `work`
+  goals, linking each step to official pages and the region's visa guide.
+- Extended the weekly link check to cover graduate-route URLs, and updated
+  READMEs, visa documentation, tests and screenshots.
+
 ## v0.5.8 — 2026-12-23
 
 - Added `tools/check_links.py` and the weekly **Link check** GitHub Actions
