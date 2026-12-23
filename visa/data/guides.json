@@ -1198,9 +1198,9 @@
           "url": "https://www.cn.emb-japan.go.jp/"
         },
         {
-          "label_zh": "日本驻上海总领事馆（签证）",
-          "label_en": "Consulate-General of Japan in Shanghai (visa)",
-          "url": "https://www.shanghai.cn.emb-japan.go.jp/itpr_zh/visa.html"
+          "label_zh": "日本驻上海总领事馆",
+          "label_en": "Consulate-General of Japan in Shanghai",
+          "url": "https://www.shanghai.cn.emb-japan.go.jp/"
         }
       ],
       "types": [
