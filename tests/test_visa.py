@@ -197,8 +197,16 @@ class VisaGuideDataTest(unittest.TestCase):
         visa_js = (VISA / "visa.js").read_text(encoding="utf-8")
         self.assertIn("fetch(\"data/universities.json\")", visa_js)
         self.assertIn("twifa.checklist.v1.", visa_js)
+        self.assertIn("twifa.timeline.v1.", visa_js)
+        self.assertIn("computeTimeline", visa_js)
+        self.assertIn("window.print()", visa_js)
+        self.assertIn("downloadText", visa_js)
+        self.assertIn("Blob", visa_js)
         self.assertIn('plan.html?region=', visa_js)
         self.assertNotIn("innerHTML", visa_js)
+        visa_css = (VISA / "visa.css").read_text(encoding="utf-8")
+        self.assertIn("@media print", visa_css)
+        self.assertIn(".timeline-panel", visa_css)
 
 
 if __name__ == "__main__":

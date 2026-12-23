@@ -82,6 +82,12 @@ Rules for adding or updating a guide:
   `hk` and `sg`.
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
+- Each guide's **Application timeline / 办理时间线** takes a planned travel date
+  and a lead time in weeks (stored under `twifa.timeline.v1.<id>` locally) and
+  lays out the guide steps backwards as an example schedule. The checklist can
+  be printed/saved as PDF (`window.print()`) or downloaded as a local `.txt`
+  file; it includes ticked documents, the timeline (if set), official links and
+  the disclaimer. Print styles live in `@media print` in `visa.css`.
 - Keep entries as general information with official links and a clear
   disclaimer. Do not promise approval or present the page as legal advice.
 - After adding a guide, rebuild the site; the regional map top bars

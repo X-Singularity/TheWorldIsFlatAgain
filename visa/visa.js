@@ -5,6 +5,7 @@
 
   const KEY = "usaciv.lang";
   const CHECK_PREFIX = "twifa.checklist.v1.";
+  const TIMELINE_PREFIX = "twifa.timeline.v1.";
   const qp = new URLSearchParams(location.search);
   const stored = localStorage.getItem(KEY);
   let lang = qp.get("lang") === "zh" || qp.get("lang") === "en"
@@ -34,6 +35,14 @@
     prepared: { zh: "已勾选", en: "ticked" },
     checklistNote: { zh: "勾选仅保存在本浏览器，便于准备材料，不会上传。", en: "Ticks are stored only in this browser to help prepare documents; nothing is uploaded." },
     clearChecks: { zh: "清除勾选", en: "Clear ticks" },
+    printBtn: { zh: "打印 / 保存 PDF", en: "Print / Save PDF" },
+    exportTxt: { zh: "导出清单 (.txt)", en: "Export checklist (.txt)" },
+    timeline: { zh: "办理时间线", en: "Application timeline" },
+    timelineDate: { zh: "计划出行/入境日期", en: "Planned travel / entry date" },
+    timelineLead: { zh: "提前准备周数", en: "Weeks to prepare in advance" },
+    timelineNote: { zh: "按指南步骤和所选提前量倒推的本地排期示例，不是官方审理时间；请按官方最新说明和个人情况调整。", en: "Local example schedule computed backwards from the guide steps and your chosen lead time — not official processing times. Adjust against current official guidance and your situation." },
+    timelineSet: { zh: "选择日期后生成倒推时间线。", en: "Pick a date to generate the backwards timeline." },
+    timelineWeeks: { zh: "周前", en: "weeks before" },
     planCta: { zh: "按本地区做留学/移民规划自测 →", en: "Run the study/migration planning check for this region →" },
     region: { zh: "打开该地区地图 →", en: "Open the region map →" },
     loading: { zh: "加载中…", en: "Loading…" },
@@ -82,6 +91,65 @@
     } catch {
       // localStorage can be unavailable in private modes; ticking still works for this view.
     }
+  }
+
+  function readTimeline(gid) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(`${TIMELINE_PREFIX}${gid}`) || "{}");
+      return {
+        date: typeof raw.date === "string" ? raw.date : "",
+        lead: Number.isFinite(Number(raw.lead)) ? Math.max(1, Math.min(52, Math.round(Number(raw.lead)))) : 12,
+      };
+    } catch {
+      return { date: "", lead: 12 };
+    }
+  }
+  function writeTimeline(gid, value) {
+    try {
+      localStorage.setItem(`${TIMELINE_PREFIX}${gid}`, JSON.stringify(value));
+    } catch {
+      // Ignore storage failures; the current view still updates.
+    }
+  }
+  function parseDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    if (!m) return null;
+    const date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  function addDays(date, days) {
+    const out = new Date(date.getTime());
+    out.setDate(out.getDate() + days);
+    return out;
+  }
+  function formatDate(date) {
+    try {
+      return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      }).format(date);
+    } catch {
+      return date.toISOString().slice(0, 10);
+    }
+  }
+  function computeTimeline(g, dateValue, leadWeeks) {
+    const travel = parseDate(dateValue);
+    if (!travel) return [];
+    const steps = Array.isArray(g.steps) ? g.steps : [];
+    if (!steps.length) return [];
+    const lead = Math.max(1, Math.min(52, Number(leadWeeks) || 12));
+    const spanDays = Math.max(0, Math.round((lead - 1) * 7));
+    return steps.map((step, index) => {
+      const fraction = steps.length === 1 ? 0 : index / (steps.length - 1);
+      const weeksBefore = steps.length === 1 ? lead : Math.round((lead - (lead - 1) * fraction) * 10) / 10;
+      const daysBefore = Math.round(lead * 7 - spanDays * fraction);
+      return {
+        step,
+        date: addDays(travel, -daysBefore),
+        weeksBefore,
+      };
+    });
   }
 
   function applyStatic() {
@@ -168,6 +236,122 @@
     guideEl.append(note);
   }
 
+  function renderTimeline(g) {
+    if (!Array.isArray(g.steps) || !g.steps.length) return;
+    guideEl.append(node("h3", "", L("timeline")));
+    const panel = node("div", "timeline-panel");
+    const controls = node("div", "timeline-controls");
+    const saved = readTimeline(g.id);
+
+    const dateField = node("label", "timeline-field");
+    dateField.append(node("span", "", L("timelineDate")));
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.value = saved.date;
+    dateField.append(dateInput);
+
+    const leadField = node("label", "timeline-field");
+    leadField.append(node("span", "", L("timelineLead")));
+    const leadInput = document.createElement("input");
+    leadInput.type = "number";
+    leadInput.min = "1";
+    leadInput.max = "52";
+    leadInput.step = "1";
+    leadInput.value = String(saved.lead);
+    leadField.append(leadInput);
+    controls.append(dateField, leadField);
+
+    const hint = node("p", "timeline-hint", L("timelineSet"));
+    const list = node("ol", "timeline-list");
+    const note = node("p", "timeline-note", L("timelineNote"));
+    panel.append(controls, hint, list, note);
+
+    const update = () => {
+      const lead = Math.max(1, Math.min(52, Number(leadInput.value) || 12));
+      const value = { date: dateInput.value, lead };
+      writeTimeline(g.id, value);
+      const rows = computeTimeline(g, value.date, lead);
+      list.textContent = "";
+      if (!rows.length) {
+        list.hidden = true;
+        hint.hidden = false;
+        hint.textContent = L("timelineSet");
+        return;
+      }
+      list.hidden = false;
+      hint.hidden = true;
+      for (const row of rows) {
+        const li = document.createElement("li");
+        const head = node("div", "timeline-head");
+        const time = document.createElement("time");
+        time.dateTime = row.date.toISOString().slice(0, 10);
+        time.textContent = formatDate(row.date);
+        head.append(time, node("span", "timeline-week", `${row.weeksBefore} ${L("timelineWeeks")}`));
+        li.append(
+          head,
+          node("strong", "", row.step[`title_${zh()}`] || row.step.title_zh || ""),
+          node("span", "", row.step[`detail_${zh()}`] || row.step.detail_zh || ""),
+        );
+        list.append(li);
+      }
+    };
+    dateInput.addEventListener("change", update);
+    dateInput.addEventListener("input", update);
+    leadInput.addEventListener("input", update);
+    leadInput.addEventListener("change", update);
+    guideEl.append(panel);
+    update();
+  }
+
+  function buildChecklistText(g) {
+    const checked = new Set(readChecks(`${CHECK_PREFIX}${g.id}`));
+    const lines = [
+      guideTitle(g),
+      guideSub(g),
+      g[`updated_${zh()}`] || g.updated_zh || "",
+      "",
+      `== ${L("documents")} ==`,
+    ];
+    (g.documents || []).forEach((doc, index) => {
+      const name = doc[`name_${zh()}`] || doc.name_zh || "";
+      const detail = doc[`detail_${zh()}`] || doc.detail_zh || "";
+      lines.push(`${checked.has(index) ? "[x]" : "[ ]"} ${name}${detail ? ` — ${detail}` : ""}`);
+    });
+    const tl = readTimeline(g.id);
+    const rows = computeTimeline(g, tl.date, tl.lead);
+    if (rows.length) {
+      lines.push(
+        "",
+        `== ${L("timeline")} ==`,
+        `${L("timelineDate")}: ${formatDate(parseDate(tl.date))} · ${L("timelineLead")}: ${tl.lead}`,
+      );
+      for (const row of rows) {
+        lines.push(`${formatDate(row.date)} — ${row.step[`title_${zh()}`] || row.step.title_zh || ""}`);
+      }
+    }
+    if (Array.isArray(g.official_links) && g.official_links.length) {
+      lines.push("", `== ${L("official")} ==`);
+      for (const link of g.official_links) {
+        lines.push(`${link[`label_${zh()}`] || link.label_zh || link.url}: ${link.url}`);
+      }
+    }
+    const disclaimer = state.data ? (lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en) : "";
+    if (disclaimer) lines.push("", disclaimer);
+    return lines.join("\n");
+  }
+
+  function downloadText(g) {
+    const blob = new Blob([buildChecklistText(g)], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `visa-checklist-${g.id}-${lang}.txt`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
   function renderDocuments(g) {
     if (!Array.isArray(g.documents) || !g.documents.length) return;
     const key = `${CHECK_PREFIX}${g.id}`;
@@ -182,7 +366,15 @@
       clear.hidden = checked.length === 0;
     };
     head.append(title, progress, clear);
-    guideEl.append(head, node("p", "form-note-inline", L("checklistNote")));
+    const printBtn = node("button", "link-btn", L("printBtn"));
+    printBtn.type = "button";
+    printBtn.addEventListener("click", () => window.print());
+    const exportBtn = node("button", "link-btn", L("exportTxt"));
+    exportBtn.type = "button";
+    exportBtn.addEventListener("click", () => downloadText(g));
+    const docActions = node("div", "doc-actions");
+    docActions.append(printBtn, exportBtn);
+    guideEl.append(head, node("p", "form-note-inline", L("checklistNote")), docActions);
     const ul = node("ul", "doc-list");
     g.documents.forEach((doc, index) => {
       const li = node("li", "doc-item");
@@ -298,6 +490,8 @@
       }
       guideEl.append(ol);
     }
+
+    renderTimeline(g);
 
     renderDocuments(g);
 
