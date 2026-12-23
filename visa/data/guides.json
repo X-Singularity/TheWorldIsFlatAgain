@@ -983,6 +983,101 @@
           ],
           "notes_zh": "北欧各国签证与居留规则分别由本国移民局和使领馆管理；短期申根签证通常通过各国签证中心/使领馆按领区申请，长期学习、工作和家庭类以各国移民局官网为准（丹麦请查 New to Denmark）。",
           "notes_en": "Each Nordic country manages visas and residence under its own immigration authority and missions; short-stay Schengen applications go through the relevant centre/mission by district, and long-stay study/work/family rules follow each immigration authority (Denmark: see New to Denmark)."
+        },
+        {
+          "id": "at",
+          "name_zh": "奥地利",
+          "name_en": "Austria",
+          "links": [
+            {
+              "label_zh": "奥地利联邦欧洲与国际事务部",
+              "label_en": "Austria Federal Ministry for European and International Affairs",
+              "url": "https://www.bmeia.gv.at/en/"
+            },
+            {
+              "label_zh": "VFS Global 奥地利签证申请中心（中国）",
+              "label_en": "VFS Global Austria visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/aut/"
+            }
+          ],
+          "notes_zh": "奥地利短期申根与长期居留签证通常通过奥地利驻华使领馆和 VFS 签证中心按领区办理；旅游/商务、留学、工作及家庭材料不同，以奥地利官方清单为准。",
+          "notes_en": "Austrian short-stay Schengen and long-stay applications generally use Austrian missions in China and VFS centres by district; visit/business, study, work and family checklists differ—follow Austrian official lists."
+        },
+        {
+          "id": "cz",
+          "name_zh": "捷克",
+          "name_en": "Czechia",
+          "links": [
+            {
+              "label_zh": "捷克驻华大使馆",
+              "label_en": "Embassy of the Czech Republic in China",
+              "url": "https://mzv.gov.cz/beijing/"
+            },
+            {
+              "label_zh": "VFS Global 捷克签证申请中心（中国）",
+              "label_en": "VFS Global Czechia visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/cze/"
+            }
+          ],
+          "notes_zh": "捷克申根签证通过捷克驻华使领馆和 VFS 签证中心按领区预约；长期学习/工作/家庭等类别需单独核对使领馆要求，部分材料可能需要认证或翻译。",
+          "notes_en": "Czech Schengen visas use Czech missions in China and VFS centres by district; long-stay study/work/family categories have separate mission requirements, and some documents may need legalisation or translation."
+        },
+        {
+          "id": "hu",
+          "name_zh": "匈牙利",
+          "name_en": "Hungary",
+          "links": [
+            {
+              "label_zh": "匈牙利领事服务门户",
+              "label_en": "Hungary consular service portal",
+              "url": "https://konzuliszolgalat.kormany.hu/"
+            },
+            {
+              "label_zh": "VFS Global 匈牙利签证申请中心（中国）",
+              "label_en": "VFS Global Hungary visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/hun/"
+            }
+          ],
+          "notes_zh": "匈牙利申根签证通过匈牙利驻华使领馆和 VFS 签证中心按领区受理；旅游、商务、留学与工作等类别材料不同，长期居留按匈牙利移民和领事规定办理。",
+          "notes_en": "Hungarian Schengen visas are handled by Hungarian missions in China and VFS centres by district; visit, business, study and work checklists differ, and long-stay residence follows Hungarian immigration/consular rules."
+        },
+        {
+          "id": "pl",
+          "name_zh": "波兰",
+          "name_en": "Poland",
+          "links": [
+            {
+              "label_zh": "波兰驻华使领馆",
+              "label_en": "Polish missions in China",
+              "url": "https://www.gov.pl/web/china"
+            },
+            {
+              "label_zh": "VFS Global 波兰签证申请中心（中国）",
+              "label_en": "VFS Global Poland visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/pol/"
+            }
+          ],
+          "notes_zh": "波兰申根签证通过波兰驻华使领馆和 VFS 签证中心按领区受理；旅游/探亲、留学、工作及家庭类别材料不同，长期签证还需核对波兰官方清单。",
+          "notes_en": "Polish Schengen visas are handled by Polish missions in China and VFS centres by district; visit/family, study, work and family-reunification checklists differ, and long-stay visas follow official Polish lists."
+        },
+        {
+          "id": "dk",
+          "name_zh": "丹麦",
+          "name_en": "Denmark",
+          "links": [
+            {
+              "label_zh": "丹麦驻华使领馆",
+              "label_en": "Danish missions in China",
+              "url": "https://kina.um.dk/"
+            },
+            {
+              "label_zh": "VFS Global 丹麦签证申请中心（中国）",
+              "label_en": "VFS Global Denmark visa application centres (China)",
+              "url": "https://visa.vfsglobal.com/chn/zh/dnk/"
+            }
+          ],
+          "notes_zh": "丹麦是申根区成员国；短期申根签证通过丹麦驻华使领馆和 VFS 签证中心按领区办理，长期学习/工作/家庭居留需按丹麦移民局和使领馆要求申请。",
+          "notes_en": "Denmark is a Schengen member; short-stay Schengen visas use Danish missions in China and VFS centres by district, while long-stay study/work/family residence follows Danish immigration and mission requirements."
         }
       ]
     },
