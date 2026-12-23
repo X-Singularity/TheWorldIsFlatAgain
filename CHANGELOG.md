@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.5.6 — 2026-12-23
+
+- Deepened every regional visa guide with eligibility, fees, processing time,
+  after-arrival and FAQ sections in Chinese and English; fee/timing notes stay
+  general and link to official sources.
+- Document checklists are now tickable and persisted locally in the browser;
+  planning results support deep links (`?region=&goal=`) and a comparison strip
+  of other destinations for the same goal.
+- Added EU Schengen to the planning self-check (10 destinations × 4 goals).
+- Visa guides now show QS top-100 universities in their region (including Hong
+  Kong and Singapore) and link to the region-prefilled planning self-check.
+- Updated screenshots, READMEs and visa documentation; release tooling emits
+  split site/source/PDF artifacts.
+
 ## v0.5.5 — 2026-12-22
 
 - Added top-bar links from every regional map back to the world overview and

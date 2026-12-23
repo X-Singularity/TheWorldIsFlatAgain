@@ -35,7 +35,7 @@
 重建。
 
 **签证指南：** [打开指南](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) ——
-面向中国大陆居民的签证地区官方入口、常见类别、办理步骤、材料清单和注意事项（MVP：美国、
+面向中国大陆居民的签证地区官方入口、适用条件、常见类别、办理步骤、材料清单（可本地勾选）、费用/审理时间提示、入境后事项和 FAQ（MVP：美国、
 加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡）。美国指南的“扩展资料”另附
 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)；
 见 [`visa/files/`](../../visa/files/)，源码见 [`visa/`](../../visa/)。
