@@ -21,6 +21,10 @@
     portalsNote: { zh: "申根区各国签证中心、预约平台和材料清单按目的国/领区不同；以下为主要目的地官方入口示例，其他国家请查其驻华使领馆官网。", en: "Visa centres, appointment platforms and checklists differ by destination country and consular district; below are sample official portals for main destinations. For other countries, check the relevant mission in China." },
     extended: { zh: "扩展资料", en: "Further reading" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
+    appointment: { zh: "领区与预约提示", en: "Consular districts and appointments" },
+    appointmentDistricts: { zh: "领区/受理地点", en: "Consular district / where to apply" },
+    appointmentBooking: { zh: "预约与递交", en: "Appointment and submission" },
+    appointmentNote: { zh: "注意", en: "Note" },
     types: { zh: "常见签证类别", en: "Common visa categories" },
     steps: { zh: "办理步骤", en: "Application steps" },
     documents: { zh: "材料清单", en: "Document checklist" },
@@ -234,6 +238,11 @@
       else if (altText.toLowerCase().includes(q)) out.push({ label, text: altText });
     };
     add(L("sectionSummary"), g[`summary_${lang}`], g[`summary_${alt}`]);
+    if (g.appointment) {
+      add(L("appointment"), g.appointment[`districts_${lang}`], g.appointment[`districts_${alt}`]);
+      add(L("appointment"), g.appointment[`booking_${lang}`], g.appointment[`booking_${alt}`]);
+      add(L("appointment"), g.appointment[`notes_${lang}`], g.appointment[`notes_${alt}`]);
+    }
     for (const item of g.eligibility || []) add(L("eligibility"), item[lang], item[alt]);
     for (const item of g.types || []) {
       add(L("types"), item[`name_${lang}`], item[`name_${alt}`]);
@@ -380,6 +389,35 @@
       note.append(link);
     }
     guideEl.append(note);
+  }
+
+  function renderAppointment(g) {
+    const appt = g.appointment;
+    if (!appt) return;
+    guideEl.append(node("h3", "", L("appointment")));
+    const grid = node("div", "info-grid appointment-grid");
+    const addCard = (title, value) => {
+      if (!value) return;
+      const card = node("div", "info-card");
+      card.append(node("b", "", title), node("p", "", value));
+      grid.append(card);
+    };
+    addCard(L("appointmentDistricts"), lang === "zh" ? appt.districts_zh : appt.districts_en);
+    addCard(L("appointmentBooking"), lang === "zh" ? appt.booking_zh : appt.booking_en);
+    guideEl.append(grid);
+    const note = lang === "zh" ? appt.notes_zh : appt.notes_en;
+    if (note) guideEl.append(node("p", "appointment-note", `${L("appointmentNote")}: ${note}`));
+    if (Array.isArray(g.official_links) && g.official_links.length) {
+      const links = node("div", "official-links appointment-links");
+      for (const link of g.official_links) {
+        const a = node("a", "official-link", link[`label_${zh()}`] || link.label_zh || link.url);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        links.append(a);
+      }
+      guideEl.append(links);
+    }
   }
 
   function renderPortals(g) {
@@ -817,6 +855,8 @@ ${links}
       }
       guideEl.append(ol);
     }
+
+    renderAppointment(g);
 
     renderPortals(g);
 
