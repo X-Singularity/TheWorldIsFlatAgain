@@ -32,11 +32,11 @@ par le workflow GitHub Pages inclus.
 
 **Vue mondiale :** [ouvrir la carte](https://x-singularity.github.io/TheWorldIsFlatAgain/world/) — 175 pays et les 20 visualiseurs régionaux sur une seule carte en projection Winkel Tripel. Source : [`world/`](../../world/) ; reconstruire avec `uv run python tools/build_world.py`.
 
-**Guides de visa :** [ouvrir les guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portails officiels, catégories courantes, étapes, listes de documents et notes pratiques par région de visa pour les résidents de Chine continentale (MVP : États-Unis, Canada, Royaume-Uni, espace Schengen, Australie, Nouvelle-Zélande, Japon, Corée du Sud). Source : [`visa/`](../../visa/).
+**Guides de visa :** [ouvrir les guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) — portails officiels, éligibilité, catégories courantes, étapes, listes de documents cochables, notes sur les frais et délais, notes après l'arrivée et FAQ par région de visa pour les résidents de Chine continentale (MVP : États-Unis, Canada, Royaume-Uni, espace Schengen, Australie, Nouvelle-Zélande, Japon, Corée du Sud, Hong Kong, Singapour). Source : [`visa/`](../../visa/).
 
 Le guide des États-Unis propose aussi le [PDF VisitTheUSA](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf) dans « Pour aller plus loin ».
 
-**Auto-évaluation :** [ouvrir l'auto-évaluation](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrage d'information dans le navigateur pour études, travail, migration qualifiée et regroupement familial au Canada, en Australie, au Royaume-Uni, en Nouvelle-Zélande, au Japon, en Corée du Sud et aux États-Unis, à Hong Kong et à Singapour selon l'âge, les diplômes, la langue, l'expérience et le budget ; pas une évaluation d'éligibilité ni un conseil juridique, réponses non envoyées.
+**Auto-évaluation :** [ouvrir l'auto-évaluation](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html) — filtrage d'information dans le navigateur pour études, travail, migration qualifiée et regroupement familial au Canada, en Australie, au Royaume-Uni, dans l'espace Schengen, en Nouvelle-Zélande, au Japon, en Corée du Sud et aux États-Unis, à Hong Kong et à Singapour selon l'âge, les diplômes, la langue, l'expérience et le budget ; pas une évaluation d'éligibilité ni un conseil juridique, réponses non envoyées.
 
 **Dernière version :** [Releases](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest) — v0.5.x : vue mondiale, 175 pays, optimisation mobile et fond de carte officiel 天地图 pour la Chine. L’archive inclut le site et le code source.
 

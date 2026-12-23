@@ -41,8 +41,8 @@ drag to pan, search a country or region, and click through to its site. Source: 
 rebuild with `uv run python tools/build_world.py`.
 
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
-official portals, common visa categories, application steps, document checklists
-and practical notes by visa region for mainland Chinese residents (MVP: United
+official portals, eligibility, common visa categories, application steps, tickable document checklists,
+fee/processing notes, after-arrival notes and FAQs by visa region for mainland Chinese residents (MVP: United
 States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
 
 **Regional universities:** every regional map's top bar has a **Universities** entry that opens an Almanac page listing the universities located in that region that rank in the QS World University Rankings 2027 global top 100, with global rank, city and official QS links. Snapshot and rebuild script: [`universities/`](../../universities/).
