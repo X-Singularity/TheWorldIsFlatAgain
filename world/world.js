@@ -427,6 +427,9 @@
     }
     searchInput.placeholder =
       lang === "zh" ? searchInput.dataset.zhPlaceholder : searchInput.dataset.enPlaceholder;
+    for (const el of document.querySelectorAll("[data-zh-placeholder][data-en-placeholder]")) {
+      el.placeholder = lang === "zh" ? el.dataset.zhPlaceholder : el.dataset.enPlaceholder;
+    }
     langButton.textContent = lang === "zh" ? "EN" : "中";
     const label = lang === "zh" ? "Switch to English" : "切换到中文";
     langButton.title = label;

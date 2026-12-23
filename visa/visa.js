@@ -291,6 +291,14 @@
     }
   }
 
+  function syncSearchUrl() {
+    const url = new URL(location.href);
+    const q = state.query.trim();
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url.toString().replace(location.origin, ""));
+  }
+
   function renderSearch() {
     if (!searchResultsEl) return;
     const q = state.query.trim().toLowerCase();
@@ -330,6 +338,7 @@
         renderSearch();
         renderGuide();
         updateUrl();
+        syncSearchUrl();
       });
       searchResultsEl.append(item);
     }
@@ -957,6 +966,7 @@ ${links}
       state.query = searchInput.value;
       renderList();
       renderSearch();
+      syncSearchUrl();
     });
   }
   if (regionFilter) {
@@ -970,6 +980,8 @@ ${links}
   function init(data, universities) {
     state.data = data;
     state.universities = universities;
+    state.query = qp.get("q") || "";
+    if (searchInput) searchInput.value = state.query;
     const requested = qp.get("guide");
     state.guideId = data.guides.some((g) => g.id === requested)
       ? requested
