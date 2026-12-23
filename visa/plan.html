@@ -49,10 +49,24 @@
          data-en="You can still run the check with gaps; the results show what still needs checking.">
         缺少某些条件也可以先看；结果会提示还需要核对的项目。
       </p>
+      <div class="plan-actions">
+        <button id="plan-copy" class="plan-btn" type="button" disabled
+                data-zh="复制结果摘要" data-en="Copy summary">复制结果摘要</button>
+        <button id="plan-export-txt" class="plan-btn" type="button" disabled
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="plan-export-md" class="plan-btn" type="button" disabled
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="plan-export-html" class="plan-btn" type="button" disabled
+                data-zh="导出 HTML" data-en="Export HTML">导出 HTML</button>
+        <button id="plan-print" class="plan-btn" type="button" disabled
+                data-zh="打印结果" data-en="Print result">打印结果</button>
+      </div>
+      <p id="plan-copy-status" class="plan-status" role="status" aria-live="polite"></p>
     </form>
 
     <section id="results" class="results" aria-live="polite" aria-label="建议路径"></section>
   </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
 </main>
 
 <footer class="foot">

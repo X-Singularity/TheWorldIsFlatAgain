@@ -31,6 +31,9 @@
     scoreNote: { zh: "匹配度仅供信息筛选，不代表资格或获签概率", en: "Screen only — not eligibility or a visa probability" },
     compare: { zh: "其他地区同目标参考", en: "Other destinations for the same goal" },
     compareNote: { zh: "按当前回答对同一目标的其他地区路径做横向信息筛选，仅供比较；点击可切换地区查看详情。", en: "Cross-destination screen for the same goal using your current answers — for comparison only. Click to switch destinations." },
+    summaryTitle: { zh: "留学 / 移民规划自测 — 结果摘要", en: "Study / migration planning self-check — result summary" },
+    copied: { zh: "结果摘要已复制到剪贴板。", en: "Result summary copied to clipboard." },
+    copyFailed: { zh: "复制失败，请手动选择文本或使用导出功能。", en: "Copy failed; select the text manually or use an export option." },
   };
   const DEFAULTS = {
     region: "ca",
@@ -47,6 +50,10 @@
   const disclaimerEl = document.getElementById("disclaimer");
   const fieldsEl = document.getElementById("fields");
   const resultsEl = document.getElementById("results");
+  const printSummaryEl = document.getElementById("print-summary");
+  const copyStatusEl = document.getElementById("plan-copy-status");
+  const actionIds = ["plan-copy", "plan-export-txt", "plan-export-md", "plan-export-html", "plan-print"];
+  const actionButtons = actionIds.map((id) => document.getElementById(id)).filter(Boolean);
   const state = { data: null, answers: { ...DEFAULTS } };
 
   const node = (tag, cls, text) => {
@@ -108,7 +115,7 @@
     return region[`name_${lang}`] || region.name_zh || region.name_en || "";
   }
 
-  function compareSection(currentRegionId, goal) {
+  function compareRows(currentRegionId, goal) {
     const rows = [];
     for (const [rid, region] of Object.entries(state.data.regions)) {
       if (rid === currentRegionId) continue;
@@ -121,8 +128,13 @@
       }
       rows.push({ rid, region, ...best });
     }
-    if (!rows.length) return null;
     rows.sort((a, b) => b.score - a.score || regionName(a.region).localeCompare(regionName(b.region)));
+    return rows;
+  }
+
+  function compareSection(currentRegionId, goal) {
+    const rows = compareRows(currentRegionId, goal);
+    if (!rows.length) return null;
     const section = node("section", "compare");
     section.append(
       node("h3", "", L("compare")),
@@ -190,6 +202,270 @@
     return section;
   }
 
+  function questionLabel(key) {
+    const q = state.data && state.data.questions ? state.data.questions[key] : null;
+    if (!q) return key;
+    return lang === "zh" ? (q.label_zh || q.label_en || key) : (q.label_en || q.label_zh || key);
+  }
+
+  function optionLabel(key, id) {
+    const q = state.data && state.data.questions ? state.data.questions[key] : null;
+    const opt = q && Array.isArray(q.options) ? q.options.find((o) => o.id === id) : null;
+    if (!opt) return id;
+    return lang === "zh" ? (opt.label_zh || opt.label_en || id) : (opt.label_en || opt.label_zh || id);
+  }
+
+  function resultModel() {
+    if (!state.data) return null;
+    const regionId = state.answers.region;
+    const goal = state.answers.goal;
+    const region = state.data.regions[regionId] || null;
+    const conditions = ORDER.map((key) => ({
+      label: questionLabel(key),
+      value: optionLabel(key, state.answers[key]),
+    }));
+    const pathways = (region && Array.isArray(region.pathways) ? region.pathways : [])
+      .filter((p) => p.goal === goal)
+      .map((pathway) => {
+        const evaluated = evaluate(pathway);
+        return {
+          title: pick(pathway, "title"),
+          summary: pick(pathway, "summary"),
+          badge: matchLabel(evaluated.score),
+          matched: evaluated.matched.map((signal) => pick(signal, "note")),
+          matchedCount: evaluated.matched.length,
+          total: evaluated.total,
+          verify: pathway[`verify_${lang}`] || pathway.verify_zh || [],
+          official_url: pathway.official_url,
+        };
+      });
+    let graduate = null;
+    if ((goal === "study" || goal === "work") && region && region.graduate_routes) {
+      const gr = region.graduate_routes;
+      graduate = {
+        title: lang === "zh" ? (gr.title_zh || gr.title_en || "") : (gr.title_en || gr.title_zh || ""),
+        note: lang === "zh" ? (gr.note_zh || gr.note_en || "") : (gr.note_en || gr.note_zh || ""),
+        steps: (gr.steps || []).map((step) => ({
+          title: lang === "zh" ? (step.title_zh || step.title_en || "") : (step.title_en || step.title_zh || ""),
+          summary: lang === "zh" ? (step.summary_zh || step.summary_en || "") : (step.summary_en || step.summary_zh || ""),
+          official_url: step.official_url,
+        })),
+      };
+    }
+    const compare = compareRows(regionId, goal).slice(0, 3).map((row) => ({
+      region: regionName(row.region),
+      title: pick(row.pathway, "title"),
+      badge: matchLabel(row.score),
+    }));
+    return {
+      regionId,
+      goal,
+      regionLabel: region ? regionName(region) : optionLabel("region", regionId),
+      conditions,
+      pathways,
+      graduate,
+      compare,
+      disclaimer: lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en,
+    };
+  }
+
+  function buildResultSummaryText() {
+    const m = resultModel();
+    if (!m) return "";
+    const lines = [L("summaryTitle"), "", L("your")];
+    for (const c of m.conditions) lines.push(`- ${c.label}: ${c.value}`);
+    if (m.pathways.length) {
+      lines.push("", L("results"));
+      for (const p of m.pathways) {
+        lines.push(`- ${p.title} — ${p.badge.text} (${p.matchedCount}/${p.total} ${L("signalCount")})`);
+        if (p.summary) lines.push(`  ${p.summary}`);
+        if (p.matched.length) {
+          lines.push(`  ${L("matched")}:`);
+          for (const x of p.matched) lines.push(`  - ${x}`);
+        }
+        if (p.verify.length) {
+          lines.push(`  ${L("verify")}:`);
+          for (const x of p.verify) lines.push(`  - ${x}`);
+        }
+        if (p.official_url) lines.push(`  ${L("official")}: ${p.official_url}`);
+      }
+    } else {
+      lines.push("", L("empty"));
+    }
+    if (m.graduate) {
+      lines.push("", m.graduate.title);
+      if (m.graduate.note) lines.push(m.graduate.note);
+      for (const st of m.graduate.steps) {
+        lines.push(`- ${st.title}: ${st.summary}`);
+        if (st.official_url) lines.push(`  ${L("official")}: ${st.official_url}`);
+      }
+    }
+    if (m.compare.length) {
+      lines.push("", L("compare"));
+      for (const r of m.compare) lines.push(`- ${r.region} · ${r.title} — ${r.badge.text}`);
+    }
+    lines.push("", L("scoreNote"), "", m.disclaimer);
+    return lines.join("\n");
+  }
+
+  function buildResultSummaryMarkdown() {
+    const m = resultModel();
+    if (!m) return "";
+    const lines = [`# ${L("summaryTitle")}`, "", `## ${L("your")}`, ""];
+    for (const c of m.conditions) lines.push(`- **${c.label}**: ${c.value}`);
+    if (m.pathways.length) {
+      lines.push("", `## ${L("results")}`);
+      for (const p of m.pathways) {
+        lines.push("", `### ${p.title} — ${p.badge.text}`, "", `*${p.matchedCount}/${p.total} ${L("signalCount")}*`, "", p.summary);
+        if (p.matched.length) {
+          lines.push("", `**${L("matched")}**`, "");
+          for (const x of p.matched) lines.push(`- ${x}`);
+        }
+        if (p.verify.length) {
+          lines.push("", `**${L("verify")}**`, "");
+          for (const x of p.verify) lines.push(`- ${x}`);
+        }
+        if (p.official_url) lines.push("", `[${L("official")}](${p.official_url})`);
+      }
+    } else {
+      lines.push("", `> ${L("empty")}`);
+    }
+    if (m.graduate) {
+      lines.push("", `## ${m.graduate.title}`, "", m.graduate.note, "");
+      for (const st of m.graduate.steps) {
+        lines.push(`- **${st.title}** — ${st.summary}${st.official_url ? ` ([${L("official")}](${st.official_url}))` : ""}`);
+      }
+    }
+    if (m.compare.length) {
+      lines.push("", `## ${L("compare")}`, "");
+      for (const r of m.compare) lines.push(`- ${r.region} · ${r.title} — ${r.badge.text}`);
+    }
+    lines.push("", "---", "", `> ${L("scoreNote")}`, ">", ...m.disclaimer.split(/\n+/).map((line) => `> ${line}`));
+    return lines.join("\n") + "\n";
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+  }
+
+  function buildResultSummaryHtml() {
+    const m = resultModel();
+    if (!m) return "";
+    const conditions = m.conditions.map((c) => `<li><strong>${escapeHtml(c.label)}</strong>: ${escapeHtml(c.value)}</li>`).join("");
+    const pathways = m.pathways.map((p) => {
+      const matched = p.matched.length ? `<h4>${escapeHtml(L("matched"))}</h4><ul>${p.matched.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "";
+      const verify = p.verify.length ? `<h4>${escapeHtml(L("verify"))}</h4><ul>${p.verify.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "";
+      const official = p.official_url ? `<p><a href="${escapeHtml(p.official_url)}">${escapeHtml(L("official"))}</a></p>` : "";
+      return `<section><h2>${escapeHtml(p.title)} <small>${escapeHtml(p.badge.text)}</small></h2><p class="meta">${p.matchedCount}/${p.total} ${escapeHtml(L("signalCount"))}</p><p>${escapeHtml(p.summary)}</p>${matched}${verify}${official}</section>`;
+    }).join("\n");
+    const graduate = m.graduate ? `<section><h2>${escapeHtml(m.graduate.title)}</h2><p>${escapeHtml(m.graduate.note)}</p><ol>${m.graduate.steps.map((st) => `<li><strong>${escapeHtml(st.title)}</strong> — ${escapeHtml(st.summary)}${st.official_url ? ` <a href="${escapeHtml(st.official_url)}">${escapeHtml(L("official"))}</a>` : ""}</li>`).join("")}</ol></section>` : "";
+    const compare = m.compare.length ? `<section><h2>${escapeHtml(L("compare"))}</h2><ul>${m.compare.map((r) => `<li>${escapeHtml(r.region)} · ${escapeHtml(r.title)} — ${escapeHtml(r.badge.text)}</li>`).join("")}</ul></section>` : "";
+    return `<!doctype html>
+<html lang="${lang === "zh" ? "zh-CN" : "en"}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(L("summaryTitle"))} — ${escapeHtml(m.regionLabel)}</title>
+<style>
+body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 820px; margin: 32px auto; padding: 0 18px; color: #111; }
+h1 { margin: 0 0 4px; font-size: 25px; }
+h2 { margin: 22px 0 6px; font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+h3 { margin: 16px 0 4px; font-size: 15px; }
+h4 { margin: 12px 0 4px; font-size: 13px; color: #444; }
+p { margin: 5px 0; }
+ul, ol { margin: 6px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+.meta { color: #666; font-size: 12px; }
+small { font-weight: normal; font-size: 12px; color: #555; }
+blockquote { border-left: 3px solid #c9a45c; margin: 18px 0 0; padding: 8px 12px; color: #555; background: #faf7ef; }
+</style>
+</head>
+<body>
+<h1>${escapeHtml(L("summaryTitle"))}</h1>
+<p class="meta">${escapeHtml(m.regionLabel)}</p>
+<section><h2>${escapeHtml(L("your"))}</h2><ul>${conditions}</ul></section>
+${m.pathways.length ? `<section><h2>${escapeHtml(L("results"))}</h2>${pathways}</section>` : `<p>${escapeHtml(L("empty"))}</p>`}
+${graduate}
+${compare}
+<blockquote>${escapeHtml(L("scoreNote"))}<br>${escapeHtml(m.disclaimer)}</blockquote>
+</body>
+</html>
+`;
+  }
+
+  function downloadPlanFile(filename, text, mime) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function exportPlanSummary(format) {
+    if (!state.data) return;
+    const base = `migration-plan-${state.answers.region}-${state.answers.goal}-${lang}`;
+    if (format === "md") downloadPlanFile(`${base}.md`, buildResultSummaryMarkdown(), "text/markdown;charset=utf-8");
+    else if (format === "html") downloadPlanFile(`${base}.html`, buildResultSummaryHtml(), "text/html;charset=utf-8");
+    else downloadPlanFile(`${base}.txt`, buildResultSummaryText() + "\n", "text/plain;charset=utf-8");
+  }
+
+  function updatePrintSummary() {
+    if (!printSummaryEl || !state.data) return;
+    printSummaryEl.textContent = buildResultSummaryText();
+  }
+
+  let statusTimer = 0;
+  function setCopyStatus(text) {
+    if (!copyStatusEl) return;
+    copyStatusEl.textContent = text;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      if (copyStatusEl) copyStatusEl.textContent = "";
+    }, 4000);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.append(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  function copyResultSummary() {
+    if (!state.data) return;
+    const text = buildResultSummaryText();
+    const done = () => setCopyStatus(L("copied"));
+    const fail = () => setCopyStatus(L("copyFailed"));
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        if (fallbackCopy(text)) done();
+        else fail();
+      });
+    } else if (fallbackCopy(text)) done();
+    else fail();
+  }
+
   function renderResults() {
     if (!state.data) return;
     resultsEl.textContent = "";
@@ -199,6 +475,7 @@
     const pathways = (region && region.pathways ? region.pathways : []).filter((p) => p.goal === goal);
     if (!region || !pathways.length) {
       resultsEl.append(node("p", "empty", L("empty")));
+      updatePrintSummary();
       return;
     }
     resultsEl.append(node("h2", "sr-only", L("results")));
@@ -268,6 +545,7 @@
     if (graduate) resultsEl.append(graduate);
     const compare = compareSection(regionId, goal);
     if (compare) resultsEl.append(compare);
+    updatePrintSummary();
   }
 
   function setLang(next) {
@@ -284,6 +562,16 @@
   }
 
   langButton.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+  const copyBtn = document.getElementById("plan-copy");
+  const exportTxtBtn = document.getElementById("plan-export-txt");
+  const exportMdBtn = document.getElementById("plan-export-md");
+  const exportHtmlBtn = document.getElementById("plan-export-html");
+  const printBtn = document.getElementById("plan-print");
+  if (copyBtn) copyBtn.addEventListener("click", copyResultSummary);
+  if (exportTxtBtn) exportTxtBtn.addEventListener("click", () => exportPlanSummary("txt"));
+  if (exportMdBtn) exportMdBtn.addEventListener("click", () => exportPlanSummary("md"));
+  if (exportHtmlBtn) exportHtmlBtn.addEventListener("click", () => exportPlanSummary("html"));
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
 
   applyStatic();
   resultsEl.append(node("p", "empty", L("loading")));
@@ -301,6 +589,7 @@
       applyStatic();
       renderFields();
       renderResults();
+      for (const btn of actionButtons) btn.disabled = false;
     })
     .catch(() => {
       resultsEl.textContent = "";

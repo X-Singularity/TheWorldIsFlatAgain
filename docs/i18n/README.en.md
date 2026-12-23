@@ -51,7 +51,8 @@ States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, Sout
 a local-only information screen (including post-study work and long-term residence routes) for study, work, skilled-migration and family
 pathways in Canada, Australia, the UK, EU Schengen, New Zealand, Japan, South Korea, the United States, Hong Kong and Singapore, using age, education, language,
 experience and budget. Results point to official pages and are not eligibility
-or legal advice; answers stay in the browser.
+or legal advice; answers stay in the browser. Results can be copied or exported
+locally as txt/Markdown/HTML and printed as a summary.
 
 > **China is deployed as a prototype.** Its generated map data is committed and served, but it
 > embeds prefecture geometry from Aliyun DataV (licensed for local prototypes only) and has not
