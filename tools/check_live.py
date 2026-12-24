@@ -124,6 +124,10 @@ def check(base: str, timeout: float) -> list[str]:
     if status != 200:
         problems.append(f"/visa/form.html: HTTP {status}")
 
+    status, _ = fetch(base, "/visa/scan.html", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/scan.html: HTTP {status}")
+
     status, _ = fetch(base, "/visa/local-backup.js", timeout, problems)
     if status != 200:
         problems.append(f"/visa/local-backup.js: HTTP {status}")
