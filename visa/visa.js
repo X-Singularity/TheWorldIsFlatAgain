@@ -25,6 +25,7 @@
     deepService: { zh: "深度服务：申请策略与材料主线", en: "Deep service: application strategy and evidence" },
     invitationLetters: { zh: "展会/会议签证支持信（邀请函）", en: "Trade show / conference visa support letters" },
     invitationApply: { zh: "申请方式", en: "How to apply" },
+    invitationSite: { zh: "官网", en: "Website" },
     adminProcessing: { zh: "行政审核（Administrative Processing / 221(g)）", en: "Administrative Processing (221(g))" },
     b1b2Purposes: { zh: "B1/B2 常见合法目的", en: "Common legitimate B1/B2 purposes" },
     studentLeaveLetter: { zh: "在读学生准假证明（英文模板）", en: "Student leave approval letter (English template)" },
@@ -767,6 +768,7 @@
           add(L("invitationLetters"), localField(item, "apply", lang), localField(item, "apply", alt));
           add(L("invitationLetters"), localField(item, "lead", lang), localField(item, "lead", alt));
           add(L("invitationLetters"), localField(item, "note", lang), localField(item, "note", alt));
+          if (item.url) add(L("invitationSite"), item.url, item.url);
         }
       }
       for (const reminder of inv.reminders || []) add(L("invitationLetters"), reminder[lang], reminder[alt]);
@@ -1430,6 +1432,13 @@ ${links}
         for (const item of group.items || []) {
           const li = node("li", "invite-item");
           li.append(node("strong", "", localField(item, "name")));
+          if (item.url) {
+            const site = node("a", "invite-site", `${L("invitationSite")} ↗`);
+            site.href = item.url;
+            site.target = "_blank";
+            site.rel = "noopener noreferrer";
+            li.append(site);
+          }
           const meta = [localField(item, "city"), localField(item, "dates")].filter(Boolean).join(" · ");
           if (meta) li.append(node("span", "invite-meta", meta));
           const statusLead = [localField(item, "status"), localField(item, "lead")].filter(Boolean).join(" · ");

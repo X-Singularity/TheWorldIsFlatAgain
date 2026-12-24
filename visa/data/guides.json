@@ -414,7 +414,8 @@
                 "apply_zh": "行业惯例可提供注册证明 / 签证支持材料；部分组团渠道协助，以官网国际访客页面为准。",
                 "apply_en": "Industry practice may provide registration confirmation / visa support materials; some group channels assist; follow the official international-visitor page.",
                 "lead_zh": "建议提前约 90 天",
-                "lead_en": "About 90 days ahead"
+                "lead_en": "About 90 days ahead",
+                "url": "https://www.ces.tech/"
               },
               {
                 "name_zh": "The NAMM Show（音乐器材展）",
@@ -424,7 +425,8 @@
                 "dates_zh": "1 月",
                 "dates_en": "January",
                 "note_zh": "在线表单会自动生成 PDF 邀请函并发送给参会者。",
-                "note_en": "An online form automatically generates and emails a PDF invitation letter to attendees."
+                "note_en": "An online form automatically generates and emails a PDF invitation letter to attendees.",
+                "url": "https://www.namm.org/thenammshow"
               },
               {
                 "name_zh": "Display Week（显示周）",
@@ -434,7 +436,8 @@
                 "dates_zh": "6 月 8–10 日",
                 "dates_en": "Jun 8–10",
                 "note_zh": "提供签证支持指引，注册后可申请签证信。",
-                "note_en": "Provides visa-support guidance; apply for a visa letter after registration."
+                "note_en": "Provides visa-support guidance; apply for a visa letter after registration.",
+                "url": "https://www.displayweek.org/"
               },
               {
                 "name_zh": "ISA Sign Expo 标识广告展",
@@ -444,7 +447,8 @@
                 "dates_zh": "以官网为准",
                 "dates_en": "Check official site",
                 "note_zh": "注册时勾选需要签证邀请函，系统会自动邮件发送。",
-                "note_en": "Tick the visa invitation letter option during registration; the letter is emailed automatically."
+                "note_en": "Tick the visa invitation letter option during registration; the letter is emailed automatically.",
+                "url": "https://www.signs.org/isa-sign-expo"
               }
             ]
           },
@@ -466,7 +470,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "AI 算力、大模型、GPU 与开发者大会；地点 San Jose McEnery Convention Center。",
-                "note_en": "AI computing, foundation models, GPUs and developer conference; venue San Jose McEnery Convention Center."
+                "note_en": "AI computing, foundation models, GPUs and developer conference; venue San Jose McEnery Convention Center.",
+                "url": "https://www.nvidia.com/gtc/"
               },
               {
                 "name_zh": "AI & Big Data Expo North America",
@@ -482,7 +487,8 @@
                 "lead_zh": "建议提前约 60–90 天",
                 "lead_en": "About 60–90 days ahead",
                 "note_zh": "AI、大数据、边缘计算与自动化；付费票种方可申请。",
-                "note_en": "AI, big data, edge computing and automation; paid tickets only."
+                "note_en": "AI, big data, edge computing and automation; paid tickets only.",
+                "url": "https://www.ai-expo.net/northamerica/"
               },
               {
                 "name_zh": "AI DevWorld",
@@ -498,7 +504,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "AI 开发、Agent 与 AI 产品；仅付费实体票可申请。",
-                "note_en": "AI development, agents and AI products; paid in-person tickets only."
+                "note_en": "AI development, agents and AI products; paid in-person tickets only.",
+                "url": "https://aidevworld.com/"
               },
               {
                 "name_zh": "ACM CHI 2027",
@@ -514,7 +521,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "人机交互、AI 交互与 HCI；地点 David L. Lawrence Convention Center。",
-                "note_en": "Human-computer interaction, AI interaction and HCI; venue David L. Lawrence Convention Center."
+                "note_en": "Human-computer interaction, AI interaction and HCI; venue David L. Lawrence Convention Center.",
+                "url": "https://chi2027.acm.org/"
               },
               {
                 "name_zh": "IEEE ICC 2027",
@@ -530,7 +538,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "通信、网络与 AI 通信；2027 排期与地点以官网为准。",
-                "note_en": "Communications, networking and AI communications; check the official site for 2027 schedule and venue."
+                "note_en": "Communications, networking and AI communications; check the official site for 2027 schedule and venue.",
+                "url": "https://icc2027.ieee-icc.org/"
               },
               {
                 "name_zh": "SXSW",
@@ -546,7 +555,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "科技、AI、媒体与创业；签证信政策需核对当年官网。",
-                "note_en": "Tech, AI, media and startups; check the current-year official site for visa-letter policy."
+                "note_en": "Tech, AI, media and startups; check the current-year official site for visa-letter policy.",
+                "url": "https://sxsw.com/"
               },
               {
                 "name_zh": "AWS re:Invent",
@@ -562,7 +572,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "云、AI 与基础设施；日期与签证支持以官网公告为准。",
-                "note_en": "Cloud, AI and infrastructure; check official announcements for dates and visa support."
+                "note_en": "Cloud, AI and infrastructure; check official announcements for dates and visa support.",
+                "url": "https://reinvent.awsevents.com/"
               }
             ]
           },
@@ -578,7 +589,8 @@
                 "dates_zh": "以官网为准",
                 "dates_en": "Check official site",
                 "note_zh": "参会者和参展商完成注册后，在确认邮件中按流程申请签证信。",
-                "note_en": "Attendees and exhibitors apply for a visa letter through the confirmation email after registering."
+                "note_en": "Attendees and exhibitors apply for a visa letter through the confirmation email after registering.",
+                "url": "https://www.buildersshow.com/"
               },
               {
                 "name_zh": "AHR Expo 暖通制冷展",
@@ -588,7 +600,8 @@
                 "dates_zh": "1 月",
                 "dates_en": "January",
                 "note_zh": "行业老牌展会，常规支持签证支持函。",
-                "note_en": "Long-running industry show that routinely supports visa support letters."
+                "note_en": "Long-running industry show that routinely supports visa support letters.",
+                "url": "https://www.ahrexpo.com/"
               },
               {
                 "name_zh": "AAPEX 汽车售后展",
@@ -598,7 +611,8 @@
                 "dates_zh": "11 月 2–4 日",
                 "dates_en": "Nov 2–4",
                 "note_zh": "注册时勾选签证邀请函选项，发放个性化信件。",
-                "note_en": "Select the visa invitation letter option during registration for a personalised letter."
+                "note_en": "Select the visa invitation letter option during registration for a personalised letter.",
+                "url": "https://www.aapexshow.com/"
               },
               {
                 "name_zh": "Hardlines Supplier Event 五金展",
@@ -608,7 +622,8 @@
                 "dates_zh": "3 月",
                 "dates_en": "March",
                 "note_zh": "参展商需完成展位合同及押金后申请邀请函；演讲者另有支持通道。",
-                "note_en": "Exhibitors may apply after completing the booth contract and deposit; speakers have a separate support channel."
+                "note_en": "Exhibitors may apply after completing the booth contract and deposit; speakers have a separate support channel.",
+                "url": "https://www.hardlinessupplierevent.com/"
               }
             ]
           },
@@ -630,7 +645,8 @@
                 "apply_zh": "注册完成后邮件联系组委会国际访客渠道申请。",
                 "apply_en": "After registering, email the organiser's international-visitor channel to request.",
                 "lead_zh": "建议提前约 60–90 天",
-                "lead_en": "About 60–90 days ahead"
+                "lead_en": "About 60–90 days ahead",
+                "url": "https://www.seafoodexpo.com/north-america/"
               },
               {
                 "name_zh": "Sweets & Snacks Expo 糖果零食展",
@@ -646,7 +662,8 @@
                 "apply_zh": "注册时选择申请；注册获批后约 3 个工作日内邮件发出。",
                 "apply_en": "Select the request at registration; emailed within about 3 business days after approval.",
                 "lead_zh": "建议提前约 90 天",
-                "lead_en": "About 90 days ahead"
+                "lead_en": "About 90 days ahead",
+                "url": "https://www.sweetsandsnacks.com/"
               },
               {
                 "name_zh": "Summer Fancy Food Show",
@@ -662,7 +679,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "特色高端进口食品；地点 Jacob K. Javits Convention Center。",
-                "note_en": "Specialty and premium imported foods; venue Jacob K. Javits Convention Center."
+                "note_en": "Specialty and premium imported foods; venue Jacob K. Javits Convention Center.",
+                "url": "https://www.fancyfoodshows.com/"
               },
               {
                 "name_zh": "Natural Products Expo West",
@@ -678,7 +696,8 @@
                 "lead_zh": "官网建议至少提前 90 天",
                 "lead_en": "Official site recommends at least 90 days ahead",
                 "note_zh": "天然食品、膳食补充剂与天然消费品；地点 Anaheim Convention Center。",
-                "note_en": "Natural foods, supplements and natural consumer products; venue Anaheim Convention Center."
+                "note_en": "Natural foods, supplements and natural consumer products; venue Anaheim Convention Center.",
+                "url": "https://www.expowest.com/"
               },
               {
                 "name_zh": "National Restaurant Association Show",
@@ -694,7 +713,8 @@
                 "lead_zh": "建议提前约 60–90 天",
                 "lead_en": "About 60–90 days ahead",
                 "note_zh": "餐饮与食品服务；地点 McCormick Place。",
-                "note_en": "Restaurants and foodservice; venue McCormick Place."
+                "note_en": "Restaurants and foodservice; venue McCormick Place.",
+                "url": "https://www.nationalrestaurantshow.com/"
               }
             ]
           },
@@ -716,7 +736,8 @@
                 "apply_zh": "注册完成；符合国家条件会出现地球图标可自助生成；参展商在 Exhibitor Resource Center 操作。",
                 "apply_en": "Complete registration; eligible countries show a globe icon for self-service generation; exhibitors use the Exhibitor Resource Center.",
                 "lead_zh": "建议提前约 90 天",
-                "lead_en": "About 90 days ahead"
+                "lead_en": "About 90 days ahead",
+                "url": "https://www.globalpetexpo.org/"
               },
               {
                 "name_zh": "SUPERZOO",
@@ -732,7 +753,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "宠物用品展；地点 Mandalay Bay Convention Center。",
-                "note_en": "Pet products show; venue Mandalay Bay Convention Center."
+                "note_en": "Pet products show; venue Mandalay Bay Convention Center.",
+                "url": "https://www.superzoo.org/"
               },
               {
                 "name_zh": "Petfood Forum",
@@ -748,7 +770,8 @@
                 "lead_zh": "建议提前约 60–90 天",
                 "lead_en": "About 60–90 days ahead",
                 "note_zh": "宠物食品专业会议；地点 Kansas City Convention Center。",
-                "note_en": "Petfood industry conference; venue Kansas City Convention Center."
+                "note_en": "Petfood industry conference; venue Kansas City Convention Center.",
+                "url": "https://www.petfoodforumevents.com/"
               }
             ]
           },
@@ -770,7 +793,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "家居、礼品与软装消费品；冬季场，地点 World Market Center。",
-                "note_en": "Home, gift and soft-furnishing consumer goods; winter edition at World Market Center."
+                "note_en": "Home, gift and soft-furnishing consumer goods; winter edition at World Market Center.",
+                "url": "https://www.lasvegasmarket.com/"
               },
               {
                 "name_zh": "Las Vegas Market（夏季场）",
@@ -786,7 +810,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "家居、礼品与软装消费品；夏季场，流程与冬季场一致。",
-                "note_en": "Home, gift and soft-furnishing consumer goods; summer edition follows the same process as winter."
+                "note_en": "Home, gift and soft-furnishing consumer goods; summer edition follows the same process as winter.",
+                "url": "https://www.lasvegasmarket.com/"
               },
               {
                 "name_zh": "NY NOW（冬季场）",
@@ -802,7 +827,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "礼品与生活方式消费品；冬季场，地点 Javits Center。",
-                "note_en": "Gifts and lifestyle consumer goods; winter edition at Javits Center."
+                "note_en": "Gifts and lifestyle consumer goods; winter edition at Javits Center.",
+                "url": "https://www.nynow.com/"
               },
               {
                 "name_zh": "NY NOW（夏季场）",
@@ -818,7 +844,8 @@
                 "lead_zh": "建议提前约 90 天",
                 "lead_en": "About 90 days ahead",
                 "note_zh": "礼品与生活方式消费品；夏季场，流程同冬季场。",
-                "note_en": "Gifts and lifestyle consumer goods; summer edition follows the winter process."
+                "note_en": "Gifts and lifestyle consumer goods; summer edition follows the winter process.",
+                "url": "https://www.nynow.com/"
               },
               {
                 "name_zh": "Toy Fair New York",
@@ -834,7 +861,8 @@
                 "lead_zh": "建议提前约 60–90 天",
                 "lead_en": "About 60–90 days ahead",
                 "note_zh": "玩具与儿童消费品；地点 Jacob K. Javits Convention Center。",
-                "note_en": "Toys and children's consumer goods; venue Jacob K. Javits Convention Center."
+                "note_en": "Toys and children's consumer goods; venue Jacob K. Javits Convention Center.",
+                "url": "https://www.toyfairny.com/"
               },
               {
                 "name_zh": "The Inspired Home Show",
@@ -850,7 +878,8 @@
                 "lead_zh": "建议提前约 60–90 天",
                 "lead_en": "About 60–90 days ahead",
                 "note_zh": "家居用品与餐厨消费品；地点 McCormick Place。",
-                "note_en": "Housewares and tabletop consumer goods; venue McCormick Place."
+                "note_en": "Housewares and tabletop consumer goods; venue McCormick Place.",
+                "url": "https://www.theinspiredhomeshow.com/"
               }
             ]
           },
@@ -866,7 +895,8 @@
                 "dates_zh": "5 月",
                 "dates_en": "May",
                 "note_zh": "传统上为国际参会者提供会议签证支持信。",
-                "note_en": "Traditionally provides conference visa support letters for international attendees."
+                "note_en": "Traditionally provides conference visa support letters for international attendees.",
+                "url": "https://2027.otcnet.org/"
               },
               {
                 "name_zh": "BIO 生物技术大会",
@@ -876,7 +906,8 @@
                 "dates_zh": "以官网为准",
                 "dates_en": "Check official site",
                 "note_zh": "生命科学领域，注册后申请签证支持函是惯例。",
-                "note_en": "Life-sciences event where requesting a visa support letter after registration is customary."
+                "note_en": "Life-sciences event where requesting a visa support letter after registration is customary.",
+                "url": "https://convention.bio.org/"
               },
               {
                 "name_zh": "EASA 电机维修年会",
@@ -886,7 +917,8 @@
                 "dates_zh": "6 月",
                 "dates_en": "June",
                 "note_zh": "官网写明可在线提交申请邀请函，用于培训和年会参会。",
-                "note_en": "Official guidance states an invitation letter can be requested online for training and convention attendance."
+                "note_en": "Official guidance states an invitation letter can be requested online for training and convention attendance.",
+                "url": "https://easa.com/convention"
               }
             ]
           }

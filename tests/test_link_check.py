@@ -25,7 +25,11 @@ class LinkCheckTest(unittest.TestCase):
                 {"id": "aa", "official_links": [{"url": "https://example.org/a"}, {"url": "http://example.org/b"}]},
                 {"id": "bb", "official_links": [{"url": "https://example.org/a"}, {"url": "files/local.pdf"}],
                  "country_portals": [{"id": "fr", "links": [{"url": "https://example.org/portal"}]}],
-                 "extended_links": [{"url": "files/local.pdf", "source_url": "https://example.org/source"}]},
+                 "extended_links": [{"url": "files/local.pdf", "source_url": "https://example.org/source"}],
+                 "invitation_letters": {"groups": [{"items": [
+                     {"name_en": "Example Expo", "url": "https://example.org/expo"},
+                     {"name_en": "Missing URL"},
+                 ]}]}},
             ]
         }
         plan = {
@@ -37,10 +41,11 @@ class LinkCheckTest(unittest.TestCase):
             }
         }
         urls = dict(check_links.collect_urls(guides, plan))
-        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b", "https://example.org/portal", "https://example.org/grad", "https://example.org/source"})
+        self.assertEqual(set(urls), {"https://example.org/a", "http://example.org/b", "https://example.org/portal", "https://example.org/grad", "https://example.org/source", "https://example.org/expo"})
         self.assertEqual(urls["https://example.org/a"], ["guide:aa", "guide:bb", "plan:cc:cc-study"])
         self.assertEqual(urls["https://example.org/portal"], ["guide:bb:portal:fr"])
         self.assertEqual(urls["https://example.org/source"], ["guide:bb:extended:files/local.pdf"])
+        self.assertEqual(urls["https://example.org/expo"], ["guide:bb:invitation:Example Expo"])
 
     def test_classifies_statuses(self):
         self.assertEqual(check_links.classify(200), "ok")
