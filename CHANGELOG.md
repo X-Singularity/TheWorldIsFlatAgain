@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.38 — 2026-12-24
+
+- Added `/visa/interview.html`: local-only interview/submission Q&A prep for
+  8 developed destinations with destination/purpose filtering, 25 bilingual
+  questions, focus points and truthful response frameworks, local answer notes
+  and ready ticks (`twifa.interview.v1`), copy/export/print and clear.
+- Entry links added in `/visa/`, `/visa/form.html` and 易签宝 More; assembly,
+  live checks, docs and tests updated; 易签宝 service worker bumped to
+  `yqbao-v11`.
+
 ## v0.5.37 — 2026-12-24
 
 - Added a local TD3 passport MRZ parser to `/visa/form.html`: paste two
