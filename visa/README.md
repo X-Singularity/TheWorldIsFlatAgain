@@ -10,6 +10,11 @@ Standalone static pages at `/visa/`:
 - `plan.html` — local-only information self-check for study/work/skilled/family
   pathways (Canada, Australia, United Kingdom, EU Schengen, New Zealand, Japan,
   South Korea, United States, Hong Kong, Singapore)
+- `form.html` — local-only profile card, per-destination form reference (US,
+  Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea) and
+  consistency check. Details persist only in browser localStorage
+  (`twifa.profile.v1`), with copy, txt/Markdown export, print/PDF and local
+  JSON export/import; nothing is uploaded.
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map
