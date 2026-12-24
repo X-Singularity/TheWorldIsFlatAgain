@@ -165,6 +165,7 @@
     offlineNotice: T("当前处于离线状态，可继续查看已缓存的指南和本地记录。", "You are offline; cached guides and local records remain available."),
     fullVisa: T("完整签证模块", "Full visa module"),
     fullPlan: T("完整规划自测", "Full planning check"),
+    formReference: T("本地资料卡与填表参考", "Local profile & form reference"),
     worldMap: T("世界地图", "World map"),
     homePage: T("站点首页", "Site home"),
     repo: T("GitHub 仓库", "GitHub repository"),
@@ -1827,6 +1828,7 @@
     const rows = [
       [t("fullVisa"), "../visa/", "↗"],
       [t("fullPlan"), "../visa/plan.html", "↗"],
+      [t("formReference"), "../visa/form.html", "↗"],
       [t("worldMap"), "../world/", "↗"],
       [t("homePage"), "../", "↗"],
       [t("repo"), REPO_URL, "↗"],

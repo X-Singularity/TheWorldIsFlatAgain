@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地资料卡与填表参考 · Local profile &amp; form reference — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only visa profile card, per-destination form reference and consistency check for US, Canada, UK, EU Schengen, Australia, New Zealand, Japan and South Korea. Nothing is uploaded.">
+<meta property="og:title" content="本地资料卡与填表参考 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only visa profile card, form reference and consistency check; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/form.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/form.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="form.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="plan.html">Planning / 规划自测</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地填表资料卡" data-en="Local form profile">本地填表资料卡</p>
+    <h1 data-zh="先整理一次，填表时逐项对照" data-en="Prepare once, reference every form">先整理一次，填表时逐项对照</h1>
+    <p class="lede"
+       data-zh="把护照、联系方式、工作/学业与行程信息整理在本机，一键生成美/加/英/欧盟申根/澳/新/日/韩申请表的填写参考，并检查护照有效期、日期与资助人等是否一致。"
+       data-en="Keep passport, contact, work/study and trip details on this device, generate a fill-in reference for US, Canada, UK, EU Schengen, Australia, New Zealand, Japan and South Korea forms, and check passport validity, dates and payer consistency.">
+      把护照、联系方式、工作/学业与行程信息整理在本机，一键生成美/加/英/欧盟申根/澳/新/日/韩申请表的填写参考，并检查护照有效期、日期与资助人等是否一致。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="所有资料只保存在当前浏览器（localStorage），不会上传到任何服务器，也不会写入公开站点；可随时清空或导出本地 JSON。"
+       data-en="All details stay in this browser's localStorage — nothing is uploaded or written to the public site. Clear them or export a local JSON backup at any time.">
+      所有资料只保存在当前浏览器（localStorage），不会上传到任何服务器，也不会写入公开站点；可随时清空或导出本地 JSON。
+    </p>
+  </section>
+
+  <section class="profile-layout" aria-label="本地资料卡与填表参考">
+    <form id="profile-form" class="form-card" autocomplete="off">
+      <h2 data-zh="我的资料（仅本机）" data-en="My details (local only)">我的资料（仅本机）</h2>
+      <div id="profile-fields" class="fields"></div>
+      <p class="form-note"
+         data-zh="字段可留空；生成的填表参考会标记「待填写」。不同官方表格字段与顺序可能不同，请最终以官方页面为准。"
+         data-en="Fields may be left blank; the reference marks them as missing. Official forms may differ in fields and order — always follow the official page.">
+        字段可留空；生成的填表参考会标记「待填写」。不同官方表格字段与顺序可能不同，请最终以官方页面为准。
+      </p>
+      <div class="profile-actions">
+        <button id="profile-copy" class="profile-btn" type="button"
+                data-zh="复制全部参考" data-en="Copy all reference">复制全部参考</button>
+        <button id="profile-export-txt" class="profile-btn" type="button"
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="profile-export-md" class="profile-btn" type="button"
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="profile-print" class="profile-btn" type="button"
+                data-zh="打印 / 保存 PDF" data-en="Print / Save PDF">打印 / 保存 PDF</button>
+        <button id="profile-export-json" class="profile-btn" type="button"
+                data-zh="导出本地 JSON" data-en="Export local JSON">导出本地 JSON</button>
+        <button id="profile-import" class="profile-btn" type="button"
+                data-zh="导入本地 JSON" data-en="Import local JSON">导入本地 JSON</button>
+        <input id="profile-file" type="file" accept=".json,application/json" hidden>
+        <button id="profile-clear" class="profile-btn danger" type="button"
+                data-zh="清空本地资料" data-en="Clear local profile">清空本地资料</button>
+      </div>
+      <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="profile-results">
+      <section id="profile-checks" class="result-card" aria-live="polite"></section>
+      <section id="reference" class="results" aria-live="polite"></section>
+    </div>
+  </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为本地资料整理与填表参考工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆、官方签证网站与官方表格为准。"
+     data-en="This is a local preparation and form-reference tool, not legal advice, visa representation or a guarantee. Always follow the destination mission, official visa website and official forms.">
+    本页为本地资料整理与填表参考工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆、官方签证网站与官方表格为准。
+  </p>
+</footer>
+
+<script src="form.js"></script>
+</body>
+</html>
