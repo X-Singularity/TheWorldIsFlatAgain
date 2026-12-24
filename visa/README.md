@@ -108,6 +108,13 @@ Rules for adding or updating a guide:
   `tools/check_links.py`.
 
 ![Schengen country portals](../docs/images/screens/schengen.jpg)
+- The sidebar list and search results include a **Compare / 对比** checkbox.
+  Selecting 2–3 destinations opens a side-by-side table above the guide layout
+  (summary, tags, updated date, official links, visa types, steps, documents,
+  fees/timing, planning link and QS university reference). The state is kept in
+  the URL as `?compare=ca,uk` (max 3, invalid/duplicate ids ignored) and
+  combines with `tag`, `q`, `guide` and `lang`. The comparison can be copied to
+  the clipboard or printed via `@media print`; all calculations are local.
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date
