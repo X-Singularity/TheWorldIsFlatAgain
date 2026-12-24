@@ -49,6 +49,7 @@
     guidesQuick: T("全部指南", "All guides"),
     myQuick: T("我的申请", "My apps"),
     explore: T("探索目的地", "Explore destinations"),
+    guideUpdated: T("指南更新 {date}", "Guide updated {date}"),
     showAll: T("查看全部 {n} 个指南 →", "Show all {n} guides →"),
     noResults: T("没有匹配的指南，换个关键词或筛选试试。", "No matching guides. Try another keyword or filter."),
     resetFilters: T("重置筛选", "Reset filters"),
@@ -221,6 +222,12 @@
     return GUIDE_TAGS[guide.id] || [];
   }
 
+  function guideUpdatedDate(guide) {
+    const raw = `${guide[`updated_${state.lang}`] || ""} ${guide.updated_zh || ""} ${guide.updated_en || ""}`;
+    const match = raw.match(/\d{4}-\d{2}-\d{2}/);
+    return match ? match[0] : "";
+  }
+
   function guideSub(guide) {
     return pick(guide, "subtitle");
   }
@@ -388,6 +395,8 @@
       tags.append(el("span", "tag-pill", tagLabel(tag)));
     }
     if (tags.childNodes.length) body.append(tags);
+    const updated = guideUpdatedDate(guide);
+    if (updated) body.append(el("span", "dest-updated", t("guideUpdated").replace("{date}", updated)));
     const status = myStatusText(guide);
     if (status) body.append(el("span", "dest-status", status));
     card.append(body);

@@ -79,7 +79,9 @@ Rules for adding or updating a guide:
   `?tag=study` (also `?tag=visit`, `work`, `family`, `skilled`, `documents`);
   the tag is combined with the region filter and cross-guide search. The
   landing page quick filters and the planning self-check link to these filtered
-  views.
+  views. Map-backed guides' review dates (from `updated_zh`/`updated_en`) are
+  also shown on the landing page region cards, the world legend/selection and
+  易签宝 destination cards.
 - Every guide needs at least one `https://` official link, bilingual title,
   summary, appointment, eligibility, types, steps, documents, fees, timing,
   after-arrival points, FAQ, notes and a review/update stamp. Fees and

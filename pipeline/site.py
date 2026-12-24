@@ -196,6 +196,41 @@ def visa_guide_ids() -> set[str]:
     return {g.get("id") for g in data.get("guides", []) if g.get("id")}
 
 
+def visa_guide_data() -> dict:
+    """Load guides.json tolerantly; the site still builds if it is unavailable."""
+    path = VISA / "data" / "guides.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def guide_update_date(guide: dict) -> str:
+    """Extract the ISO review date from a guide's updated_zh/updated_en stamp."""
+    for key in ("updated_zh", "updated_en"):
+        match = re.search(r"\d{4}-\d{2}-\d{2}", str(guide.get(key, "")))
+        if match:
+            return match.group(0)
+    return ""
+
+
+def visa_guide_updates(data: dict | None = None) -> dict[str, str]:
+    """Map map-backed region ids to their guide's review date."""
+    payload = data if data is not None else visa_guide_data()
+    updates: dict[str, str] = {}
+    for guide in payload.get("guides", []):
+        if not isinstance(guide, dict):
+            continue
+        rid = guide.get("region_id")
+        date = guide_update_date(guide)
+        if rid and date:
+            updates[rid] = date
+    return updates
+
+
 def rewrite_home_links(dest: Path) -> None:
     """Add top-bar links from a region map back to the overview and landing page."""
     page = dest / "index.html"
@@ -229,9 +264,11 @@ def rewrite_visa_link(dest: Path, meta: dict) -> None:
         return
     rid = meta.get("id", "")
     href = f"../visa/?guide={rid}" if rid in visa_guide_ids() else "../visa/"
+    updated = visa_guide_updates().get(rid, "")
+    title = f"Visa application guides · updated {updated}" if updated else "Visa application guides"
     link = (
         f'<a id="btn-visa" class="btn" href="{html.escape(href, quote=True)}" '
-        'title="Visa application guides" aria-label="Visa application guides">'
+        f'title="{html.escape(title, quote=True)}" aria-label="{html.escape(title, quote=True)}">'
         '<span aria-hidden="true">🛂</span><span class="lbl">Visa guide</span></a>'
     )
     marker = '<button id="btn-share"'
@@ -415,6 +452,7 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
 .card .t { font-size: 19px; font-weight: 650; }
 .card .n { color: #8fa4b8; font-size: 13px; }
 .card .d { margin-top: 8px; color: #c3d0dc; font-size: 14px; }
+.card .u { margin-top: 6px; color: #7f93a6; font-size: 12px; }
 .card.world { grid-column: 1 / -1; border-color: #3a5368;
               background: linear-gradient(120deg, #1a2c3b, #15222c 60%, #201f18); }
 .card.visa { grid-column: 1 / -1; border-color: #3a4c3f;
@@ -478,21 +516,35 @@ LANDING_JS = """
 
 
 def write_landing(out: Path, metas: list[dict]) -> None:
+    guide_payload = visa_guide_data()
+    guide_updates = visa_guide_updates(guide_payload)
+    guide_dates = [guide_update_date(g) for g in guide_payload.get("guides", []) if isinstance(g, dict)]
+    latest_update = max((d for d in guide_dates if d), default="") or str(guide_payload.get("updated", ""))
     cards = []
     for m in metas:
         if not m.get("public", False):
             continue
+        update = guide_updates.get(m["id"], "")
+        update_line = (
+            f'<span class="u" data-zh="指南更新：{html.escape(update)}" '
+            f'data-en="Guide updated: {html.escape(update)}">指南更新：{html.escape(update)}</span>'
+            if update else ""
+        )
         cards.append(
-            '<a class="card" href="./{id}/">'
+            '<a class="card" href="./{id}/"'
+            '{updated_attr}>'
             '<span class="t" data-zh="{title_zh}" data-en="{title}">{title_zh}</span>'
             '<span class="n">{native}</span>'
             '<span class="d">{desc}</span>'
+            "{update_line}"
             "</a>".format(
                 id=html.escape(m["id"]),
+                updated_attr=f' data-updated="{html.escape(update)}"' if update else "",
                 title=html.escape(m.get("title", m["id"]), quote=True),
                 title_zh=html.escape(m.get("title_zh") or m.get("native") or m.get("title", m["id"]), quote=True),
                 native=html.escape(m.get("native", "")),
                 desc=html.escape(m.get("description", "")),
+                update_line=update_line,
             )
         )
     world_card = (
@@ -509,7 +561,13 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         '<span class="n" data-zh="14 个指南" data-en="14 guides">14 个指南</span>'
         '<span class="d" data-zh="按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。" '
         'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and exit-entry documents guide.">'
-        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。</span></a>'
+        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。</span>'
+        + (
+            f'<span class="u" data-zh="最近更新：{html.escape(latest_update)}" '
+            f'data-en="Last updated: {html.escape(latest_update)}">最近更新：{html.escape(latest_update)}</span>'
+            if latest_update else ""
+        )
+        + '</a>'
     )
     app_card = (
         '<a class="card app" href="./yqbao/">'

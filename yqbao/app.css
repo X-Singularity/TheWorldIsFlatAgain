@@ -217,6 +217,7 @@ button { cursor: pointer; }
   color: var(--muted);
   font-size: 10.5px;
 }
+.dest-updated { color: #8198a9; font-size: 11px; margin-top: 2px; }
 .dest-status { color: var(--ok); font-size: 11.5px; margin-top: 3px; }
 
 .empty-card {

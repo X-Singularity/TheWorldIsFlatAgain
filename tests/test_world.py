@@ -29,6 +29,22 @@ class WorldDataTests(unittest.TestCase):
             else:
                 self.assertEqual(region["href"], f"../{region['id']}/")
 
+    def test_world_shows_guide_updates(self):
+        script = (WORLD / "world.js").read_text(encoding="utf-8")
+        css = (WORLD / "world.css").read_text(encoding="utf-8")
+        for needle in (
+            '../visa/data/guides.json',
+            'fetch("data/world.json")',
+            "parseGuideUpdates",
+            "guideUpdated",
+            "lg-updated",
+            "sel-updated",
+            "Guide updated",
+        ):
+            self.assertIn(needle, script)
+        for needle in (".lg-main", ".lg-updated", ".sel-updated"):
+            self.assertIn(needle, css)
+
     def test_world_has_visa_quick_search(self):
         page = (WORLD / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="bar-search"', page)
