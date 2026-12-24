@@ -520,6 +520,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     guide_updates = visa_guide_updates(guide_payload)
     guide_dates = [guide_update_date(g) for g in guide_payload.get("guides", []) if isinstance(g, dict)]
     latest_update = max((d for d in guide_dates if d), default="") or str(guide_payload.get("updated", ""))
+    guide_count = len(guide_payload.get("guides", []))
     cards = []
     for m in metas:
         if not m.get("public", False):
@@ -558,10 +559,10 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     visa_card = (
         '<a class="card visa" href="./visa/">'
         '<span class="t" data-zh="签证申请指南" data-en="Visa guides">签证申请指南</span>'
-        '<span class="n" data-zh="14 个指南" data-en="14 guides">14 个指南</span>'
-        '<span class="d" data-zh="按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。" '
-        'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and exit-entry documents guide.">'
-        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。</span>'
+        f'<span class="n" data-zh="{guide_count} 个指南" data-en="{guide_count} guides">{guide_count} 个指南</span>'
+        '<span class="d" data-zh="按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋、印度尼西亚、越南、菲律宾，另含中国护照与出入境证件指南。" '
+        'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, Indonesia, Vietnam, Philippines, plus a Chinese passport and exit-entry documents guide.">'
+        '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋、印度尼西亚、越南、菲律宾，另含中国护照与出入境证件指南。</span>'
         + (
             f'<span class="u" data-zh="最近更新：{html.escape(latest_update)}" '
             f'data-en="Last updated: {html.escape(latest_update)}">最近更新：{html.escape(latest_update)}</span>'
@@ -573,9 +574,9 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         '<a class="card app" href="./yqbao/">'
         '<span class="t" data-zh="易签宝 · 签证辅助工具" data-en="Yiqianbao · Visa assistant">易签宝 · 签证辅助工具</span>'
         '<span class="n" data-zh="可安装 PWA · 本地优先" data-en="Installable PWA · local-first">可安装 PWA · 本地优先</span>'
-        '<span class="d" data-zh="移动端优先的签证助手：搜索 14 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。" '
-        'data-en="Mobile-first visa assistant: search 14 destination guides, tick document checklists, plan timelines, explore pathways and keep applications in My apps — all records stay in your browser.">'
-        '移动端优先的签证助手：搜索 14 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。</span></a>'
+        f'<span class="d" data-zh="移动端优先的签证助手：搜索 {guide_count} 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。" '
+        f'data-en="Mobile-first visa assistant: search {guide_count} destination guides, tick document checklists, plan timelines, explore pathways and keep applications in My apps — all records stay in your browser.">'
+        f'移动端优先的签证助手：搜索 {guide_count} 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。</span></a>'
     )
     doc = f"""<!doctype html>
 <html lang="zh-CN">

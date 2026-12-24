@@ -23,11 +23,14 @@
     my: ["visit", "study", "work"],
     th: ["visit", "study", "work"],
     ae: ["visit", "work"],
+    id: ["visit", "study", "work", "family"],
+    vn: ["visit", "study", "work", "family"],
+    ph: ["visit", "study", "work", "family"],
   };
   const GUIDE_EMOJI = {
     us: "🇺🇸", ca: "🇨🇦", uk: "🇬🇧", eu: "🇪🇺", au: "🇦🇺", nz: "🇳🇿",
     jp: "🇯🇵", kr: "🇰🇷", hk: "🇭🇰", sg: "🇸🇬", cn: "🇨🇳", my: "🇲🇾",
-    th: "🇹🇭", ae: "🇦🇪",
+    th: "🇹🇭", ae: "🇦🇪", id: "🇮🇩", vn: "🇻🇳", ph: "🇵🇭",
   };
 
   const T = (zh, en) => ({ zh, en });
@@ -44,7 +47,7 @@
     skilled: T("技术移民/优才", "Skilled / talent"),
     documents: T("出境证件", "Exit documents"),
     homeTitle: T("今天准备去哪里的签证？", "Where are you applying today?"),
-    homeLead: T("14 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for 14 destinations; your records stay on this device."),
+    homeLead: T("{n} 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for {n} destinations; your records stay on this device."),
     planQuick: T("规划自测", "Plan check"),
     guidesQuick: T("全部指南", "All guides"),
     myQuick: T("我的申请", "My apps"),
@@ -477,7 +480,7 @@
     const hero = el("section", "hero-card");
     hero.append(el("p", "eyebrow", state.lang === "zh" ? "易签宝 · 本地优先" : "YIQIANBAO · LOCAL-FIRST"));
     hero.append(el("h2", "", t("homeTitle")));
-    hero.append(el("p", "lead", t("homeLead")));
+    hero.append(el("p", "lead", t("homeLead").replace("{n}", state.guides.length)));
     const quick = el("div", "quick-row");
     quick.append(button(`🎯 ${t("planQuick")}`, "quick-btn", () => setTab("plan")));
     quick.append(button(`📖 ${t("guidesQuick")}`, "quick-btn", () => setTab("guides")));

@@ -8,7 +8,7 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
 
 - Five bottom tabs: **Home**, **Guides**, **My apps**, **Plan**, **More**.
 - **Home / Guides**: quick search and purpose chips (visit, study, work, family,
-  skilled/talent, exit documents) over all 14 guides, using the `tags` field in
+  skilled/talent, exit documents) over all 17 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
   to `#guide/<id>`.
 - **Guide detail**: summary, official links, visa types, document checklist with local
@@ -38,7 +38,7 @@ so checklists and timelines are shared within the same origin:
 
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v1`: app shell plus `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v2`: app shell plus `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.
