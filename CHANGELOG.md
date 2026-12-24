@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.22 — 2026-12-24
+
+- Added **Indonesia, Vietnam and Philippines** bilingual visa guides (17 guides
+  total), each with official links, eligibility, visa types, steps, documents,
+  fees/timing notes, after-arrival guidance, FAQ, notes and appointment
+  guidance; tagged visit/study/work/family for filters, search, landing links
+  and 易签宝.
+- Landing visa/app counts now derive from the guide data dynamically; new
+  destinations listed across landing, visa and translated READMEs.
+- 易签宝 gains new flag/tag fallbacks and bumps its service-worker cache to
+  `yqbao-v2` so installed PWAs refresh cached guide data; tests updated.
+
 ## v0.5.21 — 2026-12-24
 
 - Added structured link-check reporting to `tools/check_links.py`: `--json`
