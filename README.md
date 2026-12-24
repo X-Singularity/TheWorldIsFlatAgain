@@ -40,6 +40,9 @@
 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)；
 见 [`visa/files/`](visa/files/)，源码见 [`visa/`](visa/)。
 
+**易签宝：** [打开签证助手](https://x-singularity.github.io/TheWorldIsFlatAgain/yqbao/) ——
+可安装到主屏幕的移动端优先 PWA：搜索 14 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”。应用复用 `/visa/` 的数据与本地存储键，收藏、勾选和时间线只保存在当前浏览器，可离线加载；不属于官方服务，也不构成法律建议。源码与数据键说明见 [`yqbao/`](yqbao/)。
+
 **地区大学排名：** 各地区地图顶部新增“大学”入口，打开年鉴即可查看该地区位于 QS World
 University Rankings 2027 全球前 100 的大学名单、排名、城市与官方链接；数据快照与重建脚本见
 [`universities/`](universities/)。
@@ -180,6 +183,7 @@ engine/              区域站点共享的浏览器引擎（无数据）
 regions/<id>/        一个区域：构建/下载脚本、web/data、web/overrides、README
 world/               独立世界总图页面 + 已提交的 Winkel Tripel SVG 数据
 visa/                签证指南 + 规划自测 + guides/plan JSON + VisitTheUSA PDF
+yqbao/               易签宝 PWA（首页/指南/我的申请/规划/更多 + manifest + service worker）
 docs/                DATA_CONTRACTS.md、china-compliance.md、区域说明
 tests/               仅标准库的 unittest 测试
 tools/               导入/构建/下载辅助脚本（world、admin-1、打包；运行时不使用）

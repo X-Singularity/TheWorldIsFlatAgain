@@ -1,0 +1,66 @@
+# 易签宝 · Visa Assistant / Yiqianbao
+
+A mobile-first, local-first visa assistant PWA at `/yqbao/`, reusing the existing visa
+guide data (`visa/data/guides.json`, `visa/data/plan.json` and
+`visa/data/universities.json`). It has no build step and no backend.
+
+## Features
+
+- Five bottom tabs: **Home**, **Guides**, **My apps**, **Plan**, **More**.
+- **Home / Guides**: quick search and purpose chips (visit, study, work, family,
+  skilled/talent, exit documents) over all 14 guides; destination cards link by hash
+  to `#guide/<id>`.
+- **Guide detail**: summary, official links, visa types, document checklist with local
+  persistence, backward timeline planner, application steps, QS university reference,
+  FAQ, and a link to the full `/visa/?guide=<id>` guide. Guides with a planning region
+  can jump straight to the Plan tab.
+- **My apps**: collects pinned guides plus guides with local checklist or timeline
+  progress; shows document counts and target dates.
+- **Plan**: destination + goal picker over `plan.json`, showing pathway cards,
+  things to verify, official links and post-study transition steps; links to the full
+  `/visa/plan.html?region=&goal=` self-check.
+- **More**: links to the full visa module, planning page, world map, site home and the
+  GitHub repository; privacy/disclaimer notes; local-data summary and a clear button.
+
+## Local-only data
+
+Nothing is uploaded. The app never asks for registration and has no personal-document
+upload path. It stores progress in `localStorage` under the same keys used by `/visa/`
+so checklists and timelines are shared within the same origin:
+
+- `twifa.checklist.v1.<guide-id>` — checked document indexes
+- `twifa.timeline.v1.<guide-id>` — `{date, lead}` target date and lead weeks
+- `yqbao.my.v1` — pinned guide ids
+- `usaciv.lang` — shared language preference (`zh` / `en`)
+
+## PWA and offline
+
+- `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
+  `scope: "./"`, 192/512 icons under `icons/`.
+- `sw.js` — cache `yqbao-v1`: app shell plus `../visa/data/{guides,plan,universities}.json`.
+  Serves cached responses first with a background network refresh, and falls back to the
+  cached shell for offline navigation.
+- Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.
+
+## Files
+
+```
+yqbao/
+  index.html
+  app.css
+  app.js
+  manifest.webmanifest
+  sw.js
+  icons/icon-192.png
+  icons/icon-512.png
+```
+
+`pipeline/site.py` copies these files to `_site/yqbao/` via `assemble_yqbao`; the landing
+page links to `./yqbao/`. The data files stay in `/visa/data/` and are fetched relative to
+the app (`../visa/data/...`), so updating a guide or plan updates both pages.
+
+## Disclaimer
+
+The app organizes general rules and official links only. It is not legal or licensed
+immigration advice, does not guarantee visa outcomes, and is not an official government
+service. Always follow the latest official guidance.

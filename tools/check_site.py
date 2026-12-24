@@ -8,6 +8,7 @@ Run after `python -m pipeline site build`; the Pages workflow does both.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -28,13 +29,29 @@ def check(root: Path) -> list[str]:
             if url and not (page.parent / url).resolve().exists():
                 problems.append(f"{page.relative_to(root)} -> {url}")
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
-        data_file = "data/guides.json" if d.name == "visa" else "data/world.json"
-        required = ["index.html", data_file]
-        if d.name not in {"visa", "world"}:
-            required.append("data/universities.json")
+        if d.name == "yqbao":
+            required = [
+                "index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js",
+                "icons/icon-192.png", "icons/icon-512.png",
+            ]
+        else:
+            data_file = "data/guides.json" if d.name == "visa" else "data/world.json"
+            required = ["index.html", data_file]
+            if d.name not in {"visa", "world"}:
+                required.append("data/universities.json")
         for need in required:
             if not (d / need).exists():
                 problems.append(f"{d.relative_to(root)}/{need} missing")
+        if d.name == "yqbao" and (d / "manifest.webmanifest").exists():
+            try:
+                manifest = json.loads((d / "manifest.webmanifest").read_text(encoding="utf-8"))
+            except ValueError as exc:
+                problems.append(f"{d.relative_to(root)}/manifest.webmanifest invalid JSON ({exc})")
+            else:
+                for icon in manifest.get("icons", []):
+                    src = icon.get("src", "")
+                    if src and not (d / src).exists():
+                        problems.append(f"{d.relative_to(root)}/manifest.webmanifest -> {src}")
     return problems
 
 

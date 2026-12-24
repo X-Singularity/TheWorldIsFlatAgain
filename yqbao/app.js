@@ -1,0 +1,1000 @@
+(() => {
+  "use strict";
+
+  const LANG_KEY = "usaciv.lang";
+  const MY_KEY = "yqbao.my.v1";
+  const CHECK_PREFIX = "twifa.checklist.v1.";
+  const TIMELINE_PREFIX = "twifa.timeline.v1.";
+  const REPO_URL = "https://github.com/X-Singularity/TheWorldIsFlatAgain";
+
+  const TAGS = ["all", "visit", "study", "work", "family", "skilled", "documents"];
+  const GUIDE_TAGS = {
+    us: ["visit", "study", "work", "family"],
+    ca: ["visit", "study", "work", "family", "skilled"],
+    uk: ["visit", "study", "work", "family", "skilled"],
+    eu: ["visit", "study", "work", "family"],
+    au: ["visit", "study", "work", "family", "skilled"],
+    nz: ["visit", "study", "work", "family", "skilled"],
+    jp: ["visit", "study", "work"],
+    kr: ["visit", "study", "work"],
+    hk: ["study", "work", "skilled"],
+    sg: ["study", "work", "skilled"],
+    cn: ["documents"],
+    my: ["visit", "study", "work"],
+    th: ["visit", "study", "work"],
+    ae: ["visit", "work"],
+  };
+  const GUIDE_EMOJI = {
+    us: "🇺🇸", ca: "🇨🇦", uk: "🇬🇧", eu: "🇪🇺", au: "🇦🇺", nz: "🇳🇿",
+    jp: "🇯🇵", kr: "🇰🇷", hk: "🇭🇰", sg: "🇸🇬", cn: "🇨🇳", my: "🇲🇾",
+    th: "🇹🇭", ae: "🇦🇪",
+  };
+
+  const T = (zh, en) => ({ zh, en });
+  const TEXT = {
+    loading: T("正在加载签证数据…", "Loading visa data…"),
+    loadError: T("加载失败。请确认网络或刷新重试；也可以先返回主页。", "Could not load data. Check your connection or retry."),
+    retry: T("重试", "Retry"),
+    searchPlaceholder: T("搜索国家、签证类型或材料…", "Search countries, visa types or documents…"),
+    all: T("全部", "All"),
+    visit: T("旅游访问", "Visit"),
+    study: T("留学", "Study"),
+    work: T("工作", "Work"),
+    family: T("家庭", "Family"),
+    skilled: T("技术移民/优才", "Skilled / talent"),
+    documents: T("出境证件", "Exit documents"),
+    homeTitle: T("今天准备去哪里的签证？", "Where are you applying today?"),
+    homeLead: T("14 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for 14 destinations; your records stay on this device."),
+    planQuick: T("规划自测", "Plan check"),
+    guidesQuick: T("全部指南", "All guides"),
+    myQuick: T("我的申请", "My apps"),
+    explore: T("探索目的地", "Explore destinations"),
+    showAll: T("查看全部 {n} 个指南 →", "Show all {n} guides →"),
+    noResults: T("没有匹配的指南，换个关键词或筛选试试。", "No matching guides. Try another keyword or filter."),
+    resetFilters: T("重置筛选", "Reset filters"),
+    resultsCount: T("显示 {shown} / {total} 个", "Showing {shown} of {total}"),
+    resultsTotal: T("共 {n} 个指南", "{n} guides"),
+    back: T("返回", "Back"),
+    openFullGuide: T("打开完整指南 ↗", "Open full guide ↗"),
+    openPlan: T("规划工具", "Plan tool"),
+    addMy: T("＋ 加入我的申请", "＋ Add to my apps"),
+    inMy: T("✓ 已在我的申请", "✓ In my apps"),
+    saved: T("已收藏", "Saved"),
+    planned: T("计划日期", "Target date"),
+    docs: T("材料", "Documents"),
+    official: T("官方入口", "Official links"),
+    types: T("常见签证类型", "Visa types"),
+    documents: T("材料清单", "Document checklist"),
+    timeline: T("办理时间线", "Timeline planner"),
+    steps: T("办理步骤", "Application steps"),
+    faq: T("常见问题", "FAQ"),
+    universities: T("大学参考（QS）", "University reference (QS)"),
+    timelineHint: T("输入目标递交/出发日期和提前周数，倒推材料准备节点；日期只保存在本机。", "Enter a target date and lead weeks to work backward through preparation; dates stay on this device."),
+    startDate: T("目标日期", "Target date"),
+    leadWeeks: T("提前周数", "Weeks ahead"),
+    timelineEmpty: T("先选择目标日期，即可生成倒推时间线。", "Pick a target date to generate a backward timeline."),
+    clearChecked: T("清除勾选", "Clear checks"),
+    myTitle: T("我的申请", "My applications"),
+    myLead: T("这里是你收藏的指南和本机上的准备进度；不会上传到任何服务器。", "Saved guides and local preparation progress; nothing is uploaded."),
+    myEmpty: T("还没有申请记录。打开任意指南，加入“我的申请”或勾选材料清单。", "No applications yet. Open a guide and add it to My apps or start checking documents."),
+    goGuides: T("浏览指南", "Browse guides"),
+    planEyebrow: T("本地规划", "Local planner"),
+    planTitle: T("先看路径，再准备材料", "See the route, then prepare"),
+    planLead: T("选择目的地和主要目标，查看常见路径、需要核对的条件与官方入口。", "Choose a destination and goal to see common pathways, things to verify and official links."),
+    openFullPlan: T("打开完整规划自测 ↗", "Open full planning check ↗"),
+    destination: T("目的地", "Destination"),
+    goal: T("主要目标", "Main goal"),
+    pathway: T("常见路径", "Common pathway"),
+    verify: T("需要重点核对", "Key things to verify"),
+    graduate: T("毕业后衔接参考", "Post-study transition reference"),
+    noPathway: T("这个目的地暂无该目标的路径条目，可换一个目标或打开完整规划工具查看。", "No pathway for this destination and goal yet. Try another goal or open the full planner."),
+    planDisclaimer: T("仅作信息整理与自我核对，不构成法律建议，也不保证签证结果；请以官方最新说明为准。", "Organized information for self-checking only; not legal advice and no outcome is guaranteed. Follow the latest official guidance."),
+    moreTitle: T("更多", "More"),
+    moreLead: T("完整站点入口、数据说明与本机记录管理。", "Full site shortcuts, data notes and local record controls."),
+    fullVisa: T("完整签证模块", "Full visa module"),
+    fullPlan: T("完整规划自测", "Full planning check"),
+    worldMap: T("世界地图", "World map"),
+    homePage: T("站点首页", "Site home"),
+    repo: T("GitHub 仓库", "GitHub repository"),
+    privacyTitle: T("隐私与本地优先", "Privacy and local-first"),
+    privacyText: T("易签宝不要求注册，不上传个人材料。收藏、勾选、时间线日期与规划结果仅保存在当前浏览器；清除记录后无法恢复。", "Yiqianbao has no account and uploads no documents. Saved items, checks, target dates and planning results stay in this browser; cleared records cannot be restored."),
+    disclaimerTitle: T("免责声明", "Disclaimer"),
+    disclaimerText: T("本工具只整理通用规则与官方链接，不替代官方要求或持牌移民/法律意见；费用、审理时间和政策可能变化，请始终以官方最新说明为准。", "This tool organizes general rules and official links only. It does not replace official requirements or licensed immigration/legal advice; fees, processing times and policies change."),
+    dataTitle: T("本机记录", "On-device records"),
+    dataText: T("当前保存了 {my} 个申请收藏、{checks} 条已勾选材料、{timelines} 个时间线日期。", "Currently saved: {my} pinned applications, {checks} checked documents, {timelines} timeline dates."),
+    clearLocal: T("清除本地申请数据", "Clear local application data"),
+    clearConfirm: T("确定清除所有本机收藏、清单勾选和时间线日期吗？此操作不可恢复。", "Clear all saved applications, checklist ticks and timeline dates? This cannot be undone."),
+    cleared: T("已清除本机申请数据。", "Local application data cleared."),
+    guideNotFound: T("没有找到这个指南。", "Guide not found."),
+    docsProgress: T("材料 {done}/{total}", "Docs {done}/{total}"),
+    checkAll: T("全部勾选", "Check all"),
+    timelineDate: T("目标日期", "Target date"),
+  };
+
+  const view = document.getElementById("view");
+  const langBtn = document.getElementById("lang");
+  const state = {
+    lang: "zh",
+    guides: [],
+    plan: null,
+    unis: null,
+    tab: "home",
+    query: "",
+    tag: "all",
+    planRegion: "",
+    planGoal: "study",
+    moreStatus: "",
+    loaded: false,
+  };
+
+  function t(key) {
+    return (TEXT[key] && TEXT[key][state.lang]) || "";
+  }
+
+  function pick(obj, base) {
+    if (!obj) return "";
+    return obj[`${base}_${state.lang}`] || obj[`${base}_zh`] || "";
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function button(label, cls, onClick) {
+    const node = el("button", cls, label);
+    node.type = "button";
+    if (onClick) node.addEventListener("click", onClick);
+    return node;
+  }
+
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* storage can be unavailable in private mode */
+    }
+  }
+
+  function readChecks(guideId) {
+    const val = readJSON(CHECK_PREFIX + guideId, []);
+    return Array.isArray(val) ? val.filter((n) => Number.isInteger(n)) : [];
+  }
+
+  function writeChecks(guideId, indices) {
+    writeJSON(CHECK_PREFIX + guideId, indices);
+  }
+
+  function readTimeline(guideId) {
+    const val = readJSON(TIMELINE_PREFIX + guideId, null);
+    return val && typeof val === "object" ? val : { date: "", lead: 8 };
+  }
+
+  function writeTimeline(guideId, value) {
+    writeJSON(TIMELINE_PREFIX + guideId, value);
+  }
+
+  function readMy() {
+    const val = readJSON(MY_KEY, []);
+    return Array.isArray(val) ? val.filter((id) => typeof id === "string") : [];
+  }
+
+  function writeMy(ids) {
+    writeJSON(MY_KEY, ids);
+  }
+
+  function ensureMy(guideId) {
+    const ids = readMy();
+    if (!ids.includes(guideId)) {
+      ids.push(guideId);
+      writeMy(ids);
+    }
+  }
+
+  function toggleMy(guideId) {
+    const ids = readMy();
+    const next = ids.includes(guideId) ? ids.filter((id) => id !== guideId) : ids.concat(guideId);
+    writeMy(next);
+  }
+
+  function guideById(id) {
+    return state.guides.find((g) => g.id === id);
+  }
+
+  function guideTitle(guide) {
+    return pick(guide, "title");
+  }
+
+  function guideSub(guide) {
+    return pick(guide, "subtitle");
+  }
+
+  function guideSummary(guide) {
+    return pick(guide, "summary");
+  }
+
+  function tagLabel(tag) {
+    return t(tag);
+  }
+
+  function myStatusText(guide) {
+    const parts = [];
+    const checks = readChecks(guide.id);
+    if (checks.length) parts.push(t("docsProgress").replace("{done}", checks.length).replace("{total}", (guide.documents || []).length));
+    const tl = readTimeline(guide.id);
+    if (tl.date) parts.push(`${t("planned")} ${tl.date}`);
+    if (!parts.length && readMy().includes(guide.id)) parts.push(t("saved"));
+    return parts.join(" · ");
+  }
+
+  function localProgressIds() {
+    const ids = new Set(readMy());
+    for (const g of state.guides) {
+      if (readChecks(g.id).length || readTimeline(g.id).date) ids.add(g.id);
+    }
+    return ids;
+  }
+
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
+    const [y, m, d] = value.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return Number.isNaN(dt.getTime()) ? null : dt;
+  }
+
+  function formatDate(dt) {
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(dt.getUTCDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDays(dt, days) {
+    return new Date(dt.getTime() + days * 86400000);
+  }
+
+  function computeTimeline(guide, dateValue, leadWeeks) {
+    const target = parseDate(dateValue);
+    if (!target) return [];
+    const weeks = Math.min(52, Math.max(1, Math.round(Number(leadWeeks) || 8)));
+    const steps = guide.steps || [];
+    if (!steps.length) return [];
+    const start = addDays(target, -weeks * 7);
+    const last = Math.max(steps.length - 1, 1);
+    return steps.map((step, i) => {
+      const offset = addDays(start, Math.round(((weeks * 7) / last) * i));
+      return {
+        date: i === steps.length - 1 ? formatDate(target) : formatDate(offset),
+        title: pick(step, "title"),
+        isTarget: i === steps.length - 1,
+      };
+    });
+  }
+
+  function applyStatic() {
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+    document.title = state.lang === "zh"
+      ? "易签宝 · 签证辅助工具 — TheWorldIsFlatAgain"
+      : "Yiqianbao · Visa Assistant — TheWorldIsFlatAgain";
+    for (const node of document.querySelectorAll("[data-zh][data-en]")) {
+      node.textContent = state.lang === "zh" ? node.dataset.zh : node.dataset.en;
+    }
+    if (langBtn) {
+      langBtn.textContent = state.lang === "zh" ? "EN" : "中文";
+      langBtn.setAttribute("aria-label", state.lang === "zh" ? "Switch to English" : "切换到中文");
+    }
+  }
+
+  function setLang(next) {
+    state.lang = next === "en" ? "en" : "zh";
+    try {
+      localStorage.setItem(LANG_KEY, state.lang);
+    } catch {
+      /* ignore */
+    }
+    applyStatic();
+    if (state.loaded) renderRoute();
+  }
+
+  function parseRoute() {
+    const raw = location.hash.replace(/^#/, "");
+    const parts = raw.split("/");
+    if (parts[0] === "guide" && parts[1]) {
+      return { tab: "guides", guideId: decodeURIComponent(parts.slice(1).join("/")) };
+    }
+    const tab = ["home", "guides", "my", "plan", "more"].includes(parts[0]) ? parts[0] : "home";
+    return { tab, guideId: null };
+  }
+
+  function setTab(tab) {
+    if (location.hash === `#${tab}`) {
+      renderRoute();
+    } else {
+      location.hash = tab;
+    }
+  }
+
+  function goGuide(id) {
+    location.hash = `guide/${encodeURIComponent(id)}`;
+  }
+
+  function updateNav(active) {
+    for (const node of document.querySelectorAll(".tab")) {
+      const on = node.dataset.tab === active;
+      node.classList.toggle("active", on);
+      if (on) node.setAttribute("aria-current", "page");
+      else node.removeAttribute("aria-current");
+    }
+  }
+
+  function renderRoute() {
+    const { tab, guideId } = parseRoute();
+    if (guideId) {
+      state.tab = "guides";
+      updateNav("guides");
+      renderGuide(guideId);
+    } else {
+      state.tab = tab;
+      updateNav(tab);
+      renderView();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function renderView() {
+    view.textContent = "";
+    if (!state.loaded) {
+      view.append(el("p", "state-msg", t("loading")));
+      return;
+    }
+    if (state.tab === "guides") renderGuides();
+    else if (state.tab === "my") renderMy();
+    else if (state.tab === "plan") renderPlan();
+    else if (state.tab === "more") renderMore();
+    else renderHome();
+  }
+
+  function section(title) {
+    const sec = el("section", "card-section");
+    sec.append(el("h3", "", title));
+    return sec;
+  }
+
+  function guideCard(guide) {
+    const card = el("a", "dest-card");
+    card.href = `#guide/${encodeURIComponent(guide.id)}`;
+    card.append(el("span", "dest-emoji", GUIDE_EMOJI[guide.id] || "🌐"));
+    const body = el("span", "dest-body");
+    body.append(el("span", "dest-title", guideTitle(guide)));
+    body.append(el("span", "dest-sub", guideSub(guide)));
+    const tags = el("span", "dest-tags");
+    for (const tag of (GUIDE_TAGS[guide.id] || []).slice(0, 4)) {
+      tags.append(el("span", "tag-pill", tagLabel(tag)));
+    }
+    if (tags.childNodes.length) body.append(tags);
+    const status = myStatusText(guide);
+    if (status) body.append(el("span", "dest-status", status));
+    card.append(body);
+    return card;
+  }
+
+  function filteredGuides() {
+    const q = state.query.trim().toLowerCase();
+    return state.guides.filter((guide) => {
+      if (state.tag !== "all" && !(GUIDE_TAGS[guide.id] || []).includes(state.tag)) return false;
+      if (!q) return true;
+      const haystack = [
+        guideTitle(guide), guideSub(guide), guideSummary(guide),
+        pick(guide, "types"), pick(guide, "documents"),
+        JSON.stringify(guide),
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  function buildBrowser(limit) {
+    const wrap = el("section", "browser");
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "search-input";
+    search.value = state.query;
+    search.placeholder = t("searchPlaceholder");
+    search.setAttribute("aria-label", t("searchPlaceholder"));
+    const chips = el("div", "chips");
+    const meta = el("p", "list-meta");
+    const grid = el("div", "dest-grid");
+    wrap.append(search, chips, meta, grid);
+
+    function paint() {
+      chips.textContent = "";
+      for (const tag of TAGS) {
+        const chip = button(tagLabel(tag), state.tag === tag ? "chip active" : "chip", () => {
+          state.tag = tag;
+          paint();
+        });
+        chips.append(chip);
+      }
+      const all = filteredGuides();
+      const collapsed = Boolean(limit) && !state.query.trim() && state.tag === "all";
+      const shown = collapsed ? all.slice(0, limit) : all;
+      grid.textContent = "";
+      if (!shown.length) {
+        const empty = el("div", "empty-card");
+        empty.append(el("p", "", t("noResults")));
+        empty.append(button(t("resetFilters"), "pill-btn", () => {
+          state.query = "";
+          state.tag = "all";
+          search.value = "";
+          paint();
+        }));
+        grid.append(empty);
+      } else {
+        for (const guide of shown) grid.append(guideCard(guide));
+      }
+      meta.textContent = collapsed && shown.length < all.length
+        ? t("resultsCount").replace("{shown}", shown.length).replace("{total}", all.length)
+        : t("resultsTotal").replace("{n}", all.length);
+      if (collapsed && shown.length < all.length) {
+        grid.append(button(t("showAll").replace("{n}", all.length), "pill-btn", () => setTab("guides")));
+      }
+    }
+
+    search.addEventListener("input", () => {
+      state.query = search.value;
+      paint();
+    });
+    paint();
+    return wrap;
+  }
+
+  function renderHome() {
+    const wrap = el("div", "stack");
+    const hero = el("section", "hero-card");
+    hero.append(el("p", "eyebrow", state.lang === "zh" ? "易签宝 · 本地优先" : "YIQIANBAO · LOCAL-FIRST"));
+    hero.append(el("h2", "", t("homeTitle")));
+    hero.append(el("p", "lead", t("homeLead")));
+    const quick = el("div", "quick-row");
+    quick.append(button(`🎯 ${t("planQuick")}`, "quick-btn", () => setTab("plan")));
+    quick.append(button(`📖 ${t("guidesQuick")}`, "quick-btn", () => setTab("guides")));
+    quick.append(button(`📋 ${t("myQuick")}`, "quick-btn", () => setTab("my")));
+    hero.append(quick);
+    wrap.append(hero);
+    wrap.append(el("h3", "list-meta", t("explore")));
+    wrap.append(buildBrowser(6));
+    view.append(wrap);
+  }
+
+  function renderGuides() {
+    const wrap = el("div", "stack");
+    const head = el("section", "card-section");
+    head.append(el("h3", "", t("guidesQuick")));
+    head.append(el("p", "muted", state.lang === "zh"
+      ? "点击目的地查看官方入口、材料清单和时间线；进度保存在本机。"
+      : "Tap a destination for official links, checklists and timelines; progress stays on this device."));
+    wrap.append(head);
+    wrap.append(buildBrowser(0));
+    view.append(wrap);
+  }
+
+  function renderGuide(guideId) {
+    view.textContent = "";
+    const guide = guideById(guideId);
+    if (!guide) {
+      const box = el("div", "stack");
+      box.append(el("p", "state-msg", t("guideNotFound")));
+      box.append(button(`← ${t("back")}`, "pill-btn", () => setTab("guides")));
+      view.append(box);
+      return;
+    }
+    const wrap = el("div", "stack detail");
+    wrap.append(button(`← ${t("back")}`, "back-btn", () => setTab("guides")));
+
+    const head = el("section", "detail-head");
+    head.append(el("h2", "", guideTitle(guide)));
+    head.append(el("p", "detail-sub", guideSub(guide)));
+    const updated = pick(guide, "updated");
+    if (updated) head.append(el("p", "meta", updated));
+    head.append(el("p", "detail-summary", guideSummary(guide)));
+    const actions = el("div", "detail-actions");
+    const full = el("a", "pill-btn primary", t("openFullGuide"));
+    const fullParams = new URLSearchParams({ guide: guide.id });
+    if (state.lang === "en") fullParams.set("lang", "en");
+    full.href = `../visa/?${fullParams.toString()}`;
+    full.target = "_blank";
+    full.rel = "noopener noreferrer";
+    actions.append(full);
+    const planRegion = guide.plan_region === null ? null : (guide.plan_region || guide.id);
+    if (planRegion && state.plan && state.plan.regions && state.plan.regions[planRegion]) {
+      actions.append(button(t("openPlan"), "pill-btn", () => {
+        state.planRegion = planRegion;
+        setTab("plan");
+      }));
+    }
+    const pinned = readMy().includes(guide.id);
+    actions.append(button(pinned ? t("inMy") : t("addMy"), pinned ? "pill-btn active" : "pill-btn", () => {
+      toggleMy(guide.id);
+      renderGuide(guide.id);
+    }));
+    head.append(actions);
+    wrap.append(head);
+
+    if ((guide.official_links || []).length) {
+      const sec = section(t("official"));
+      const chips = el("div", "link-chips");
+      for (const link of guide.official_links) {
+        const a = el("a", "official-chip", `${pick(link, "label")} ↗`);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        chips.append(a);
+      }
+      sec.append(chips);
+      wrap.append(sec);
+    }
+
+    if ((guide.types || []).length) {
+      const sec = section(t("types"));
+      const list = el("div", "type-list");
+      for (const item of guide.types) {
+        const row = el("div", "type-item");
+        row.append(el("strong", "", pick(item, "name")));
+        row.append(el("p", "", pick(item, "desc")));
+        list.append(row);
+      }
+      sec.append(list);
+      wrap.append(sec);
+    }
+
+    if ((guide.documents || []).length) wrap.append(renderChecklist(guide));
+    if ((guide.steps || []).length) wrap.append(renderTimeline(guide));
+
+    if ((guide.steps || []).length) {
+      const sec = section(t("steps"));
+      const list = el("ol", "step-list");
+      guide.steps.forEach((step, i) => {
+        const li = el("li", "step-item");
+        li.append(el("span", "step-num", String(i + 1)));
+        const body = el("div");
+        body.append(el("strong", "", pick(step, "title")));
+        body.append(el("p", "", pick(step, "detail")));
+        li.append(body);
+        list.append(li);
+      });
+      sec.append(list);
+      wrap.append(sec);
+    }
+
+    if (state.unis && state.unis.universities && guide.show_universities !== false) {
+      const matches = state.unis.universities.filter((u) => {
+        if (u.region_id === guide.id) return true;
+        if (guide.university_country && (u.country === guide.university_country || u.country_zh === guide.university_country)) return true;
+        return false;
+      });
+      if (matches.length) {
+        const sec = section(t("universities"));
+        sec.append(el("p", "section-sub", state.lang === "zh"
+          ? `${state.unis.ranking} 中该地区的部分高校；完整表格见完整指南。`
+          : `Selected universities in this destination from ${state.unis.ranking}; see the full guide for the table.`));
+        const list = el("div", "type-list");
+        for (const uni of matches.slice(0, 6)) {
+          const row = el("div", "type-item");
+          row.append(el("strong", "", `#${uni.rank_display || uni.rank} ${uni.name}`));
+          row.append(el("p", "", [uni.city, state.lang === "zh" ? uni.country_zh : uni.country].filter(Boolean).join(" · ")));
+          list.append(row);
+        }
+        sec.append(list);
+        wrap.append(sec);
+      }
+    }
+
+    if ((guide.faq || []).length) {
+      const sec = section(t("faq"));
+      const list = el("div", "faq-list");
+      for (const item of guide.faq) {
+        const details = document.createElement("details");
+        details.className = "faq-item";
+        details.append(el("summary", "", pick(item, "q")));
+        details.append(el("p", "", pick(item, "a")));
+        list.append(details);
+      }
+      sec.append(list);
+      wrap.append(sec);
+    }
+
+    view.append(wrap);
+  }
+
+  function renderChecklist(guide) {
+    const docs = guide.documents || [];
+    let checked = readChecks(guide.id).filter((i) => i >= 0 && i < docs.length);
+    const sec = el("section", "card-section");
+    const h = el("h3");
+    h.append(document.createTextNode(t("documents")));
+    const count = el("span", "count");
+    h.append(count);
+    sec.append(h);
+    const list = el("ul", "check-list");
+
+    function paintCount() {
+      count.textContent = `${checked.length}/${docs.length}`;
+    }
+
+    docs.forEach((doc, index) => {
+      const li = el("li", "check-item");
+      const label = el("label", "check-label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = checked.includes(index);
+      li.classList.toggle("done", cb.checked);
+      const text = el("span", "check-text");
+      text.append(el("strong", "", pick(doc, "name")));
+      text.append(el("span", "", pick(doc, "detail")));
+      cb.addEventListener("change", () => {
+        if (cb.checked) {
+          if (!checked.includes(index)) checked = checked.concat(index);
+        } else {
+          checked = checked.filter((i) => i !== index);
+        }
+        checked.sort((a, b) => a - b);
+        writeChecks(guide.id, checked);
+        if (checked.length) ensureMy(guide.id);
+        li.classList.toggle("done", cb.checked);
+        paintCount();
+      });
+      label.append(cb, text);
+      li.append(label);
+      list.append(li);
+    });
+    paintCount();
+    sec.append(list);
+    const actions = el("div", "check-actions");
+    actions.append(button(t("clearChecked"), "pill-btn", () => {
+      checked = [];
+      writeChecks(guide.id, checked);
+      renderGuide(guide.id);
+    }));
+    sec.append(actions);
+    return sec;
+  }
+
+  function renderTimeline(guide) {
+    const sec = section(t("timeline"));
+    sec.append(el("p", "section-sub", t("timelineHint")));
+    const saved = readTimeline(guide.id);
+    const grid = el("div", "field-grid");
+
+    const dateField = el("div", "field");
+    const dateLabel = el("label", "", t("startDate"));
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.value = saved.date || "";
+    dateField.append(dateLabel, dateInput);
+
+    const leadField = el("div", "field");
+    const leadLabel = el("label", "", t("leadWeeks"));
+    const leadInput = document.createElement("input");
+    leadInput.type = "number";
+    leadInput.min = "1";
+    leadInput.max = "52";
+    leadInput.value = String(saved.lead || 8);
+    leadField.append(leadLabel, leadInput);
+
+    grid.append(dateField, leadField);
+    sec.append(grid);
+    const empty = el("p", "muted", t("timelineEmpty"));
+    const list = el("ol", "timeline-list");
+
+    function update() {
+      const lead = Math.min(52, Math.max(1, Math.round(Number(leadInput.value) || 8)));
+      const value = { date: dateInput.value, lead };
+      writeTimeline(guide.id, value);
+      const rows = computeTimeline(guide, value.date, lead);
+      list.textContent = "";
+      empty.hidden = rows.length > 0;
+      for (const row of rows) {
+        const li = el("li", "timeline-item");
+        li.append(el("b", "", row.date));
+        li.append(el("span", "", row.title));
+        list.append(li);
+      }
+    }
+
+    dateInput.addEventListener("change", () => {
+      if (dateInput.value) ensureMy(guide.id);
+      update();
+    });
+    leadInput.addEventListener("change", update);
+    update();
+    sec.append(empty, list);
+    return sec;
+  }
+
+  function renderMy() {
+    const wrap = el("div", "stack");
+    const head = el("section", "hero-card");
+    head.append(el("h2", "", t("myTitle")));
+    head.append(el("p", "lead", t("myLead")));
+    wrap.append(head);
+    const ids = localProgressIds();
+    const list = state.guides.filter((g) => ids.has(g.id));
+    if (!list.length) {
+      const empty = el("div", "empty-card");
+      empty.append(el("p", "", t("myEmpty")));
+      empty.append(button(t("goGuides"), "pill-btn primary", () => setTab("guides")));
+      wrap.append(empty);
+    } else {
+      const grid = el("div", "dest-grid");
+      for (const guide of list) grid.append(guideCard(guide));
+      wrap.append(grid);
+    }
+    view.append(wrap);
+  }
+
+  function renderPlan() {
+    const plan = state.plan;
+    const wrap = el("div", "stack");
+    const intro = el("section", "hero-card");
+    intro.append(el("p", "eyebrow", t("planEyebrow")));
+    intro.append(el("h2", "", t("planTitle")));
+    intro.append(el("p", "lead", t("planLead")));
+    const full = el("a", "pill-btn primary", t("openFullPlan"));
+    const params = new URLSearchParams({ region: state.planRegion, goal: state.planGoal });
+    if (state.lang === "en") params.set("lang", "en");
+    full.href = `../visa/plan.html?${params.toString()}`;
+    full.target = "_blank";
+    full.rel = "noopener noreferrer";
+    full.style.marginTop = "13px";
+    intro.append(full);
+    intro.append(el("p", "muted", t("planDisclaimer")));
+    wrap.append(intro);
+
+    if (!plan || !plan.questions || !plan.regions) {
+      wrap.append(el("p", "state-msg", t("loadError")));
+      view.append(wrap);
+      return;
+    }
+
+    const controls = el("section", "card-section plan-controls");
+    const grid = el("div", "field-grid");
+    const regionField = el("div", "field");
+    const regionLabel = el("label", "", t("destination"));
+    const regionSelect = document.createElement("select");
+    for (const opt of plan.questions.region.options) {
+      const o = document.createElement("option");
+      o.value = opt.id;
+      o.textContent = pick(opt, "label");
+      o.selected = opt.id === state.planRegion;
+      regionSelect.append(o);
+    }
+    regionField.append(regionLabel, regionSelect);
+    const goalField = el("div", "field");
+    const goalLabel = el("label", "", t("goal"));
+    const goalSelect = document.createElement("select");
+    for (const opt of plan.questions.goal.options) {
+      const o = document.createElement("option");
+      o.value = opt.id;
+      o.textContent = pick(opt, "label");
+      o.selected = opt.id === state.planGoal;
+      goalSelect.append(o);
+    }
+    goalField.append(goalLabel, goalSelect);
+    grid.append(regionField, goalField);
+    controls.append(grid);
+    regionSelect.addEventListener("change", () => {
+      state.planRegion = regionSelect.value;
+      renderPlan();
+      window.scrollTo(0, 0);
+    });
+    goalSelect.addEventListener("change", () => {
+      state.planGoal = goalSelect.value;
+      renderPlan();
+      window.scrollTo(0, 0);
+    });
+    wrap.append(controls);
+
+    const region = plan.regions[state.planRegion];
+    const pathways = ((region && region.pathways) || []).filter((p) => p.goal === state.planGoal);
+    if (!pathways.length) {
+      const empty = el("div", "empty-card");
+      empty.append(el("p", "", t("noPathway")));
+      wrap.append(empty);
+    }
+    for (const pathway of pathways) {
+      const sec = el("section", "card-section pathway-card");
+      sec.append(el("h3", "", pick(pathway, "title")));
+      sec.append(el("p", "", pick(pathway, "summary")));
+      const verify = pathway[`verify_${state.lang}`] || pathway.verify_zh || [];
+      if (verify.length) {
+        sec.append(el("h3", "", t("verify")));
+        const ul = el("ul", "verify-list");
+        for (const item of verify) ul.append(el("li", "", item));
+        sec.append(ul);
+      }
+      const a = el("a", "pill-btn primary", `${t("official")} ↗`);
+      a.href = pathway.official_url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      sec.append(a);
+      wrap.append(sec);
+    }
+
+    const routes = region && region.graduate_routes;
+    if ((state.planGoal === "study" || state.planGoal === "work") && routes && (routes.steps || []).length) {
+      const sec = el("section", "card-section");
+      sec.append(el("h3", "", t("graduate")));
+      sec.append(el("p", "section-sub", pick(routes, "note")));
+      const list = el("ol", "step-list");
+      routes.steps.forEach((step, i) => {
+        const li = el("li", "step-item");
+        li.append(el("span", "step-num", String(i + 1)));
+        const body = el("div");
+        body.append(el("strong", "", pick(step, "title")));
+        body.append(el("p", "", pick(step, "summary")));
+        if (step.official_url) {
+          const a = el("a", "", `${t("official")} ↗`);
+          a.href = step.official_url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.style.display = "inline-block";
+          a.style.marginTop = "6px";
+          a.style.fontSize = "12px";
+          a.style.color = "var(--accent)";
+          body.append(a);
+        }
+        li.append(body);
+        list.append(li);
+      });
+      sec.append(list);
+      wrap.append(sec);
+    }
+
+    view.append(wrap);
+  }
+
+  function localStats() {
+    let checks = 0;
+    let timelines = 0;
+    for (const g of state.guides) {
+      checks += readChecks(g.id).length;
+      if (readTimeline(g.id).date) timelines += 1;
+    }
+    return { my: readMy().length, checks, timelines };
+  }
+
+  function clearLocalData() {
+    if (!window.confirm(t("clearConfirm"))) return;
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      if (key === MY_KEY || key.startsWith(CHECK_PREFIX) || key.startsWith(TIMELINE_PREFIX)) keys.push(key);
+    }
+    for (const key of keys) localStorage.removeItem(key);
+    state.moreStatus = t("cleared");
+    renderMore();
+  }
+
+  function renderMore() {
+    const wrap = el("div", "stack");
+    const head = el("section", "hero-card");
+    head.append(el("h2", "", t("moreTitle")));
+    head.append(el("p", "lead", t("moreLead")));
+    wrap.append(head);
+
+    const links = section(t("moreTitle"));
+    const list = el("div", "link-list");
+    const rows = [
+      [t("fullVisa"), "../visa/", "↗"],
+      [t("fullPlan"), "../visa/plan.html", "↗"],
+      [t("worldMap"), "../world/", "↗"],
+      [t("homePage"), "../", "↗"],
+      [t("repo"), REPO_URL, "↗"],
+    ];
+    for (const [label, href, hint] of rows) {
+      const a = el("a", "link-row");
+      a.href = href;
+      if (href.startsWith("http")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.append(el("span", "", label));
+      a.append(el("span", "", hint));
+      list.append(a);
+    }
+    links.append(list);
+    wrap.append(links);
+
+    const privacy = section(t("privacyTitle"));
+    privacy.append(el("p", "muted", t("privacyText")));
+    wrap.append(privacy);
+
+    const disclaimer = section(t("disclaimerTitle"));
+    disclaimer.append(el("p", "muted", t("disclaimerText")));
+    wrap.append(disclaimer);
+
+    const data = section(t("dataTitle"));
+    const stats = localStats();
+    data.append(el("p", "muted", t("dataText")
+      .replace("{my}", stats.my)
+      .replace("{checks}", stats.checks)
+      .replace("{timelines}", stats.timelines)));
+    data.append(button(t("clearLocal"), "pill-btn danger", clearLocalData));
+    if (state.moreStatus) data.append(el("p", "status-line", state.moreStatus));
+    wrap.append(data);
+
+    view.append(wrap);
+  }
+
+  async function loadJSON(path) {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`${res.status} ${path}`);
+    return res.json();
+  }
+
+  async function loadData() {
+    view.textContent = "";
+    view.append(el("p", "state-msg", t("loading")));
+    try {
+      const [guides, plan, unis] = await Promise.all([
+        loadJSON("../visa/data/guides.json"),
+        loadJSON("../visa/data/plan.json"),
+        loadJSON("../visa/data/universities.json").catch(() => null),
+      ]);
+      state.guides = Array.isArray(guides.guides) ? guides.guides : [];
+      state.plan = plan;
+      state.unis = unis;
+      const regionIds = Object.keys((plan && plan.regions) || {});
+      if (!state.planRegion || !regionIds.includes(state.planRegion)) {
+        state.planRegion = regionIds[0] || "";
+      }
+      state.loaded = true;
+      renderRoute();
+    } catch {
+      view.textContent = "";
+      const box = el("div", "empty-card");
+      box.append(el("p", "", t("loadError")));
+      const retry = button(t("retry"), "pill-btn primary", loadData);
+      box.append(retry);
+      view.append(box);
+    }
+  }
+
+  function init() {
+    try {
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "en" || stored === "zh") state.lang = stored;
+    } catch {
+      /* ignore */
+    }
+    const qp = new URLSearchParams(location.search);
+    const langParam = qp.get("lang");
+    if (langParam === "en" || langParam === "zh") state.lang = langParam;
+    applyStatic();
+    if (langBtn) {
+      langBtn.addEventListener("click", () => setLang(state.lang === "zh" ? "en" : "zh"));
+    }
+    for (const tab of document.querySelectorAll(".tab")) {
+      tab.addEventListener("click", () => setTab(tab.dataset.tab));
+    }
+    window.addEventListener("hashchange", () => {
+      if (state.loaded) renderRoute();
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+    loadData();
+  }
+
+  init();
+})();
