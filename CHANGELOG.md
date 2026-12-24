@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.30 — 2026-12-24
+
+- Added three practical bilingual sections to the US guide:
+  **Administrative Processing (221(g))** with process, technical-background
+  notes, timing/outcomes, invitation-letter distinction, practical tips and
+  two sample AI-conference answers; **common legitimate B1/B2 purposes** with
+  reminders; and a **student leave approval letter** template (English +
+  Chinese reference) with tips.
+- Rendered and indexed in `/visa/` and 易签宝; schema docs, print styles and
+  tests updated.
+
 ## v0.5.29 — 2026-12-24
 
 - Added a bilingual **trade-show / conference visa support letter** section to
