@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.27 — 2026-12-24
+
+- Added a **preparation progress and countdown overview** to 易签宝: the home
+  tab shows active application count, average checklist completion, an overall
+  progress bar and nearest target-date countdown; **My apps** cards are sorted
+  by upcoming target date and show checklist progress/next document,
+  target-date countdown, next timeline milestone and update dates.
+- Uses only existing local storage keys; localized zh/en labels, styles,
+  README and tests updated.
+
 ## v0.5.26 — 2026-12-24
 
 - Added **Turkey, Cambodia and Sri Lanka** bilingual visa guides (20 guides
