@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.19 — 2026-12-24
+
+- Added purpose/audience quick filters to the visa guide page: **All, Visit,
+  Study, Work, Family, Skilled migration and Exit documents**, backed by
+  `tags` on all 14 guides. Filters combine with the region filter and
+  cross-guide search, and tags are shown on guide cards and details.
+- Added `?tag=` deep links (`/visa/?tag=study`, etc.) with URL sync preserving
+  `q`, `guide` and `lang`; landing page quick filters and planning self-check
+  links now open tag-filtered views.
+- 易签宝 now consumes the same `guide.tags` data; added a shared favicon on
+  visa pages and updated documentation and tests.
+
 ## v0.5.18 — 2026-12-24
 
 - Added **易签宝 (Yiqianbao)**, an installable mobile-first local-first visa
