@@ -9,7 +9,8 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
 - Five bottom tabs: **Home**, **Guides**, **My apps**, **Plan**, **More**.
 - **Home / Guides**: quick search and purpose chips (visit, study, work, family,
   skilled/talent, exit documents) over all 14 guides, using the `tags` field in
-  `guides.json`; destination cards link by hash to `#guide/<id>`.
+  `guides.json`; destination cards show the guide review date and link by hash
+  to `#guide/<id>`.
 - **Guide detail**: summary, official links, visa types, document checklist with local
   persistence, backward timeline planner, application steps, QS university reference,
   FAQ, and a link to the full `/visa/?guide=<id>` guide. Guides with a planning region

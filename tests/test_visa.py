@@ -310,6 +310,36 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertIn("签证快速筛选", landing)
             self.assertIn("Visa quick filters", landing)
 
+    def test_landing_and_region_links_show_guide_updates(self):
+        from pipeline import site
+
+        updates = site.visa_guide_updates()
+        self.assertTrue(updates)
+        date = site.guide_update_date(guides()[0])
+        self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(updates["us"], date)
+        latest = max(site.guide_update_date(g) for g in guides() if site.guide_update_date(g))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            site.write_landing(out, list(site.all_meta().values()))
+            landing = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'data-updated="{date}"', landing)
+            self.assertIn(f'data-zh="指南更新：{date}"', landing)
+            self.assertIn(f'data-en="Guide updated: {date}"', landing)
+            self.assertIn(f'data-zh="最近更新：{latest}"', landing)
+            self.assertIn(f'data-en="Last updated: {latest}"', landing)
+            self.assertIn(".card .u", site.LANDING_CSS)
+
+            page = out / "index.html"
+            page.write_text('<div class="tb-buttons"><button id="btn-share"></button></div>', encoding="utf-8")
+            site.rewrite_visa_link(out, {"id": "ca"})
+            doc = page.read_text(encoding="utf-8")
+            self.assertIn(f"Visa application guides · updated {updates['ca']}", doc)
+            page.write_text('<div class="tb-buttons"><button id="btn-share"></button></div>', encoding="utf-8")
+            site.rewrite_visa_link(out, {"id": "afr"})
+            self.assertIn('title="Visa application guides"', page.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

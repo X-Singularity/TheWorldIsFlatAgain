@@ -11,6 +11,9 @@ region's site. It shares the project's dark palette but not the browser engine.
 - Search countries and regions in Chinese or English. Selecting a result zooms to
   the country, highlights it, and offers a link to its regional site.
 - Hover or keyboard-focus a legend entry to highlight that region and dim the rest.
+- Legend cards, the country selection and the hover tooltip show the matching visa
+  guide's review date when one exists; the page fetches `../visa/data/guides.json`
+  optionally and ignores failures so the map still works without it.
 - Zoom in/out/reset buttons; reset returns to the full Winkel Tripel view and clears
   the selection/search.
 

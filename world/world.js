@@ -37,6 +37,7 @@
 
   const state = {
     data: null,
+    guideUpdates: {},
     countries: [],
     search: [],
     results: [],
@@ -94,6 +95,33 @@
 
   function regionPaused(region) {
     return !!regionInfo(region)?.paused;
+  }
+
+  function extractDate(text) {
+    const match = String(text || "").match(/\d{4}-\d{2}-\d{2}/);
+    return match ? match[0] : "";
+  }
+
+  function parseGuideUpdates(payload) {
+    const updates = {};
+    if (!payload || !Array.isArray(payload.guides)) return updates;
+    for (const guide of payload.guides) {
+      if (!guide || !guide.region_id) continue;
+      const date =
+        extractDate(guide.updated_zh) ||
+        extractDate(guide.updated_en) ||
+        extractDate(payload.updated);
+      if (date) updates[guide.region_id] = date;
+    }
+    return updates;
+  }
+
+  function guideUpdated(region) {
+    return state.guideUpdates[region] || "";
+  }
+
+  function updatedLabel(date) {
+    return lang === "zh" ? `指南更新 ${date}` : `Guide updated ${date}`;
   }
 
   function countryName(country) {
@@ -189,6 +217,8 @@
     const name = node("strong", "sel-name", countryName(country));
     const region = node("span", "sel-region", regionTitle(country.region));
     selection.append(name, region);
+    const updated = guideUpdated(country.region);
+    if (updated) selection.append(node("span", "sel-updated", updatedLabel(updated)));
     if (country.region !== "other" && !regionPaused(country.region)) {
       const link = node("a", "sel-link", lang === "zh" ? "打开区域 →" : "Open region →");
       link.href = `../${country.region}/`;
@@ -368,8 +398,12 @@
       const sw = node("span", "sw");
       sw.style.background = COLORS[region.id] || COLORS.other;
       const title = node("span", "lg-title", lang === "zh" ? region.title_zh : region.title);
+      const main = node("span", "lg-main");
+      main.append(title);
+      const updated = guideUpdated(region.id);
+      if (updated) main.append(node("span", "lg-updated", updatedLabel(updated)));
       const n = node("span", "lg-count", `${region.countries} · ${compact(region.population)}`);
-      item.append(sw, title, n);
+      item.append(sw, main, n);
       item.addEventListener("pointerenter", () => highlightRegion(region.id));
       item.addEventListener("pointerleave", clearHighlight);
       if (region.paused) {
@@ -400,6 +434,8 @@
     const population = country.population ? compact(country.population) : "";
     const lines = [countryName(country), regionTitle(country.region, data)];
     if (population) lines[1] += ` · ${population}`;
+    const updated = guideUpdated(country.region);
+    if (updated) lines.push(updatedLabel(updated));
     tip.textContent = lines.join("\n");
     tip.hidden = false;
     const pad = 14;
@@ -447,8 +483,9 @@
   }
 
   // ── rendering ─────────────────────────────────────────────────────────────
-  function render(data) {
+  function render(data, guides) {
     state.data = data;
+    state.guideUpdates = parseGuideUpdates(guides);
     const parts = (data.viewBox || "0 0 1000 520").split(/\s+/).map(Number);
     state.vb = {
       x: parts[0] || 0,
@@ -513,12 +550,16 @@
     status.hidden = false;
     status.classList.remove("error");
     status.textContent = lang === "zh" ? "加载世界数据…" : "Loading world data…";
-    fetch("data/world.json")
-      .then((response) => {
+    Promise.all([
+      fetch("data/world.json").then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
-      })
-      .then(render)
+      }),
+      fetch("../visa/data/guides.json")
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null),
+    ])
+      .then(([world, guides]) => render(world, guides))
       .catch(fail);
   }
 
