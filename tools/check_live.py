@@ -120,6 +120,10 @@ def check(base: str, timeout: float) -> list[str]:
     if status != 200:
         problems.append(f"/visa/plan.html: HTTP {status}")
 
+    status, _ = fetch(base, "/visa/local-backup.js", timeout, problems)
+    if status != 200:
+        problems.append(f"/visa/local-backup.js: HTTP {status}")
+
     status, body = fetch(base, "/visa/data/plan.json", timeout, problems)
     if status != 200:
         problems.append(f"/visa/data/plan.json: HTTP {status}")

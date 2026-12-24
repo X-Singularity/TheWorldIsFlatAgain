@@ -106,6 +106,21 @@
     disclaimerText: T("本工具只整理通用规则与官方链接，不替代官方要求或持牌移民/法律意见；费用、审理时间和政策可能变化，请始终以官方最新说明为准。", "This tool organizes general rules and official links only. It does not replace official requirements or licensed immigration/legal advice; fees, processing times and policies change."),
     dataTitle: T("本机记录", "On-device records"),
     dataText: T("当前保存了 {my} 个申请收藏、{checks} 条已勾选材料、{timelines} 个时间线日期。", "Currently saved: {my} pinned applications, {checks} checked documents, {timelines} timeline dates."),
+    backupNote: T("清单、时间线和收藏仅保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。", "Checklists, timelines and saved apps stay in this browser; export a JSON backup or import one (nothing is uploaded)."),
+    exportLocal: T("导出备份", "Export backup"),
+    importLocal: T("导入备份", "Import backup"),
+    backupExported: T("已导出本地备份。", "Local backup exported."),
+    backupReady: T("已读取备份。请选择合并或覆盖导入。", "Backup loaded. Choose merge or replace."),
+    backupInvalid: T("备份文件无效或版本不受支持。", "Backup file is invalid or its version is unsupported."),
+    backupPreview: T(
+      "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏。合并会保留现有记录；覆盖会清除现有清单、时间线和收藏。",
+      "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s) and {my} saved item(s). Merge keeps existing records; replace clears existing checklists, timelines and saved items.",
+    ),
+    backupMerge: T("合并导入", "Merge import"),
+    backupReplace: T("覆盖导入", "Replace import"),
+    backupCancel: T("取消", "Cancel"),
+    backupMerged: T("已合并导入本地记录。", "Local records merged."),
+    backupReplaced: T("已覆盖导入本地记录。", "Local records replaced."),
     clearLocal: T("清除本地申请数据", "Clear local application data"),
     clearConfirm: T("确定清除所有本机收藏、清单勾选和时间线日期吗？此操作不可恢复。", "Clear all saved applications, checklist ticks and timeline dates? This cannot be undone."),
     cleared: T("已清除本机申请数据。", "Local application data cleared."),
@@ -128,6 +143,7 @@
     planRegion: "",
     planGoal: "study",
     moreStatus: "",
+    pendingImport: null,
     loaded: false,
   };
 
@@ -889,6 +905,66 @@
     return { my: readMy().length, checks, timelines };
   }
 
+  function downloadLocalFile(filename, text, mime) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function exportLocalBackup() {
+    if (!window.TWIFABackup) {
+      state.moreStatus = t("backupInvalid");
+      renderView();
+      return;
+    }
+    const data = window.TWIFABackup.collect();
+    const today = new Date().toISOString().slice(0, 10);
+    downloadLocalFile(
+      `twifa-local-backup-${today}.json`,
+      JSON.stringify(data, null, 2) + "\n",
+      "application/json;charset=utf-8",
+    );
+    state.moreStatus = t("backupExported");
+    renderView();
+  }
+
+  function applyLocalImport(mode) {
+    if (!state.pendingImport || !window.TWIFABackup) return;
+    try {
+      const backup = state.pendingImport;
+      window.TWIFABackup.apply(backup, mode);
+      state.pendingImport = null;
+      const statusKey = mode === "merge" ? "backupMerged" : "backupReplaced";
+      if (backup.lang && backup.lang !== state.lang) setLang(backup.lang);
+      state.moreStatus = t(statusKey);
+      renderView();
+    } catch {
+      state.pendingImport = null;
+      state.moreStatus = t("backupInvalid");
+      renderView();
+    }
+  }
+
+  async function handleLocalImport(file) {
+    if (!file || !window.TWIFABackup) return;
+    try {
+      const text = await file.text();
+      state.pendingImport = window.TWIFABackup.parse(text);
+      state.moreStatus = t("backupReady");
+      renderView();
+    } catch {
+      state.pendingImport = null;
+      state.moreStatus = t("backupInvalid");
+      renderView();
+    }
+  }
+
   function clearLocalData() {
     if (!window.confirm(t("clearConfirm"))) return;
     const keys = [];
@@ -899,7 +975,7 @@
     }
     for (const key of keys) localStorage.removeItem(key);
     state.moreStatus = t("cleared");
-    renderMore();
+    renderView();
   }
 
   function renderMore() {
@@ -946,7 +1022,50 @@
       .replace("{my}", stats.my)
       .replace("{checks}", stats.checks)
       .replace("{timelines}", stats.timelines)));
-    data.append(button(t("clearLocal"), "pill-btn danger", clearLocalData));
+    data.append(el("p", "backup-note", t("backupNote")));
+    const actions = el("div", "backup-actions");
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".json,application/json";
+    fileInput.hidden = true;
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files && fileInput.files[0];
+      fileInput.value = "";
+      if (file) handleLocalImport(file);
+    });
+    const importBtn = button(t("importLocal"), "pill-btn", () => fileInput.click());
+    actions.append(
+      button(t("exportLocal"), "pill-btn", exportLocalBackup),
+      importBtn,
+      button(t("clearLocal"), "pill-btn danger", clearLocalData),
+      fileInput,
+    );
+    data.append(actions);
+    if (state.pendingImport && window.TWIFABackup) {
+      const s = window.TWIFABackup.summary(state.pendingImport);
+      const preview = el("div", "import-preview");
+      preview.append(el(
+        "p",
+        "import-preview-text",
+        t("backupPreview")
+          .replace("{lists}", s.checklistGuides)
+          .replace("{items}", s.checklistItems)
+          .replace("{timelines}", s.timelines)
+          .replace("{my}", s.my),
+      ));
+      const importActions = el("div", "import-actions");
+      importActions.append(
+        button(t("backupMerge"), "pill-btn primary", () => applyLocalImport("merge")),
+        button(t("backupReplace"), "pill-btn", () => applyLocalImport("replace")),
+        button(t("backupCancel"), "pill-btn", () => {
+          state.pendingImport = null;
+          state.moreStatus = "";
+          renderView();
+        }),
+      );
+      preview.append(importActions);
+      data.append(preview);
+    }
     if (state.moreStatus) data.append(el("p", "status-line", state.moreStatus));
     wrap.append(data);
 

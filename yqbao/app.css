@@ -405,6 +405,11 @@ details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
 
 .state-msg { padding: 30px 12px; text-align: center; color: var(--muted); font-size: 13.5px; }
 .status-line { color: var(--ok); font-size: 12.5px; margin-top: 10px; }
+.backup-note { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.import-preview { margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(230, 184, 92, 0.35); border-radius: var(--radius-sm); background: var(--accent-soft); }
+.import-preview-text { color: #e6d8b4; font-size: 12px; line-height: 1.45; margin-bottom: 8px; }
+.import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (min-width: 620px) {
   .view { padding: 22px 22px 26px; }

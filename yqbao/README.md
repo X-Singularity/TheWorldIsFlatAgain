@@ -21,7 +21,8 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   things to verify, official links and post-study transition steps; links to the full
   `/visa/plan.html?region=&goal=` self-check.
 - **More**: links to the full visa module, planning page, world map, site home and the
-  GitHub repository; privacy/disclaimer notes; local-data summary and a clear button.
+  GitHub repository; privacy/disclaimer notes; local-data summary, JSON backup
+  export/import (merge or replace) and a clear button.
 
 ## Local-only data
 
@@ -34,11 +35,16 @@ so checklists and timelines are shared within the same origin:
 - `yqbao.my.v1` — pinned guide ids
 - `usaciv.lang` — shared language preference (`zh` / `en`)
 
+Backups use the shared `visa/local-backup.js` helper and JSON format
+`twifa-local-backup` version 1 (`checklists`, `timelines`, `my`, optional
+`lang`). Export/import stays in the browser; imports are validated and can be
+merged with or used to replace existing records.
+
 ## PWA and offline
 
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v2`: app shell plus `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v3`: app shell plus `../visa/local-backup.js` and `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.

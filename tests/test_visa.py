@@ -123,6 +123,9 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('id="search-results"', page)
         self.assertIn('id="compare-tray"', page)
         self.assertIn('id="compare-view"', page)
+        for backup_id in ("backup-export", "backup-import", "backup-file", "backup-status", "backup-preview"):
+            self.assertIn(f'id="{backup_id}"', page)
+        self.assertIn('<script src="local-backup.js"></script>', page)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("<script src=\"http", page)
         for needle in (".guide-layout", ".official-link", "@media"):
@@ -171,6 +174,7 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertTrue((dest / "plan.html").is_file())
             self.assertTrue((dest / "plan.css").is_file())
             self.assertTrue((dest / "plan.js").is_file())
+            self.assertTrue((dest / "local-backup.js").is_file())
             self.assertTrue((dest / "data" / "guides.json").is_file())
             self.assertTrue((dest / "data" / "plan.json").is_file())
             self.assertTrue((dest / "files" / "VisitTheUSA.pdf").is_file())
@@ -298,6 +302,12 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("buildCompareText", visa_js)
         self.assertIn("copyCompareSummary", visa_js)
         self.assertIn("compare-open", visa_js)
+        self.assertIn("TWIFABackup", visa_js)
+        self.assertIn("exportBackup", visa_js)
+        self.assertIn("renderBackupPreview", visa_js)
+        self.assertIn("applyPendingImport", visa_js)
+        self.assertIn("handleBackupFile", visa_js)
+        self.assertIn("pendingImport", visa_js)
         self.assertIn("index.html?tag=", script)
         self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
@@ -314,6 +324,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".compare-table", visa_css)
         self.assertIn(".compare-pick", visa_css)
         self.assertIn("body.compare-open .guide-layout", visa_css)
+        self.assertIn(".backup-box", visa_css)
+        self.assertIn(".backup-preview", visa_css)
 
     def test_purpose_filter_is_linked_from_landing(self):
         from pipeline import site

@@ -115,6 +115,13 @@ Rules for adding or updating a guide:
   the URL as `?compare=ca,uk` (max 3, invalid/duplicate ids ignored) and
   combines with `tag`, `q`, `guide` and `lang`. The comparison can be copied to
   the clipboard or printed via `@media print`; all calculations are local.
+- Local records can be exported/imported as a versioned JSON backup
+  (`format: "twifa-local-backup"`, `version: 1`) via the sidebar **Export /
+  Import backup** controls. The shared `local-backup.js` helper validates the
+  file, shows a preview with counts, and lets the user merge or replace
+  checklists (`twifa.checklist.v1.*`), timelines (`twifa.timeline.v1.*`),
+  saved applications (`yqbao.my.v1`) and optional language preference. Nothing
+  is uploaded; the same backup works in `/yqbao/`.
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date
