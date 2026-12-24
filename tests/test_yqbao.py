@@ -31,6 +31,7 @@ class YqbaoAppTest(unittest.TestCase):
         self.assertIn('href="manifest.webmanifest"', page)
         self.assertIn('href="app.css"', page)
         self.assertIn('src="../visa/local-backup.js"', page)
+        self.assertIn('src="../visa/timeline-ics.js"', page)
         self.assertIn('src="app.js"', page)
         self.assertIn('id="lang"', page)
         self.assertIn('id="view"', page)
@@ -65,6 +66,10 @@ class YqbaoAppTest(unittest.TestCase):
             "applyLocalImport",
             "pendingImport",
             "import-preview",
+            "TWIFATimelineIcs",
+            "buildTimelineIcs",
+            "timeline-ics-btn",
+            "Export calendar (.ics)",
             "innerHTML",
         ):
             if needle == "innerHTML":
@@ -76,17 +81,18 @@ class YqbaoAppTest(unittest.TestCase):
         for needle in ("clearLocalData", "window.confirm", "readChecks", "writeChecks",
                        "readTimeline", "computeTimeline", "toggleMy", "local-first"):
             self.assertIn(needle, script)
-        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
+        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
             self.assertIn(needle, css)
 
     def test_service_worker_caches_shell_and_data(self):
         sw = (YQBAO / "sw.js").read_text(encoding="utf-8")
         for needle in (
-            "yqbao-v3",
+            "yqbao-v4",
             "caches.open",
             "./index.html",
             "./app.js",
             "../visa/local-backup.js",
+            "../visa/timeline-ics.js",
             "../visa/data/guides.json",
             "../visa/data/plan.json",
             "../visa/data/universities.json",

@@ -126,7 +126,10 @@ Rules for adding or updating a guide:
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date
   and a lead time in weeks (stored under `twifa.timeline.v1.<id>` locally) and
-  lays out the guide steps backwards as an example schedule. The checklist can
+  lays out the guide steps backwards as an example schedule. When a date is set,
+  **Export calendar (.ics)** generates all-day calendar events locally via the
+  shared `timeline-ics.js` helper (stable UIDs, escaped/folded text, CRLF) for
+  import into a calendar app; the same button is available in 易签宝. The checklist can
   be printed/saved as PDF (`window.print()`) or downloaded as a local `.txt`,
   `.md` or standalone `.html` file; exports include ticked documents, the
   timeline (if set), official links and the disclaimer. Print styles live in

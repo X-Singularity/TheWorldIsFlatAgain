@@ -372,6 +372,8 @@ button { cursor: pointer; }
 }
 .timeline-item b { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .timeline-item span { color: var(--muted); }
+.timeline-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.pill-btn:disabled { opacity: .5; cursor: not-allowed; }
 
 details.faq-item {
   border-radius: var(--radius-sm);

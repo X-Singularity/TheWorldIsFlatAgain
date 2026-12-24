@@ -126,6 +126,7 @@ class VisaGuideDataTest(unittest.TestCase):
         for backup_id in ("backup-export", "backup-import", "backup-file", "backup-status", "backup-preview"):
             self.assertIn(f'id="{backup_id}"', page)
         self.assertIn('<script src="local-backup.js"></script>', page)
+        self.assertIn('<script src="timeline-ics.js"></script>', page)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("<script src=\"http", page)
         for needle in (".guide-layout", ".official-link", "@media"):
@@ -175,6 +176,7 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertTrue((dest / "plan.css").is_file())
             self.assertTrue((dest / "plan.js").is_file())
             self.assertTrue((dest / "local-backup.js").is_file())
+            self.assertTrue((dest / "timeline-ics.js").is_file())
             self.assertTrue((dest / "data" / "guides.json").is_file())
             self.assertTrue((dest / "data" / "plan.json").is_file())
             self.assertTrue((dest / "files" / "VisitTheUSA.pdf").is_file())
@@ -308,6 +310,10 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("applyPendingImport", visa_js)
         self.assertIn("handleBackupFile", visa_js)
         self.assertIn("pendingImport", visa_js)
+        self.assertIn("timelineIcs", visa_js)
+        self.assertIn("TWIFATimelineIcs", visa_js)
+        self.assertIn("timeline-ics-btn", visa_js)
+        self.assertIn("localIsoDate", visa_js)
         self.assertIn("index.html?tag=", script)
         self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
@@ -326,6 +332,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("body.compare-open .guide-layout", visa_css)
         self.assertIn(".backup-box", visa_css)
         self.assertIn(".backup-preview", visa_css)
+        self.assertIn(".timeline-actions", visa_css)
 
     def test_purpose_filter_is_linked_from_landing(self):
         from pipeline import site

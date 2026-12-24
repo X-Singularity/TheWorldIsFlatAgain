@@ -47,7 +47,7 @@ class LocalBackupTest(unittest.TestCase):
             self.assertIn(f'id="{page_id}"', visa_index)
         sw = (ROOT / "yqbao" / "sw.js").read_text(encoding="utf-8")
         self.assertIn('"../visa/local-backup.js"', sw)
-        self.assertIn('VERSION = "yqbao-v3"', sw)
+        self.assertIn('VERSION = "yqbao-v4"', sw)
 
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
