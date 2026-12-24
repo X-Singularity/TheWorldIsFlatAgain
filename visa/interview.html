@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面谈与递签问答准备 · Local interview &amp; submission prep — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only visa interview and submission Q&A preparation for US, Canada, UK, EU Schengen, Australia, New Zealand, Japan and South Korea. Answers stay in your browser.">
+<meta property="og:title" content="面谈与递签问答准备 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only visa interview and submission Q&A preparation; answers stay in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/interview.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/interview.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="interview.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="form.html">Form reference / 填表参考</a>
+    <a href="scan.html">Scan / 扫描整理</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地问答准备" data-en="Local Q&amp;A prep">本地问答准备</p>
+    <h1 data-zh="把回答要点先讲清楚，再进面谈或递签" data-en="Get your answers clear before the interview or submission">把回答要点先讲清楚，再进面谈或递签</h1>
+    <p class="lede"
+       data-zh="按目的地和出行目的筛选常见面谈/递签问题，查看关注点与回答框架，并在本机写下自己的回答要点与准备状态。"
+       data-en="Filter common interview/submission questions by destination and purpose, review what is being checked and a response framework, then note your own key points and preparation status on this device.">
+      按目的地和出行目的筛选常见面谈/递签问题，查看关注点与回答框架，并在本机写下自己的回答要点与准备状态。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="你写下的回答与勾选只保存在当前浏览器（localStorage），不会上传；请如实准备，不要背诵虚假答案或伪造经历。"
+       data-en="Your notes and ticks stay in this browser's localStorage and are never uploaded; prepare truthfully and do not memorize false answers or fabricate history.">
+      你写下的回答与勾选只保存在当前浏览器（localStorage），不会上传；请如实准备，不要背诵虚假答案或伪造经历。
+    </p>
+  </section>
+
+  <section class="interview-layout" aria-label="面谈与递签问答准备">
+    <aside class="interview-card">
+      <h2 data-zh="准备设置" data-en="Preparation settings">准备设置</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="interview-destination" data-zh="目的地/申请国家" data-en="Destination / applying to">目的地/申请国家</label>
+          <select id="interview-destination"></select>
+        </div>
+        <div class="field">
+          <label for="interview-purpose" data-zh="出行目的" data-en="Purpose of travel">出行目的</label>
+          <select id="interview-purpose"></select>
+        </div>
+      </div>
+      <p id="interview-progress" class="interview-progress" aria-live="polite"></p>
+      <div class="interview-actions">
+        <button id="interview-copy" class="interview-btn" type="button"
+                data-zh="复制回答摘要" data-en="Copy answer summary">复制回答摘要</button>
+        <button id="interview-export-txt" class="interview-btn" type="button"
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="interview-export-md" class="interview-btn" type="button"
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="interview-print" class="interview-btn" type="button"
+                data-zh="打印 / 保存 PDF" data-en="Print / Save PDF">打印 / 保存 PDF</button>
+        <button id="interview-clear" class="interview-btn danger" type="button"
+                data-zh="清空本页回答" data-en="Clear answers">清空本页回答</button>
+      </div>
+      <p id="interview-status" class="interview-status" role="status" aria-live="polite"></p>
+      <p class="form-note"
+         data-zh="回答框架只是帮助整理真实信息的思路，不提供标准答案，也不保证签证结果；不同使领馆、签证类别和审理方式可能不同，请以官方要求为准。"
+         data-en="Response frameworks only help organise truthful information; they are not model answers and do not guarantee an outcome. Missions, categories and procedures differ — follow official guidance.">
+        回答框架只是帮助整理真实信息的思路，不提供标准答案，也不保证签证结果；不同使领馆、签证类别和审理方式可能不同，请以官方要求为准。
+      </p>
+    </aside>
+
+    <section class="interview-main" aria-live="polite">
+      <div class="interview-head">
+        <h2 data-zh="问题与回答要点" data-en="Questions and answer notes">问题与回答要点</h2>
+        <span id="question-count" class="interview-count"></span>
+      </div>
+      <div id="questions" class="questions"></div>
+    </section>
+  </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为面谈/递签信息整理工具，不是法律意见、签证代办或培训服务，也不保证任何签证结果；请以目的地使领馆和官方签证网站为准。"
+     data-en="This is an interview/submission preparation tool, not legal advice, visa representation or coaching, and does not guarantee any visa outcome; follow the destination mission and official visa website.">
+    本页为面谈/递签信息整理工具，不是法律意见、签证代办或培训服务，也不保证任何签证结果；请以目的地使领馆和官方签证网站为准。
+  </p>
+</footer>
+
+<script src="interview.js"></script>
+</body>
+</html>

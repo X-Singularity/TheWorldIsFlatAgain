@@ -22,6 +22,12 @@ Standalone static pages at `/visa/`:
   and PDF page size (A4/Letter), then export a merged multi-page PDF or JPEGs
   using Canvas and a small built-in PDF writer. Images stay in page memory and
   are never uploaded or stored.
+- `interview.html` — local-only interview/submission Q&A preparation: filter
+  common questions by 8 developed destinations and purpose, show what is being
+  checked plus a response framework, and keep answer notes/ready ticks in
+  browser localStorage (`twifa.interview.v1`) with copy, txt/Markdown export and
+  print/PDF; nothing is uploaded and no model answers or outcome guarantees are
+  provided.
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map
