@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.26 — 2026-12-24
+
+- Added **Turkey, Cambodia and Sri Lanka** bilingual visa guides (20 guides
+  total), each with official links, eligibility, visa types, steps, documents,
+  fees/timing notes, after-arrival guidance, FAQ, notes and appointment
+  guidance; tagged visit/study/work/family for filters, search, comparison,
+  update dates and 易签宝.
+- Landing/app counts now reflect 20 guides; landing, visa/yqbao docs and
+  English/zh-Hans READMEs list the new destinations; 易签宝 gains flag/tag
+  fallbacks and updated meta/manifest counts.
+
 ## v0.5.25 — 2026-12-24
 
 - Added local `.ics` calendar export for visa guide timelines and 易签宝:
