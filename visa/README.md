@@ -91,6 +91,11 @@ Rules for adding or updating a guide:
   rather than volatile amounts or fixed durations. `appointment` carries
   bilingual `districts_*`, `booking_*` and `notes_*` guidance for consular
   districts and booking channels.
+- The US guide may carry `invitation_letters`: grouped trade-show/conference
+  entries (`title_zh/en`, `intro_zh/en`, `groups[].title_zh/en`,
+  `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en`, `reminders[].zh/en`)
+  describing visa support letters. It is rendered as its own section, included
+  in cross-guide search and the same data is shown in 易签宝.
 - `extended_links` may point to a local file under `visa/files/` (for example
   the US guide's `files/VisitTheUSA.pdf` and public reference PDFs under
   `visa/files/us/` such as the I-765 packet, DS-160 change instructions and

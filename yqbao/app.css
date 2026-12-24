@@ -145,6 +145,16 @@ button { cursor: pointer; }
 }
 .card-section h3 { font-size: 15.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 .section-sub { color: var(--muted); font-size: 12.5px; margin: -5px 0 12px; }
+.invite-grid { display: grid; gap: 10px; }
+.invite-card { padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--line); }
+.invite-card h4 { margin: 0 0 8px; color: var(--accent); font-size: 12.5px; }
+.invite-list { display: grid; gap: 8px; }
+.invite-item { display: grid; gap: 2px; }
+.invite-item strong { font-size: 13px; }
+.invite-meta { color: var(--accent); font-size: 11px; }
+.invite-note { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.invite-reminders { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.invite-reminders li { margin: 4px 0; }
 .count {
   display: inline-block;
   padding: 1px 8px;
