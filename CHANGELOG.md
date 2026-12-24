@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.36 — 2026-12-24
+
+- Added `/visa/scan.html`: a local-only document scanner/collator for choosing
+  or capturing images, reordering, rotating 90°, cycling trims, choosing
+  compression quality and PDF page size, and exporting a merged multi-page PDF
+  or JPEGs. Images stay in page memory and are never uploaded.
+- Entry links added in `/visa/` and 易签宝 More; live/assembly checks, docs and
+  tests updated; 易签宝 service worker cache bumped to `yqbao-v10`.
+
 ## v0.5.35 — 2026-12-24
 
 - Added `/visa/form.html`: a local-only profile card, per-destination form
