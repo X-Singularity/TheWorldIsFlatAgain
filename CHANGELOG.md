@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.32 — 2026-12-24
+
+- Added three bilingual visa guides: **Maldives** (`mv`), **Nepal** (`np`) and
+  **Laos** (`la`), bringing the total to 23 guides. They cover tourism/visits,
+  e-Visa/visa on arrival/IMUGA, study, work and family residence, documents,
+  fees/timing notes, after-arrival rules, FAQ and appointment guidance with
+  official portals.
+- Synced landing, `/visa/` and 易签宝 descriptions, added fallback tags/flags,
+  updated docs/tests and bumped the 易签宝 service worker cache to `yqbao-v5`.
+
 ## v0.5.31 — 2026-12-24
 
 - Improved 易签宝 PWA install/update/offline experience: captures
