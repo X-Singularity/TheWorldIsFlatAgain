@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.17 — 2026-12-23
+
+- Added six public US visa reference PDFs under `visa/files/us/` and linked
+  them in the US guide's further reading: I-765 form/instructions/worksheet,
+  Chinese DS-160 barcode-change instructions and two EducationUSA guides.
+- Added official source links (`source_url` + bilingual labels) next to all US
+  PDF chips, covering VisitTheUSA, USCIS, USTravelDocs and EducationUSA; these
+  URLs are included in the weekly link checker.
+- Excluded the new PDFs from the source archive while keeping them in the
+  assembled site; personal documents remain out of the repository.
+
 ## v0.5.16 — 2026-12-23
 
 - Added localized visa quick-search forms to the landing page top bar and
