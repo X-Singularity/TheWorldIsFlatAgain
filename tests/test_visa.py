@@ -42,6 +42,11 @@ class VisaGuideDataTest(unittest.TestCase):
                         "summary_zh", "summary_en", "updated_zh", "updated_en"):
                 self.assertTrue(str(g.get(key, "")).strip(), f"{rid}: {key}")
             self.assertTrue(g.get("official_links"), rid)
+            tags = g.get("tags")
+            self.assertIsInstance(tags, list, f"{rid}: tags")
+            self.assertTrue(tags, f"{rid}: tags empty")
+            self.assertEqual(len(tags), len(set(tags)), f"{rid}: duplicate tags")
+            self.assertTrue(set(tags) <= {"visit", "study", "work", "family", "skilled", "documents"}, (rid, tags))
             for link in g["official_links"]:
                 self.assertTrue(link.get("url", "").startswith("https://"), (rid, link))
                 self.assertTrue(link.get("label_zh") and link.get("label_en"), (rid, link))
@@ -75,6 +80,11 @@ class VisaGuideDataTest(unittest.TestCase):
             for note in g["notes"]:
                 self.assertTrue(note.get("zh") and note.get("en"), rid)
         by_id = {g["id"]: g for g in guides()}
+        self.assertTrue({"visit", "study", "work"} <= set(by_id["us"]["tags"]))
+        self.assertTrue({"study", "work", "skilled"} <= set(by_id["hk"]["tags"]))
+        self.assertTrue({"study", "work", "skilled"} <= set(by_id["sg"]["tags"]))
+        self.assertEqual(by_id["cn"]["tags"], ["documents"])
+        self.assertTrue({"visit", "study", "work", "family"} <= set(by_id["ae"]["tags"]))
         self.assertEqual(by_id["hk"].get("university_country"), "Hong Kong SAR China")
         self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
         self.assertIsNone(by_id["cn"].get("plan_region"))
@@ -106,6 +116,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('fetch("data/guides.json")', script)
         self.assertIn('id="disclaimer"', page)
         self.assertIn('id="guide-search"', page)
+        self.assertIn('id="guide-tag-filter"', page)
         self.assertIn('id="guide-region-filter"', page)
         self.assertIn('id="search-results"', page)
         self.assertNotIn("innerHTML", script)
@@ -269,13 +280,35 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("Blob", visa_js)
         self.assertIn('plan.html?region=', visa_js)
         self.assertIn('qp.get("q")', visa_js)
+        self.assertIn('qp.get("tag")', visa_js)
         self.assertIn("syncSearchUrl", visa_js)
+        self.assertIn("syncFilterUrl", visa_js)
+        self.assertIn("renderTagFilter", visa_js)
+        self.assertIn("matchesFilters", visa_js)
+        self.assertIn("guideTags", visa_js)
+        self.assertIn("index.html?tag=", script)
+        self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
         visa_css = (VISA / "visa.css").read_text(encoding="utf-8")
         self.assertIn("@media print", visa_css)
         self.assertIn(".timeline-panel", visa_css)
         self.assertIn(".guide-toc", visa_css)
         self.assertIn(".search-result", visa_css)
+        self.assertIn(".tag-filter", visa_css)
+        self.assertIn(".tag-chip", visa_css)
+        self.assertIn(".gb-tags", visa_css)
+
+    def test_purpose_filter_is_linked_from_landing(self):
+        from pipeline import site
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            site.write_landing(out, list(site.all_meta().values()))
+            landing = (out / "index.html").read_text(encoding="utf-8")
+            for tag in ("visit", "study", "work", "family", "skilled", "documents"):
+                self.assertIn(f'href="./visa/?tag={tag}"', landing)
+            self.assertIn("签证快速筛选", landing)
+            self.assertIn("Visa quick filters", landing)
 
 
 if __name__ == "__main__":

@@ -197,7 +197,7 @@
     }
     section.append(ol);
     const guide = node("a", "region-link", L("guide"));
-    guide.href = `index.html?guide=${encodeURIComponent(regionId)}${lang === "en" ? "&lang=en" : ""}`;
+    guide.href = `index.html?guide=${encodeURIComponent(regionId)}&tag=${encodeURIComponent(goal)}${lang === "en" ? "&lang=en" : ""}`;
     section.append(guide);
     return section;
   }
@@ -479,6 +479,16 @@ ${compare}
       return;
     }
     resultsEl.append(node("h2", "sr-only", L("results")));
+    const goalLabel = optionLabel("goal", goal);
+    const goalGuideRow = node("p", "goal-guide-link");
+    const goalGuideLink = node(
+      "a",
+      "region-link",
+      lang === "zh" ? `查看「${goalLabel}」相关签证指南 →` : `Browse visa guides for ${goalLabel} →`,
+    );
+    goalGuideLink.href = `index.html?tag=${encodeURIComponent(goal)}${lang === "en" ? "&lang=en" : ""}`;
+    goalGuideRow.append(goalGuideLink);
+    resultsEl.append(goalGuideRow);
     for (const pathway of pathways) {
       const { score, matched, total } = evaluate(pathway);
       const card = node("article", "result-card");
@@ -534,7 +544,7 @@ ${compare}
         actions.append(map);
       } else {
         const guide = node("a", "region-link", L("guide"));
-        guide.href = `index.html?guide=${regionId}`;
+        guide.href = `index.html?guide=${encodeURIComponent(regionId)}&tag=${encodeURIComponent(goal)}${lang === "en" ? "&lang=en" : ""}`;
         actions.append(guide);
       }
       card.append(actions);

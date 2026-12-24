@@ -28,6 +28,7 @@ engine.
     {
       "id": "us",
       "region_id": "us",
+      "tags": ["visit", "study", "work", "family"],
       "title_zh": "美国签证",
       "title_en": "United States visa",
       "subtitle_zh": "…",
@@ -72,6 +73,13 @@ Rules for adding or updating a guide:
   site) set `"region_id": null` so no map link is rendered. `cn` also sets
   `"plan_region": null` and `"show_universities": false` to hide the planning
   CTA and QS list.
+- Every guide carries `tags`: a non-empty list drawn from `visit`, `study`,
+  `work`, `family`, `skilled` and `documents`. The sidebar purpose/audience
+  quick filter uses these tags and supports direct URLs such as
+  `?tag=study` (also `?tag=visit`, `work`, `family`, `skilled`, `documents`);
+  the tag is combined with the region filter and cross-guide search. The
+  landing page quick filters and the planning self-check link to these filtered
+  views.
 - Every guide needs at least one `https://` official link, bilingual title,
   summary, appointment, eligibility, types, steps, documents, fees, timing,
   after-arrival points, FAQ, notes and a review/update stamp. Fees and
