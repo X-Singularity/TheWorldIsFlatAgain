@@ -117,6 +117,53 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(invite.get("reminders"))
         for reminder in invite["reminders"]:
             self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)
+
+        ap = by_id["us"].get("administrative_processing")
+        self.assertIsInstance(ap, dict)
+        for key in ("title_zh", "title_en", "summary_zh", "summary_en"):
+            self.assertTrue(ap.get(key), key)
+        self.assertIn("221(g)", ap["title_zh"])
+        self.assertGreaterEqual(len(ap.get("sections", [])), 4)
+        ap_titles = " ".join(sec.get("title_zh", "") for sec in ap["sections"])
+        for expected in ("基本流程", "技术背景", "时间与结果", "邀请函"):
+            self.assertIn(expected, ap_titles)
+        for sec in ap["sections"]:
+            self.assertTrue(sec.get("title_zh") and sec.get("title_en"), sec)
+            self.assertTrue(sec.get("items"), sec)
+            for item in sec["items"]:
+                self.assertTrue(item.get("zh") and item.get("en"), item)
+        samples = ap.get("sample_answers")
+        self.assertTrue(samples and samples.get("note_zh") and samples.get("note_en"))
+        self.assertGreaterEqual(len(samples.get("items", [])), 2)
+        for sample in samples["items"]:
+            for key in ("title_zh", "title_en", "en", "zh"):
+                self.assertTrue(sample.get(key), key)
+        self.assertIn("AI DevWorld", samples["items"][0]["en"])
+        self.assertIn("不得虚假陈述", samples["note_zh"])
+
+        purposes = by_id["us"].get("b1b2_purposes")
+        self.assertTrue(purposes)
+        for key in ("title_zh", "title_en", "intro_zh", "intro_en"):
+            self.assertTrue(purposes.get(key), key)
+        self.assertGreaterEqual(len(purposes.get("groups", [])), 2)
+        for group in purposes["groups"]:
+            self.assertTrue(group.get("title_zh") and group.get("title_en"), group)
+            self.assertTrue(group.get("items"), group)
+            for item in group["items"]:
+                self.assertTrue(item.get("zh") and item.get("en"), item)
+        self.assertTrue(purposes.get("reminders"))
+        for reminder in purposes["reminders"]:
+            self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)
+
+        letter = by_id["us"].get("student_leave_letter")
+        self.assertTrue(letter)
+        for key in ("title_zh", "title_en", "intro_zh", "intro_en", "template_en", "template_zh"):
+            self.assertTrue(letter.get(key), key)
+        self.assertIn("To: U.S. Consulate General", letter["template_en"])
+        self.assertIn("学校公章", letter["template_zh"])
+        self.assertTrue(letter.get("tips"))
+        for tip in letter["tips"]:
+            self.assertTrue(tip.get("zh") and tip.get("en"), tip)
         self.assertTrue((VISA / "data" / "universities.json").is_file())
 
         portals = by_id["eu"].get("country_portals")
@@ -338,6 +385,12 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("invitation_letters", visa_js)
         self.assertIn("renderInvitationLetters", visa_js)
         self.assertIn("localField", visa_js)
+        self.assertIn("administrative_processing", visa_js)
+        self.assertIn("renderAdministrativeProcessing", visa_js)
+        self.assertIn("b1b2_purposes", visa_js)
+        self.assertIn("renderB1B2Purposes", visa_js)
+        self.assertIn("student_leave_letter", visa_js)
+        self.assertIn("renderStudentLeaveLetter", visa_js)
         self.assertIn("index.html?tag=", script)
         self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
@@ -359,6 +412,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".timeline-actions", visa_css)
         self.assertIn(".invite-grid", visa_css)
         self.assertIn(".invite-card", visa_css)
+        self.assertIn(".sample-box", visa_css)
+        self.assertIn(".template-box", visa_css)
 
     def test_purpose_filter_is_linked_from_landing(self):
         from pipeline import site

@@ -100,6 +100,11 @@
     faq: T("常见问题", "FAQ"),
     universities: T("大学参考（QS）", "University reference (QS)"),
     invitationLetters: T("展会/会议签证支持信（邀请函）", "Trade show / conference visa support letters"),
+    adminProcessing: T("行政审核（Administrative Processing / 221(g)）", "Administrative Processing (221(g))"),
+    b1b2Purposes: T("B1/B2 常见合法目的", "Common legitimate B1/B2 purposes"),
+    studentLeaveLetter: T("在读学生准假证明（英文模板）", "Student leave approval letter (English template)"),
+    studentTemplateEn: T("英文模板（打印给学校盖章）", "English template (print and have the school seal it)"),
+    studentTemplateZh: T("中文对照（给学校老师看）", "Chinese reference (for school staff)"),
     timelineHint: T("输入目标递交/出发日期和提前周数，倒推材料准备节点；日期只保存在本机。", "Enter a target date and lead weeks to work backward through preparation; dates stay on this device."),
     startDate: T("目标日期", "Target date"),
     leadWeeks: T("提前周数", "Weeks ahead"),
@@ -1092,8 +1097,14 @@
 
     const inviteSec = renderInvitationSection(guide);
     if (inviteSec) wrap.append(inviteSec);
+    const adminSec = renderAdminProcessing(guide);
+    if (adminSec) wrap.append(adminSec);
+    const purposesSec = renderB1B2Purposes(guide);
+    if (purposesSec) wrap.append(purposesSec);
 
     if ((guide.documents || []).length) wrap.append(renderChecklist(guide));
+    const leaveSec = renderStudentLeaveLetter(guide);
+    if (leaveSec) wrap.append(leaveSec);
     if ((guide.steps || []).length) wrap.append(renderTimeline(guide));
 
     if ((guide.steps || []).length) {
@@ -1257,6 +1268,103 @@
       reminders.append(el("li", "", reminder[state.lang] || reminder.zh || reminder.en || ""));
     }
     if (reminders.childNodes.length) sec.append(reminders);
+    return sec;
+  }
+
+  function renderAdminProcessing(guide) {
+    const data = guide.administrative_processing;
+    if (!data) return null;
+    const sec = section(pick(data, "title") || t("adminProcessing"));
+    const summary = pick(data, "summary");
+    if (summary) sec.append(el("p", "section-sub", summary));
+    if (Array.isArray(data.sections) && data.sections.length) {
+      const grid = el("div", "invite-grid");
+      for (const group of data.sections) {
+        const card = el("div", "invite-card");
+        card.append(el("h4", "", pick(group, "title")));
+        const list = el("div", "invite-list");
+        for (const item of group.items || []) {
+          const row = el("div", "invite-item");
+          row.append(el("p", "invite-note", item[state.lang] || item.zh || item.en || ""));
+          list.append(row);
+        }
+        card.append(list);
+        grid.append(card);
+      }
+      sec.append(grid);
+    }
+    if (data.sample_answers) {
+      const box = el("div", "sample-box");
+      box.append(el("h4", "", pick(data.sample_answers, "title")));
+      const note = pick(data.sample_answers, "note");
+      if (note) box.append(el("p", "sample-note", note));
+      for (const item of data.sample_answers.items || []) {
+        const answer = el("div", "sample-answer");
+        answer.append(el("strong", "", pick(item, "title")));
+        answer.append(el("p", "sample-text", item[state.lang] || item.en || item.zh || ""));
+        box.append(answer);
+      }
+      sec.append(box);
+    }
+    return sec;
+  }
+
+  function renderB1B2Purposes(guide) {
+    const data = guide.b1b2_purposes;
+    if (!data) return null;
+    const sec = section(pick(data, "title") || t("b1b2Purposes"));
+    const intro = pick(data, "intro");
+    if (intro) sec.append(el("p", "section-sub", intro));
+    if (Array.isArray(data.groups) && data.groups.length) {
+      const grid = el("div", "invite-grid");
+      for (const group of data.groups) {
+        const card = el("div", "invite-card");
+        card.append(el("h4", "", pick(group, "title")));
+        const list = el("div", "invite-list");
+        for (const item of group.items || []) {
+          const row = el("div", "invite-item");
+          row.append(el("p", "invite-note", item[state.lang] || item.zh || item.en || ""));
+          list.append(row);
+        }
+        card.append(list);
+        grid.append(card);
+      }
+      sec.append(grid);
+    }
+    if (Array.isArray(data.reminders) && data.reminders.length) {
+      const ul = el("ul", "invite-reminders");
+      for (const reminder of data.reminders) {
+        ul.append(el("li", "", reminder[state.lang] || reminder.zh || reminder.en || ""));
+      }
+      sec.append(ul);
+    }
+    return sec;
+  }
+
+  function renderStudentLeaveLetter(guide) {
+    const data = guide.student_leave_letter;
+    if (!data) return null;
+    const sec = section(pick(data, "title") || t("studentLeaveLetter"));
+    const intro = pick(data, "intro");
+    if (intro) sec.append(el("p", "section-sub", intro));
+    const blocks = [
+      ["studentTemplateEn", data.template_en],
+      ["studentTemplateZh", data.template_zh],
+    ];
+    for (const [key, text] of blocks) {
+      if (!text) continue;
+      const box = el("div", "template-box");
+      box.append(el("h4", "", t(key)));
+      box.append(el("pre", "template-text", text));
+      sec.append(box);
+    }
+    if (Array.isArray(data.tips) && data.tips.length) {
+      const ul = el("ul", "invite-reminders");
+      for (const tip of data.tips) {
+        ul.append(el("li", "", tip[state.lang] || tip.zh || tip.en || ""));
+      }
+      sec.append(ul);
+    }
     return sec;
   }
 

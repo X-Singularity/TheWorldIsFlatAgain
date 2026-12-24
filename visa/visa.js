@@ -23,6 +23,11 @@
     officialSource: { zh: "官方来源", en: "Official source" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
     invitationLetters: { zh: "展会/会议签证支持信（邀请函）", en: "Trade show / conference visa support letters" },
+    adminProcessing: { zh: "行政审核（Administrative Processing / 221(g)）", en: "Administrative Processing (221(g))" },
+    b1b2Purposes: { zh: "B1/B2 常见合法目的", en: "Common legitimate B1/B2 purposes" },
+    studentLeaveLetter: { zh: "在读学生准假证明（英文模板）", en: "Student leave approval letter (English template)" },
+    studentTemplateEn: { zh: "英文模板（打印给学校盖章）", en: "English template (print and have the school seal it)" },
+    studentTemplateZh: { zh: "中文对照（给学校老师看）", en: "Chinese reference (for school staff)" },
     appointment: { zh: "领区与预约提示", en: "Consular districts and appointments" },
     appointmentDistricts: { zh: "领区/受理地点", en: "Consular district / where to apply" },
     appointmentBooking: { zh: "预约与递交", en: "Appointment and submission" },
@@ -751,6 +756,35 @@
       }
       for (const reminder of inv.reminders || []) add(L("invitationLetters"), reminder[lang], reminder[alt]);
     }
+    if (g.administrative_processing) {
+      const ap = g.administrative_processing;
+      add(L("adminProcessing"), localField(ap, "title", lang), localField(ap, "title", alt));
+      add(L("adminProcessing"), localField(ap, "summary", lang), localField(ap, "summary", alt));
+      for (const sec of ap.sections || []) {
+        add(L("adminProcessing"), localField(sec, "title", lang), localField(sec, "title", alt));
+        for (const item of sec.items || []) add(L("adminProcessing"), item[lang], item[alt]);
+      }
+      if (ap.sample_answers) {
+        add(L("adminProcessing"), localField(ap.sample_answers, "title", lang), localField(ap.sample_answers, "title", alt));
+        for (const item of ap.sample_answers.items || []) add(L("adminProcessing"), item[lang], item[alt]);
+      }
+    }
+    if (g.b1b2_purposes) {
+      const purposes = g.b1b2_purposes;
+      add(L("b1b2Purposes"), localField(purposes, "title", lang), localField(purposes, "title", alt));
+      add(L("b1b2Purposes"), localField(purposes, "intro", lang), localField(purposes, "intro", alt));
+      for (const group of purposes.groups || []) {
+        add(L("b1b2Purposes"), localField(group, "title", lang), localField(group, "title", alt));
+        for (const item of group.items || []) add(L("b1b2Purposes"), item[lang], item[alt]);
+      }
+      for (const reminder of purposes.reminders || []) add(L("b1b2Purposes"), reminder[lang], reminder[alt]);
+    }
+    if (g.student_leave_letter) {
+      const letter = g.student_leave_letter;
+      add(L("studentLeaveLetter"), localField(letter, "title", lang), localField(letter, "title", alt));
+      add(L("studentLeaveLetter"), localField(letter, "intro", lang), localField(letter, "intro", alt));
+      for (const tip of letter.tips || []) add(L("studentLeaveLetter"), tip[lang], tip[alt]);
+    }
     for (const item of g.types || []) {
       add(L("types"), item[`name_${lang}`], item[`name_${alt}`]);
       add(L("types"), item[`desc_${lang}`], item[`desc_${alt}`]);
@@ -1368,6 +1402,97 @@ ${links}
     }
   }
 
+  function renderAdministrativeProcessing(g) {
+    const data = g.administrative_processing;
+    if (!data) return;
+    guideEl.append(node("h3", "", localField(data, "title") || L("adminProcessing")));
+    const summary = localField(data, "summary");
+    if (summary) guideEl.append(node("p", "invite-intro", summary));
+    if (Array.isArray(data.sections) && data.sections.length) {
+      const grid = node("div", "invite-grid");
+      for (const sec of data.sections) {
+        const card = node("section", "invite-card");
+        card.append(node("h4", "", localField(sec, "title")));
+        const ul = node("ul", "invite-list");
+        for (const item of sec.items || []) {
+          const li = node("li", "invite-item");
+          li.append(node("p", "invite-note", pickText(item)));
+          ul.append(li);
+        }
+        card.append(ul);
+        grid.append(card);
+      }
+      guideEl.append(grid);
+    }
+    const samples = data.sample_answers;
+    if (samples) {
+      const box = node("div", "sample-box");
+      box.append(node("h4", "", localField(samples, "title")));
+      const note = localField(samples, "note");
+      if (note) box.append(node("p", "sample-note", note));
+      for (const item of samples.items || []) {
+        const answer = node("div", "sample-answer");
+        answer.append(node("strong", "", localField(item, "title")));
+        answer.append(node("p", "sample-text", item[lang] || item.en || item.zh || ""));
+        box.append(answer);
+      }
+      guideEl.append(box);
+    }
+  }
+
+  function renderB1B2Purposes(g) {
+    const data = g.b1b2_purposes;
+    if (!data) return;
+    guideEl.append(node("h3", "", localField(data, "title") || L("b1b2Purposes")));
+    const intro = localField(data, "intro");
+    if (intro) guideEl.append(node("p", "invite-intro", intro));
+    if (Array.isArray(data.groups) && data.groups.length) {
+      const grid = node("div", "invite-grid");
+      for (const group of data.groups) {
+        const card = node("section", "invite-card");
+        card.append(node("h4", "", localField(group, "title")));
+        const ul = node("ul", "invite-list");
+        for (const item of group.items || []) {
+          const li = node("li", "invite-item");
+          li.append(node("p", "invite-note", pickText(item)));
+          ul.append(li);
+        }
+        card.append(ul);
+        grid.append(card);
+      }
+      guideEl.append(grid);
+    }
+    if (Array.isArray(data.reminders) && data.reminders.length) {
+      const ul = node("ul", "invite-reminders");
+      for (const reminder of data.reminders) ul.append(node("li", "", pickText(reminder)));
+      if (ul.childNodes.length) guideEl.append(ul);
+    }
+  }
+
+  function renderStudentLeaveLetter(g) {
+    const data = g.student_leave_letter;
+    if (!data) return;
+    guideEl.append(node("h3", "", localField(data, "title") || L("studentLeaveLetter")));
+    const intro = localField(data, "intro");
+    if (intro) guideEl.append(node("p", "invite-intro", intro));
+    const blocks = [
+      ["studentTemplateEn", data.template_en],
+      ["studentTemplateZh", data.template_zh],
+    ];
+    for (const [key, text] of blocks) {
+      if (!text) continue;
+      const box = node("div", "template-box");
+      box.append(node("h4", "", L(key)));
+      box.append(node("pre", "template-text", text));
+      guideEl.append(box);
+    }
+    if (Array.isArray(data.tips) && data.tips.length) {
+      const ul = node("ul", "invite-reminders");
+      for (const tip of data.tips) ul.append(node("li", "", pickText(tip)));
+      if (ul.childNodes.length) guideEl.append(ul);
+    }
+  }
+
   function renderGuide() {
     guideEl.textContent = "";
     const g = state.data.guides.find((item) => item.id === state.guideId) || state.data.guides[0];
@@ -1442,6 +1567,8 @@ ${links}
     }
 
     renderInvitationLetters(g);
+    renderAdministrativeProcessing(g);
+    renderB1B2Purposes(g);
 
     if (Array.isArray(g.types) && g.types.length) {
       guideEl.append(node("h3", "", L("types")));
@@ -1478,6 +1605,8 @@ ${links}
     renderTimeline(g);
 
     renderDocuments(g);
+
+    renderStudentLeaveLetter(g);
 
     if (g.fees || g.timing) {
       guideEl.append(node("h3", "", L("feesTiming")));

@@ -91,6 +91,12 @@ Rules for adding or updating a guide:
   rather than volatile amounts or fixed durations. `appointment` carries
   bilingual `districts_*`, `booking_*` and `notes_*` guidance for consular
   districts and booking channels.
+- The US guide may carry `administrative_processing` (221(g)/Administrative
+  Processing summary, sections and sample answers), `b1b2_purposes` (common
+  business/tourism purposes and reminders) and `student_leave_letter`
+  (bilingual student leave approval letter template and tips). These are
+  rendered as dedicated sections, included in cross-guide search and shown in
+  易签宝.
 - The US guide may carry `invitation_letters`: grouped trade-show/conference
   entries (`title_zh/en`, `intro_zh/en`, `groups[].title_zh/en`,
   `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en`, `reminders[].zh/en`)
