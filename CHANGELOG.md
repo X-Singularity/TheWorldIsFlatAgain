@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.34 — 2026-12-24
+
+- Added verified official website links for all **32** US trade-show /
+  conference visa support-letter entries (30 unique sites), rendered as
+  `官网 ↗` / `Website ↗` on invitation cards in `/visa/` and 易签宝.
+- Included invitation-letter URLs in the weekly link checker, updated docs and
+  tests, and bumped the 易签宝 service worker cache to `yqbao-v8`.
+
 ## v0.5.33 — 2026-12-24
 
 - Added structured **Deep service** strategy/evidence sections to 8 developed
