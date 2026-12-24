@@ -53,6 +53,8 @@ class YqbaoAppTest(unittest.TestCase):
             "serviceWorker.register(\"sw.js\")",
             "../visa/plan.html",
             "guide/",
+            "guideTags",
+            "guide.tags",
             "innerHTML",
         ):
             if needle == "innerHTML":

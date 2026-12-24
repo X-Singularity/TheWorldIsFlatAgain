@@ -423,6 +423,11 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
             background: linear-gradient(120deg, #2b2418, #1d1a15 60%, #152022); }
 .card.world .t { font-size: 23px; }
 .card.app .t { font-size: 23px; }
+.quick-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0;
+              color: #9fb0c0; font-size: 13px; }
+.quick-tags a { border: 1px solid #26333f; background: #17212b; color: #d6c08a; border-radius: 999px;
+                padding: 4px 10px; font-size: 12px; text-decoration: none; }
+.quick-tags a:hover { border-color: #c9a45c; color: #e7edf3; }
 .compliance { margin: 18px 0 0; color: #9fb0c0; font-size: 14px; }
 .compliance a { color: #7fb6e6; }
 footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
@@ -548,6 +553,16 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 <div class="grid">
 {app_card}{world_card}{visa_card}{''.join(cards)}
 </div>
+<p class="quick-tags" aria-label="Visa quick filters"
+   data-zh-aria="签证快速筛选" data-en-aria="Visa quick filters">
+<span data-zh="签证快速筛选：" data-en="Visa quick filters:">签证快速筛选：</span>
+<a href="./visa/?tag=visit" data-zh="旅游访问" data-en="Visit">旅游访问</a>
+<a href="./visa/?tag=study" data-zh="留学" data-en="Study">留学</a>
+<a href="./visa/?tag=work" data-zh="工作" data-en="Work">工作</a>
+<a href="./visa/?tag=family" data-zh="家庭团聚" data-en="Family">家庭团聚</a>
+<a href="./visa/?tag=skilled" data-zh="技术移民" data-en="Skilled migration">技术移民</a>
+<a href="./visa/?tag=documents" data-zh="出境证件" data-en="Exit documents">出境证件</a>
+</p>
 <p class="compliance"><span data-zh="中国合规视图：" data-en="China compliance view:">中国合规视图：</span>
 <a href="./china/official/" data-zh="官方天地图底图" data-en="official Tianditu basemap">官方天地图底图</a><span data-zh="（无自定义边界）。六边形地图仍为原型。" data-en=" (no custom boundaries). The hex map remains a prototype.">（无自定义边界）。六边形地图仍为原型。</span></p>
 <footer>

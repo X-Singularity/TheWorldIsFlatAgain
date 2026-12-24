@@ -49,6 +49,15 @@
     toc: { zh: "本页目录", en: "On this page" },
     searchPlaceholder: { zh: "搜索签证类别、材料、步骤或 FAQ", en: "Search categories, documents, steps or FAQs" },
     filterAll: { zh: "全部地区", en: "All regions" },
+    tagFilterLabel: { zh: "按目的/人群筛选", en: "Filter by purpose or audience" },
+    tagAll: { zh: "全部", en: "All" },
+    tagVisit: { zh: "旅游访问", en: "Visit" },
+    tagStudy: { zh: "留学", en: "Study" },
+    tagWork: { zh: "工作", en: "Work" },
+    tagFamily: { zh: "家庭团聚", en: "Family" },
+    tagSkilled: { zh: "技术移民", en: "Skilled migration" },
+    tagDocuments: { zh: "出境证件", en: "Exit documents" },
+    noFilterResults: { zh: "没有符合筛选条件的指南。", en: "No guides match the current filters." },
     searchResults: { zh: "搜索结果", en: "Search results" },
     noSearchResults: { zh: "没有匹配的指南内容。", en: "No matching guide content." },
     sectionSummary: { zh: "摘要", en: "Summary" },
@@ -65,14 +74,25 @@
     missing: { zh: "暂无内容", en: "No guide content yet." },
   };
 
+  const TAG_KEYS = {
+    visit: "tagVisit",
+    study: "tagStudy",
+    work: "tagWork",
+    family: "tagFamily",
+    skilled: "tagSkilled",
+    documents: "tagDocuments",
+  };
+  const TAG_ORDER = ["all", ...Object.keys(TAG_KEYS)];
+
   const langButton = document.getElementById("lang");
   const disclaimerEl = document.getElementById("disclaimer");
   const listEl = document.getElementById("guide-list");
   const guideEl = document.getElementById("guide");
   const searchInput = document.getElementById("guide-search");
+  const tagFilterEl = document.getElementById("guide-tag-filter");
   const regionFilter = document.getElementById("guide-region-filter");
   const searchResultsEl = document.getElementById("search-results");
-  const state = { data: null, universities: null, guideId: null, query: "", filterRegion: "" };
+  const state = { data: null, universities: null, guideId: null, query: "", filterRegion: "", filterTag: "" };
 
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -88,6 +108,17 @@
   }
   function guideSub(g) {
     return g[`subtitle_${zh()}`] || g.subtitle_zh || g.subtitle_en || "";
+  }
+  function guideTags(g) {
+    return Array.isArray(g.tags) ? g.tags.filter((tag) => TAG_KEYS[tag]) : [];
+  }
+  function tagLabel(tag) {
+    return tag === "all" ? L("tagAll") : (TAG_KEYS[tag] ? L(TAG_KEYS[tag]) : tag);
+  }
+  function matchesFilters(g) {
+    if (state.filterRegion && g.id !== state.filterRegion) return false;
+    if (state.filterTag && !guideTags(g).includes(state.filterTag)) return false;
+    return true;
   }
   function pickText(obj) {
     if (!obj) return "";
@@ -182,6 +213,7 @@
       searchInput.setAttribute("aria-label", L("searchPlaceholder"));
     }
     if (regionFilter) regionFilter.setAttribute("aria-label", lang === "zh" ? "按地区筛选" : "Filter by region");
+    if (tagFilterEl) tagFilterEl.setAttribute("aria-label", L("tagFilterLabel"));
     if (state.data) {
       disclaimerEl.textContent = lang === "zh" ? state.data.disclaimer_zh : state.data.disclaimer_en;
     }
@@ -209,21 +241,50 @@
     state.filterRegion = regionFilter.value;
   }
 
+  function renderTagFilter() {
+    if (!tagFilterEl) return;
+    tagFilterEl.textContent = "";
+    for (const tag of TAG_ORDER) {
+      const value = tag === "all" ? "" : tag;
+      const button = node("button", "tag-chip", tagLabel(tag));
+      button.type = "button";
+      button.dataset.tag = tag;
+      button.setAttribute("aria-pressed", state.filterTag === value ? "true" : "false");
+      button.classList.toggle("active", state.filterTag === value);
+      button.addEventListener("click", () => {
+        state.filterTag = value;
+        renderTagFilter();
+        renderList();
+        renderSearch();
+        syncFilterUrl();
+      });
+      tagFilterEl.append(button);
+    }
+  }
+
   function renderList() {
     listEl.textContent = "";
     const query = state.query.trim();
-    const guides = state.data.guides.filter((g) => !state.filterRegion || g.id === state.filterRegion);
+    const guides = state.data.guides.filter(matchesFilters);
     listEl.hidden = Boolean(query);
+    if (!guides.length) {
+      listEl.append(node("p", "empty-search", L("noFilterResults")));
+      return;
+    }
     for (const g of guides) {
       const button = node("button", "guide-btn");
       button.type = "button";
       button.setAttribute("role", "listitem");
       button.dataset.guide = g.id;
       button.setAttribute("aria-current", g.id === state.guideId ? "true" : "false");
+      const tags = guideTags(g);
       button.append(
         node("span", "gb-title", guideTitle(g)),
         node("span", "gb-sub", guideSub(g)),
       );
+      if (tags.length) {
+        button.append(node("span", "gb-tags", tags.map(tagLabel).join(" · ")));
+      }
       button.addEventListener("click", () => selectGuide(g.id));
       listEl.append(button);
     }
@@ -300,6 +361,13 @@
     history.replaceState(null, "", url.toString().replace(location.origin, ""));
   }
 
+  function syncFilterUrl() {
+    const url = new URL(location.href);
+    if (state.filterTag) url.searchParams.set("tag", state.filterTag);
+    else url.searchParams.delete("tag");
+    history.replaceState(null, "", url.toString().replace(location.origin, ""));
+  }
+
   function renderSearch() {
     if (!searchResultsEl) return;
     const q = state.query.trim().toLowerCase();
@@ -313,7 +381,7 @@
     searchResultsEl.append(node("p", "search-hd", L("searchResults")));
     const matches = [];
     for (const g of state.data.guides) {
-      if (state.filterRegion && g.id !== state.filterRegion) continue;
+      if (!matchesFilters(g)) continue;
       const hits = searchHits(g, q);
       if (hits.length) matches.push({ g, hits });
     }
@@ -795,8 +863,14 @@ ${links}
       node("h2", "", guideTitle(g)),
       node("p", "g-sub", guideSub(g)),
       node("p", "g-meta", g[`updated_${zh()}`] || g.updated_zh || ""),
-      node("p", "g-summary", g[`summary_${zh()}`] || g.summary_zh || ""),
     );
+    const tags = guideTags(g);
+    if (tags.length) {
+      const tagRow = node("div", "g-tags");
+      for (const tag of tags) tagRow.append(node("span", "tag-pill", tagLabel(tag)));
+      guideEl.append(tagRow);
+    }
+    guideEl.append(node("p", "g-summary", g[`summary_${zh()}`] || g.summary_zh || ""));
 
     const planRegion = g.plan_region === null ? null : (g.plan_region || g.id);
     if (planRegion) {
@@ -964,6 +1038,7 @@ ${links}
     history.replaceState(null, "", url.toString().replace(location.origin, ""));
     applyStatic();
     if (state.data) {
+      renderTagFilter();
       renderRegionFilter();
       renderList();
       renderSearch();
@@ -993,15 +1068,19 @@ ${links}
     state.universities = universities;
     state.query = qp.get("q") || "";
     if (searchInput) searchInput.value = state.query;
+    const wantedTag = qp.get("tag") || "";
+    state.filterTag = TAG_KEYS[wantedTag] ? wantedTag : "";
     const requested = qp.get("guide");
     state.guideId = data.guides.some((g) => g.id === requested)
       ? requested
       : (data.guides[0] && data.guides[0].id) || null;
     applyStatic();
+    renderTagFilter();
     renderRegionFilter();
     renderList();
     renderSearch();
     renderGuide();
+    if (qp.has("tag")) syncFilterUrl();
   }
 
   applyStatic();

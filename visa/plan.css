@@ -118,6 +118,7 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 .official-link:hover { border-color: var(--gold); color: #fff; }
 .official-link::after { content: "↗"; font-size: 12px; opacity: .75; }
 .region-link { font-size: 12px; }
+.goal-guide-link { margin: 0 0 12px; font-size: 13px; }
 .graduate { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; background: linear-gradient(180deg, var(--panel), #0f1922); }
 .graduate h3 { margin: 0 0 4px; font-size: 15px; color: var(--gold-soft); letter-spacing: .04em; }
 .graduate-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }

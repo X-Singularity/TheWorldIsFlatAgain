@@ -216,6 +216,11 @@
     return pick(guide, "title");
   }
 
+  function guideTags(guide) {
+    if (Array.isArray(guide.tags) && guide.tags.length) return guide.tags;
+    return GUIDE_TAGS[guide.id] || [];
+  }
+
   function guideSub(guide) {
     return pick(guide, "subtitle");
   }
@@ -379,7 +384,7 @@
     body.append(el("span", "dest-title", guideTitle(guide)));
     body.append(el("span", "dest-sub", guideSub(guide)));
     const tags = el("span", "dest-tags");
-    for (const tag of (GUIDE_TAGS[guide.id] || []).slice(0, 4)) {
+    for (const tag of guideTags(guide).slice(0, 4)) {
       tags.append(el("span", "tag-pill", tagLabel(tag)));
     }
     if (tags.childNodes.length) body.append(tags);
@@ -392,7 +397,7 @@
   function filteredGuides() {
     const q = state.query.trim().toLowerCase();
     return state.guides.filter((guide) => {
-      if (state.tag !== "all" && !(GUIDE_TAGS[guide.id] || []).includes(state.tag)) return false;
+      if (state.tag !== "all" && !guideTags(guide).includes(state.tag)) return false;
       if (!q) return true;
       const haystack = [
         guideTitle(guide), guideSub(guide), guideSummary(guide),
