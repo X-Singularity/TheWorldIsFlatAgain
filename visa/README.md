@@ -15,6 +15,11 @@ Standalone static pages at `/visa/`:
   consistency check. Details persist only in browser localStorage
   (`twifa.profile.v1`), with copy, txt/Markdown export, print/PDF and local
   JSON export/import; nothing is uploaded.
+- `scan.html` — local-only document scanner/collator: choose images or capture
+  photos, reorder, rotate 90°, cycle trim, choose quality (high/standard/compact)
+  and PDF page size (A4/Letter), then export a merged multi-page PDF or JPEGs
+  using Canvas and a small built-in PDF writer. Images stay in page memory and
+  are never uploaded or stored.
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map

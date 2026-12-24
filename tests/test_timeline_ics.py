@@ -50,7 +50,7 @@ class TimelineIcsTest(unittest.TestCase):
         self.assertIn('<script src="timeline-ics.js"></script>', visa_index)
         self.assertIn('<script src="../visa/timeline-ics.js"></script>', yqbao_index)
         sw = (ROOT / "yqbao" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('VERSION = "yqbao-v9"', sw)
+        self.assertIn('VERSION = "yqbao-v10"', sw)
         self.assertIn('"../visa/timeline-ics.js"', sw)
         live = (ROOT / "tools" / "check_live.py").read_text(encoding="utf-8")
         self.assertIn('"/visa/timeline-ics.js"', live)

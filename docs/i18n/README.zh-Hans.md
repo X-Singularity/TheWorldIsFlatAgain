@@ -38,7 +38,7 @@
 面向中国大陆居民的签证地区官方入口、适用条件、常见类别、办理步骤、办理时间线倒推（可导出 `.ics` 日历）、按目的/人群快速筛选、2–3 个目的地并排对比（`?compare=ca,uk`，可复制/打印）、页内目录与跨指南搜索、材料清单（可本地勾选、打印/导出 txt/Markdown/HTML，并可与易签宝共享本地 JSON 备份/恢复）、费用/审理时间提示、入境后事项和 FAQ（MVP：美国、
 加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋、印度尼西亚、越南、菲律宾、土耳其、柬埔寨、斯里兰卡、马尔代夫、尼泊尔、老挝，另含中国护照与出入境证件指南）；美/加/英/欧盟申根/澳/新/日/韩指南另提供结构化「深度服务：申请策略与材料主线」。美国指南的“扩展资料”另附
 [VisitTheUSA PDF](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/files/VisitTheUSA.pdf)；
-见 [`visa/files/`](../../visa/files/)，源码见 [`visa/`](../../visa/)。另有本地版[填表资料卡与参考](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/form.html)：在浏览器本地整理资料、生成 8 个发达国家填表参考并做一致性自查，不上传。
+见 [`visa/files/`](../../visa/files/)，源码见 [`visa/`](../../visa/)。另有本地版[填表资料卡与参考](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/form.html)：在浏览器本地整理资料、生成 8 个发达国家填表参考并做一致性自查，不上传；[本地证件扫描与 PDF 整理](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/scan.html)支持选图/拍照、旋转裁边、压缩并合并导出多页 PDF 或图片。
 
 **地区大学排名：** 各地区地图顶部新增“大学”入口，打开年鉴即可查看该地区位于 QS World
 University Rankings 2027 全球前 100 的大学名单、排名、城市与官方链接；数据快照与重建脚本见

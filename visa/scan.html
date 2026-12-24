@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地证件扫描与 PDF 整理 · Local document scanner — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only document scanner: choose or capture images, reorder, rotate, trim, compress and export a multi-page PDF or images in your browser. Nothing is uploaded.">
+<meta property="og:title" content="本地证件扫描与 PDF 整理 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only document scanner and multi-page PDF export; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/scan.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/scan.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="scan.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="form.html">Form reference / 填表参考</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地扫描工具" data-en="Local scanner">本地扫描工具</p>
+    <h1 data-zh="拍照、整理，合并成一个 PDF" data-en="Capture, tidy, merge into one PDF">拍照、整理，合并成一个 PDF</h1>
+    <p class="lede"
+       data-zh="选择相册图片或直接拍照，在浏览器本地裁剪、旋转、压缩并按顺序合并成多页 PDF 或逐张导出图片。"
+       data-en="Pick gallery images or take photos, then trim, rotate, compress and merge them in order into a multi-page PDF or export images — entirely in your browser.">
+      选择相册图片或直接拍照，在浏览器本地裁剪、旋转、压缩并按顺序合并成多页 PDF 或逐张导出图片。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="图片只在当前浏览器内处理，不会上传或自动保存到服务器、仓库或公开站点；关闭或刷新页面后列表会清空。"
+       data-en="Images are processed only in this browser and are never uploaded or saved to a server, repository or public site; the list clears when you close or refresh the page.">
+      图片只在当前浏览器内处理，不会上传或自动保存到服务器、仓库或公开站点；关闭或刷新页面后列表会清空。
+    </p>
+  </section>
+
+  <section class="scan-layout" aria-label="本地证件扫描与 PDF 整理">
+    <aside class="scan-card">
+      <h2 data-zh="添加与导出设置" data-en="Add files and export settings">添加与导出设置</h2>
+      <div class="scan-add">
+        <label class="scan-btn primary" for="scan-files"
+               data-zh="选择图片" data-en="Choose images">选择图片</label>
+        <input id="scan-files" type="file" accept="image/*" multiple hidden>
+        <label class="scan-btn" for="scan-camera"
+               data-zh="拍照" data-en="Take photo">拍照</label>
+        <input id="scan-camera" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+      <div class="scan-settings">
+        <div class="field">
+          <label for="scan-prefix" data-zh="导出文件名前缀" data-en="Export filename prefix">导出文件名前缀</label>
+          <input id="scan-prefix" type="text" value="scanned-documents" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="scan-quality" data-zh="清晰度/压缩" data-en="Quality / compression">清晰度/压缩</label>
+          <select id="scan-quality">
+            <option value="high" data-zh="清晰（较大文件）" data-en="High (larger file)">清晰（较大文件）</option>
+            <option value="standard" selected data-zh="标准" data-en="Standard">标准</option>
+            <option value="compact" data-zh="较小文件" data-en="Compact">较小文件</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scan-page" data-zh="PDF 纸张" data-en="PDF page size">PDF 纸张</label>
+          <select id="scan-page">
+            <option value="a4" data-zh="A4（按图片横竖自动）" data-en="A4 (auto portrait/landscape)">A4（按图片横竖自动）</option>
+            <option value="letter" data-zh="Letter（按图片横竖自动）" data-en="Letter (auto portrait/landscape)">Letter（按图片横竖自动）</option>
+          </select>
+        </div>
+      </div>
+      <div class="scan-actions">
+        <button id="scan-pdf" class="scan-btn primary" type="button"
+                data-zh="合并导出 PDF" data-en="Export merged PDF">合并导出 PDF</button>
+        <button id="scan-images" class="scan-btn" type="button"
+                data-zh="逐张导出图片" data-en="Export images">逐张导出图片</button>
+        <button id="scan-clear" class="scan-btn danger" type="button"
+                data-zh="清空全部" data-en="Clear all">清空全部</button>
+      </div>
+      <p id="scan-status" class="scan-status" role="status" aria-live="polite"></p>
+      <p class="form-note"
+         data-zh="每张图片可调整顺序、旋转 90° 和循环裁边（0% / 5% / 10% / 15%）；PDF 与图片均为本机生成，不保证符合任何官方系统的具体规格，请按官方清单核对。"
+         data-en="Reorder each image, rotate 90° and cycle a trim (0% / 5% / 10% / 15%); PDFs and images are generated locally and do not guarantee any official portal's exact specifications — check the official checklist.">
+        每张图片可调整顺序、旋转 90° 和循环裁边（0% / 5% / 10% / 15%）；PDF 与图片均为本机生成，不保证符合任何官方系统的具体规格，请按官方清单核对。
+      </p>
+    </aside>
+
+    <section class="scan-items-wrap" aria-live="polite">
+      <div class="scan-items-head">
+        <h2 data-zh="材料列表" data-en="Document list">材料列表</h2>
+        <span id="scan-count" class="scan-count"></span>
+      </div>
+      <div id="scan-items" class="scan-items"></div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为本地图片整理工具，不是官方扫描/认证服务，也不保证任何签证或申请结果；请以目的地使领馆和官方签证网站要求为准。"
+     data-en="This is a local image-organising tool, not an official scanning/certification service or a guarantee of any visa outcome; follow the destination mission and official visa website.">
+    本页为本地图片整理工具，不是官方扫描/认证服务，也不保证任何签证或申请结果；请以目的地使领馆和官方签证网站要求为准。
+  </p>
+</footer>
+
+<script src="scan.js"></script>
+</body>
+</html>
