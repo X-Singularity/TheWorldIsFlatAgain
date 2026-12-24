@@ -51,6 +51,7 @@ SOURCE_ITEMS = [
     "web",
     "world",
     "visa",
+    "yqbao",
     "universities",
     "tools",
     "tables.json",

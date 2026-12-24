@@ -47,6 +47,8 @@ def check(base: str, timeout: float) -> list[str]:
             problems.append("/: missing world overview link")
         if 'href="./visa/"' not in landing:
             problems.append("/: missing visa guides link")
+        if 'href="./yqbao/"' not in landing:
+            problems.append("/: missing Yiqianbao app link")
         if 'href="./china/official/"' not in landing:
             problems.append("/: missing China official-basemap link")
 
@@ -130,6 +132,34 @@ def check(base: str, timeout: float) -> list[str]:
             if len(plan.get("regions", {})) < 3:
                 problems.append("/visa/data/plan.json: too few regions")
 
+    status, body = fetch(base, "/yqbao/", timeout, problems)
+    if status != 200:
+        problems.append(f"/yqbao/: HTTP {status}")
+    else:
+        app_page = body.decode("utf-8", "replace")
+        if 'href="manifest.webmanifest"' not in app_page:
+            problems.append("/yqbao/: missing manifest link")
+        if 'src="app.js"' not in app_page:
+            problems.append("/yqbao/: missing app.js script")
+
+    status, body = fetch(base, "/yqbao/manifest.webmanifest", timeout, problems)
+    if status != 200:
+        problems.append(f"/yqbao/manifest.webmanifest: HTTP {status}")
+    else:
+        try:
+            manifest = json.loads(body)
+        except ValueError as exc:
+            problems.append(f"/yqbao/manifest.webmanifest: invalid JSON ({exc})")
+        else:
+            if manifest.get("display") != "standalone":
+                problems.append("/yqbao/manifest.webmanifest: display is not standalone")
+            if not manifest.get("icons"):
+                problems.append("/yqbao/manifest.webmanifest: no icons")
+
+    status, _ = fetch(base, "/yqbao/sw.js", timeout, problems)
+    if status != 200:
+        problems.append(f"/yqbao/sw.js: HTTP {status}")
+
     status, body = fetch(base, "/china/official/", timeout, problems)
     if status != 200:
         problems.append(f"/china/official/: HTTP {status}")
@@ -186,7 +216,7 @@ def main(argv: list[str]) -> int:
         return 1
     print(
         f"ok: landing + {len(PUBLIC)} public regions + world overview "
-        f"+ China official basemap ({args.base})"
+        f"+ visa guides + Yiqianbao PWA + China official basemap ({args.base})"
     )
     return 0
 

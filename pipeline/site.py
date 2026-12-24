@@ -32,6 +32,7 @@ REGIONS = ROOT / "regions"
 ENGINE = ROOT / "engine"  # shared regional engine; web/ is the US engine + data
 WORLD = ROOT / "world"  # standalone world overview (pre-projected SVG paths)
 VISA = ROOT / "visa"  # standalone visa application guides
+YQBAO = ROOT / "yqbao"  # installable visa-assistant PWA (易签宝)
 DEFAULT_OUT = ROOT / "_site"
 
 # Absolute base for canonical / og:url / og:image. Crawlers need absolute URLs, so this is
@@ -168,6 +169,19 @@ def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
     copy_tree(VISA / "data", dest / "data")
     if (VISA / "files").exists():
         copy_tree(VISA / "files", dest / "files")
+    return dest
+
+
+def assemble_yqbao(out: Path = DEFAULT_OUT) -> Path:
+    """Copy the installable 易签宝 PWA (shell, icons and service worker)."""
+    out = Path(out).resolve()
+    dest = out / "yqbao"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js"):
+        shutil.copy2(YQBAO / name, dest / name)
+    copy_tree(YQBAO / "icons", dest / "icons")
     return dest
 
 
@@ -405,7 +419,10 @@ p.lede { margin: 0 0 32px; color: #9fb0c0; max-width: 62ch; }
               background: linear-gradient(120deg, #1a2c3b, #15222c 60%, #201f18); }
 .card.visa { grid-column: 1 / -1; border-color: #3a4c3f;
              background: linear-gradient(120deg, #1b2a24, #15211f 60%, #1d1f18); }
+.card.app { grid-column: 1 / -1; border-color: #4b4030;
+            background: linear-gradient(120deg, #2b2418, #1d1a15 60%, #152022); }
 .card.world .t { font-size: 23px; }
+.card.app .t { font-size: 23px; }
 .compliance { margin: 18px 0 0; color: #9fb0c0; font-size: 14px; }
 .compliance a { color: #7fb6e6; }
 footer { margin-top: 40px; color: #7f93a6; font-size: 14px; }
@@ -489,12 +506,21 @@ def write_landing(out: Path, metas: list[dict]) -> None:
         'data-en="Official portals, eligibility, common categories, steps, checklists and FAQs by visa region — United States, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and exit-entry documents guide.">'
         '按签证地区整理的官方入口、适用条件、常见类别、办理步骤、材料清单与 FAQ：美国、加拿大、英国、欧盟申根、澳大利亚、新西兰、日本、韩国、香港、新加坡、马来西亚、泰国、阿联酋，另含中国护照与出入境证件指南。</span></a>'
     )
+    app_card = (
+        '<a class="card app" href="./yqbao/">'
+        '<span class="t" data-zh="易签宝 · 签证辅助工具" data-en="Yiqianbao · Visa assistant">易签宝 · 签证辅助工具</span>'
+        '<span class="n" data-zh="可安装 PWA · 本地优先" data-en="Installable PWA · local-first">可安装 PWA · 本地优先</span>'
+        '<span class="d" data-zh="移动端优先的签证助手：搜索 14 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。" '
+        'data-en="Mobile-first visa assistant: search 14 destination guides, tick document checklists, plan timelines, explore pathways and keep applications in My apps — all records stay in your browser.">'
+        '移动端优先的签证助手：搜索 14 个目的地指南、勾选材料清单、倒推办理时间线、查看规划路径并收藏到“我的申请”；所有记录只保存在本机浏览器。</span></a>'
+    )
     doc = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TheWorldIsFlatAgain</title>
+<link rel="icon" type="image/png" href="./yqbao/icons/icon-192.png">
 <style>{LANDING_CSS}</style>
 </head>
 <body>
@@ -504,6 +530,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
     <a href="./world/" data-zh="世界总图" data-en="World overview">世界总图</a>
     <a href="./visa/" data-zh="签证指南" data-en="Visa guides">签证指南</a>
     <a href="./visa/plan.html" data-zh="规划自测" data-en="Planning check">规划自测</a>
+    <a href="./yqbao/" data-zh="易签宝" data-en="Yiqianbao">易签宝</a>
     <form class="topsearch" action="./visa/" method="get" role="search">
       <input type="search" name="q" autocomplete="off" spellcheck="false"
              placeholder="搜索签证指南" aria-label="搜索签证指南"
@@ -519,7 +546,7 @@ def write_landing(out: Path, metas: list[dict]) -> None:
 <p class="slogan">Linking The People All of The World Together Again!</p>
 <p class="lede" data-zh="《文明》风格的现实世界可视化，数据来自公开来源。每个链接都是自包含的静态站点：六边形地形、真实城市、资源、镜头与顾问，所有数字都可在应用内年鉴中追溯来源。" data-en="Civilization-style visualizers of the real world, drawn from public data. Each link is a self-contained static site: hex terrain, real cities, resources, lenses and advisors, with every number attributed in the in-app Almanac.">《文明》风格的现实世界可视化，数据来自公开来源。每个链接都是自包含的静态站点：六边形地形、真实城市、资源、镜头与顾问，所有数字都可在应用内年鉴中追溯来源。</p>
 <div class="grid">
-{world_card}{visa_card}{''.join(cards)}
+{app_card}{world_card}{visa_card}{''.join(cards)}
 </div>
 <p class="compliance"><span data-zh="中国合规视图：" data-en="China compliance view:">中国合规视图：</span>
 <a href="./china/official/" data-zh="官方天地图底图" data-en="official Tianditu basemap">官方天地图底图</a><span data-zh="（无自定义边界）。六边形地图仍为原型。" data-en=" (no custom boundaries). The hex map remains a prototype.">（无自定义边界）。六边形地图仍为原型。</span></p>
@@ -562,6 +589,10 @@ def cmd_build(names: list[str], out: Path = DEFAULT_OUT) -> None:
         dest = assemble_visa(out)
         size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
         print(f"[site] {'visa':8} {size / 1e6:6.1f} MB → {label(dest)}")
+    if YQBAO.exists():
+        dest = assemble_yqbao(out)
+        size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+        print(f"[site] {'yqbao':8} {size / 1e6:6.1f} MB → {label(dest)}")
     # The landing page always lists every public region, even when a named (possibly
     # non-public) region is being previewed.
     write_landing(out, [m for m in metas.values() if m.get("public", False)])

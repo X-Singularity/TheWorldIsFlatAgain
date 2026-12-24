@@ -1,0 +1,26 @@
+{
+  "name": "易签宝 · Visa Assistant",
+  "short_name": "易签宝",
+  "description": "签证辅助工具：14 个目的地签证指南、材料清单、办理时间线与规划自测；本地优先，不上传个人材料。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c141c",
+  "theme_color": "#0c141c",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
