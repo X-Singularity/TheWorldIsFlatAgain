@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.35 — 2026-12-24
+
+- Added `/visa/form.html`: a local-only profile card, per-destination form
+  reference for 8 developed destinations (US, Canada, UK, EU Schengen,
+  Australia, New Zealand, Japan, South Korea) and consistency check. Data stays
+  in browser `localStorage` (`twifa.profile.v1`), never uploaded.
+- Supports copy single/all fields, `.txt`/Markdown export, print/PDF, local
+  JSON export/import and clear; entry links added in `/visa/` and 易签宝 More.
+- Updated assemble/live checks, docs and tests; bumped 易签宝 service worker
+  cache to `yqbao-v9`.
+
 ## v0.5.34 — 2026-12-24
 
 - Added verified official website links for all **32** US trade-show /
