@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Restore link check history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: link-check-history.json
           key: link-check-history-${{ github.run_id }}
@@ -39,7 +39,7 @@ jobs:
 
       - name: Save link check history
         if: always() && hashFiles('link-check-history.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: link-check-history.json
           key: link-check-history-${{ github.run_id }}
@@ -50,7 +50,7 @@ jobs:
 
       - name: Upload link check report
         if: always() && hashFiles('link-check-report.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: link-check-report
           path: |
