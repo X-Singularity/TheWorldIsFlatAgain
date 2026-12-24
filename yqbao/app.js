@@ -53,6 +53,29 @@
     homeLead: T("{n} 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for {n} destinations; your records stay on this device."),
     planQuick: T("规划自测", "Plan check"),
     guidesQuick: T("全部指南", "All guides"),
+    compareTitle: T("签证指南对比", "Compare visa guides"),
+    comparePick: T("对比", "Compare"),
+    compareSelected: T("{n}/3 已选", "{n}/3 selected"),
+    compareNeedMore: T("再选 1 个即可查看对比", "Select one more to compare"),
+    compareMax: T("最多对比 3 个指南", "Compare up to 3 guides"),
+    compareView: T("查看对比 →", "View comparison →"),
+    compareClear: T("清空", "Clear"),
+    compareRemove: T("移除", "Remove"),
+    compareField: T("项目", "Field"),
+    compareSummary: T("摘要", "Summary"),
+    compareUpdated: T("更新时间", "Updated"),
+    compareTags: T("适用场景", "Tags"),
+    compareFees: T("费用说明", "Fees"),
+    compareTiming: T("审理时间", "Processing time"),
+    comparePlan: T("规划自测", "Planning check"),
+    comparePlanOpen: T("打开规划自测 →", "Open planning check →"),
+    compareUniversities: T("QS 大学参考", "QS universities"),
+    compareOpenFull: T("在完整指南页对比 ↗", "Open in full guide page ↗"),
+    compareCopy: T("复制摘要", "Copy summary"),
+    compareCopied: T("已复制对比摘要。", "Comparison copied."),
+    compareCopyFailed: T("复制失败，请手动选择文本。", "Copy failed; select the text manually."),
+    compareNeedTwo: T("请至少选择 2 个指南进行对比。", "Select at least 2 guides to compare."),
+    compareBack: T("返回指南", "Back to guides"),
     myQuick: T("我的申请", "My apps"),
     explore: T("探索目的地", "Explore destinations"),
     guideUpdated: T("指南更新 {date}", "Guide updated {date}"),
@@ -165,6 +188,7 @@
     planGoal: "study",
     moreStatus: "",
     pendingImport: null,
+    compareIds: [],
     loaded: false,
   };
 
@@ -505,10 +529,17 @@
     const raw = location.hash.replace(/^#/, "");
     const parts = raw.split("/");
     if (parts[0] === "guide" && parts[1]) {
-      return { tab: "guides", guideId: decodeURIComponent(parts.slice(1).join("/")) };
+      return { tab: "guides", guideId: decodeURIComponent(parts.slice(1).join("/")), compareIds: null };
+    }
+    if (parts[0] === "compare") {
+      const ids = decodeURIComponent(parts.slice(1).join("/"))
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      return { tab: "guides", guideId: null, compareIds: ids };
     }
     const tab = ["home", "guides", "my", "plan", "more"].includes(parts[0]) ? parts[0] : "home";
-    return { tab, guideId: null };
+    return { tab, guideId: null, compareIds: null };
   }
 
   function setTab(tab) {
@@ -533,11 +564,15 @@
   }
 
   function renderRoute() {
-    const { tab, guideId } = parseRoute();
+    const { tab, guideId, compareIds } = parseRoute();
     if (guideId) {
       state.tab = "guides";
       updateNav("guides");
       renderGuide(guideId);
+    } else if (compareIds) {
+      state.tab = "guides";
+      updateNav("guides");
+      renderCompareView(compareIds);
     } else {
       state.tab = tab;
       updateNav(tab);
@@ -565,7 +600,73 @@
     return sec;
   }
 
-  function guideCard(guide) {
+  function comparePickNode(guide) {
+    const label = el("label", "dest-compare");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.dataset.compareId = guide.id;
+    cb.checked = state.compareIds.includes(guide.id);
+    cb.disabled = state.compareIds.length >= 3 && !cb.checked;
+    cb.setAttribute("aria-label", `${t("comparePick")} ${guideTitle(guide)}`);
+    cb.addEventListener("change", () => toggleCompareSelection(guide.id, cb.checked));
+    label.append(cb, el("span", "cp-text", t("comparePick")));
+    return label;
+  }
+
+  function toggleCompareSelection(guideId, checked) {
+    if (checked) {
+      if (!state.compareIds.includes(guideId) && state.compareIds.length < 3) {
+        state.compareIds = state.compareIds.concat(guideId);
+      }
+    } else {
+      state.compareIds = state.compareIds.filter((id) => id !== guideId);
+    }
+    refreshCompareControls();
+    renderCompareBar();
+  }
+
+  function refreshCompareControls() {
+    for (const cb of document.querySelectorAll(".dest-compare input[data-compare-id]")) {
+      cb.checked = state.compareIds.includes(cb.dataset.compareId);
+      cb.disabled = state.compareIds.length >= 3 && !cb.checked;
+    }
+  }
+
+  function renderCompareBar() {
+    const bar = document.getElementById("compare-bar");
+    if (!bar) return;
+    bar.textContent = "";
+    const selected = state.compareIds.map((id) => guideById(id)).filter(Boolean);
+    if (!selected.length) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const sep = state.lang === "zh" ? "、" : ", ";
+    bar.append(el(
+      "p",
+      "compare-bar-text",
+      `${t("compareSelected").replace("{n}", selected.length)} · ${selected.map(guideTitle).join(sep)}`,
+    ));
+    if (selected.length >= 3) bar.append(el("p", "muted", t("compareMax")));
+    else if (selected.length === 1) bar.append(el("p", "muted", t("compareNeedMore")));
+    const actions = el("div", "compare-bar-actions");
+    const view = button(t("compareView"), "pill-btn primary", () => {
+      if (state.compareIds.length >= 2) {
+        location.hash = `compare/${state.compareIds.map(encodeURIComponent).join(",")}`;
+      }
+    });
+    view.disabled = selected.length < 2;
+    const clear = button(t("compareClear"), "pill-btn", () => {
+      state.compareIds = [];
+      refreshCompareControls();
+      renderCompareBar();
+    });
+    actions.append(view, clear);
+    bar.append(actions);
+  }
+
+  function guideCard(guide, withCompare) {
     const card = el("a", "dest-card");
     card.href = `#guide/${encodeURIComponent(guide.id)}`;
     card.append(el("span", "dest-emoji", GUIDE_EMOJI[guide.id] || "🌐"));
@@ -582,7 +683,236 @@
     const status = myStatusText(guide);
     if (status) body.append(el("span", "dest-status", status));
     card.append(body);
-    return card;
+    if (!withCompare) return card;
+    const wrap = el("div", "dest-wrap");
+    wrap.append(card, comparePickNode(guide));
+    return wrap;
+  }
+
+  function comparePlanRegion(guide) {
+    return guide.plan_region === null ? null : (guide.plan_region || guide.id);
+  }
+
+  function comparePlanHref(guide) {
+    const region = comparePlanRegion(guide);
+    if (!region) return "";
+    return `../visa/plan.html?region=${encodeURIComponent(region)}${state.lang === "en" ? "&lang=en" : ""}`;
+  }
+
+  function guideUniversities(guide) {
+    const list = state.unis && Array.isArray(state.unis.universities) ? state.unis.universities : [];
+    if (!list.length) return [];
+    if (guide.university_country) return list.filter((uni) => uni.country === guide.university_country);
+    return list.filter((uni) => uni.region_id === guide.id);
+  }
+
+  function compareUniversitiesText(guide) {
+    if (guide.show_universities === false) return "—";
+    const unis = guideUniversities(guide);
+    if (!unis.length) return "—";
+    const sep = state.lang === "zh" ? "、" : ", ";
+    const names = unis.slice(0, 3).map((uni) => uni.name).join(sep);
+    return `${unis.length} · ${names}${unis.length > 3 ? "…" : ""}`;
+  }
+
+  function buildCompareSummaryText(guides) {
+    const lines = [`# ${t("compareTitle")}`, ""];
+    const join = (values) => values.filter(Boolean).join("; ") || "—";
+    for (const guide of guides) {
+      lines.push(`## ${guideTitle(guide)}`, guideSub(guide), "");
+      lines.push(`- **${t("compareSummary")}**: ${guideSummary(guide) || "—"}`);
+      lines.push(`- **${t("compareTags")}**: ${guideTags(guide).map(tagLabel).join(" / ") || "—"}`);
+      lines.push(`- **${t("compareUpdated")}**: ${guideUpdatedDate(guide) || "—"}`);
+      lines.push(`- **${t("official")}**: ${(guide.official_links || []).map((link) => `${pick(link, "label")}: ${link.url}`).join("; ") || "—"}`);
+      lines.push(`- **${t("types")}**: ${join((guide.types || []).map((item) => pick(item, "name")))}`);
+      lines.push(`- **${t("steps")}**: ${join((guide.steps || []).map((step) => pick(step, "title")))}`);
+      lines.push(`- **${t("documents")}**: ${join((guide.documents || []).map((doc) => pick(doc, "name")))}`);
+      lines.push(`- **${t("compareFees")}**: ${(guide.fees && (guide.fees[state.lang] || guide.fees.zh || guide.fees.en)) || "—"}`);
+      lines.push(`- **${t("compareTiming")}**: ${(guide.timing && (guide.timing[state.lang] || guide.timing.zh || guide.timing.en)) || "—"}`);
+      lines.push(`- **${t("comparePlan")}**: ${comparePlanHref(guide) || "—"}`);
+      lines.push(`- **${t("compareUniversities")}**: ${compareUniversitiesText(guide)}`);
+      lines.push("");
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function fallbackCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.append(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  function copyCompareSummary(guides, statusNode) {
+    const text = buildCompareSummaryText(guides);
+    const setStatus = (message) => {
+      if (statusNode) statusNode.textContent = message;
+    };
+    const done = () => setStatus(t("compareCopied"));
+    const fail = () => setStatus(t("compareCopyFailed"));
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        if (fallbackCopyText(text)) done();
+        else fail();
+      });
+    } else if (fallbackCopyText(text)) done();
+    else fail();
+  }
+
+  function buildCompareTable(guides) {
+    const wrap = el("div", "compare-table-wrap");
+    const table = document.createElement("table");
+    table.className = "compare-table";
+    const thead = document.createElement("thead");
+    const htr = document.createElement("tr");
+    htr.append(el("th", "compare-field", t("compareField")));
+    for (const guide of guides) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.append(el("span", "compare-guide-title", guideTitle(guide)));
+      th.append(el("span", "compare-guide-sub", guideSub(guide)));
+      const remove = button(t("compareRemove"), "link-btn compare-remove", () => {
+        const next = guides.filter((item) => item.id !== guide.id).map((item) => item.id);
+        state.compareIds = next;
+        if (next.length >= 2) {
+          location.hash = `compare/${next.map(encodeURIComponent).join(",")}`;
+        } else {
+          setTab("guides");
+        }
+      });
+      th.append(remove);
+      htr.append(th);
+    }
+    thead.append(htr);
+    table.append(thead);
+    const tbody = document.createElement("tbody");
+    const addRow = (label, renderCell) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = label;
+      tr.append(th);
+      for (const guide of guides) {
+        const td = document.createElement("td");
+        renderCell(td, guide);
+        tr.append(td);
+      }
+      tbody.append(tr);
+    };
+    addRow(t("compareSummary"), (td, guide) => {
+      td.textContent = guideSummary(guide) || "—";
+    });
+    addRow(t("compareTags"), (td, guide) => {
+      const tags = guideTags(guide);
+      if (!tags.length) {
+        td.textContent = "—";
+        return;
+      }
+      const row = el("div", "compare-tags");
+      for (const tag of tags) row.append(el("span", "tag-pill", tagLabel(tag)));
+      td.append(row);
+    });
+    addRow(t("compareUpdated"), (td, guide) => {
+      td.textContent = guideUpdatedDate(guide) || pick(guide, "updated") || "—";
+    });
+    addRow(t("official"), (td, guide) => {
+      const listEl = el("div", "compare-links");
+      for (const link of guide.official_links || []) {
+        const a = el("a", "compare-link", pick(link, "label") || link.url);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        listEl.append(a);
+      }
+      if (listEl.childNodes.length) td.append(listEl);
+      else td.textContent = "—";
+    });
+    addRow(t("types"), (td, guide) => {
+      const listEl = el("ul", "compare-list");
+      for (const item of guide.types || []) listEl.append(el("li", "", pick(item, "name")));
+      if (listEl.childNodes.length) td.append(listEl);
+      else td.textContent = "—";
+    });
+    addRow(t("steps"), (td, guide) => {
+      const listEl = el("ol", "compare-list compare-steps");
+      for (const step of guide.steps || []) listEl.append(el("li", "", pick(step, "title")));
+      if (listEl.childNodes.length) td.append(listEl);
+      else td.textContent = "—";
+    });
+    addRow(t("documents"), (td, guide) => {
+      const listEl = el("ul", "compare-list");
+      for (const doc of guide.documents || []) listEl.append(el("li", "", pick(doc, "name")));
+      if (listEl.childNodes.length) td.append(listEl);
+      else td.textContent = "—";
+    });
+    addRow(t("compareFees"), (td, guide) => {
+      td.textContent = (guide.fees && (guide.fees[state.lang] || guide.fees.zh || guide.fees.en)) || "—";
+    });
+    addRow(t("compareTiming"), (td, guide) => {
+      td.textContent = (guide.timing && (guide.timing[state.lang] || guide.timing.zh || guide.timing.en)) || "—";
+    });
+    addRow(t("comparePlan"), (td, guide) => {
+      if (!comparePlanRegion(guide)) {
+        td.textContent = "—";
+        return;
+      }
+      const a = el("a", "compare-link", t("comparePlanOpen"));
+      a.href = comparePlanHref(guide);
+      td.append(a);
+    });
+    addRow(t("compareUniversities"), (td, guide) => {
+      td.textContent = compareUniversitiesText(guide);
+    });
+    table.append(tbody);
+    wrap.append(table);
+    return wrap;
+  }
+
+  function renderCompareView(rawIds) {
+    view.textContent = "";
+    const valid = [];
+    for (const raw of rawIds || []) {
+      if (valid.length >= 3) break;
+      if (valid.includes(raw)) continue;
+      if (state.guides.some((guide) => guide.id === raw)) valid.push(raw);
+    }
+    state.compareIds = valid;
+    const wrap = el("div", "stack");
+    wrap.append(button(`← ${t("compareBack")}`, "back-btn", () => setTab("guides")));
+    if (valid.length < 2) {
+      const empty = el("div", "empty-card");
+      empty.append(el("p", "", t("compareNeedTwo")));
+      empty.append(button(t("compareBack"), "pill-btn primary", () => setTab("guides")));
+      wrap.append(empty);
+      view.append(wrap);
+      return;
+    }
+    const selected = valid.map((id) => guideById(id)).filter(Boolean);
+    const head = el("section", "hero-card compare-head-card");
+    head.append(el("h2", "", t("compareTitle")));
+    const actions = el("div", "compare-actions");
+    const status = el("p", "status-line");
+    actions.append(button(t("compareCopy"), "pill-btn primary", () => copyCompareSummary(selected, status)));
+    const openLink = el("a", "pill-btn", t("compareOpenFull"));
+    openLink.href = `../visa/?compare=${valid.map(encodeURIComponent).join(",")}${state.lang === "en" ? "&lang=en" : ""}`;
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+    actions.append(openLink);
+    head.append(actions, status);
+    wrap.append(head);
+    wrap.append(buildCompareTable(selected));
+    view.append(wrap);
   }
 
   function filteredGuides() {
@@ -599,7 +929,7 @@
     });
   }
 
-  function buildBrowser(limit) {
+  function buildBrowser(limit, withCompare) {
     const wrap = el("section", "browser");
     const search = document.createElement("input");
     search.type = "search";
@@ -636,7 +966,7 @@
         }));
         grid.append(empty);
       } else {
-        for (const guide of shown) grid.append(guideCard(guide));
+        for (const guide of shown) grid.append(guideCard(guide, Boolean(withCompare)));
       }
       meta.textContent = collapsed && shown.length < all.length
         ? t("resultsCount").replace("{shown}", shown.length).replace("{total}", all.length)
@@ -681,8 +1011,13 @@
       ? "点击目的地查看官方入口、材料清单和时间线；进度保存在本机。"
       : "Tap a destination for official links, checklists and timelines; progress stays on this device."));
     wrap.append(head);
-    wrap.append(buildBrowser(0));
+    const bar = el("div", "compare-bar");
+    bar.id = "compare-bar";
+    bar.hidden = true;
+    wrap.append(bar);
+    wrap.append(buildBrowser(0, true));
     view.append(wrap);
+    renderCompareBar();
   }
 
   function renderGuide(guideId) {

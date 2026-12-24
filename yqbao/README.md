@@ -11,6 +11,11 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   skilled/talent, exit documents) over all 20 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
   to `#guide/<id>`.
+- **Compare**: Guides cards include a compare checkbox (up to 3) with a
+  selection bar; 2–3 guides open a horizontally scrollable comparison table at
+  `#compare/ca,uk` (summary, tags, update date, official links, types, steps,
+  documents, fees/timing, planning and QS university reference), with remove
+  controls, clipboard copy and a link to `/visa/?compare=...`.
 - **Guide detail**: summary, official links, visa types, document checklist with local
   persistence, backward timeline planner (with local `.ics` calendar export), application steps, QS university reference,
   FAQ, and a link to the full `/visa/?guide=<id>` guide. Guides with a planning region
