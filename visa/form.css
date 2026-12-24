@@ -73,6 +73,22 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 }
 .field-grid { display: grid; gap: 10px; }
 .field-wide { grid-column: 1 / -1; }
+.mrz-box {
+  margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(23, 37, 49, .45);
+}
+.mrz-box h3 { margin: 0 0 8px; color: var(--gold-soft); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+.mrz-input {
+  width: 100%; min-height: 72px; margin-top: 8px; padding: 8px 10px; resize: vertical;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
+  color: var(--ink); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  outline: none; letter-spacing: .02em;
+}
+.mrz-input:focus { border-color: var(--gold); }
+.mrz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mrz-preview { margin-top: 12px; }
+.mrz-preview .check-list { margin-top: 8px; }
+.mrz-preview h4 { margin: 12px 0 6px; color: var(--gold-soft); font-size: 12px; }
 .field { display: grid; gap: 4px; }
 .field label { color: var(--dim); font-size: 12px; letter-spacing: .02em; }
 .field input, .field select {

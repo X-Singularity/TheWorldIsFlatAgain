@@ -55,6 +55,35 @@
     clearConfirm: { zh: "确定清空本浏览器中保存的资料卡吗？此操作不可撤销。", en: "Clear the profile saved in this browser? This cannot be undone." },
     checkNote: { zh: "自查只基于你填写的内容，不验证护照或官方记录；请以官方要求为准。", en: "This check only uses what you entered and does not verify your passport or official records; follow official requirements." },
     savedFieldCopied: { zh: "已复制该字段。", en: "Field copied." },
+    mrzNeedInput: { zh: "请先粘贴两行护照机读区。", en: "Paste the two passport MRZ lines first." },
+    mrzInvalidFormat: { zh: "格式不正确：当前仅支持护照 TD3 两行、每行 44 字符的机读区。", en: "Invalid format: only passport TD3 MRZ with two 44-character lines is supported." },
+    mrzChecksumFail: { zh: "校验位验证未通过，请核对机读区是否完整、抄写正确。", en: "Check-digit validation failed; verify the MRZ is complete and accurate." },
+    mrzParsed: { zh: "MRZ 解析成功；请核对预览后点击「写入资料卡」。", en: "MRZ parsed; check the preview and click “Apply to profile”." },
+    mrzApplied: { zh: "已把 MRZ 解析结果写入本地资料卡。", en: "MRZ details applied to the local profile." },
+    mrzCleared: { zh: "已清空 MRZ 输入与预览。", en: "MRZ input and preview cleared." },
+    mrzPreviewTitle: { zh: "解析预览", en: "Parsed preview" },
+    mrzChecksTitle: { zh: "校验位结果", en: "Check-digit results" },
+    mrzPassportDigit: { zh: "护照号校验位", en: "Passport number check digit" },
+    mrzBirthDigit: { zh: "出生日期校验位", en: "Date of birth check digit" },
+    mrzExpiryDigit: { zh: "护照有效期校验位", en: "Passport expiry check digit" },
+    mrzPersonalDigit: { zh: "个人号校验位", en: "Personal number check digit" },
+    mrzCompositeDigit: { zh: "综合校验位", en: "Composite check digit" },
+    mrzIssuingTitle: { zh: "签发国代码", en: "Issuing state code" },
+    mrzCheckOk: { zh: "通过", en: "OK" },
+  };
+
+  const COUNTRY_NAMES = {
+    CHN: "China", USA: "United States", GBR: "United Kingdom", CAN: "Canada",
+    AUS: "Australia", NZL: "New Zealand", JPN: "Japan", KOR: "South Korea",
+    HKG: "Hong Kong SAR China", SGP: "Singapore", FRA: "France", DEU: "Germany",
+    ITA: "Italy", ESP: "Spain", NLD: "Netherlands", CHE: "Switzerland",
+    SWE: "Sweden", NOR: "Norway", DNK: "Denmark", FIN: "Finland",
+    IRL: "Ireland", AUT: "Austria", BEL: "Belgium", PRT: "Portugal",
+    POL: "Poland", CZE: "Czechia", HUN: "Hungary", GRC: "Greece",
+    TUR: "Türkiye", IND: "India", IDN: "Indonesia", VNM: "Vietnam",
+    THA: "Thailand", MYS: "Malaysia", PHL: "Philippines",
+    ARE: "United Arab Emirates", SAU: "Saudi Arabia", BRA: "Brazil",
+    MEX: "Mexico", ZAF: "South Africa",
   };
 
   const DESTINATIONS = [
@@ -157,6 +186,12 @@
   const statusEl = document.getElementById("profile-status");
   const formEl = document.getElementById("profile-form");
   const fileInput = document.getElementById("profile-file");
+  const mrzInput = document.getElementById("mrz-input");
+  const mrzParseBtn = document.getElementById("mrz-parse");
+  const mrzApplyBtn = document.getElementById("mrz-apply");
+  const mrzClearBtn = document.getElementById("mrz-clear");
+  const mrzStatusEl = document.getElementById("mrz-status");
+  const mrzPreviewEl = document.getElementById("mrz-preview");
 
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -207,7 +242,7 @@
     }
   }
 
-  const state = { profile: readProfile(), statusTimer: 0 };
+  const state = { profile: readProfile(), statusTimer: 0, mrz: null, mrzTimer: 0 };
 
   function setStatus(text, autoClear) {
     if (!statusEl) return;
@@ -224,6 +259,9 @@
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     for (const el of document.querySelectorAll("[data-zh]")) {
       el.textContent = lang === "zh" ? (el.dataset.zh || "") : (el.dataset.en || "");
+    }
+    for (const el of document.querySelectorAll("[data-placeholder-zh]")) {
+      el.placeholder = lang === "zh" ? (el.dataset.placeholderZh || "") : (el.dataset.placeholderEn || "");
     }
     const disclaimerEl = document.getElementById("disclaimer");
     if (disclaimerEl) disclaimerEl.textContent = L("disclaimer");
@@ -293,6 +331,224 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return null;
     const date = new Date(`${value}T00:00:00`);
     return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function mrzCharValue(ch) {
+    if (ch >= "0" && ch <= "9") return Number(ch);
+    if (ch >= "A" && ch <= "Z") return ch.charCodeAt(0) - 55;
+    if (ch === "<") return 0;
+    return null;
+  }
+
+  function mrzCheckDigit(text) {
+    const weights = [7, 3, 1];
+    let sum = 0;
+    for (let i = 0; i < text.length; i += 1) {
+      const value = mrzCharValue(text[i]);
+      if (value === null) return null;
+      sum += value * weights[i % 3];
+    }
+    return sum % 10;
+  }
+
+  function mrzIsoDate(yymmdd, isExpiry) {
+    if (!/^\d{6}$/.test(yymmdd)) return null;
+    const yy = Number(yymmdd.slice(0, 2));
+    const mm = Number(yymmdd.slice(2, 4));
+    const dd = Number(yymmdd.slice(4, 6));
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+    let year;
+    if (isExpiry) {
+      year = 2000 + yy;
+    } else {
+      const currentYear = new Date().getFullYear();
+      year = 2000 + yy > currentYear + 1 ? 1900 + yy : 2000 + yy;
+    }
+    const date = new Date(Date.UTC(year, mm - 1, dd));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== mm - 1 || date.getUTCDate() !== dd) return null;
+    return `${String(year).padStart(4, "0")}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+  }
+
+  function mrzNames(raw) {
+    const field = String(raw || "");
+    const sep = field.indexOf("<<");
+    if (sep < 0) return null;
+    const surname = field.slice(0, sep).replace(/</g, " ").replace(/\s+/g, " ").trim();
+    const given = field.slice(sep + 2).replace(/</g, " ").replace(/\s+/g, " ").trim();
+    if (!surname) return null;
+    return { surname, given };
+  }
+
+  function parseMrz(raw) {
+    const cleaned = String(raw || "").toUpperCase().replace(/\r/g, "").trim();
+    if (!cleaned) return { errors: [L("mrzNeedInput")], checks: [], data: null };
+    let lines = cleaned.split("\n").map((line) => line.replace(/\s+/g, "")).filter(Boolean);
+    if (lines.length === 1 && lines[0].length === 88) lines = [lines[0].slice(0, 44), lines[0].slice(44)];
+    if (lines.length !== 2 || lines[0].length !== 44 || lines[1].length !== 44) {
+      return { errors: [L("mrzInvalidFormat")], checks: [], data: null };
+    }
+    const [l1, l2] = lines;
+    if (!/^[A-Z0-9<]+$/.test(l1) || !/^[A-Z0-9<]+$/.test(l2) || l1[0] !== "P") {
+      return { errors: [L("mrzInvalidFormat")], checks: [], data: null };
+    }
+    const names = mrzNames(l1.slice(5));
+    if (!names) return { errors: [L("mrzInvalidFormat")], checks: [], data: null };
+
+    const passportRaw = l2.slice(0, 9);
+    const passportNumber = passportRaw.replace(/</g, "");
+    const issuingState = l1.slice(2, 5).replace(/</g, "");
+    const nationalityCode = l2.slice(10, 13).replace(/</g, "");
+    const birthRaw = l2.slice(13, 19);
+    const expiryRaw = l2.slice(21, 27);
+    const birthDate = mrzIsoDate(birthRaw, false);
+    const expiryDate = mrzIsoDate(expiryRaw, true);
+    const sexCode = l2[20];
+    const gender = sexCode === "M" ? "male" : sexCode === "F" ? "female" : "other";
+    const personalRaw = l2.slice(28, 42);
+    const errors = [];
+    const checks = [];
+
+    const check = (name, data, actual, required) => {
+      if (!required && !data.replace(/</g, "")) return;
+      const expected = mrzCheckDigit(data);
+      const ok = expected !== null && String(expected) === actual;
+      checks.push({ ok, text: L(name) });
+      if (!ok) errors.push(L(name));
+    };
+    if (!passportNumber) errors.push(L("mrzInvalidFormat"));
+    check("mrzPassportDigit", passportRaw, l2[9], true);
+    if (!birthDate) errors.push(L("mrzInvalidFormat"));
+    check("mrzBirthDigit", birthRaw, l2[19], true);
+    if (!expiryDate) errors.push(L("mrzInvalidFormat"));
+    check("mrzExpiryDigit", expiryRaw, l2[27], true);
+    check("mrzPersonalDigit", personalRaw, l2[42], false);
+    const compositeData = l2.slice(0, 10) + l2.slice(13, 20) + l2.slice(21, 43);
+    check("mrzCompositeDigit", compositeData, l2[43], true);
+
+    if (errors.length) {
+      const unique = [...new Set(errors)];
+      return { errors: unique, checks, data: null };
+    }
+    const nationality = COUNTRY_NAMES[nationalityCode] || nationalityCode;
+    const nationalityDisplay = COUNTRY_NAMES[nationalityCode]
+      ? `${COUNTRY_NAMES[nationalityCode]} (${nationalityCode})`
+      : nationalityCode;
+    return {
+      errors: [],
+      checks,
+      data: {
+        patch: {
+          surname: names.surname,
+          given_name: names.given,
+          passport_number: passportNumber,
+          nationality,
+          birth_date: birthDate,
+          gender,
+          passport_expiry_date: expiryDate,
+        },
+        display: {
+          surname: names.surname,
+          given_name: names.given,
+          passport_number: passportNumber,
+          nationality: nationalityDisplay,
+          birth_date: birthDate,
+          gender,
+          passport_expiry_date: expiryDate,
+          issuing_state: issuingState || "—",
+        },
+      },
+    };
+  }
+
+  function setMrzStatus(text, autoClear) {
+    if (!mrzStatusEl) return;
+    mrzStatusEl.textContent = text || "";
+    clearTimeout(state.mrzTimer);
+    if (autoClear && text) {
+      state.mrzTimer = setTimeout(() => {
+        if (mrzStatusEl) mrzStatusEl.textContent = "";
+      }, 5000);
+    }
+  }
+
+  function renderMrzPreview(result) {
+    if (!mrzPreviewEl) return;
+    mrzPreviewEl.textContent = "";
+    if (!result) {
+      mrzPreviewEl.hidden = true;
+      return;
+    }
+    mrzPreviewEl.hidden = false;
+    mrzPreviewEl.append(node("h4", "", L("mrzPreviewTitle")));
+    if (result.errors.length) {
+      const list = node("ul", "check-list");
+      for (const error of result.errors) list.append(node("li", "error", error));
+      mrzPreviewEl.append(list);
+      return;
+    }
+    const rows = [
+      ["surname", result.data.patch.surname],
+      ["given_name", result.data.patch.given_name],
+      ["passport_number", result.data.patch.passport_number],
+      ["nationality", result.data.display.nationality],
+      ["birth_date", result.data.patch.birth_date],
+      ["gender", displayValueFromOptions("gender", result.data.patch.gender)],
+      ["passport_expiry_date", result.data.patch.passport_expiry_date],
+      ["mrzIssuingTitle", result.data.display.issuing_state],
+    ];
+    const table = node("table", "ref-table");
+    const tbody = document.createElement("tbody");
+    for (const [key, value] of rows) {
+      const tr = document.createElement("tr");
+      tr.append(node("td", "ref-label", key === "mrzIssuingTitle" ? L("mrzIssuingTitle") : fieldLabel(key)));
+      tr.append(node("td", "ref-value", value || "—"));
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    mrzPreviewEl.append(table);
+    const list = node("ul", "check-list");
+    for (const item of result.checks) list.append(node("li", item.ok ? "good" : "error", item.text));
+    mrzPreviewEl.append(node("h4", "", L("mrzChecksTitle")), list);
+  }
+
+  function displayValueFromOptions(fieldKey, value) {
+    const field = FIELDS[fieldKey];
+    if (!field || !field.options) return value;
+    const opt = (OPTIONS[field.options] || []).find((item) => item.value === value);
+    return opt ? pickLabel(opt.label) : value;
+  }
+
+  function parseMrzAction() {
+    if (!mrzInput) return;
+    const result = parseMrz(mrzInput.value);
+    state.mrz = result;
+    renderMrzPreview(result);
+    if (mrzApplyBtn) mrzApplyBtn.disabled = result.errors.length > 0;
+    if (result.errors.length) setMrzStatus(result.errors[0], false);
+    else setMrzStatus(L("mrzParsed"), true);
+  }
+
+  function applyMrz() {
+    if (!state.mrz || state.mrz.errors.length || !state.mrz.data) {
+      setMrzStatus(L("mrzChecksumFail"), true);
+      return;
+    }
+    const patch = state.mrz.data.patch;
+    for (const [key, value] of Object.entries(patch)) {
+      if (key in FIELDS && typeof value === "string") state.profile[key] = value;
+    }
+    writeProfile();
+    renderFields();
+    renderOutputs();
+    setMrzStatus(L("mrzApplied"), true);
+  }
+
+  function clearMrz() {
+    if (mrzInput) mrzInput.value = "";
+    state.mrz = null;
+    renderMrzPreview(null);
+    if (mrzApplyBtn) mrzApplyBtn.disabled = true;
+    setMrzStatus(L("mrzCleared"), true);
   }
 
   function checkProfile(profile) {
@@ -549,6 +805,12 @@
     applyStatic();
     renderFields();
     renderOutputs();
+    if (mrzInput && mrzInput.value.trim()) {
+      const result = parseMrz(mrzInput.value);
+      state.mrz = result;
+      renderMrzPreview(result);
+      if (mrzApplyBtn) mrzApplyBtn.disabled = result.errors.length > 0;
+    }
   }
 
   langButton.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
@@ -573,6 +835,20 @@
       fileInput.value = "";
     });
   }
+  if (mrzInput) {
+    mrzInput.addEventListener("input", () => {
+      state.mrz = null;
+      if (mrzApplyBtn) mrzApplyBtn.disabled = true;
+      if (mrzPreviewEl) {
+        mrzPreviewEl.hidden = true;
+        mrzPreviewEl.textContent = "";
+      }
+      if (mrzStatusEl) mrzStatusEl.textContent = "";
+    });
+  }
+  if (mrzParseBtn) mrzParseBtn.addEventListener("click", parseMrzAction);
+  if (mrzApplyBtn) mrzApplyBtn.addEventListener("click", applyMrz);
+  if (mrzClearBtn) mrzClearBtn.addEventListener("click", clearMrz);
 
   applyStatic();
   renderFields();
