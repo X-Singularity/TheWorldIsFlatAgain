@@ -219,6 +219,18 @@ button { cursor: pointer; }
 }
 .dest-updated { color: #8198a9; font-size: 11px; margin-top: 2px; }
 .dest-status { color: var(--ok); font-size: 11.5px; margin-top: 3px; }
+.progress-overview { border-color: rgba(230, 184, 92, 0.3); }
+.progress-summary { color: #d5e2ea; font-size: 13px; margin-bottom: 8px; }
+.progress-bar { display: block; width: 100%; height: 8px; margin-top: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.progress-bar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--ok)); }
+.progress-actions { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 11.5px; }
+.progress-docs { color: var(--text); font-weight: 600; }
+.progress-pct { color: var(--accent); font-weight: 700; }
+.progress-line { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+.progress-milestone { color: #c9b98a; }
+.progress-muted { opacity: 0.8; }
+.progress-card .dest-body { width: 100%; }
 
 .empty-card {
   padding: 22px 16px;

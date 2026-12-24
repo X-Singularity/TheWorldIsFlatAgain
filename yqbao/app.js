@@ -86,6 +86,23 @@
     myLead: T("这里是你收藏的指南和本机上的准备进度；不会上传到任何服务器。", "Saved guides and local preparation progress; nothing is uploaded."),
     myEmpty: T("还没有申请记录。打开任意指南，加入“我的申请”或勾选材料清单。", "No applications yet. Open a guide and add it to My apps or start checking documents."),
     goGuides: T("浏览指南", "Browse guides"),
+    progressOverviewTitle: T("准备总览", "Preparation overview"),
+    progressSummary: T("{apps} 个进行中申请 · 平均材料完成 {pct}%", "{apps} active application(s) · {pct}% average checklist progress"),
+    progressNearest: T("最近目标日期：{date}（还有 {days} 天）", "Nearest target date: {date} ({days} days left)"),
+    progressNearestToday: T("最近目标日期：{date}（就是今天）", "Nearest target date: {date} (today)"),
+    progressNearestPast: T("最近目标日期：{date}（已过 {days} 天）", "Nearest target date: {date} ({days} days ago)"),
+    progressNoDates: T("尚未设置目标日期，可先在指南时间线里填写。", "No target dates set yet; add one in a guide timeline."),
+    progressViewMy: T("查看我的申请 →", "View my applications →"),
+    progressDocs: T("材料 {done}/{total}", "Documents {done}/{total}"),
+    progressNextDoc: T("下一项：{name}", "Next: {name}"),
+    progressAllDocs: T("材料已全部勾选", "All documents checked"),
+    progressTarget: T("目标日期：{date} · 还有 {days} 天", "Target date: {date} · {days} days left"),
+    progressTargetToday: T("目标日期：{date} · 就是今天", "Target date: {date} · today"),
+    progressTargetPast: T("目标日期：{date} · 已过 {days} 天", "Target date: {date} · {days} days ago"),
+    progressNextMilestone: T("下一节点：{date} · {title}（还有 {days} 天）", "Next milestone: {date} · {title} ({days} days left)"),
+    progressNextMilestoneToday: T("下一节点：{date} · {title}（就是今天）", "Next milestone: {date} · {title} (today)"),
+    progressNextMilestonePast: T("下一节点：{date} · {title}（已过 {days} 天）", "Next milestone: {date} · {title} ({days} days ago)"),
+    progressNoTimeline: T("尚未设置目标日期", "No target date set"),
     planEyebrow: T("本地规划", "Local planner"),
     planTitle: T("先看路径，再准备材料", "See the route, then prepare"),
     planLead: T("选择目的地和主要目标，查看常见路径、需要核对的条件与官方入口。", "Choose a destination and goal to see common pathways, things to verify and official links."),
@@ -279,6 +296,148 @@
       if (readChecks(g.id).length || readTimeline(g.id).date) ids.add(g.id);
     }
     return ids;
+  }
+
+  function todayIsoDate() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+
+  function daysFromToday(dateValue) {
+    const target = parseDate(dateValue);
+    const today = parseDate(todayIsoDate());
+    if (!target || !today) return null;
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  }
+
+  function countdownLabel(dateValue, keyFuture, keyToday, keyPast, extra) {
+    const days = daysFromToday(dateValue);
+    if (days === null) return "";
+    const key = days > 0 ? keyFuture : days === 0 ? keyToday : keyPast;
+    const vars = { date: dateValue, days: Math.abs(days), ...(extra || {}) };
+    return t(key).replace(/\{(\w+)\}/g, (match, name) => (
+      vars[name] !== undefined ? String(vars[name]) : match
+    ));
+  }
+
+  function guideProgress(guide) {
+    const docs = guide.documents || [];
+    const checkedSet = new Set(readChecks(guide.id).filter((i) => Number.isInteger(i) && i >= 0 && i < docs.length));
+    const checked = [...checkedSet].sort((a, b) => a - b);
+    const nextIndex = docs.findIndex((_, index) => !checkedSet.has(index));
+    const total = docs.length;
+    const pct = total ? Math.round((checked.length / total) * 100) : 0;
+    const tl = readTimeline(guide.id);
+    const date = tl.date && parseDate(tl.date) ? tl.date : "";
+    const lead = Math.min(52, Math.max(1, Math.round(Number(tl.lead) || 8)));
+    const rows = date ? computeTimeline(guide, date, lead) : [];
+    const today = todayIsoDate();
+    const nextRow = rows.find((row) => row.date >= today) || null;
+    return {
+      checked: checked.length,
+      total,
+      pct,
+      nextDocName: nextIndex >= 0 ? pick(docs[nextIndex], "name") : "",
+      date,
+      lead,
+      rows,
+      nextRow,
+    };
+  }
+
+  function progressBar(pct) {
+    const bar = el("span", "progress-bar");
+    const fill = el("i");
+    fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    bar.append(fill);
+    return bar;
+  }
+
+  function activeProgressItems() {
+    const ids = localProgressIds();
+    return state.guides
+      .filter((guide) => ids.has(guide.id))
+      .map((guide) => ({ guide, info: guideProgress(guide) }));
+  }
+
+  function progressOverviewSection() {
+    const items = activeProgressItems();
+    if (!items.length) return null;
+    const avgPct = Math.round(items.reduce((sum, item) => sum + item.info.pct, 0) / items.length);
+    const dates = items.map((item) => item.info.date).filter(Boolean).sort();
+    const today = todayIsoDate();
+    const future = dates.filter((date) => date >= today);
+    const nearest = future.length ? future[0] : dates[dates.length - 1];
+    const sec = el("section", "card-section progress-overview");
+    sec.append(el("h3", "", t("progressOverviewTitle")));
+    sec.append(el("p", "progress-summary", t("progressSummary")
+      .replace("{apps}", items.length)
+      .replace("{pct}", avgPct)));
+    sec.append(progressBar(avgPct));
+    sec.append(el(
+      "p",
+      "progress-line",
+      nearest
+        ? countdownLabel(nearest, "progressNearest", "progressNearestToday", "progressNearestPast")
+        : t("progressNoDates"),
+    ));
+    const actions = el("div", "progress-actions");
+    actions.append(button(t("progressViewMy"), "pill-btn", () => setTab("my")));
+    sec.append(actions);
+    return sec;
+  }
+
+  function sortProgressGuides(guides) {
+    const today = todayIsoDate();
+    const key = (guide) => {
+      const date = guideProgress(guide).date;
+      if (!date) return `2:${guideTitle(guide)}`;
+      return date >= today ? `0:${date}:${guideTitle(guide)}` : `1:${date}:${guideTitle(guide)}`;
+    };
+    return [...guides].sort((a, b) => key(a).localeCompare(key(b)));
+  }
+
+  function progressCard(guide) {
+    const info = guideProgress(guide);
+    const card = el("a", "dest-card progress-card");
+    card.href = `#guide/${encodeURIComponent(guide.id)}`;
+    card.append(el("span", "dest-emoji", GUIDE_EMOJI[guide.id] || "🌐"));
+    const body = el("span", "dest-body");
+    body.append(el("span", "dest-title", guideTitle(guide)));
+    body.append(el("span", "dest-sub", guideSub(guide)));
+    const meta = el("span", "progress-meta");
+    meta.append(el("span", "progress-docs", t("progressDocs").replace("{done}", info.checked).replace("{total}", info.total)));
+    meta.append(el("span", "progress-pct", `${info.pct}%`));
+    body.append(meta, progressBar(info.pct));
+    if (info.total) {
+      body.append(el(
+        "span",
+        "progress-line",
+        info.nextDocName ? t("progressNextDoc").replace("{name}", info.nextDocName) : t("progressAllDocs"),
+      ));
+    }
+    if (info.date) {
+      body.append(el("span", "progress-line", countdownLabel(info.date, "progressTarget", "progressTargetToday", "progressTargetPast")));
+      if (info.nextRow) {
+        body.append(el(
+          "span",
+          "progress-line progress-milestone",
+          countdownLabel(
+            info.nextRow.date,
+            "progressNextMilestone",
+            "progressNextMilestoneToday",
+            "progressNextMilestonePast",
+            { title: info.nextRow.title },
+          ),
+        ));
+      }
+    } else {
+      body.append(el("span", "progress-line progress-muted", t("progressNoTimeline")));
+    }
+    const updated = guideUpdatedDate(guide);
+    if (updated) body.append(el("span", "dest-updated", t("guideUpdated").replace("{date}", updated)));
+    card.append(body);
+    return card;
   }
 
   function parseDate(value) {
@@ -507,6 +666,8 @@
     quick.append(button(`📋 ${t("myQuick")}`, "quick-btn", () => setTab("my")));
     hero.append(quick);
     wrap.append(hero);
+    const overview = progressOverviewSection();
+    if (overview) wrap.append(overview);
     wrap.append(el("h3", "list-meta", t("explore")));
     wrap.append(buildBrowser(6));
     view.append(wrap);
@@ -804,7 +965,7 @@
     head.append(el("p", "lead", t("myLead")));
     wrap.append(head);
     const ids = localProgressIds();
-    const list = state.guides.filter((g) => ids.has(g.id));
+    const list = sortProgressGuides(state.guides.filter((g) => ids.has(g.id)));
     if (!list.length) {
       const empty = el("div", "empty-card");
       empty.append(el("p", "", t("myEmpty")));
@@ -812,7 +973,7 @@
       wrap.append(empty);
     } else {
       const grid = el("div", "dest-grid");
-      for (const guide of list) grid.append(guideCard(guide));
+      for (const guide of list) grid.append(progressCard(guide));
       wrap.append(grid);
     }
     view.append(wrap);

@@ -15,8 +15,12 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   persistence, backward timeline planner (with local `.ics` calendar export), application steps, QS university reference,
   FAQ, and a link to the full `/visa/?guide=<id>` guide. Guides with a planning region
   can jump straight to the Plan tab.
+- **Home overview**: when local records exist, shows active application count,
+  average checklist completion and the nearest target date/countdown.
 - **My apps**: collects pinned guides plus guides with local checklist or timeline
-  progress; shows document counts and target dates.
+  progress, sorted by upcoming target date; each card shows a checklist progress
+  bar, next unchecked document, target-date countdown and next timeline
+  milestone.
 - **Plan**: destination + goal picker over `plan.json`, showing pathway cards,
   things to verify, official links and post-study transition steps; links to the full
   `/visa/plan.html?region=&goal=` self-check.
