@@ -8,7 +8,7 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
 
 - Five bottom tabs: **Home**, **Guides**, **My apps**, **Plan**, **More**.
 - **Home / Guides**: quick search and purpose chips (visit, study, work, family,
-  skilled/talent, exit documents) over all 17 guides, using the `tags` field in
+  skilled/talent, exit documents) over all 20 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
   to `#guide/<id>`.
 - **Guide detail**: summary, official links, visa types, document checklist with local
