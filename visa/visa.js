@@ -75,6 +75,18 @@
     comparePlan: { zh: "规划自测", en: "Planning check" },
     comparePlanOpen: { zh: "打开规划自测 →", en: "Open planning check →" },
     compareUniversities: { zh: "QS 大学参考", en: "QS universities" },
+    backupExported: { zh: "已导出本地备份。", en: "Local backup exported." },
+    backupReady: { zh: "已读取备份。请选择合并或覆盖导入。", en: "Backup loaded. Choose merge or replace." },
+    backupInvalid: { zh: "备份文件无效或版本不受支持。", en: "Backup file is invalid or its version is unsupported." },
+    backupPreview: {
+      zh: "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏。合并会保留现有记录；覆盖会清除现有清单、时间线和收藏。",
+      en: "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s) and {my} saved item(s). Merge keeps existing records; replace clears existing checklists, timelines and saved items.",
+    },
+    backupMerge: { zh: "合并导入", en: "Merge import" },
+    backupReplace: { zh: "覆盖导入", en: "Replace import" },
+    backupCancel: { zh: "取消", en: "Cancel" },
+    backupMerged: { zh: "已合并导入本地记录。", en: "Local records merged." },
+    backupReplaced: { zh: "已覆盖导入本地记录。", en: "Local records replaced." },
     searchResults: { zh: "搜索结果", en: "Search results" },
     noSearchResults: { zh: "没有匹配的指南内容。", en: "No matching guide content." },
     sectionSummary: { zh: "摘要", en: "Summary" },
@@ -111,9 +123,14 @@
   const searchResultsEl = document.getElementById("search-results");
   const compareTrayEl = document.getElementById("compare-tray");
   const compareViewEl = document.getElementById("compare-view");
+  const backupExportBtn = document.getElementById("backup-export");
+  const backupImportBtn = document.getElementById("backup-import");
+  const backupFileInput = document.getElementById("backup-file");
+  const backupStatusEl = document.getElementById("backup-status");
+  const backupPreviewEl = document.getElementById("backup-preview");
   const state = {
     data: null, universities: null, guideId: null, query: "", filterRegion: "", filterTag: "",
-    compareIds: [], compareStatus: "",
+    compareIds: [], compareStatus: "", pendingImport: null, backupStatus: "",
   };
 
   const node = (tag, cls, text) => {
@@ -582,6 +599,91 @@
     table.append(tbody);
     wrap.append(table);
     compareViewEl.append(wrap);
+  }
+
+  function setBackupStatus(text) {
+    state.backupStatus = text;
+    if (backupStatusEl) backupStatusEl.textContent = text;
+  }
+
+  function backupFilename() {
+    const today = new Date().toISOString().slice(0, 10);
+    return `twifa-local-backup-${today}.json`;
+  }
+
+  function exportBackup() {
+    if (!window.TWIFABackup) {
+      setBackupStatus(L("backupInvalid"));
+      return;
+    }
+    const data = window.TWIFABackup.collect();
+    downloadFile(backupFilename(), JSON.stringify(data, null, 2) + "\n", "application/json;charset=utf-8");
+    setBackupStatus(L("backupExported"));
+  }
+
+  function renderBackupPreview() {
+    if (!backupPreviewEl) return;
+    backupPreviewEl.textContent = "";
+    if (!state.pendingImport || !window.TWIFABackup) {
+      backupPreviewEl.hidden = true;
+      return;
+    }
+    backupPreviewEl.hidden = false;
+    const s = window.TWIFABackup.summary(state.pendingImport);
+    const message = L("backupPreview")
+      .replace("{lists}", s.checklistGuides)
+      .replace("{items}", s.checklistItems)
+      .replace("{timelines}", s.timelines)
+      .replace("{my}", s.my);
+    backupPreviewEl.append(node("p", "backup-preview-text", message));
+    const actions = node("div", "backup-actions");
+    const merge = node("button", "link-btn", L("backupMerge"));
+    merge.type = "button";
+    merge.addEventListener("click", () => applyPendingImport("merge"));
+    const replace = node("button", "link-btn", L("backupReplace"));
+    replace.type = "button";
+    replace.addEventListener("click", () => applyPendingImport("replace"));
+    const cancel = node("button", "link-btn", L("backupCancel"));
+    cancel.type = "button";
+    cancel.addEventListener("click", () => {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus("");
+    });
+    actions.append(merge, replace, cancel);
+    backupPreviewEl.append(actions);
+  }
+
+  function applyPendingImport(mode) {
+    if (!state.pendingImport || !window.TWIFABackup) return;
+    try {
+      const backup = state.pendingImport;
+      window.TWIFABackup.apply(backup, mode);
+      state.pendingImport = null;
+      const statusKey = mode === "merge" ? "backupMerged" : "backupReplaced";
+      if (backup.lang && backup.lang !== lang) setLang(backup.lang);
+      renderBackupPreview();
+      setBackupStatus(L(statusKey));
+      renderGuide();
+    } catch {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus(L("backupInvalid"));
+    }
+  }
+
+  async function handleBackupFile(file) {
+    if (!file || !window.TWIFABackup) return;
+    try {
+      const text = await file.text();
+      state.pendingImport = window.TWIFABackup.parse(text);
+      renderBackupPreview();
+      setBackupStatus(L("backupReady"));
+    } catch {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus(L("backupInvalid"));
+    }
   }
 
   function renderList() {
@@ -1363,6 +1465,8 @@ ${links}
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url.toString().replace(location.origin, ""));
     applyStatic();
+    renderBackupPreview();
+    if (state.backupStatus) setBackupStatus("");
     if (state.data) {
       renderTagFilter();
       renderRegionFilter();
@@ -1375,6 +1479,15 @@ ${links}
   }
 
   langButton.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+  if (backupExportBtn) backupExportBtn.addEventListener("click", exportBackup);
+  if (backupImportBtn && backupFileInput) {
+    backupImportBtn.addEventListener("click", () => backupFileInput.click());
+    backupFileInput.addEventListener("change", () => {
+      const file = backupFileInput.files && backupFileInput.files[0];
+      backupFileInput.value = "";
+      if (file) handleBackupFile(file);
+    });
+  }
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;

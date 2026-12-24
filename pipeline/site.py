@@ -164,7 +164,7 @@ def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    for name in ("index.html", "plan.html", "visa.css", "visa.js", "plan.css", "plan.js"):
+    for name in ("index.html", "plan.html", "visa.css", "visa.js", "plan.css", "plan.js", "local-backup.js"):
         shutil.copy2(VISA / name, dest / name)
     copy_tree(VISA / "data", dest / "data")
     if (VISA / "files").exists():

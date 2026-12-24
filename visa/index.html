@@ -55,6 +55,19 @@
          data-en="Includes Chinese passport/exit-entry documents plus Malaysia, Thailand, UAE, Indonesia, Vietnam and Philippines guides; a Hong Kong guide is included separately; Macao and Taiwan are not covered yet.">
         另含中国护照与出入境证件、马来西亚、泰国、阿联酋、印度尼西亚、越南和菲律宾指南；香港指南已单列；澳门及台湾地区暂不提供指南。
       </p>
+      <div class="backup-box">
+        <p class="backup-note" data-zh="清单与时间线仅保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。"
+           data-en="Checklists and timelines stay in this browser; export a JSON backup or import one (nothing is uploaded).">
+          清单与时间线仅保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。
+        </p>
+        <div class="backup-actions">
+          <button id="backup-export" class="link-btn" type="button" data-zh="导出备份" data-en="Export backup">导出备份</button>
+          <button id="backup-import" class="link-btn" type="button" data-zh="导入备份" data-en="Import backup">导入备份</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+        <div id="backup-preview" class="backup-preview" hidden></div>
+      </div>
     </aside>
 
     <article id="guide" class="guide" aria-live="polite"></article>
@@ -68,6 +81,7 @@
   </p>
 </footer>
 
+<script src="local-backup.js"></script>
 <script src="visa.js"></script>
 </body>
 </html>
