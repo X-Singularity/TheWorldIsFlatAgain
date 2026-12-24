@@ -96,6 +96,7 @@
     timelineNote: { zh: "按指南步骤和所选提前量倒推的本地排期示例，不是官方审理时间；请按官方最新说明和个人情况调整。", en: "Local example schedule computed backwards from the guide steps and your chosen lead time — not official processing times. Adjust against current official guidance and your situation." },
     timelineSet: { zh: "选择日期后生成倒推时间线。", en: "Pick a date to generate the backwards timeline." },
     timelineWeeks: { zh: "周前", en: "weeks before" },
+    timelineIcs: { zh: "导出日历 (.ics)", en: "Export calendar (.ics)" },
     planCta: { zh: "按本地区做留学/移民规划自测 →", en: "Run the study/migration planning check for this region →" },
     region: { zh: "打开该地区地图 →", en: "Open the region map →" },
     loading: { zh: "加载中…", en: "Loading…" },
@@ -949,6 +950,10 @@
     guideEl.append(grid);
   }
 
+  function localIsoDate(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  }
+
   function renderTimeline(g) {
     if (!Array.isArray(g.steps) || !g.steps.length) return;
     guideEl.append(node("h3", "", L("timeline")));
@@ -977,13 +982,48 @@
     const hint = node("p", "timeline-hint", L("timelineSet"));
     const list = node("ol", "timeline-list");
     const note = node("p", "timeline-note", L("timelineNote"));
-    panel.append(controls, hint, list, note);
+    const actions = node("div", "timeline-actions");
+    const icsBtn = node("button", "link-btn timeline-ics-btn", L("timelineIcs"));
+    icsBtn.type = "button";
+    icsBtn.disabled = true;
+    actions.append(icsBtn);
+    panel.append(controls, hint, list, actions, note);
+    let latest = { rows: [], date: "", lead: 12 };
+
+    icsBtn.addEventListener("click", () => {
+      if (!window.TWIFATimelineIcs || !latest.rows.length) return;
+      const source = (g.official_links || [])[0];
+      const official = source && source.url ? source.url : "";
+      const events = latest.rows.map((row, index) => {
+        const dateStr = localIsoDate(row.date);
+        const stepTitle = row.step[`title_${zh()}`] || row.step.title_zh || "";
+        const stepDetail = row.step[`detail_${zh()}`] || row.step.detail_zh || "";
+        const description = [
+          stepDetail,
+          `${L("timelineDate")}: ${latest.date}`,
+          `${L("timelineLead")}: ${latest.lead}`,
+          official,
+          L("timelineNote"),
+        ].filter(Boolean).join("\n");
+        return {
+          uid: `visa-${g.id}-${dateStr.replace(/-/g, "")}-${index}@theworldisflatagain`,
+          date: dateStr,
+          summary: `${guideTitle(g)} · ${stepTitle}`,
+          description,
+        };
+      });
+      const ics = window.TWIFATimelineIcs.build({ name: `${guideTitle(g)} — ${L("timeline")}`, events });
+      if (!ics) return;
+      downloadFile(window.TWIFATimelineIcs.filename(g.id, latest.date, lang), ics, "text/calendar;charset=utf-8");
+    });
 
     const update = () => {
       const lead = Math.max(1, Math.min(52, Number(leadInput.value) || 12));
       const value = { date: dateInput.value, lead };
       writeTimeline(g.id, value);
       const rows = computeTimeline(g, value.date, lead);
+      latest = { rows, date: value.date, lead };
+      icsBtn.disabled = !rows.length;
       list.textContent = "";
       if (!rows.length) {
         list.hidden = true;
@@ -997,7 +1037,7 @@
         const li = document.createElement("li");
         const head = node("div", "timeline-head");
         const time = document.createElement("time");
-        time.dateTime = row.date.toISOString().slice(0, 10);
+        time.dateTime = localIsoDate(row.date);
         time.textContent = formatDate(row.date);
         head.append(time, node("span", "timeline-week", `${row.weeksBefore} ${L("timelineWeeks")}`));
         li.append(

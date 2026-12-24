@@ -294,6 +294,8 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 .timeline-list strong { color: var(--ink); font-size: 14px; }
 .timeline-list li > span { color: var(--dim); font-size: 13px; }
 .timeline-note { margin: 12px 0 0; color: var(--dim); font-size: 12px; }
+.timeline-actions { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.link-btn:disabled { opacity: .45; cursor: not-allowed; }
 .doc-list li.doc-item { padding: 0; }
 .doc-check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; cursor: pointer; }
 .doc-check input { margin-top: 4px; accent-color: var(--gold); flex: none; }
@@ -394,7 +396,7 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 
 @media print {
   body { background: #fff; color: #000; }
-  .bar, .hero, .guide-nav, .guide-actions, .guide-toc, .foot, .link-btn, .doc-actions, .timeline-controls, .form-note-inline { display: none !important; }
+  .bar, .hero, .guide-nav, .guide-actions, .guide-toc, .foot, .link-btn, .doc-actions, .timeline-controls, .timeline-actions, .form-note-inline { display: none !important; }
   body.compare-open .guide-layout { display: none !important; }
   main { max-width: none; padding: 0; }
   .guide { border: none; background: #fff; padding: 0; }

@@ -77,6 +77,7 @@
     startDate: T("目标日期", "Target date"),
     leadWeeks: T("提前周数", "Weeks ahead"),
     timelineEmpty: T("先选择目标日期，即可生成倒推时间线。", "Pick a target date to generate a backward timeline."),
+    timelineIcs: T("导出日历 (.ics)", "Export calendar (.ics)"),
     clearChecked: T("清除勾选", "Clear checks"),
     myTitle: T("我的申请", "My applications"),
     myLead: T("这里是你收藏的指南和本机上的准备进度；不会上传到任何服务器。", "Saved guides and local preparation progress; nothing is uploaded."),
@@ -701,6 +702,29 @@
     return sec;
   }
 
+  function buildTimelineIcs(guide, rows, date, lead) {
+    if (!window.TWIFATimelineIcs || !rows.length) return "";
+    const source = (guide.official_links || [])[0];
+    const official = source && source.url ? source.url : "";
+    const events = rows.map((row, index) => {
+      const step = (guide.steps || [])[index] || {};
+      const detail = pick(step, "detail");
+      const description = [
+        detail,
+        `${t("startDate")}: ${date}`,
+        `${t("leadWeeks")}: ${lead}`,
+        official,
+      ].filter(Boolean).join("\n");
+      return {
+        uid: `yqbao-${guide.id}-${row.date.replace(/-/g, "")}-${index}@theworldisflatagain`,
+        date: row.date,
+        summary: `${guideTitle(guide)} · ${row.title}`,
+        description,
+      };
+    });
+    return window.TWIFATimelineIcs.build({ name: `${guideTitle(guide)} — ${t("timeline")}`, events });
+  }
+
   function renderTimeline(guide) {
     const sec = section(t("timeline"));
     sec.append(el("p", "section-sub", t("timelineHint")));
@@ -727,12 +751,29 @@
     sec.append(grid);
     const empty = el("p", "muted", t("timelineEmpty"));
     const list = el("ol", "timeline-list");
+    let latestRows = [];
+
+    const icsBtn = button(t("timelineIcs"), "pill-btn timeline-ics-btn", () => {
+      const lead = Math.min(52, Math.max(1, Math.round(Number(leadInput.value) || 8)));
+      const ics = buildTimelineIcs(guide, latestRows, dateInput.value, lead);
+      if (!ics) return;
+      downloadLocalFile(
+        window.TWIFATimelineIcs.filename(guide.id, dateInput.value, state.lang),
+        ics,
+        "text/calendar;charset=utf-8",
+      );
+    });
+    icsBtn.disabled = true;
+    const actions = el("div", "timeline-actions");
+    actions.append(icsBtn);
 
     function update() {
       const lead = Math.min(52, Math.max(1, Math.round(Number(leadInput.value) || 8)));
       const value = { date: dateInput.value, lead };
       writeTimeline(guide.id, value);
       const rows = computeTimeline(guide, value.date, lead);
+      latestRows = rows;
+      icsBtn.disabled = !rows.length;
       list.textContent = "";
       empty.hidden = rows.length > 0;
       for (const row of rows) {
@@ -748,8 +789,8 @@
       update();
     });
     leadInput.addEventListener("change", update);
+    sec.append(empty, list, actions);
     update();
-    sec.append(empty, list);
     return sec;
   }
 
