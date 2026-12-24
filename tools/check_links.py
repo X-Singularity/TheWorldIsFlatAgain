@@ -49,6 +49,11 @@ def urls_from_guides(data: dict) -> dict[str, set[str]]:
             url = link.get("source_url")
             if isinstance(url, str) and url.startswith(("http://", "https://")):
                 out.setdefault(url, set()).add(f"guide:{gid}:extended:{link.get('url', '?')}")
+        for group in (guide.get("invitation_letters") or {}).get("groups", []):
+            for item in group.get("items", []):
+                url = item.get("url")
+                if isinstance(url, str) and url.startswith(("http://", "https://")):
+                    out.setdefault(url, set()).add(f"guide:{gid}:invitation:{item.get('name_en', '?')}")
     return out
 
 

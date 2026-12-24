@@ -154,6 +154,7 @@ class VisaGuideDataTest(unittest.TestCase):
             for item in group["items"]:
                 for base in ("name", "city", "dates", "note"):
                     self.assertTrue(item.get(f"{base}_zh") and item.get(f"{base}_en"), (base, item))
+                self.assertTrue(item.get("url", "").startswith("https://"), item)
                 invite_names.append(item["name_en"])
         joined = " | ".join(invite_names)
         for expected in ("CES", "NAMM Show", "Display Week", "IBS", "AHR Expo", "AAPEX",
@@ -179,6 +180,11 @@ class VisaGuideDataTest(unittest.TestCase):
         for email in ("enquiries@techexevent.com", "info@devnetwork.com",
                       "expowest@newhope.com", "registration@andmore.com"):
             self.assertIn(email, joined_apply)
+        joined_urls = " ".join(item["url"] for group in invite["groups"] for item in group["items"])
+        for host in ("ces.tech", "nvidia.com/gtc", "aidevworld.com", "chi2027.acm.org",
+                     "sxsw.com", "expowest.com", "lasvegasmarket.com", "nynow.com",
+                     "toyfairny.com", "convention.bio.org", "easa.com/convention"):
+            self.assertIn(host, joined_urls)
         self.assertTrue(invite.get("reminders"))
         for reminder in invite["reminders"]:
             self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)
@@ -448,6 +454,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("timeline-ics-btn", visa_js)
         self.assertIn("localIsoDate", visa_js)
         self.assertIn("invitation_letters", visa_js)
+        self.assertIn("invitationSite", visa_js)
+        self.assertIn("invite-site", visa_js)
         self.assertIn("renderInvitationLetters", visa_js)
         self.assertIn("renderDeepService", visa_js)
         self.assertIn("deepService", visa_js)
@@ -478,6 +486,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".backup-preview", visa_css)
         self.assertIn(".timeline-actions", visa_css)
         self.assertIn(".invite-grid", visa_css)
+        self.assertIn(".invite-site", visa_css)
         self.assertIn(".deep-service", visa_css)
         self.assertIn(".invite-card", visa_css)
         self.assertIn(".sample-box", visa_css)

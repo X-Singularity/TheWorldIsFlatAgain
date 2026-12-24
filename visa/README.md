@@ -106,7 +106,7 @@ Rules for adding or updating a guide:
   is indexed by cross-guide search and is shown in 易签宝.
 - The US guide may carry `invitation_letters`: grouped trade-show/conference
   entries (`title_zh/en`, `intro_zh/en`, `groups[].title_zh/en`,
-  `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en`, optional
+  `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en/url`, optional
   `status_zh/en`, `apply_zh/en`, `lead_zh/en`, `reminders[].zh/en`)
   describing visa support letters. It is rendered as its own section, included
   in cross-guide search and the same data is shown in 易签宝.
