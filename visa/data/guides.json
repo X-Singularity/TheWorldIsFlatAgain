@@ -469,6 +469,188 @@
             "en": "Group-travel companies often help coordinate letters from organisers for Chinese companies applying in batches; verify the official process with the organiser and agent."
           }
         ]
+      },
+      "administrative_processing": {
+        "title_zh": "行政审核（Administrative Processing / 221(g)）",
+        "title_en": "Administrative Processing (221(g))",
+        "summary_zh": "面签当场不能给结果时，领事官可能给 221(g) 通知，案子转到后台多部门再做补充核查；这不是直接拒签，但时间不可控。",
+        "summary_en": "When no decision can be made at the interview, the consular officer may issue a 221(g) notice and send the case for additional checks across departments; this is not an automatic refusal, but timing is uncertain.",
+        "sections": [
+          {
+            "title_zh": "基本流程",
+            "title_en": "How it works",
+            "items": [
+              {
+                "zh": "面签结束后，如需补充核查，领事官可能给你 221(g) 通知；CEAC 状态可能显示为 Administrative Processing。",
+                "en": "After the interview, the consular officer may issue a 221(g) notice if further checks are needed; the CEAC status may show Administrative Processing."
+              },
+              {
+                "zh": "领馆可能需要其他部门（包括国务院及相关安全/技术核查渠道）给出意见，再回来决定是否签发签证。",
+                "en": "The consulate may need input from other departments (including the Department of State and relevant security/technical review channels) before deciding whether to issue the visa."
+              },
+              {
+                "zh": "常见类型包括材料补件、名字比对、安全咨询意见（SAO）；历史上针对敏感技术的专项核查常被称为 MANTIS，但通知一般只会写“administrative processing”。",
+                "en": "Common categories include document requests, name checks and Security Advisory Opinions (SAO); historical reviews of sensitive technologies were often called MANTIS, but notices generally only say “administrative processing”."
+              }
+            ]
+          },
+          {
+            "title_zh": "哪些技术背景更常见",
+            "title_en": "Technical backgrounds more often reviewed",
+            "items": [
+              {
+                "zh": "美国可能对部分技术领域进行更深入的技术背景核验，例如大模型、高性能计算、芯片、机器人、信号处理、某些自动化及国防相关方向。",
+                "en": "The U.S. may conduct deeper technical background checks in some fields, such as large models, high-performance computing, chips, robotics, signal processing, certain automation and defence-related areas."
+              },
+              {
+                "zh": "如果工作、论文、项目、公司业务或赴美参会主题涉及 AI、GPU、嵌入式、算法、芯片等方向，领事可能询问职责、项目用途、合作方、论文或产品资料，后续也可能要求 CV、发表清单或项目说明。",
+                "en": "If your work, papers, projects, company business or conference topic involves AI, GPUs, embedded systems, algorithms or chips, the officer may ask about your role, project use, partners, papers or product materials, and may later request a CV, publication list or project description."
+              },
+              {
+                "zh": "这不代表申请人一定有问题，但属于高关注方向；按要求如实准备并提交材料即可。",
+                "en": "This does not mean the applicant has a problem, but these are high-scrutiny areas; prepare truthful materials and respond as requested."
+              }
+            ]
+          },
+          {
+            "title_zh": "时间与结果",
+            "title_en": "Timing and outcomes",
+            "items": [
+              {
+                "zh": "时长没有固定保证：有的几周、有的拖数月，官方没有承诺时限；通常只能按要求提交材料并等待，无法直接催促。",
+                "en": "There is no guaranteed timeframe: some cases take weeks and others months, and no fixed limit is promised; usually you can only submit requested documents and wait, without a way to expedite."
+              },
+              {
+                "zh": "结果可能是通过并发签证，也可能最终判定不符合而拒签；一旦进入长时间审核，很容易赶不上会议或行程日期。",
+                "en": "The outcome may be visa issuance or, after review, refusal; a long review can easily make you miss a conference or travel date."
+              }
+            ]
+          },
+          {
+            "title_zh": "与展会邀请函的区别",
+            "title_en": "How it differs from an invitation letter",
+            "items": [
+              {
+                "zh": "展会邀请函只是证明赴美参会目的，不能豁免行政审核；行政审核是独立的安全/背景核查流程，与有没有邀请函是两件事。",
+                "en": "A trade-show invitation letter only supports the purpose of attending; it does not exempt you from administrative processing. Administrative processing is a separate security/background review from having an invitation letter."
+              }
+            ]
+          },
+          {
+            "title_zh": "实操建议",
+            "title_en": "Practical tips",
+            "items": [
+              {
+                "zh": "如背景涉及 AI/技术，备好简洁英文简历、项目说明、会议日程和公司业务介绍，提前理清工作内容与商用/通用技术的区别。",
+                "en": "If your background involves AI or technology, prepare a concise English CV, project description, conference schedule and company overview, and be ready to explain your work and its commercial/general-purpose context."
+              },
+              {
+                "zh": "面签回答应简洁、如实，围绕真实行程和背景；不要主动展开无关细节，但不得隐瞒事实或作虚假陈述。",
+                "en": "Keep interview answers concise and truthful, focused on your real trip and background; do not volunteer unrelated details, but never conceal facts or make false statements."
+              }
+            ]
+          }
+        ],
+        "sample_answers": {
+          "title_zh": "AI 科技展会面签说明示例（按需使用）",
+          "title_en": "Sample concise answers for an AI conference (use if applicable)",
+          "note_zh": "以下仅为真实背景与行程相符时的简洁表达示例；回答须与 DS-160、邀请函、在职/在读证明和公司材料一致，不得虚假陈述或隐瞒真实情况。",
+          "note_en": "These are concise examples only when they match your real background and itinerary; answers must be consistent with your DS-160, invitation letter, employment/enrolment proof and company materials. Do not misrepresent or conceal facts.",
+          "items": [
+            {
+              "title_zh": "版本 1：简洁优先（推荐）",
+              "title_en": "Option 1: concise (recommended)",
+              "en": "I am going to attend AI DevWorld in Santa Clara. This is a commercial industry conference. I plan to learn about mainstream AI application technologies, exchange ideas with industry practitioners, and look for potential business cooperation. I will return to China after the conference. My job focuses on general commercial AI software development, not military or restricted technology.",
+              "zh": "我要去圣克拉拉参加 AI DevWorld。这是一个商业行业会议。我打算了解主流 AI 应用技术、和行业同行交流，寻找潜在商务合作。会议结束后我会回国。我的工作是通用商用 AI 软件开发，不涉及军用或受限技术。"
+            },
+            {
+              "title_zh": "版本 2：如被追问工作细节",
+              "title_en": "Option 2: if asked about your work",
+              "en": "I work on general-purpose AI software for civilian business scenarios. I do not engage in restricted algorithms, high-performance computing for military use, or any export-controlled technology. I only attend this conference to learn market trends and commercial products. I have stable employment and family ties in China, and I will come back on time.",
+              "zh": "我从事面向民用商业场景的通用 AI 软件。不做受限算法、军用高性能计算，以及任何出口管制技术。我参加这个会议只是了解市场趋势和商用产品。我在国内有稳定工作和家庭，会按时回国。"
+            }
+          ]
+        }
+      },
+      "b1b2_purposes": {
+        "title_zh": "B1/B2 常见合法目的",
+        "title_en": "Common legitimate B1/B2 purposes",
+        "intro_zh": "B1/B2 适用于短期商务访问或旅游、探亲、医疗等；不得用于在美国受雇工作或长期学位学习。以下目的需与真实行程和材料一致。",
+        "intro_en": "B1/B2 covers short business visits and tourism, family visits or medical treatment; it cannot be used for U.S. employment or long-term degree study. Purposes below must match your real trip and documents.",
+        "groups": [
+          {
+            "title_zh": "商务类（B-1 常见）",
+            "title_en": "Business (common B-1)",
+            "items": [
+              {
+                "zh": "参加会议、行业展会、商务洽谈、合同签署、拜访客户/供应商或合作伙伴。",
+                "en": "Attending conferences, trade shows, business meetings, signing contracts, or visiting clients, suppliers or partners."
+              },
+              {
+                "zh": "短期专业咨询、商务培训或研讨会（非学位课程、非在美受雇工作）；具体是否适用需按官方分类核对。",
+                "en": "Short professional consultations, business training or seminars (not degree study or U.S. employment); confirm the proper category officially."
+              },
+              {
+                "zh": "参加体育、文化或专业交流活动（如适用），以及与商务相关的短期考察。",
+                "en": "Participating in sports, cultural or professional exchange events where applicable, and short business-related visits."
+              }
+            ]
+          },
+          {
+            "title_zh": "旅游/探亲/医疗类（B-2 常见）",
+            "title_en": "Tourism, family and medical (common B-2)",
+            "items": [
+              {
+                "zh": "旅游观光、度假、短期休闲旅行。",
+                "en": "Tourism, holidays and short leisure travel."
+              },
+              {
+                "zh": "探亲访友、参加毕业典礼或家庭活动。",
+                "en": "Visiting relatives or friends, attending graduations or family events."
+              },
+              {
+                "zh": "赴美就医、体检或接受短期医疗咨询（需真实医疗安排和资金证明）。",
+                "en": "Medical treatment, check-ups or short medical consultations with genuine arrangements and funding evidence."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "B1/B2 不得用于在美受雇工作或长期学位学习；如目的为工作、留学或长期居留，应选择对应签证类别。",
+            "en": "B1/B2 cannot be used for U.S. employment or long-term degree study; choose the matching visa category for work, study or long-term residence."
+          },
+          {
+            "zh": "面签时如实、简洁说明赴美目的和行程；回答应与 DS-160、邀请函、在职/在读证明等材料一致，不要虚假陈述。",
+            "en": "Explain your purpose and itinerary truthfully and concisely; answers must match your DS-160, invitation letter, employment/enrolment proof and other documents. Do not misrepresent."
+          },
+          {
+            "zh": "无论何种目的，都需要证明行程短期、资金充足及与国内的约束力（工作、家庭、学业等）。",
+            "en": "For any purpose, show a short trip, sufficient funds and ties to China (employment, family, study, etc.)."
+          }
+        ]
+      },
+      "student_leave_letter": {
+        "title_zh": "在读学生准假证明（英文模板）",
+        "title_en": "Student leave approval letter (English template)",
+        "intro_zh": "适用于在读学生随父母/家人短期赴美旅游或探亲；可打印在学校抬头纸上，请学校填写完整并盖章。",
+        "intro_en": "For enrolled students travelling to the U.S. with parents/family for a short visit; print on school letterhead, complete all fields and obtain the school seal.",
+        "template_en": "To: U.S. Consulate General\nDate: ____________\n\nThis is to certify that [Full Name of Student], passport number: [Passport No.], is a student in Grade ___, Class ___, at our school.\n\nThe student plans to travel to the United States with his/her parents during the school holiday, from [Start Date] to [End Date].\nOur school approves this leave. We guarantee that he/she will return to China on schedule and resume classes immediately after the trip.\n\nShould you have any questions, please contact us.\n\nSchool Name: ________________________\nSchool Address: ______________________\nContact Phone: _______________________\nSignature of Principal / Administrator: ____________\nSchool Seal:",
+        "template_zh": "致美国总领事馆：\n日期：____________\n\n兹证明学生【姓名】，护照号：【护照号】，是我校 __ 年级 __ 班在读学生。\n\n该生计划随父母于【起始日期】至【结束日期】前往美国旅行。\n我校同意其假期出行。我们保证该生按期回国，并按时返校上课。\n\n如有疑问，请联系我校。\n\n学校名称：________________________\n学校地址：______________________\n联系电话：_______________________\n负责人签字：____________\n学校公章：",
+        "tips": [
+          {
+            "zh": "尽量用学校抬头纸打印；",
+            "en": "Print on school letterhead where possible."
+          },
+          {
+            "zh": "日期、姓名、护照号、年级和出行时间全部填写准确；",
+            "en": "Complete every field accurately: name, passport number, grade, dates and trip period."
+          },
+          {
+            "zh": "如有多个孩子，请分别为每个孩子开具一份证明。",
+            "en": "Issue a separate letter for each child."
+          }
+        ]
       }
     },
     {

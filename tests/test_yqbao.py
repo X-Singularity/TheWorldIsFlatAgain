@@ -86,6 +86,12 @@ class YqbaoAppTest(unittest.TestCase):
             "dest-compare",
             "renderInvitationSection",
             "invitationLetters",
+            "renderAdminProcessing",
+            "renderB1B2Purposes",
+            "renderStudentLeaveLetter",
+            "administrative_processing",
+            "b1b2_purposes",
+            "student_leave_letter",
             "innerHTML",
         ):
             if needle == "innerHTML":
@@ -97,7 +103,7 @@ class YqbaoAppTest(unittest.TestCase):
         for needle in ("clearLocalData", "window.confirm", "readChecks", "writeChecks",
                        "readTimeline", "computeTimeline", "toggleMy", "local-first"):
             self.assertIn(needle, script)
-        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
+        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", ".sample-box", ".template-box", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
             self.assertIn(needle, css)
 
     def test_service_worker_caches_shell_and_data(self):
