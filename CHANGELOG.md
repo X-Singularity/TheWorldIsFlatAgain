@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.28 — 2026-12-24
+
+- Added visa guide comparison to 易签宝: compare checkboxes on Guides cards
+  (max 3), a selection bar, `#compare/ca,uk` hash deep links, a mobile-friendly
+  horizontally scrollable comparison table (summary, tags, update date,
+  official links, types, steps, documents, fees/timing, planning links and QS
+  university reference), per-column remove controls, clipboard summary copy and
+  a link to the full `/visa/?compare=...` view.
+- Updated 易签宝 documentation, root README and tests.
+
 ## v0.5.27 — 2026-12-24
 
 - Added a **preparation progress and countdown overview** to 易签宝: the home
