@@ -4995,6 +4995,669 @@
         "work",
         "family"
       ]
+    },
+    {
+      "id": "mv",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "马尔代夫签证",
+      "title_en": "Maldives visa",
+      "subtitle_zh": "旅游、访问、学生、工作与家庭居留",
+      "subtitle_en": "Tourism, visits, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴马尔代夫通常按马尔代夫移民局最新规定办理旅游/访问短期停留许可，并按要求完成 IMUGA 旅客申报；学生、工作、家庭及长期居留需学校、雇主或担保人支持并办理相应签证/许可。政策、停留期、费用和入境要求会调整，请以马尔代夫移民局、IMUGA 旅客申报系统、外交部和驻华使领馆最新说明为准。",
+      "summary_en": "Mainland Chinese travellers to the Maldives normally obtain a short-term tourism/visit stay permission under current Maldives Immigration rules and complete the IMUGA traveller declaration where required; students, workers and family residents need school, employer or sponsor support and the matching visa/permit. Policy, stay periods, fees and entry requirements change; follow Maldives Immigration, the IMUGA declaration portal, the Ministry of Foreign Affairs and missions in China.",
+      "official_links": [
+        {
+          "label_zh": "马尔代夫移民局",
+          "label_en": "Maldives Immigration",
+          "url": "https://www.immigration.gov.mv/"
+        },
+        {
+          "label_zh": "IMUGA 马尔代夫旅客申报系统",
+          "label_en": "IMUGA Maldives traveller declaration portal",
+          "url": "https://imuga.immigration.gov.mv/"
+        },
+        {
+          "label_zh": "马尔代夫外交部",
+          "label_en": "Ministry of Foreign Affairs of the Maldives",
+          "url": "https://www.foreign.gov.mv/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴马尔代夫目的与停留类别相符（旅游/访问、学生、工作、家庭等），并核对马尔代夫移民局、IMUGA 门户、外交部和驻华使领馆最新规则。",
+          "en": "Your purpose matches the applicable stay category (tourism/visit, study, work, family, etc.) and current Maldives Immigration, IMUGA, foreign ministry and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、往返或续程机票、住宿（酒店或岛屿度假村）和资金证明，并按官方要求提交 IMUGA 旅客申报。",
+          "en": "Tourism/visit travellers usually need a valid passport, return/onward ticket, accommodation (hotel or island resort) and funds, plus the IMUGA traveller declaration where required."
+        },
+        {
+          "zh": "学生、工作或家庭长期居留通常需要学校录取/支持、雇主工作许可或担保，以及家庭关系和担保人材料。",
+          "en": "Study, work or family long-term residence normally requires school admission/support, an employer work permit or sponsorship, and family relationship and sponsor evidence."
+        },
+        {
+          "zh": "出发前核对护照有效期、姓名和护照号、机票与住宿、IMUGA 确认、保险/健康要求及入境口岸；最终入境和停留期由移民官员确定。",
+          "en": "Before departure check passport validity, name and passport number, flights and accommodation, IMUGA confirmation, insurance/health requirements and entry port; immigration officers decide final entry and stay."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问短期停留许可",
+          "name_en": "Tourism / visit short-term stay permission",
+          "desc_zh": "旅游、探亲或短期访问通常按马尔代夫移民局规定办理短期停留许可，行前按要求完成 IMUGA 申报；是否可入境及获准停留期以移民局最新规定和入境章为准。",
+          "desc_en": "Tourism, family visits or short visits normally follow Maldives Immigration rules for a short-term stay permission, with the IMUGA declaration completed where required; admission and granted stay follow current rules and the entry stamp."
+        },
+        {
+          "name_zh": "商务/访问类别",
+          "name_en": "Business / visit category",
+          "desc_zh": "短期商务会议、洽谈或访问一般按访问类别办理，需说明目的和行程；不得从事未经许可的工作或经营活动。",
+          "desc_en": "Short business meetings, negotiations or visits generally use the visit category with purpose and itinerary evidence; unauthorised work or business activity is not permitted."
+        },
+        {
+          "name_zh": "学生签证/学生居留",
+          "name_en": "Student visa / study residence",
+          "desc_zh": "在马尔代夫认可教育机构就读需录取和学校支持，并按移民局要求办理学生签证或居留许可。",
+          "desc_en": "Study at a recognised Maldivian institution requires admission and school support, plus a student visa or residence permit under Immigration rules."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "受雇工作需雇主工作许可和担保；家庭/受养人需关系与担保材料，按马尔代夫移民局规定办理相应签证或居留许可。",
+          "desc_en": "Employment requires an employer work permit and sponsorship; family/dependants need relationship and sponsor evidence and the matching visa or residence permit under Maldives Immigration rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与停留类别",
+          "title_en": "Confirm purpose and stay category",
+          "detail_zh": "查看马尔代夫移民局、IMUGA 门户、外交部和驻华使领馆页面，确认适用的旅游/访问、学生、工作或家庭类别及最新入境要求。",
+          "detail_en": "Check Maldives Immigration, the IMUGA portal, the foreign ministry and missions in China to confirm whether tourism/visit, study, work or family rules apply and what entry requirements are current."
+        },
+        {
+          "title_zh": "准备行程与申请材料",
+          "title_en": "Prepare itinerary and documents",
+          "detail_zh": "准备护照、照片（如要求）、往返或续程机票、酒店/岛屿住宿和资金证明；长期类别补充录取、雇佣/工作许可或家庭担保材料。",
+          "detail_en": "Prepare passport, photos if required, return/onward tickets, hotel/island accommodation and funds; long-term categories add admission, employment/work-permit or family sponsorship documents."
+        },
+        {
+          "title_zh": "提交 IMUGA 申报或长期类别申请",
+          "title_en": "Submit IMUGA declaration or long-term application",
+          "detail_zh": "按马尔代夫移民局要求在规定时间内通过官方 IMUGA 门户提交旅客申报；学生/工作/家庭按学校、雇主、担保人或使领馆指引提交申请。",
+          "detail_en": "Submit the traveller declaration through the official IMUGA portal within the required time; study/work/family applicants apply through school, employer, sponsor or mission guidance."
+        },
+        {
+          "title_zh": "保存确认并核对信息",
+          "title_en": "Save confirmations and check details",
+          "detail_zh": "保存 IMUGA 确认、机票住宿和批准文件，核对姓名、护照号、有效期、入境口岸和停留期；警惕仿冒网站和非官方代办。",
+          "detail_en": "Keep the IMUGA confirmation, flight/accommodation and approvals, and check name, passport number, validity, entry port and stay; avoid lookalike sites and unofficial agents."
+        },
+        {
+          "title_zh": "入境后核对停留期并办理长期手续",
+          "title_en": "Check stay on entry and complete long-term formalities",
+          "detail_zh": "入境时核对入境章和获准停留期；长期学习/工作/居留者按移民局要求办理签证、居留或登记；需要延期时在到期前向官方申请。",
+          "detail_en": "Check the entry stamp and granted stay at entry; long-term students/workers/residents complete visas, residence or registration with Immigration, and apply officially before expiry if an extension is needed."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以马尔代夫移民局和航空公司最新规定为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against current Maldives Immigration and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 IMUGA、移民局或使领馆要求准备符合规格的照片、申报确认或申请表。",
+          "detail_en": "Provide a compliant photo, declaration confirmation or application form as required by IMUGA, Immigration or the mission."
+        },
+        {
+          "name_zh": "往返/续程机票与住宿证明",
+          "name_en": "Return/onward ticket and accommodation",
+          "detail_zh": "准备往返或续程机票，以及酒店、度假村或岛屿住宿确认。",
+          "detail_en": "Prepare return/onward tickets plus hotel, resort or island accommodation confirmation."
+        },
+        {
+          "name_zh": "资金证明",
+          "name_en": "Proof of funds",
+          "detail_zh": "按官方要求准备足以支付停留期间费用的资金或支付能力证明。",
+          "detail_en": "Prepare evidence of funds or payment capacity sufficient for the stay as required officially."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可/担保；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work permit/sponsorship; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险、健康材料与旧记录（如适用）",
+          "name_en": "Travel insurance, health documents and old records (if applicable)",
+          "detail_zh": "按官方、住宿方或航空公司要求准备保险、健康申报、旧签证或出入境记录。",
+          "detail_en": "Prepare insurance, health declarations, old visas or travel records if required by officials, accommodation providers or airlines."
+        }
+      ],
+      "fees": {
+        "zh": "旅游/访问、学生、工作、家庭居留及延期等费用按马尔代夫官方标准收取，可能另计加急、保险、翻译或担保服务费；具体金额和支付方式以马尔代夫移民局、IMUGA 或使领馆官方渠道为准。",
+        "en": "Tourism/visit, student, work, family residence and extension fees follow official Maldivian standards, with possible expedited, insurance, translation or sponsorship-service costs; check Maldives Immigration, IMUGA or mission channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "短期旅游/访问的入境检查和 IMUGA 申报安排、长期签证/工作许可及居留审理时间会变化；请预留时间，并以马尔代夫移民局、IMUGA 门户和驻华使领馆最新说明为准。",
+        "en": "Entry processing and IMUGA declaration timing for short visits, and long-term visa/work-permit/residence processing, change; allow time and follow current Maldives Immigration, IMUGA and mission guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、获准停留期和许可条件；停留期以入境章为准，不要逾期停留。",
+          "en": "At entry check the entry stamp, granted stay and conditions; the entry stamp controls your stay, so do not overstay."
+        },
+        {
+          "zh": "长期学习、工作或居留者按马尔代夫移民局要求办理签证、工作许可、居留或登记，并随身携带或保存证明。",
+          "en": "Long-term students, workers and residents complete visas, work permits, residence or registration under Maldives Immigration rules and carry or keep evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向马尔代夫移民局确认；逾期停留或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Maldives Immigration in advance; overstaying or unauthorised work can lead to fines, deportation and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去马尔代夫旅游需要提前办签证吗？",
+          "q_en": "Do Chinese passport holders need a visa in advance for Maldives tourism?",
+          "a_zh": "取决于马尔代夫移民局最新规定；旅游/访问通常按官方短期停留许可安排并在行前完成 IMUGA 申报。请核对马尔代夫移民局、IMUGA 门户和驻华使领馆最新说明。",
+          "a_en": "It depends on current Maldives Immigration rules; tourism/visit normally follows the official short-term stay permission with an IMUGA declaration where required. Check Maldives Immigration, IMUGA and missions in China."
+        },
+        {
+          "q_zh": "IMUGA 旅客申报是什么？在哪里提交？",
+          "q_en": "What is the IMUGA traveller declaration and where do I submit it?",
+          "a_zh": "IMUGA 是马尔代夫官方旅客申报系统，用于按要求提交抵达/离境等申报信息；请只使用官方 imuga.immigration.gov.mv 门户，并保存提交确认。",
+          "a_en": "IMUGA is the official Maldives traveller declaration system for submitting arrival/departure details where required; use only the official imuga.immigration.gov.mv portal and keep the confirmation."
+        },
+        {
+          "q_zh": "旅游停留许可可以在马尔代夫工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist stay permission in the Maldives?",
+          "a_zh": "不可以。工作需雇主工作许可/担保，长期学习需学校支持的学生签证或居留许可；旅游/访问许可只适用于短期访问活动。",
+          "a_en": "No. Work requires an employer work permit/sponsorship, and long-term study requires a school-sponsored student visa or residence permit; tourism/visit permission covers short visits only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分类别可能按马尔代夫移民局规定申请延期，是否可行和可延长时间取决于类别；请在到期前向移民局核对流程并提交申请。",
+          "a_en": "Some categories may be extendable under Maldives Immigration rules, depending on the category and allowed duration; check the procedure and apply with Immigration before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "马尔代夫入境政策、停留期、费用、IMUGA 申报要求和入境口岸会调整，请在购票和出发前核对马尔代夫移民局、IMUGA 门户、外交部及驻华使领馆最新说明。",
+          "en": "Maldives entry policy, stay periods, fees, IMUGA requirements and entry ports change; check Maldives Immigration, the IMUGA portal, the foreign ministry and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方移民局/IMUGA 域名或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游访问身份下工作。",
+          "en": "Use only official Immigration/IMUGA domains or legitimate mission/sponsor channels; do not buy false work/residence documents or work while on a tourist/visit status."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "马尔代夫短期旅游/访问通常通过入境时短期停留许可和官方 IMUGA 申报办理，不按中国领区递交；需要使领馆办理的签证/领事事项按马尔代夫驻华使领馆公布辖区预约办理。",
+        "districts_en": "Short Maldives tourism/visit stays generally use the short-term stay permission at entry and the official IMUGA declaration rather than Chinese consular districts; visas and consular matters requiring a mission follow the districts published by Maldivian missions in China.",
+        "booking_zh": "行前按移民局要求通过官方 IMUGA 门户提交申报；学生/工作/家庭等长期类别按学校、雇主或担保人指引，向马尔代夫移民局或驻华使领馆提交申请和预约，并保存确认与收据。",
+        "booking_en": "Submit the declaration via the official IMUGA portal as required before travel; long-term study/work/family categories follow school, employer or sponsor guidance and apply or book with Maldives Immigration or a mission in China, keeping confirmations and receipts.",
+        "notes_zh": "核对网站是否为官方移民局/IMUGA 域名，检查姓名、护照号、有效期、入境口岸、停留期和酒店/岛屿住宿信息；警惕非官方代办。",
+        "notes_en": "Confirm the site is an official Immigration/IMUGA domain and check name, passport number, validity, entry port, stay and hotel/island accommodation; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "np",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "尼泊尔签证",
+      "title_en": "Nepal visa",
+      "subtitle_zh": "旅游、徒步访问、学生、工作与家庭居留",
+      "subtitle_en": "Tourism, trekking visits, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴尼泊尔旅游通常可按尼泊尔移民局规定在指定口岸办理落地签，或通过移民局官方在线系统提前申请签证；徒步/登山等还需按官方要求办理相应许可。学生、工作、家庭及长期居留需学校、雇主或担保人支持并办理相应签证或居留许可。政策、口岸、费用和停留期会调整，请以尼泊尔移民局、外交部及驻华使领馆最新说明为准。",
+      "summary_en": "Mainland Chinese travellers to Nepal can usually obtain a tourist visa on arrival at designated entry points under Nepal's Department of Immigration rules, or apply online through the official system in advance; trekking/mountaineering also requires separate permits. Students, workers and family residents need school, employer or sponsor support and the matching visa or residence permit. Policy, entry points, fees and stay periods change; follow the Department of Immigration, Ministry of Foreign Affairs and missions in China.",
+      "official_links": [
+        {
+          "label_zh": "尼泊尔移民局",
+          "label_en": "Department of Immigration, Nepal",
+          "url": "https://www.immigration.gov.np/"
+        },
+        {
+          "label_zh": "尼泊尔官方在线签证申请系统",
+          "label_en": "Nepal official online visa application system",
+          "url": "https://nepaliport.immigration.gov.np/"
+        },
+        {
+          "label_zh": "尼泊尔外交部",
+          "label_en": "Ministry of Foreign Affairs of Nepal",
+          "url": "https://mofa.gov.np/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴尼泊尔目的与签证类别相符（旅游/徒步访问、学生、工作、家庭等），并核对尼泊尔移民局、在线签证系统、外交部及驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa category (tourism/trekking visit, study, work, family, etc.) and current Department of Immigration, online visa system, foreign ministry and mission rules."
+        },
+        {
+          "zh": "旅游签证通常需要有效护照、照片、往返或续程机票、住宿/行程和资金证明；落地签适用范围、口岸、费用和停留期以尼泊尔移民局最新规定为准。",
+          "en": "Tourist visas usually need a valid passport, photo, return/onward ticket, accommodation/itinerary and funds; visa-on-arrival eligibility, entry points, fees and stay follow current Department of Immigration rules."
+        },
+        {
+          "zh": "徒步、登山或进入保护区等还需按尼泊尔官方要求办理单独许可（如徒步/保护区许可），应与旅游签证分开核对。",
+          "en": "Trekking, mountaineering or entering protected areas also requires separate permits under official Nepalese rules (such as trekking/conservation-area permits), checked separately from the tourist visa."
+        },
+        {
+          "zh": "学生、工作或家庭长期居留通常需要学校录取/支持、雇主和工作许可或家庭担保材料，并办理相应签证或居留许可。",
+          "en": "Study, work or family long-term residence normally requires school admission/support, employer and work-permit documents or family sponsorship, plus the matching visa or residence permit."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游签证（落地签/在线申请）",
+          "name_en": "Tourist visa (on arrival / online application)",
+          "desc_zh": "符合条件的旅客按尼泊尔移民局规定在指定口岸办理落地签，或通过官方在线系统提前申请；适用口岸、停留期、费用和入境次数以官方最新说明为准。",
+          "desc_en": "Eligible travellers obtain a visa on arrival at designated entry points under Department of Immigration rules or apply in advance through the official online system; entry points, stay, fees and entries follow current official guidance."
+        },
+        {
+          "name_zh": "商务/访问类别",
+          "name_en": "Business / visit category",
+          "desc_zh": "短期商务会议、洽谈或访问按相应访问类别办理，需说明目的和行程；不得从事未经许可的工作或经营活动。",
+          "desc_en": "Short business meetings, negotiations or visits use the applicable visit category with purpose and itinerary evidence; unauthorised work or business activity is not permitted."
+        },
+        {
+          "name_zh": "学生签证/学生居留",
+          "name_en": "Student visa / study residence",
+          "desc_zh": "在尼泊尔认可教育机构就读需录取和学校支持，并按移民局要求办理学生签证或居留。",
+          "desc_en": "Study at a recognised Nepalese institution requires admission and school support, plus a student visa or residence under Department of Immigration rules."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "受雇工作需雇主支持和工作许可；家庭/受养人需关系与担保材料，按尼泊尔移民局规定办理签证、居留或延期。",
+          "desc_en": "Employment requires employer support and a work permit; family/dependants need relationship and sponsor evidence and the matching visa, residence or extension under Department of Immigration rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看尼泊尔移民局、官方在线签证系统、外交部和驻华使领馆页面，确认适合落地签、在线申请还是使领馆/移民局申请，并核对徒步/登山等额外许可。",
+          "detail_en": "Check the Department of Immigration, official online visa system, foreign ministry and missions in China to confirm whether visa on arrival, online application or a mission/Immigration application fits, plus any trekking/mountaineering permits."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明和往返机票；学生/工作/家庭准备录取、雇佣/工作许可或担保关系材料，徒步者准备相应许可申请材料。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and return tickets; study/work/family cases add admission, employment/work-permit or sponsor documents, and trekkers prepare permit applications."
+        },
+        {
+          "title_zh": "在线申请、办理落地签或预约使领馆",
+          "title_en": "Apply online, obtain visa on arrival or book a mission",
+          "detail_zh": "符合条件的旅客通过移民局官方在线系统申请，或在指定口岸办理落地签；其他类别按使领馆/移民局预约和流程提交，保存申请编号、收据和批准文件。",
+          "detail_en": "Eligible travellers apply through the official online system or obtain a visa on arrival at designated ports; other categories follow mission/Immigration appointments and procedures, keeping reference numbers, receipts and approvals."
+        },
+        {
+          "title_zh": "核对签证与入境信息",
+          "title_en": "Verify visa and entry details",
+          "detail_zh": "核对签证上的姓名、护照号、有效期、入境次数和停留期，保存付款凭据；徒步/登山许可与旅游签证分开核对。",
+          "detail_en": "Check name, passport number, validity, entries and stay on the visa and keep payment receipts; check trekking/mountaineering permits separately from the tourist visa."
+        },
+        {
+          "title_zh": "入境后办理登记、许可与延期",
+          "title_en": "Complete registration, permits and extensions after arrival",
+          "detail_zh": "入境时核对入境章和停留期；长期学习/工作/居留者按移民局要求办理签证、居留或登记；徒步按官方要求携带许可；需要延期应在到期前向官方申请。",
+          "detail_en": "Check the entry stamp and stay; long-term students/workers/residents complete visas, residence or registration with Immigration; carry trekking permits as required; apply officially before expiry for extensions."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以尼泊尔移民局和航空公司最新规定为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against current Nepalese Immigration and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/在线确认",
+          "name_en": "Photo and form/online confirmation",
+          "detail_zh": "按落地签、在线系统或使领馆要求准备符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation page as required for visa on arrival, the online system or a mission."
+        },
+        {
+          "name_zh": "往返/续程机票、行程与住宿",
+          "name_en": "Return/onward ticket, itinerary and accommodation",
+          "detail_zh": "准备往返或续程机票、酒店/住址和行程说明。",
+          "detail_en": "Prepare return/onward tickets, hotel/address and an itinerary."
+        },
+        {
+          "name_zh": "资金证明",
+          "name_en": "Proof of funds",
+          "detail_zh": "按官方要求准备足以支付停留期间费用的资金或支付能力证明。",
+          "detail_en": "Prepare evidence of funds or payment capacity sufficient for the stay as required officially."
+        },
+        {
+          "name_zh": "徒步/登山/保护区许可（如适用）",
+          "name_en": "Trekking / mountaineering / conservation permits (if applicable)",
+          "detail_zh": "按尼泊尔官方旅游或保护区主管机构要求办理并携带许可和登记文件。",
+          "detail_en": "Obtain and carry permits and registration documents required by the official Nepalese tourism or conservation-area authorities."
+        },
+        {
+          "name_zh": "录取/雇佣/担保及其他材料",
+          "name_en": "Admission / employment / sponsor and other documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可；家庭准备关系和担保人证明；按需准备保险、健康材料及旧签证/出入境记录。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work permit; family applicants prepare relationship and sponsor evidence; add insurance, health documents and old visa/travel records where needed."
+        }
+      ],
+      "fees": {
+        "zh": "尼泊尔旅游签证、落地签、使领馆签证、徒步/登山许可、学生/工作/居留及延期等费用按官方标准收取，可能另计加急、保险、翻译或代办服务费；具体金额和支付方式以尼泊尔移民局、在线签证系统及使领馆官方渠道为准。",
+        "en": "Nepalese tourist visas, visas on arrival, mission visas, trekking/mountaineering permits, study/work/residence and extension fees follow official standards, with possible expedited, insurance, translation or agent-service costs; check the Department of Immigration, online visa system and mission channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "落地签口岸排队、在线/使领馆签证、徒步许可和学生/工作/居留审理时间会变化；节假日和旺季可能更久，请预留时间并核对尼泊尔移民局及使领馆最新说明。",
+        "en": "Visa-on-arrival queues, online/mission visa processing, trekking permits and study/work/residence processing change; holidays and peak seasons may take longer, so allow time and check Department of Immigration and mission guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证类别、入境次数和获准停留期；签证有效期不等于每次入境允许停留期，也不要逾期停留。",
+          "en": "At entry check the entry stamp, visa category, entries and granted stay; visa validity is not the same as the stay permitted on each entry, and do not overstay."
+        },
+        {
+          "zh": "徒步、登山或进入保护区时按官方要求携带许可和登记文件，并遵守当地规定。",
+          "en": "Carry permits and registration documents as required when trekking, mountaineering or entering protected areas, and follow local rules."
+        },
+        {
+          "zh": "长期学习、工作或居留者按尼泊尔移民局要求办理签证、居留、登记或延期；需要延期或转换身份时提前向官方确认，逾期停留可能产生罚款和入境限制。",
+          "en": "Long-term students, workers and residents complete visas, residence, registration or extensions under Department of Immigration rules; confirm extensions or status changes in advance, as overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去尼泊尔需要提前办签证吗？",
+          "q_en": "Do Chinese passport holders need to apply for a Nepal visa in advance?",
+          "a_zh": "取决于尼泊尔移民局最新规定；符合条件的旅客通常可在指定口岸办理落地签或通过官方在线系统提前申请。请查看尼泊尔移民局、在线签证系统及驻华使领馆最新说明。",
+          "a_en": "It depends on current Department of Immigration rules; eligible travellers can usually obtain a visa on arrival at designated entry points or apply online in advance. Check the Department of Immigration, online visa system and missions in China."
+        },
+        {
+          "q_zh": "去尼泊尔徒步还需要单独许可吗？",
+          "q_en": "Do I need separate permits for trekking in Nepal?",
+          "a_zh": "通常需要。徒步、登山或进入保护区可能需按尼泊尔官方要求办理相应许可和登记，应与旅游签证分开核对，并通过官方主管机构办理。",
+          "a_en": "Usually yes. Trekking, mountaineering or entering protected areas may require permits and registration under official Nepalese rules, checked separately from the tourist visa and obtained through official authorities."
+        },
+        {
+          "q_zh": "旅游签证可以在尼泊尔工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Nepal?",
+          "a_zh": "不可以。工作需雇主支持和工作许可，长期学习需学校支持的学生签证或居留；旅游签证只允许旅游/访问活动。",
+          "a_en": "No. Work requires employer support and a work permit, and long-term study requires a school-sponsored student visa or residence; a tourist visa covers tourism/visit activities only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分签证类别可按尼泊尔移民局规定申请延期，是否可行和可延长时间取决于类别；请在到期前向移民局核对流程。",
+          "a_en": "Some visa categories may be extended under Department of Immigration rules, depending on the category and allowed duration; check the procedure with Immigration before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "尼泊尔签证政策、适用口岸、停留期、费用和许可要求会调整，请在购票和出发前核对尼泊尔移民局、官方在线签证系统、外交部及驻华使领馆最新说明。",
+          "en": "Nepalese visa policy, eligible entry points, stay periods, fees and permit rules change; check the Department of Immigration, official online visa system, foreign ministry and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用尼泊尔移民局官方在线系统、正规口岸或使领馆渠道；徒步/登山许可通过官方主管机构办理，警惕仿冒网站和非官方代办。",
+          "en": "Use only the official Department of Immigration online system, designated ports or mission channels; obtain trekking/mountaineering permits through official authorities and avoid lookalike sites and unofficial agents."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续、未持所需徒步许可或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities, lacking required trekking permits or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "尼泊尔旅游签证可通过指定口岸落地签或官方在线系统申请，不按中国领区递交；需要使领馆办理的签证/领事事项按尼泊尔驻华使领馆公布辖区预约办理，徒步许可按官方主管机构规定办理。",
+        "districts_en": "Nepalese tourist visas can be obtained on arrival at designated ports or via the official online system rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Nepalese missions in China, and trekking permits follow official authority rules.",
+        "booking_zh": "符合条件的旅客通过移民局官方在线系统提交或按指定口岸流程办理落地签；其他类别按使领馆/移民局预约和流程办理，学生/工作/家庭按学校、雇主或担保人指引补充材料，保存确认和收据。",
+        "booking_en": "Eligible travellers apply through the official Immigration online system or follow visa-on-arrival procedures at designated ports; other categories follow mission/Immigration appointments, with study/work/family cases adding documents per school, employer or sponsor guidance, keeping confirmations and receipts.",
+        "notes_zh": "核对网站是否为尼泊尔移民局官方域名，检查签证上的姓名、护照号、有效期、入境次数和停留期；徒步/登山许可与签证分开核对，警惕非官方代办。",
+        "notes_en": "Confirm the site is an official Department of Immigration domain and check the visa's name, passport number, validity, entries and stay; check trekking/mountaineering permits separately from the visa and avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "la",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "老挝签证",
+      "title_en": "Laos visa",
+      "subtitle_zh": "旅游、电子签证/落地签、学生、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa/visa on arrival, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴老挝旅游可按老挝官方规定申请电子签证（e-Visa）、在指定口岸办理落地签或通过老挝驻华使领馆申请签证；适用口岸、停留期、费用和入境要求会调整。学生、工作、家庭及长期居留需学校、雇主或担保人支持并办理相应签证、工作许可或居留。请以老挝 e-Visa 官方门户、移民局/出入境管理、外交部及驻华使领馆最新说明为准。",
+      "summary_en": "Mainland Chinese travellers to Laos can apply for an official e-Visa, obtain a visa on arrival at designated entry points, or apply through a Lao mission in China under Lao rules; eligible ports, stay periods, fees and entry requirements change. Students, workers and family residents need school, employer or sponsor support and the matching visa, work permit or residence. Follow the official Lao e-Visa portal, Immigration, the foreign ministry and missions in China.",
+      "official_links": [
+        {
+          "label_zh": "老挝官方电子签证门户",
+          "label_en": "Laos official e-Visa portal",
+          "url": "https://laoevisa.gov.la/"
+        },
+        {
+          "label_zh": "老挝移民局/出入境管理",
+          "label_en": "Laos Department of Immigration",
+          "url": "https://www.immigration.gov.la/"
+        },
+        {
+          "label_zh": "老挝外交部",
+          "label_en": "Ministry of Foreign Affairs of the Lao PDR",
+          "url": "https://mofa.gov.la/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴老挝目的与签证/许可类别相符（旅游、学生、工作、家庭等），并核对老挝 e-Visa 官方门户、移民局、外交部及驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa/permit category (tourism, study, work, family, etc.) and current Lao e-Visa portal, Immigration, foreign ministry and mission rules."
+        },
+        {
+          "zh": "旅游类通常需要有效护照、照片、往返或续程机票、住宿/行程和资金证明；e-Visa、落地签或使领馆签证的适用口岸、停留期和费用以官方最新政策为准。",
+          "en": "Tourism categories usually need a valid passport, photo, return/onward ticket, accommodation/itinerary and funds; entry points, stay and fees for e-Visa, visa on arrival or mission visas follow current official policy."
+        },
+        {
+          "zh": "学生、工作或家庭长期居留通常需要学校录取/支持、雇主合同与工作许可或家庭关系及担保人材料，并办理相应签证、居留或延期。",
+          "en": "Study, work or family long-term residence normally requires school admission/support, an employer contract and work permit or family relationship and sponsor evidence, plus the matching visa, residence or extension."
+        },
+        {
+          "zh": "出发前核对护照有效期、签证上的姓名/护照号/有效期、入境口岸和停留期，并核对保险/健康要求；最终入境和停留期由入境官员确定。",
+          "en": "Before travel check passport validity, name/passport number/validity on the visa, entry port and stay, plus insurance/health requirements; entry officers decide final admission and stay."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游电子签证（e-Visa）",
+          "name_en": "Tourist e-Visa",
+          "desc_zh": "通过老挝官方 e-Visa 门户在线申请，按官方批准的口岸和停留条件入境；适用国家、口岸、费用和停留期以门户最新说明为准。",
+          "desc_en": "Apply online through the official Lao e-Visa portal and enter via the approved port and stay conditions; eligible nationalities, ports, fees and stay follow the portal's current guidance."
+        },
+        {
+          "name_zh": "落地签/使领馆旅游签证",
+          "name_en": "Visa on arrival / mission tourist visa",
+          "desc_zh": "按老挝官方规定在指定口岸办理落地签或通过驻华使领馆申请旅游签证，需准备护照、照片、行程/住宿和资金材料，具体以官方说明为准。",
+          "desc_en": "Under Lao rules, obtain a visa on arrival at designated entry points or apply for a tourist visa at a mission in China, with passport, photo, itinerary/accommodation and funds as officially required."
+        },
+        {
+          "name_zh": "商务/访问类别",
+          "name_en": "Business / visit category",
+          "desc_zh": "短期商务会议、洽谈或访问按相应访问类别办理，需说明目的和行程；不得从事未经许可的工作或经营活动。",
+          "desc_en": "Short business meetings, negotiations or visits use the applicable visit category with purpose and itinerary evidence; unauthorised work or business activity is not permitted."
+        },
+        {
+          "name_zh": "学生、工作与家庭长期居留",
+          "name_en": "Student, work and family long-term residence",
+          "desc_zh": "在认可机构就读需学校录取与支持；工作需雇主合同和工作许可；家庭/受养人需关系和担保材料，并办理相应签证、居留或登记。",
+          "desc_en": "Study at a recognised institution requires admission and school support; work requires an employer contract and work permit; family/dependants need relationship and sponsor evidence, plus the matching visa, residence or registration."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看老挝 e-Visa 官方门户、移民局、外交部和驻华使领馆页面，确认适合 e-Visa、落地签还是使领馆/移民局申请及适用的入境口岸。",
+          "detail_en": "Check the official Lao e-Visa portal, Immigration, foreign ministry and missions in China to confirm whether e-Visa, visa on arrival or a mission/Immigration application fits and which entry ports apply."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明和往返机票；学生/工作/家庭准备录取、雇佣/工作许可或担保关系材料。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and return tickets; study/work/family cases add admission, employment/work-permit or sponsor documents."
+        },
+        {
+          "title_zh": "在线申请 e-Visa 或办理落地签/预约使领馆",
+          "title_en": "Apply for e-Visa online or arrange arrival/mission visa",
+          "detail_zh": "符合条件的旅客通过官方 e-Visa 门户申请并缴费，或在指定口岸办理落地签；其他类别按使领馆/移民局预约和流程提交，保存申请编号、批准函和收据。",
+          "detail_en": "Eligible travellers apply and pay through the official e-Visa portal or obtain a visa on arrival at designated ports; other categories follow mission/Immigration appointments and procedures, keeping reference numbers, approvals and receipts."
+        },
+        {
+          "title_zh": "核对批准信息",
+          "title_en": "Verify approval details",
+          "detail_zh": "核对签证/e-Visa 上的姓名、护照号、有效期、入境口岸和停留期，确认与行程一致并保存批准文件和付款凭据。",
+          "detail_en": "Check name, passport number, validity, entry port and stay on the visa/e-Visa against your itinerary and keep the approval and payment receipt."
+        },
+        {
+          "title_zh": "入境后办理居留、工作许可与延期",
+          "title_en": "Complete residence, work permits and extensions after arrival",
+          "detail_zh": "入境时核对入境章和停留期；长期学习/工作/居留者按老挝移民局及劳动/主管部门要求办理签证、工作许可、居留或登记；需要延期时在到期前向官方申请。",
+          "detail_en": "Check the entry stamp and stay; long-term students/workers/residents complete visas, work permits, residence or registration under Lao Immigration and labour/competent-authority rules; apply officially before expiry for extensions."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以老挝官方和航空公司最新规定为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against current Lao and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 e-Visa 门户、落地签或使领馆要求准备符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation as required by the e-Visa portal, visa-on-arrival or mission process."
+        },
+        {
+          "name_zh": "往返/续程机票、行程与住宿",
+          "name_en": "Return/onward ticket, itinerary and accommodation",
+          "detail_zh": "准备往返或续程机票、酒店/住址和行程说明。",
+          "detail_en": "Prepare return/onward tickets, hotel/address and an itinerary."
+        },
+        {
+          "name_zh": "资金证明",
+          "name_en": "Proof of funds",
+          "detail_zh": "按官方要求准备足以支付停留期间费用的资金或支付能力证明。",
+          "detail_en": "Prepare evidence of funds or payment capacity sufficient for the stay as required officially."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可/支持材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit/support papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "保险、健康材料与旧记录（如适用）",
+          "name_en": "Insurance, health documents and old records (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报、旧签证或出入境记录。",
+          "detail_en": "Prepare insurance, health declarations, old visas or travel records if required by officials or airlines."
+        }
+      ],
+      "fees": {
+        "zh": "老挝 e-Visa、落地签、使领馆签证、学生/工作/居留及延期等费用按老挝官方标准收取，可能另计加急、保险、翻译或担保服务费；具体金额和支付方式以老挝 e-Visa 门户、移民局或使领馆官方渠道为准。",
+        "en": "Lao e-Visa, visa-on-arrival, mission visa, study/work/residence and extension fees follow official Lao standards, with possible expedited, insurance, translation or sponsorship-service costs; check the e-Visa portal, Immigration or mission channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "e-Visa 审理、落地签口岸排队、使领馆签证以及学生/工作/居留和工作许可办理时间会变化；节假日和旺季可能更久，请预留时间并核对官方最新说明。",
+        "en": "e-Visa processing, visa-on-arrival queues, mission visa processing and study/work/residence or work-permit processing change; holidays and peak seasons may take longer, so allow time and check current official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证/e-Visa 类别、入境口岸和获准停留期；签证有效期不等于每次入境允许停留期，也不要逾期停留。",
+          "en": "At entry check the entry stamp, visa/e-Visa category, entry port and granted stay; visa validity is not the same as the stay permitted on each entry, and do not overstay."
+        },
+        {
+          "zh": "长期学习、工作或居留者按老挝移民局及劳动/主管部门要求办理签证、工作许可、居留或登记，并随身携带或保存证明。",
+          "en": "Long-term students, workers and residents complete visas, work permits, residence or registration under Lao Immigration and labour/competent-authority rules and carry or keep evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向老挝移民局/官方渠道确认；逾期停留或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Lao Immigration or official channels in advance; overstaying or unauthorised work can lead to fines, deportation and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去老挝需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Laos?",
+          "a_zh": "通常需要按老挝官方规定办理签证或入境许可；可核对老挝官方 e-Visa 门户、移民局及驻华使领馆关于适用口岸、停留期和入境要求的最新说明。",
+          "a_en": "A visa or entry permission is normally required under Lao rules; check the official Lao e-Visa portal, Immigration and missions in China for eligible entry points, stay and entry requirements."
+        },
+        {
+          "q_zh": "老挝 e-Visa 在哪里申请？",
+          "q_en": "Where do I apply for a Laos e-Visa?",
+          "a_zh": "通过老挝官方 e-Visa 门户 laoevisa.gov.la 申请；核对适用入境口岸、停留期和姓名/护照信息，警惕仿冒网站和非官方代办。",
+          "a_en": "Apply through the official Lao e-Visa portal laoevisa.gov.la; check eligible entry ports, stay and name/passport details, and avoid lookalike sites and unofficial agents."
+        },
+        {
+          "q_zh": "旅游签证可以在老挝工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Laos?",
+          "a_zh": "不可以。工作需雇主支持和工作许可，长期学习需学校支持的签证或居留；旅游签证只允许旅游/访问活动。",
+          "a_en": "No. Work requires employer support and a work permit, and long-term study requires a school-sponsored visa or residence; a tourist visa covers tourism/visit activities only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分签证类别可按老挝移民局规定申请延期，是否可行和可延长时间取决于类别；请在到期前向官方核对流程。",
+          "a_en": "Some visa categories may be extended under Lao Immigration rules, depending on the category and allowed duration; check the official procedure before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "老挝签证/e-Visa 政策、适用口岸、停留期、费用和入境要求会调整，请在购票和出发前核对老挝 e-Visa 门户、移民局、外交部及驻华使领馆最新说明。",
+          "en": "Lao visa/e-Visa policy, eligible entry points, stay periods, fees and entry requirements change; check the official e-Visa portal, Immigration, foreign ministry and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户、正规口岸或使领馆渠道；不要购买虚假工作/居留材料，也不要在旅游访问身份下工作。",
+          "en": "Use only the official e-Visa portal, designated ports or mission channels; do not buy false work/residence documents or work while on a tourist/visit status."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "老挝 e-Visa 通过官方门户在线申请，落地签按指定口岸办理，不按中国领区递交；需要使领馆办理的签证/领事事项按老挝驻华使领馆公布辖区预约办理。",
+        "districts_en": "Lao e-Visas are applied for online via the official portal and visas on arrival at designated ports rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Lao missions in China.",
+        "booking_zh": "符合条件的旅客通过 laoevisa.gov.la 在线提交并缴费或在指定口岸办理落地签；其他类别按使领馆/移民局预约和流程办理，学生/工作/家庭按学校、雇主或担保人指引补充材料，保存批准函和收据。",
+        "booking_en": "Eligible travellers submit and pay online at laoevisa.gov.la or obtain a visa on arrival at designated ports; other categories follow mission/Immigration appointments and procedures, with study/work/family cases adding documents per school, employer or sponsor guidance, keeping approvals and receipts.",
+        "notes_zh": "核对网站是否为老挝官方 e-Visa 门户，检查批准上的姓名、护照号、有效期、入境口岸和停留期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official Lao e-Visa portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
     }
   ]
 }

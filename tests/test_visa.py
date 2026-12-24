@@ -22,8 +22,26 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(DATA["disclaimer_en"].strip())
         ids = {g["id"] for g in guides()}
         self.assertGreaterEqual(len(ids), 3)
-        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph", "tr", "kh", "lk"} <= ids, ids)
+        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph", "tr", "kh", "lk", "mv", "np", "la"} <= ids, ids)
         self.assertEqual(len(ids), len(guides()), "duplicate guide ids")
+
+    def test_new_destination_guides_have_official_portals(self):
+        by_id = {g["id"]: g for g in guides()}
+        expected = {
+            "mv": ("马尔代夫签证", "Maldives visa", ("immigration.gov.mv", "imuga.immigration.gov.mv")),
+            "np": ("尼泊尔签证", "Nepal visa", ("immigration.gov.np", "nepaliport.immigration.gov.np")),
+            "la": ("老挝签证", "Laos visa", ("laoevisa.gov.la", "immigration.gov.la")),
+        }
+        for rid, (title_zh, title_en, hosts) in expected.items():
+            guide = by_id[rid]
+            self.assertEqual(guide["title_zh"], title_zh)
+            self.assertEqual(guide["title_en"], title_en)
+            self.assertEqual(guide["tags"], ["visit", "study", "work", "family"])
+            urls = " ".join(link["url"] for link in guide["official_links"])
+            for host in hosts:
+                self.assertIn(host, urls, rid)
+            if rid == "np":
+                self.assertIn("徒步", guide["faq"][1]["q_zh"])
 
     def test_every_guide_has_official_sources_and_core_sections(self):
         from pipeline.site import all_meta
@@ -33,7 +51,7 @@ class VisaGuideDataTest(unittest.TestCase):
             rid = g["id"]
             region_id = g.get("region_id")
             if region_id is None:
-                self.assertIn(rid, {"hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph", "tr", "kh", "lk"}, rid)
+                self.assertIn(rid, {"hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph", "tr", "kh", "lk", "mv", "np", "la"}, rid)
             else:
                 self.assertEqual(rid, region_id, rid)
                 self.assertIn(region_id, metas, rid)
@@ -85,7 +103,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue({"study", "work", "skilled"} <= set(by_id["sg"]["tags"]))
         self.assertEqual(by_id["cn"]["tags"], ["documents"])
         self.assertTrue({"visit", "study", "work", "family"} <= set(by_id["ae"]["tags"]))
-        for rid in ("id", "vn", "ph", "tr", "kh", "lk"):
+        for rid in ("id", "vn", "ph", "tr", "kh", "lk", "mv", "np", "la"):
             self.assertTrue({"visit", "study", "work", "family"} <= set(by_id[rid]["tags"]))
         self.assertEqual(by_id["hk"].get("university_country"), "Hong Kong SAR China")
         self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
@@ -93,7 +111,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertFalse(by_id["cn"].get("show_universities"))
         self.assertEqual(by_id["my"].get("university_country"), "Malaysia")
         self.assertTrue(by_id["my"].get("show_universities"))
-        for rid in ("th", "ae", "id", "vn", "ph", "tr", "kh", "lk"):
+        for rid in ("th", "ae", "id", "vn", "ph", "tr", "kh", "lk", "mv", "np", "la"):
             self.assertIsNone(by_id[rid].get("plan_region"))
             self.assertFalse(by_id[rid].get("show_universities"))
         invite = by_id["us"].get("invitation_letters")

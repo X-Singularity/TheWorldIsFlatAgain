@@ -29,11 +29,15 @@
     tr: ["visit", "study", "work", "family"],
     kh: ["visit", "study", "work", "family"],
     lk: ["visit", "study", "work", "family"],
+    mv: ["visit", "study", "work", "family"],
+    np: ["visit", "study", "work", "family"],
+    la: ["visit", "study", "work", "family"],
   };
   const GUIDE_EMOJI = {
     us: "🇺🇸", ca: "🇨🇦", uk: "🇬🇧", eu: "🇪🇺", au: "🇦🇺", nz: "🇳🇿",
     jp: "🇯🇵", kr: "🇰🇷", hk: "🇭🇰", sg: "🇸🇬", cn: "🇨🇳", my: "🇲🇾",
     th: "🇹🇭", ae: "🇦🇪", id: "🇮🇩", vn: "🇻🇳", ph: "🇵🇭", tr: "🇹🇷", kh: "🇰🇭", lk: "🇱🇰",
+    mv: "🇲🇻", np: "🇳🇵", la: "🇱🇦",
   };
 
   const T = (zh, en) => ({ zh, en });

@@ -120,7 +120,7 @@ class YqbaoAppTest(unittest.TestCase):
     def test_service_worker_caches_shell_and_data(self):
         sw = (YQBAO / "sw.js").read_text(encoding="utf-8")
         for needle in (
-            "yqbao-v4",
+            "yqbao-v5",
             "caches.open",
             "./index.html",
             "./app.js",
