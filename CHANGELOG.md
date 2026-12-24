@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.23 — 2026-12-24
+
+- Added local-only side-by-side comparison for 2–3 visa guides: compare
+  checkboxes in the sidebar list and search results, a selection tray, an
+  11-row comparison table (summary, tags, updated date, official links, visa
+  types, steps, documents, fees/timing, planning links and QS universities),
+  per-column remove/clear, copy summary and print/PDF output.
+- Comparison is URL-addressable via `?compare=ca,uk` (max 3, invalid/duplicate
+  ids ignored) and combines with `tag`, `q`, `guide` and `lang`; updated
+  mobile/print styles, documentation and tests.
+
 ## v0.5.22 — 2026-12-24
 
 - Added **Indonesia, Vietnam and Philippines** bilingual visa guides (17 guides
