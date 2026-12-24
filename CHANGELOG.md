@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.21 — 2026-12-24
+
+- Added structured link-check reporting to `tools/check_links.py`: `--json`
+  full reports, `--history` compact entries (last 26 runs, deduplicated and
+  pruned) and `--summary` Markdown output for GitHub job summaries.
+- Added `tools/link_check_issue.py` to create or update a single
+  `Link check: dead official links` issue when 404/410 links appear and close
+  it automatically once they recover.
+- The weekly Link check workflow now restores/saves history via Actions cache,
+  writes the summary, uploads a 90-day report artifact and syncs the issue
+  while still failing the run when dead links are found; docs/tests updated.
+
 ## v0.5.20 — 2026-12-24
 
 - Added visa guide review dates to homepage region cards and the visa card's
