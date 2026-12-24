@@ -51,6 +51,13 @@ merged with or used to replace existing records.
 
 ## PWA and offline
 
+- **Install**: captures `beforeinstallprompt` and offers **Install Yiqianbao** in
+  More; standalone mode reports already installed, and iOS Safari shows the
+  Share → Add to Home Screen hint. `appinstalled` updates the state.
+- **Updates**: Service Worker `updatefound` / `controllerchange` show a
+  “New version is ready — Refresh now” notice; refresh keeps local records.
+- **Offline**: an online/offline notice explains that cached guides and local
+  records remain available while offline.
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
 - `sw.js` — cache `yqbao-v4`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
