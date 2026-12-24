@@ -161,6 +161,15 @@ python3 tools/check_links.py           # official links in guides/plan data
 python3 -m pytest -q tests/test_visa.py
 ```
 
+Set `--json report.json --history history.json --summary summary.md` to save a
+full JSON report, a compact last-26-runs history and a Markdown summary. The
+weekly **Link check** workflow uses these plus a cached history and uploads a
+`link-check-report` artifact (retained 90 days); it writes the summary to the
+run's job summary and uses `tools/link_check_issue.py` to create or update a
+single `Link check: dead official links` issue when 404/410 links appear, closing
+it automatically once they recover. `--dry-run` on the issue script prints the
+body locally.
+
 `tests/test_visa.py` validates the schema, bilingual fields, official HTTPS
 links, page assets and the site/package/live-check wiring.
 

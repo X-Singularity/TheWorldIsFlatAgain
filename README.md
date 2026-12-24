@@ -210,7 +210,11 @@ uv run --group regions python -m pipeline region all uk        # 英国
 uv run python regions/_locale/apply_names.py                   # 填充中英文名称
 uv run python tools/build_world.py                             # 世界总图数据
 uv run python tools/fetch_admin1_10m.py                        # 共享 admin-1 数据源
+uv run python tools/check_links.py --json link-check-report.json --history link-check-history.json --summary link-check-summary.md
 ```
+
+每周的 **Link check** 工作流会运行 `tools/check_links.py`，写入运行摘要并上传报告/历史附件；
+出现 404/410 死链时由 `tools/link_check_issue.py` 自动创建或更新一个固定 Issue，链接恢复后自动关闭。
 
 每个公开区域的生成 JSON 都已提交（`world/`、`visa/` 也已提交），因此全新克隆无需下载即可
 服务和部署。
