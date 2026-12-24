@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.18 — 2026-12-24
+
+- Added **易签宝 (Yiqianbao)**, an installable mobile-first local-first visa
+  assistant PWA at `/yqbao/`: Home, Guides, My apps, Plan and More tabs;
+  search and purpose filters across all 14 guides; guide details with official
+  links, visa types, document checklist, backward timeline, steps, FAQ and QS
+  university reference; planning pathways with graduate routes.
+- Reuses `visa/data/{guides,plan,universities}.json` and the existing local
+  storage keys (`twifa.checklist.v1.*`, `twifa.timeline.v1.*`) plus
+  `yqbao.my.v1`; no account, no uploads, local clear-data action and
+  privacy/disclaimer notes.
+- Added PWA manifest and `yqbao-v1` service worker caching the app shell and
+  visa data with offline fallback; landing page app card/nav/favicon; site
+  assembly, source archive, site/live checks and tests cover `/yqbao/`.
+
 ## v0.5.17 — 2026-12-23
 
 - Added six public US visa reference PDFs under `visa/files/us/` and linked
