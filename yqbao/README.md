@@ -18,7 +18,9 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   controls, clipboard copy and a link to `/visa/?compare=...`.
 - **Guide detail**: summary, official links, visa types, document checklist with local
   persistence, backward timeline planner (with local `.ics` calendar export), application steps, QS university reference,
-  FAQ, and a link to the full `/visa/?guide=<id>` guide. Guides with a planning region
+  FAQ, and a link to the full `/visa/?guide=<id>` guide. Developed-destination guides
+  (`us`, `ca`, `uk`, `eu`, `au`, `nz`, `jp`, `kr`) also show the structured **Deep
+  service** strategy/evidence sections and reminders. Guides with a planning region
   can jump straight to the Plan tab.
 - **Home overview**: when local records exist, shows active application count,
   average checklist completion and the nearest target date/countdown.
@@ -60,7 +62,7 @@ merged with or used to replace existing records.
   records remain available while offline.
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v5`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v7`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.

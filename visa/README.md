@@ -98,9 +98,16 @@ Rules for adding or updating a guide:
   (bilingual student leave approval letter template and tips). These are
   rendered as dedicated sections, included in cross-guide search and shown in
   易签宝.
+- Developed-destination guides (`us`, `ca`, `uk`, `eu`, `au`, `nz`, `jp`, `kr`)
+  carry `deep_service`: bilingual `title_*`, `intro_*`,
+  `sections[].title_*` + `items[].zh/en` (application strategy, funding/ties,
+  interview or submission, refusal/evidence and after-approval points) and
+  `reminders[].zh/en`. It renders as a dedicated **Deep service** section,
+  is indexed by cross-guide search and is shown in 易签宝.
 - The US guide may carry `invitation_letters`: grouped trade-show/conference
   entries (`title_zh/en`, `intro_zh/en`, `groups[].title_zh/en`,
-  `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en`, `reminders[].zh/en`)
+  `items[].name_zh/en/city_zh/en/dates_zh/en/note_zh/en`, optional
+  `status_zh/en`, `apply_zh/en`, `lead_zh/en`, `reminders[].zh/en`)
   describing visa support letters. It is rendered as its own section, included
   in cross-guide search and the same data is shown in 易签宝.
 - `extended_links` may point to a local file under `visa/files/` (for example

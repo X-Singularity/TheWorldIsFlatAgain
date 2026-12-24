@@ -15,6 +15,116 @@
       "updated_en": "Content reviewed: 2026-12-24",
       "summary_zh": "美国签证通常需要先确定签证类别、填写 DS-160、缴费并预约面谈（部分情况可能符合免面谈条件，以官方最新规则为准）。签证有效期不等于每次入境允许停留期，入境时由海关与边境保护局官员决定。",
       "summary_en": "Most U.S. visa applications start with choosing the right category, completing Form DS-160, paying the fee and scheduling an interview; interview-waiver eligibility changes and must be checked officially. Visa validity is not the same as the length of stay granted at entry, which a CBP officer decides.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "美国非移民签证的准备主线是「目的真实、信息一致、资金可解释、会按期回国/完成学业或工作」。以下为通用准备框架，不替代美国国务院、使领馆和官方预约系统的最新要求或法律意见。",
+        "intro_en": "U.S. nonimmigrant visa preparation centres on a genuine purpose, consistent information, explainable funding, and returning on time or completing study/work as planned. This is a general preparation framework, not a substitute for current Department of State, embassy/consulate and official appointment-system requirements or legal advice.",
+        "sections": [
+          {
+            "title_zh": "申请主线与 DS-160 一致性",
+            "title_en": "Application thread and DS-160 consistency",
+            "items": [
+              {
+                "zh": "先确定签证类别再准备材料：B1/B2 商务/旅游、F/J/M 学习/交流、H/L/O/P 等工作类别对应不同表格与支持文件，类别与实际目的必须一致。",
+                "en": "Choose the visa category before preparing documents: B1/B2 business/visitor, F/J/M study/exchange and H/L/O/P work categories use different forms and supporting files; the category must match your actual purpose."
+              },
+              {
+                "zh": "DS-160 应与护照、行程、工作/学校、邀请方或雇主信息保持一致；提交前逐项核对姓名、护照号、出生日期并保存带条码的确认页。",
+                "en": "Keep Form DS-160 consistent with your passport, itinerary, job/school and inviter or employer details; check name, passport number and date of birth before submitting and save the barcode confirmation page."
+              },
+              {
+                "zh": "B1/B2 面谈用简洁回答说明访问目的、行程、谁承担费用和回国安排；回答应与书面材料一致，问什么答什么。",
+                "en": "At a B1/B2 interview, briefly explain the purpose, itinerary, who pays and your return plans; answers should match written documents and address what is asked."
+              },
+              {
+                "zh": "F/J/M 核对 I-20/DS-2019、SEVIS 与资金/学习计划；工作类别先核对批准文件与雇主信息，再准备职位和行程说明。",
+                "en": "For F/J/M check the I-20/DS-2019, SEVIS and funding/study plans; for work categories check petition/approval and employer details before preparing position and travel explanations."
+              }
+            ]
+          },
+          {
+            "title_zh": "资金、在职/在读与约束力",
+            "title_en": "Funding, employment/study and ties",
+            "items": [
+              {
+                "zh": "银行流水、存款、收入/纳税和资助人材料按官方要求准备，能说明来源与持续支付能力；避免临时大额且无法解释来源的资金。",
+                "en": "Prepare bank statements, savings, income/tax and sponsor documents as officially required so their source and ability to pay are explainable; avoid sudden large deposits with no clear source."
+              },
+              {
+                "zh": "在职证明写清职位、收入、入职时间、准假/出差安排和保留职位；企业主或自由职业者补充营业执照、合同、流水等。",
+                "en": "Employment letters should state position, income, start date, leave/business-travel arrangements and job retention; business owners or freelancers add licences, contracts and statements."
+              },
+              {
+                "zh": "学生用在读/准假证明、成绩单或学生证等；探亲/访友/展会按目的补充关系、邀请、注册或派遣材料。",
+                "en": "Students use enrolment/leave letters, transcripts or student ID; family visits, friend visits and exhibitions add relationship, invitation, registration or dispatch documents as appropriate."
+              },
+              {
+                "zh": "回国约束力不是单一「保证文件」，而是工作、学业、家庭、资产、旅行记录与行程安排之间的整体一致性。",
+                "en": "Ties to home are not one guarantee document but the overall consistency of work, study, family, assets, travel history and itinerary."
+              }
+            ]
+          },
+          {
+            "title_zh": "面谈与行政审核准备",
+            "title_en": "Interview and administrative-processing preparation",
+            "items": [
+              {
+                "zh": "提前核对预约确认、DS-160 确认页、护照、照片和必要支持材料，并遵守领馆安检与携带物品规定。",
+                "en": "Check the appointment confirmation, DS-160 confirmation, passport, photo and necessary supporting documents in advance, and follow consular security and permitted-item rules."
+              },
+              {
+                "zh": "用 1–2 分钟讲清目的、行程、费用承担者和回国理由；不要背诵长稿或主动扩展与问题无关的技术/敏感信息，回答须真实。",
+                "en": "Use one to two minutes to explain purpose, itinerary, payer and return reasons; do not recite a long script or volunteer unrelated technical/sensitive details, and answer truthfully."
+              },
+              {
+                "zh": "AI/技术或研究背景可准备简洁英文简历、项目/公司业务说明、会议日程和论文/产品资料；回答以事实为准，不夸大也不隐瞒。",
+                "en": "Applicants with AI/technical or research backgrounds can prepare a concise English CV, project/company description, conference agenda and papers/product materials; answer factually without exaggeration or concealment."
+              },
+              {
+                "zh": "收到 221(g)/行政审核时按通知逐项补件并保留通知与提交凭证；邀请函不能豁免审核，审核时长不确定，避免提前锁定不可退行程。",
+                "en": "If issued 221(g)/administrative processing, submit requested items as instructed and keep the notice and receipts; an invitation letter does not waive review, timing is uncertain, and non-refundable travel should wait."
+              }
+            ]
+          },
+          {
+            "title_zh": "常见拒签/补件原因与获签后",
+            "title_en": "Common refusal/request reasons and after approval",
+            "items": [
+              {
+                "zh": "214(b) 拒签通常涉及其类别下的移民倾向/回国约束力或材料可信度；先读拒签信，再决定补强证据、调整行程或等待情况变化后重新申请。",
+                "en": "A 214(b) refusal generally concerns immigrant intent/ties or credibility for that category; read the refusal notice first, then decide whether to strengthen evidence, adjust plans or reapply after circumstances change."
+              },
+              {
+                "zh": "常见风险包括信息矛盾、资金无法解释、目的与类别或材料不匹配、模板化材料以及虚假陈述；拒签后不要原样重复提交。",
+                "en": "Common risks include contradictions, unexplained funds, purpose/category or document mismatches, templated paperwork and misrepresentation; do not simply resubmit the same application after refusal."
+              },
+              {
+                "zh": "获签后核对姓名、类别、有效期和入境次数；签证有效期不等于每次入境获准停留期，B1/B2 适用时按要求完成 EVUS。",
+                "en": "After approval check name, category, validity and entries; visa validity is not the stay granted at entry, and complete EVUS where applicable for B1/B2."
+              },
+              {
+                "zh": "入境时如实回答 CBP 官员并核对 I-94/入境章与获准停留期；按期离境，学习/工作类别按规则维持身份并提前办理延期或转换。",
+                "en": "Answer CBP officers truthfully at entry and check the I-94/entry stamp and granted stay; depart on time, maintain student/work status and apply for extensions or changes in advance."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不保证签证结果，也不替代官方要求或法律意见；面谈、材料与行政审核规则以使馆和官方系统最新说明为准。",
+            "en": "This is a general preparation framework, not a guarantee or substitute for official requirements or legal advice; follow current embassy and official-system rules for interviews, documents and administrative processing."
+          },
+          {
+            "zh": "所有材料都应真实、可核实并相互一致；虚假或误导性陈述可能导致拒签、撤销签证或长期入境限制。",
+            "en": "All documents must be truthful, verifiable and consistent; false or misleading statements can lead to refusal, visa revocation or long-term entry restrictions."
+          },
+          {
+            "zh": "行政审核、预约和审理时间会变化；在结果明确前避免购买不可退改机票/酒店或承诺不可取消安排。",
+            "en": "Administrative processing, appointments and processing times change; avoid non-refundable flights/hotels or irreversible commitments before the outcome is clear."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "美国国务院：签证类别与政策",
@@ -283,8 +393,8 @@
       "invitation_letters": {
         "title_zh": "展会/会议签证支持信（邀请函）",
         "title_en": "Trade show / conference visa support letters",
-        "intro_zh": "美国法律并不强制要求商务签证申请人必须提交邀请函；邀请函只是说明赴美目的、行程和费用的辅助材料，不等于签证获批。以下是官网明确写明支持发放签证支持信（Visa Letter of Invitation / visa support letter）的 2027 年主要专业贸易展和会议示例，常见规则是完成注册、缴费，再按主办方要求提交护照信息申请；少数小型展或纯零售展不提供。展期、地点和规则以主办方官网最新说明为准。",
-        "intro_en": "U.S. law does not require business visa applicants to submit an invitation letter; a letter is supporting evidence of purpose, itinerary and funding only and never guarantees approval. Below are selected 2027 trade shows and conferences whose official guidance states they provide visa support letters (Visa Letter of Invitation / visa support letter); the usual process is to complete registration and payment, then submit passport details as instructed. A few small or consumer-only shows do not provide letters. Dates, venues and rules follow the organiser's current official guidance.",
+        "intro_zh": "美国法律并不强制要求商务签证申请人必须提交邀请函；邀请函只是说明赴美目的、行程和费用的辅助材料，不等于签证获批。以下整理 2027 年主要专业贸易展和会议示例，条目标注签证信状态（✅ 明确支持 / 🟡 需核对官网）、申请方式和建议提前时间；常见规则是完成注册、缴费并按主办方要求申请。展期、地点和规则以主办方官网最新说明为准。",
+        "intro_en": "U.S. law does not require business visa applicants to submit an invitation letter; a letter is supporting evidence of purpose, itinerary and funding only and never guarantees approval. Below are selected 2027 trade shows and conferences, with visa-letter status (✅ confirmed / 🟡 check official site), how to apply and suggested lead time; the usual process is to complete registration, pay and apply as instructed. Dates, venues and rules follow the organiser's current official guidance.",
         "groups": [
           {
             "title_zh": "电子、ICT、显示、光电",
@@ -293,12 +403,18 @@
               {
                 "name_zh": "CES 国际消费电子展",
                 "name_en": "CES (Consumer Electronics Show)",
-                "city_zh": "拉斯维加斯",
-                "city_en": "Las Vegas",
-                "dates_zh": "1 月 6–9 日",
-                "dates_en": "Jan 6–9",
-                "note_zh": "注册审核通过后可申请邀请函，官方说明具体流程。",
-                "note_en": "Apply for an invitation letter after registration approval; follow the official process."
+                "city_zh": "拉斯维加斯（多场馆）",
+                "city_en": "Las Vegas (multiple venues)",
+                "dates_zh": "2027 年 1 月 6–9 日",
+                "dates_en": "Jan 6–9, 2027",
+                "note_zh": "消费科技、AI 硬件、机器人；官网国际访客页面通常会说明签证支持流程。",
+                "note_en": "Consumer tech, AI hardware and robotics; the official international-visitor page normally explains visa-support steps.",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "行业惯例可提供注册证明 / 签证支持材料；部分组团渠道协助，以官网国际访客页面为准。",
+                "apply_en": "Industry practice may provide registration confirmation / visa support materials; some group channels assist; follow the official international-visitor page.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
               },
               {
                 "name_zh": "The NAMM Show（音乐器材展）",
@@ -333,8 +449,126 @@
             ]
           },
           {
-            "title_zh": "建材、暖通、汽车",
-            "title_en": "Building, HVAC and automotive",
+            "title_zh": "AI、算力、通信与科技大会",
+            "title_en": "AI, computing, communications and tech conferences",
+            "items": [
+              {
+                "name_zh": "NVIDIA GTC 2027",
+                "name_en": "NVIDIA GTC 2027",
+                "city_zh": "圣何塞",
+                "city_en": "San Jose",
+                "dates_zh": "2027 年 3 月 14–18 日（Workshop 14 日，主会 15–18）",
+                "dates_en": "Mar 14–18, 2027 (workshop Mar 14; main Mar 15–18)",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后联系组委会；当前 FAQ 未直接写签证信，往届同类大会支持。",
+                "apply_en": "Register and pay, then contact the organiser; the current FAQ does not explicitly mention a visa letter, but similar past events have supported it.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "AI 算力、大模型、GPU 与开发者大会；地点 San Jose McEnery Convention Center。",
+                "note_en": "AI computing, foundation models, GPUs and developer conference; venue San Jose McEnery Convention Center."
+              },
+              {
+                "name_zh": "AI & Big Data Expo North America",
+                "name_en": "AI & Big Data Expo North America",
+                "city_zh": "圣何塞",
+                "city_en": "San Jose",
+                "dates_zh": "2027 年 6 月 16–17 日",
+                "dates_en": "Jun 16–17, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "付费票 / 参展商 / 演讲者，发邮件 enquiries@techexevent.com 申请；免费票不可。",
+                "apply_en": "Paid ticket / exhibitor / speaker: email enquiries@techexevent.com; free tickets are not eligible.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "AI、大数据、边缘计算与自动化；付费票种方可申请。",
+                "note_en": "AI, big data, edge computing and automation; paid tickets only."
+              },
+              {
+                "name_zh": "AI DevWorld",
+                "name_en": "AI DevWorld",
+                "city_zh": "加州（以官网为准）",
+                "city_en": "California (check official site)",
+                "dates_zh": "2027 年（以官网公布为准）",
+                "dates_en": "2027 (check official site)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "付费 Pro / Premium 等实体票持有者；邮件 info@devnetwork.com，提供 Eventbrite 订单号；免费 / Open 票不发。",
+                "apply_en": "Paid Pro / Premium in-person ticket holders: email info@devnetwork.com with the Eventbrite order number; free / Open tickets are not eligible.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "AI 开发、Agent 与 AI 产品；仅付费实体票可申请。",
+                "note_en": "AI development, agents and AI products; paid in-person tickets only."
+              },
+              {
+                "name_zh": "ACM CHI 2027",
+                "name_en": "ACM CHI 2027",
+                "city_zh": "匹兹堡",
+                "city_en": "Pittsburgh",
+                "dates_zh": "2027 年 5 月 10–14 日",
+                "dates_en": "May 10–14, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "在 ACM 专用支持信平台提交；一般先注册；作者 / 演讲者有例外通道。",
+                "apply_en": "Submit through ACM's dedicated support-letter platform; registration is usually required first; authors/speakers have a separate channel.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "人机交互、AI 交互与 HCI；地点 David L. Lawrence Convention Center。",
+                "note_en": "Human-computer interaction, AI interaction and HCI; venue David L. Lawrence Convention Center."
+              },
+              {
+                "name_zh": "IEEE ICC 2027",
+                "name_en": "IEEE ICC 2027",
+                "city_zh": "美国（以官网为准）",
+                "city_en": "United States (check official site)",
+                "dates_zh": "2027 年（官网排期）",
+                "dates_en": "2027 (schedule per official site)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "全额缴费参会者、作者、演讲者、委员会成员；在线表单提交，处理约 3–5 个工作日。",
+                "apply_en": "Full-fee attendees, authors, speakers and committee members; submit the online form, processed in about 3–5 business days.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "通信、网络与 AI 通信；2027 排期与地点以官网为准。",
+                "note_en": "Communications, networking and AI communications; check the official site for 2027 schedule and venue."
+              },
+              {
+                "name_zh": "SXSW",
+                "name_en": "SXSW",
+                "city_zh": "奥斯汀",
+                "city_en": "Austin",
+                "dates_zh": "2027 年 3 月 15–21 日",
+                "dates_en": "Mar 15–21, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "大型综合科创大会，往届可申请参会证明；单独签证信政策要核对当年官网。",
+                "apply_en": "Large integrated tech/creative conference; attendance confirmation has been available in past years; confirm the current year's visa-letter policy.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "科技、AI、媒体与创业；签证信政策需核对当年官网。",
+                "note_en": "Tech, AI, media and startups; check the current-year official site for visa-letter policy."
+              },
+              {
+                "name_zh": "AWS re:Invent",
+                "name_en": "AWS re:Invent",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "待官宣",
+                "dates_en": "To be announced",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "亚马逊云旗舰大会，往年惯例提供注册证明，部分情况可申请支持信。",
+                "apply_en": "AWS flagship conference; past years have provided registration confirmation and, in some cases, support letters.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "云、AI 与基础设施；日期与签证支持以官网公告为准。",
+                "note_en": "Cloud, AI and infrastructure; check official announcements for dates and visa support."
+              }
+            ]
+          },
+          {
+            "title_zh": "建材、暖通、汽车与五金",
+            "title_en": "Building, HVAC, automotive and hardware",
             "items": [
               {
                 "name_zh": "IBS 国际建筑商展（可搭配 KBIS）",
@@ -365,42 +599,6 @@
                 "dates_en": "Nov 2–4",
                 "note_zh": "注册时勾选签证邀请函选项，发放个性化信件。",
                 "note_en": "Select the visa invitation letter option during registration for a personalised letter."
-              }
-            ]
-          },
-          {
-            "title_zh": "食品、消费品、宠物",
-            "title_en": "Food, consumer goods and pets",
-            "items": [
-              {
-                "name_zh": "Seafood Expo North America 北美水产展",
-                "name_en": "Seafood Expo North America",
-                "city_zh": "波士顿",
-                "city_en": "Boston",
-                "dates_zh": "3 月",
-                "dates_en": "March",
-                "note_zh": "专业贸易展，可申请参会证明或签证信。",
-                "note_en": "Trade show; attendees may request an attendance confirmation or visa letter."
-              },
-              {
-                "name_zh": "Sweets & Snacks Expo 糖果零食展",
-                "name_en": "Sweets & Snacks Expo",
-                "city_zh": "印第安纳波利斯",
-                "city_en": "Indianapolis",
-                "dates_zh": "以官网为准",
-                "dates_en": "Check official site",
-                "note_zh": "注册获批后约 3 个工作日内通过邮件发送邀请函。",
-                "note_en": "Invitation letters are emailed about three business days after registration approval."
-              },
-              {
-                "name_zh": "Global Pet Expo 宠物用品展",
-                "name_en": "Global Pet Expo",
-                "city_zh": "奥兰多",
-                "city_en": "Orlando",
-                "dates_zh": "3 月",
-                "dates_en": "March",
-                "note_zh": "行业专业展，支持签证支持材料。",
-                "note_en": "Industry trade show that supports visa support materials."
               },
               {
                 "name_zh": "Hardlines Supplier Event 五金展",
@@ -411,6 +609,248 @@
                 "dates_en": "March",
                 "note_zh": "参展商需完成展位合同及押金后申请邀请函；演讲者另有支持通道。",
                 "note_en": "Exhibitors may apply after completing the booth contract and deposit; speakers have a separate support channel."
+              }
+            ]
+          },
+          {
+            "title_zh": "食品、水产与餐饮",
+            "title_en": "Food, seafood and foodservice",
+            "items": [
+              {
+                "name_zh": "Seafood Expo North America 北美水产展",
+                "name_en": "Seafood Expo North America",
+                "city_zh": "波士顿",
+                "city_en": "Boston",
+                "dates_zh": "2027 年 3 月 7–9 日",
+                "dates_en": "Mar 7–9, 2027",
+                "note_zh": "水产食品专业贸易展；地点 Thomas M. Menino Convention & Exhibition Center。",
+                "note_en": "Seafood trade show; venue Thomas M. Menino Convention & Exhibition Center.",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件联系组委会国际访客渠道申请。",
+                "apply_en": "After registering, email the organiser's international-visitor channel to request.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead"
+              },
+              {
+                "name_zh": "Sweets & Snacks Expo 糖果零食展",
+                "name_en": "Sweets & Snacks Expo",
+                "city_zh": "印第安纳波利斯",
+                "city_en": "Indianapolis",
+                "dates_zh": "2027 年 5 月 18–20 日（Supplier Showcase 5 月 17–18 日）",
+                "dates_en": "May 18–20, 2027 (Supplier Showcase May 17–18)",
+                "note_zh": "糖果、零食；地点 Indiana Convention Center。",
+                "note_en": "Sweets and snacks; venue Indiana Convention Center.",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册时选择申请；注册获批后约 3 个工作日内邮件发出。",
+                "apply_en": "Select the request at registration; emailed within about 3 business days after approval.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
+              },
+              {
+                "name_zh": "Summer Fancy Food Show",
+                "name_en": "Summer Fancy Food Show",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 7 月 25–27 日",
+                "dates_en": "Jul 25–27, 2027",
+                "status_zh": "✅ 明确支持（同主办方标准流程）",
+                "status_en": "✅ Confirmed (organiser standard process)",
+                "apply_zh": "注册时勾选签证信选项，审核后邮件发送。",
+                "apply_en": "Tick the visa-letter option at registration; emailed after review.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "特色高端进口食品；地点 Jacob K. Javits Convention Center。",
+                "note_en": "Specialty and premium imported foods; venue Jacob K. Javits Convention Center."
+              },
+              {
+                "name_zh": "Natural Products Expo West",
+                "name_en": "Natural Products Expo West",
+                "city_zh": "阿纳海姆",
+                "city_en": "Anaheim",
+                "dates_zh": "2027 年 3 月 3–5 日（教育 3 月 2 日起）",
+                "dates_en": "Mar 3–5, 2027 (education from Mar 2)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册时勾选需要签证信，录入信息；注册完成后邮件发送；客服：expowest@newhope.com。",
+                "apply_en": "Tick the visa-letter request at registration and enter details; emailed after registration; support: expowest@newhope.com.",
+                "lead_zh": "官网建议至少提前 90 天",
+                "lead_en": "Official site recommends at least 90 days ahead",
+                "note_zh": "天然食品、膳食补充剂与天然消费品；地点 Anaheim Convention Center。",
+                "note_en": "Natural foods, supplements and natural consumer products; venue Anaheim Convention Center."
+              },
+              {
+                "name_zh": "National Restaurant Association Show",
+                "name_en": "National Restaurant Association Show",
+                "city_zh": "芝加哥",
+                "city_en": "Chicago",
+                "dates_zh": "2027 年 5 月 22–25 日",
+                "dates_en": "May 22–25, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后邮件申请。",
+                "apply_en": "Apply by email after registering and paying.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "餐饮与食品服务；地点 McCormick Place。",
+                "note_en": "Restaurants and foodservice; venue McCormick Place."
+              }
+            ]
+          },
+          {
+            "title_zh": "宠物",
+            "title_en": "Pets",
+            "items": [
+              {
+                "name_zh": "Global Pet Expo 宠物用品展",
+                "name_en": "Global Pet Expo",
+                "city_zh": "奥兰多",
+                "city_en": "Orlando",
+                "dates_zh": "2027 年 3 月 17–19 日",
+                "dates_en": "Mar 17–19, 2027",
+                "note_zh": "宠物用品行业专业展；地点 Orange County Convention Center。",
+                "note_en": "Pet trade show; venue Orange County Convention Center.",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册完成；符合国家条件会出现地球图标可自助生成；参展商在 Exhibitor Resource Center 操作。",
+                "apply_en": "Complete registration; eligible countries show a globe icon for self-service generation; exhibitors use the Exhibitor Resource Center.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
+              },
+              {
+                "name_zh": "SUPERZOO",
+                "name_en": "SUPERZOO",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 8 月 11–13 日（教育 8 月 10–11 日）",
+                "dates_en": "Aug 11–13, 2027 (education Aug 10–11)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "先注册、资质审核通过后申请邀请函；官网国际访客页面写明提供。",
+                "apply_en": "Register first; apply for the invitation letter after qualification review; the official international-visitor page states it is provided.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "宠物用品展；地点 Mandalay Bay Convention Center。",
+                "note_en": "Pet products show; venue Mandalay Bay Convention Center."
+              },
+              {
+                "name_zh": "Petfood Forum",
+                "name_en": "Petfood Forum",
+                "city_zh": "堪萨斯城",
+                "city_en": "Kansas City",
+                "dates_zh": "2027 年 4 月 26–28 日",
+                "dates_en": "Apr 26–28, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后，发邮件给组委会国际访客邮箱索要。",
+                "apply_en": "After registering and paying, email the organiser's international-visitor mailbox to request.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "宠物食品专业会议；地点 Kansas City Convention Center。",
+                "note_en": "Petfood industry conference; venue Kansas City Convention Center."
+              }
+            ]
+          },
+          {
+            "title_zh": "家居、礼品与消费品",
+            "title_en": "Home, gift and consumer goods",
+            "items": [
+              {
+                "name_zh": "Las Vegas Market（冬季场）",
+                "name_en": "Las Vegas Market (Winter)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 1 月 24–28 日",
+                "dates_en": "Jan 24–28, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册并提交贸易资质、审核通过；在 Registration Resource Center 点 Visa Information 自助打印；注册咨询：registration@andmore.com。",
+                "apply_en": "Register and submit trade credentials for review; after approval print it yourself via Visa Information in the Registration Resource Center; enquiries: registration@andmore.com.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "家居、礼品与软装消费品；冬季场，地点 World Market Center。",
+                "note_en": "Home, gift and soft-furnishing consumer goods; winter edition at World Market Center."
+              },
+              {
+                "name_zh": "Las Vegas Market（夏季场）",
+                "name_en": "Las Vegas Market (Summer)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 7 月 25–29 日",
+                "dates_en": "Jul 25–29, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "流程与冬季场一致：注册并提交贸易资质、审核通过后在 Registration Resource Center 自助打印；注册咨询：registration@andmore.com。",
+                "apply_en": "Same process as winter: register and submit trade credentials, then self-print via the Registration Resource Center after approval; enquiries: registration@andmore.com.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "家居、礼品与软装消费品；夏季场，流程与冬季场一致。",
+                "note_en": "Home, gift and soft-furnishing consumer goods; summer edition follows the same process as winter."
+              },
+              {
+                "name_zh": "NY NOW（冬季场）",
+                "name_en": "NY NOW (Winter)",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 1 月 31 日–2 月 2 日",
+                "dates_en": "Jan 31–Feb 2, 2027",
+                "status_zh": "✅ 明确支持（主办方常规政策）",
+                "status_en": "✅ Confirmed (organiser standard policy)",
+                "apply_zh": "买家资质审核通过后邮件申请；参展商付清展位合同款项后申请。",
+                "apply_en": "Buyers apply by email after qualification review; exhibitors apply after paying the booth contract in full.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "礼品与生活方式消费品；冬季场，地点 Javits Center。",
+                "note_en": "Gifts and lifestyle consumer goods; winter edition at Javits Center."
+              },
+              {
+                "name_zh": "NY NOW（夏季场）",
+                "name_en": "NY NOW (Summer)",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 8 月 8–10 日",
+                "dates_en": "Aug 8–10, 2027",
+                "status_zh": "✅ 明确支持（主办方常规政策）",
+                "status_en": "✅ Confirmed (organiser standard policy)",
+                "apply_zh": "买家资质审核通过后邮件申请；参展商付清展位合同款项后申请。",
+                "apply_en": "Buyers apply by email after qualification review; exhibitors apply after paying the booth contract in full.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "礼品与生活方式消费品；夏季场，流程同冬季场。",
+                "note_en": "Gifts and lifestyle consumer goods; summer edition follows the winter process."
+              },
+              {
+                "name_zh": "Toy Fair New York",
+                "name_en": "Toy Fair New York",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 2 月 20–23 日",
+                "dates_en": "Feb 20–23, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件联系组委会国际访客窗口。",
+                "apply_en": "After registering, email the organiser's international-visitor desk.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "玩具与儿童消费品；地点 Jacob K. Javits Convention Center。",
+                "note_en": "Toys and children's consumer goods; venue Jacob K. Javits Convention Center."
+              },
+              {
+                "name_zh": "The Inspired Home Show",
+                "name_en": "The Inspired Home Show",
+                "city_zh": "芝加哥",
+                "city_en": "Chicago",
+                "dates_zh": "2027 年 3 月 9–11 日",
+                "dates_en": "Mar 9–11, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件申请。",
+                "apply_en": "Apply by email after registering.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "家居用品与餐厨消费品；地点 McCormick Place。",
+                "note_en": "Housewares and tabletop consumer goods; venue McCormick Place."
               }
             ]
           },
@@ -453,8 +893,8 @@
         ],
         "reminders": [
           {
-            "zh": "政策会变：最终以该展会官网“Visa / International Attendee”页面为准；展期、地点和申请流程也可能调整。",
-            "en": "Policy changes: follow the event's official “Visa / International Attendee” page; dates, venues and application steps may also change."
+            "zh": "政策会变：✅/🟡 状态基于整理时官网信息，最终以该展会官网“Visa / International Attendee”页面为准；展期、地点和申请流程也可能调整。",
+            "en": "Policy changes: ✅/🟡 statuses reflect official information at compilation; always follow the event's official “Visa / International Attendee” page, as dates, venues and application steps may also change."
           },
           {
             "zh": "美国法律并不强制要求商务/旅游签证申请人必须提交邀请函；邀请函只是辅助材料，不等于签证获批。",
@@ -664,6 +1104,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "加拿大移民、难民及公民部（IRCC）负责签证和许可审批，申请主要通过 IRCC 在线账户提交；部分申请人需要采集生物信息或在签证申请中心递交护照。不同项目的材料差异较大，先确认申请类别再准备。",
       "summary_en": "Immigration, Refugees and Citizenship Canada (IRCC) handles visas and permits, mostly through an online IRCC account; some applicants need biometrics or submit passports through a visa application centre. Requirements vary by program, so confirm the category first.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "加拿大访客、学习与工作申请的核心是「真实目的、可承担费用、遵守签证条件、按期离境」。请通过 IRCC 官方渠道核对类别、生物信息/体检与最新材料清单；以下为通用准备框架。",
+        "intro_en": "Canadian visitor, study and work applications centre on genuine purpose, affordable funding, compliance with conditions and leaving on time. Check categories, biometrics/medical instructions and current document lists through official IRCC channels; this is a general preparation framework.",
+        "sections": [
+          {
+            "title_zh": "选对通道与官方账户",
+            "title_en": "Choose the right stream and official account",
+            "items": [
+              {
+                "zh": "按目的选择访客签证/授权、学习许可、工作许可或其他对应通道；旅行、学习、工作不得混用类别。",
+                "en": "Choose the visitor visa/authorization, study permit, work permit or other matching stream; do not use one category for a different travel, study or work purpose."
+              },
+              {
+                "zh": "通过 IRCC 官方在线账户提交申请表、缴费、上传文件并查看消息；只使用官方域名，警惕仿冒网站和非官方代办。",
+                "en": "Apply, pay, upload documents and check messages through the official IRCC online account; use only official domains and beware lookalike sites and unofficial agents."
+              },
+              {
+                "zh": "如实填写个人信息、旅行史、拒签/禁入或其他申报事项；姓名、护照和历史记录要与上传材料一致。",
+                "en": "Answer personal details, travel history, refusals/inadmissibility and other declarations truthfully; name, passport and history must match uploaded documents."
+              },
+              {
+                "zh": "按官方通知完成生物信息、体检、无犯罪或其他要求，并保存预约确认、收据和回执。",
+                "en": "Complete biometrics, medical exams, police certificates or other requirements as instructed and keep appointment confirmations, receipts and acknowledgements."
+              }
+            ]
+          },
+          {
+            "title_zh": "访问目的、邀请与资金",
+            "title_en": "Purpose, invitation and funding",
+            "items": [
+              {
+                "zh": "访客申请准备行程、住宿、邀请人信息、往返安排和资金材料，并说明由谁承担访问期间费用。",
+                "en": "Visitor applications need itinerary, accommodation, inviter details, return arrangements and funds, stating who pays for the visit."
+              },
+              {
+                "zh": "探亲/访友邀请突出关系、访问目的、停留时间、住宿与费用安排；按官方清单附邀请人身份、收入/住址等证明。",
+                "en": "Family/friend invitations should explain relationship, purpose, length of stay, accommodation and costs, with inviter status, income/address evidence as officially listed."
+              },
+              {
+                "zh": "学生申请核对录取/接受函、学费与生活费资金、资助人关系/收入以及学习计划；按官方最新要求准备资金证明方式。",
+                "en": "Study applications check admission/acceptance, tuition and living funds, sponsor relationship/income and study plan; prepare proof of funds in the form currently required."
+              },
+              {
+                "zh": "工作或家庭类别按官方要求准备雇主/许可或家庭担保文件，使申请类别、工作/学习安排与材料相互对应。",
+                "en": "Work or family categories need employer/permit or family sponsorship documents as officially required, aligned with the category and work/study arrangements."
+              }
+            ]
+          },
+          {
+            "title_zh": "约束力与可信度",
+            "title_en": "Ties and credibility",
+            "items": [
+              {
+                "zh": "访客申请重点说明访问的临时性以及工作、学业、家庭、资产等与母国的联系；行程应与假期、工作或学业安排相符。",
+                "en": "Visitor applications should explain the temporary nature of the visit and ties to home through work, study, family or assets; plans should match leave or academic schedules."
+              },
+              {
+                "zh": "避免模板化行程、虚假邀请或无法解释的存款；文件之间的日期、金额、人物关系和说辞应能相互印证。",
+                "en": "Avoid templated itineraries, fake invitations or unexplained deposits; dates, amounts, relationships and statements across documents should corroborate each other."
+              },
+              {
+                "zh": "商务访问可准备公司派遣/邀请函、会议注册与行程，但访客身份不得从事未经许可的工作。",
+                "en": "Business visits can include company dispatch/invitation letters, conference registration and itinerary, but visitor status does not permit unauthorized work."
+              },
+              {
+                "zh": "学习/工作申请要如实解释背景、资金链和规划；历史拒签或身份变化按官方要求披露并说明。",
+                "en": "Study/work applications should truthfully explain background, funding and plans; disclose prior refusals or status changes as required and explain them."
+              }
+            ]
+          },
+          {
+            "title_zh": "生物信息、补件与获签后",
+            "title_en": "Biometrics, requests and after approval",
+            "items": [
+              {
+                "zh": "按生物信息通知预约采集，按时完成体检、补件或面试，并及时回复 IRCC 消息；保留所有提交凭证。",
+                "en": "Book biometrics as instructed, complete medicals, document requests or interviews on time and reply to IRCC messages; keep all submission receipts."
+              },
+              {
+                "zh": "补件时逐项对应请求提供清晰索引；翻译、公证或认证按官方要求办理，不要提交无法核实的材料。",
+                "en": "Respond to document requests item by item with a clear index; arrange translations, notarization or certification as required and avoid unverifiable documents."
+              },
+              {
+                "zh": "拒签后先读拒签理由，针对具体原因补充证据或调整计划；不要原样重复提交，审理期间谨慎安排不可退行程。",
+                "en": "After refusal, read the stated reasons and address them with evidence or changed plans; do not resubmit unchanged, and avoid non-refundable travel while pending."
+              },
+              {
+                "zh": "获签后核对签证/许可类别、有效期、入境次数与条件；入境时回答 CBSA 官员并核对记录，遵守学习/工作限制，延期或转换按官方要求提前办理。",
+                "en": "After approval check visa/permit category, validity, entries and conditions; answer CBSA officers at entry, check records, follow study/work limits and apply early for extensions or changes."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代 IRCC、使领馆或 CBSA 的最新官方要求，也不保证申请结果。",
+            "en": "This is a general preparation framework, not a substitute for current IRCC, mission or CBSA requirements, and does not guarantee an outcome."
+          },
+          {
+            "zh": "申请表、支持文件和口头说明必须真实一致；虚假材料或隐瞒记录可能造成拒签、撤销或长期禁入。",
+            "en": "Applications, supporting documents and statements must be truthful and consistent; false documents or concealed history can lead to refusal, revocation or long-term inadmissibility."
+          },
+          {
+            "zh": "生物信息、体检、审理时间与补件要求会变化；请以官方账户通知和官方页面为准。",
+            "en": "Biometrics, medicals, processing times and document requests change; follow official account messages and official pages."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "IRCC：访问加拿大签证",
@@ -872,6 +1422,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "英国签证按“访问、学习、工作、家庭”等路线分类，绝大多数申请在 GOV.UK 在线提交并在签证申请中心采集生物信息。申请前先用官方工具确认是否需要签证以及适合的路线。",
       "summary_en": "UK visas are organised by route such as visitor, study, work and family. Most applications are submitted online on GOV.UK with biometrics at a visa application centre. Use the official checker to confirm whether you need a visa and which route fits.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "英国访客、学生和工作申请的重点是「目的真实、材料可信、资金可解释、符合移民规则」。请以 GOV.UK 与 UKVI 最新清单为准，线上申请后按要求完成生物信息/预约并核对获批后的电子签证状态。",
+        "intro_en": "UK visitor, student and work applications focus on genuine purpose, credible documents, explainable funding and compliance with the Immigration Rules. Follow current GOV.UK and UKVI lists, complete biometrics/appointments after the online application and check your eVisa status after approval.",
+        "sections": [
+          {
+            "title_zh": "选择正确路径与线上申请",
+            "title_en": "Choose the right route and apply online",
+            "items": [
+              {
+                "zh": "按访问、学习、工作或过境等目的选择正确签证路径；核对资格、担保方/雇主信息以及是否需要在递交前完成相应证明。",
+                "en": "Choose the correct route for visiting, study, work or transit; check eligibility, sponsor/employer details and any certificates required before applying."
+              },
+              {
+                "zh": "在线填写申请表、缴费并预约生物信息/签证中心；按官方清单上传清晰扫描件，保存申请号、预约确认和收据。",
+                "en": "Complete the online form, pay and book biometrics/visa centre appointment; upload clear scans as listed officially and keep reference numbers, appointment confirmations and receipts."
+              },
+              {
+                "zh": "如实申报个人信息、旅行史、拒签/违规记录等；姓名、护照、地址与历史材料保持一致。",
+                "en": "Declare personal details, travel history, refusals/breaches and other matters truthfully; keep name, passport, address and history consistent."
+              },
+              {
+                "zh": "学生/工作类别核对录取与担保信息、资金与资格材料；按官方最新要求确认担保方是否认可及所需文件。",
+                "en": "For student/work routes check admission and sponsorship, funding and qualification evidence; confirm sponsor recognition and required documents under current official rules."
+              }
+            ]
+          },
+          {
+            "title_zh": "资金、行程与材料逻辑",
+            "title_en": "Funding, itinerary and document logic",
+            "items": [
+              {
+                "zh": "访客准备行程、住宿、邀请人/接待方、往返资金及在职/在读/家庭等材料，并说明费用由谁承担。",
+                "en": "Visitors prepare itinerary, accommodation, inviter/host details, return funds and employment/study/family evidence, explaining who pays."
+              },
+              {
+                "zh": "资金证明按官方要求的账户、持有期和格式准备，能解释收入来源与正常流水；避免临时拼凑且无法说明来源的大额入账。",
+                "en": "Prepare funds evidence in the officially required accounts, holding periods and format so income sources and normal statements are explainable; avoid sudden unexplained large deposits."
+              },
+              {
+                "zh": "在职/企业主/自由职业准备雇佣/收入/税务或营业执照/合同等；学生用在读、准假或资助人关系/收入材料。",
+                "en": "Employees, business owners and freelancers prepare employment/income/tax or licence/contract evidence; students use enrolment, leave or sponsor relationship/income documents."
+              },
+              {
+                "zh": "邀请函、住宿、行程与申请表保持一致；商务访问说明会议/洽谈与派遣关系，不从事未经许可的工作。",
+                "en": "Invitations, accommodation, itinerary and application must agree; business visits explain meetings/negotiations and dispatch links without unauthorized work."
+              }
+            ]
+          },
+          {
+            "title_zh": "真实性与可信度",
+            "title_en": "Genuineness and credibility",
+            "items": [
+              {
+                "zh": "访客申请应说明短期访问后离开、费用可负担且不会违反访客条件；整体一致性比堆叠文件数量更重要。",
+                "en": "Visitor applications should show departure after a short visit, affordable costs and compliance with visitor conditions; overall consistency matters more than document volume."
+              },
+              {
+                "zh": "学习/工作申请核对真实意图、资金、学历/语言或雇佣信息与规则一致；如历史记录复杂，如实解释并提供凭证。",
+                "en": "Study/work applications check genuine intent and consistency of funds, qualifications/language or employment with the rules; explain complex history truthfully with evidence."
+              },
+              {
+                "zh": "避免虚假文件、模板化邀请函、夸大收入或隐瞒拒签/违规记录；英国对虚假陈述和材料有严厉后果。",
+                "en": "Avoid false documents, templated invitations, inflated income or concealed refusals/breaches; the UK imposes serious consequences for deception."
+              },
+              {
+                "zh": "被要求补件、面试或提供生物信息时，按 UKVI 通知逐项完成并保留凭证；拒签后先看决定信理由再决定下一步。",
+                "en": "When asked for documents, an interview or biometrics, respond as UKVI instructs and keep evidence; after refusal read the decision letter before deciding next steps."
+              }
+            ]
+          },
+          {
+            "title_zh": "电子签证、获签后与入境",
+            "title_en": "eVisa, after approval and entry",
+            "items": [
+              {
+                "zh": "获批后核对 UKVI 账户/电子签证状态、姓名、护照号、有效期与签证条件；护照或个人信息变化时按官方说明更新。",
+                "en": "After approval check your UKVI account/eVisa status, name, passport number, validity and conditions; update passport or personal details as officially instructed."
+              },
+              {
+                "zh": "入境时遵守签证条件，随身携带录取/雇主/住宿/资金等关键凭证（电子或纸质），并如实回答边境官员。",
+                "en": "Follow visa conditions at entry, carry key study/employer/accommodation/funding evidence (digital or paper) and answer border officers truthfully."
+              },
+              {
+                "zh": "学生/工作类别遵守担保、出勤、工作或课程条件及许可期限；延期、转换或离境再入境提前按内政部规则申请。",
+                "en": "Students/workers follow sponsorship, attendance, work or course conditions and visa dates; apply early under Home Office rules for extensions, switching or re-entry."
+              },
+              {
+                "zh": "访客不得工作、长期学习或通过频繁长期停留变相居留；逾期停留或违反条件会影响未来申请。",
+                "en": "Visitors must not work, study long-term or effectively reside through repeated long stays; overstaying or breaching conditions affects future applications."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代 GOV.UK、UKVI 或使领馆的最新规则，也不保证签证结果或法律意见。",
+            "en": "This is a general preparation framework, not a substitute for current GOV.UK, UKVI or mission rules, a visa guarantee or legal advice."
+          },
+          {
+            "zh": "申请表与材料必须真实一致；虚假陈述或文件可能导致拒签、撤销签证和长期入境限制。",
+            "en": "Applications and documents must be truthful and consistent; deception or false documents can lead to refusal, revocation and long-term entry restrictions."
+          },
+          {
+            "zh": "预约、生物信息、审理时间和电子签证操作会变化；请以官方通知和 GOV.UK 最新说明为准。",
+            "en": "Appointments, biometrics, processing times and eVisa procedures change; follow official notices and current GOV.UK guidance."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "GOV.UK：检查是否需要英国签证",
@@ -1080,6 +1740,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "申根短期签证允许在申根区内每 180 天累计停留不超过 90 天。申请人原则上向“主要目的地”（停留时间最长的国家；相同时为首次入境国）的使领馆或授权签证中心递交申请；不同国家的材料细则和预约系统不同。",
       "summary_en": "A Schengen short-stay visa allows up to 90 days in any 180-day period across the Schengen Area. In general, apply at the embassy or authorised visa centre of your main destination (the country of longest stay, or first entry if equal); document rules and booking systems differ by country.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "申根短期签证（C 类）重点是「行程真实、停留天数合规、主要目的地与领区正确、资金/住宿/保险齐全并按期离境」；长期居留/工作/学习按目的国国家签证规则办理。以下为通用准备框架。",
+        "intro_en": "Schengen short-stay (type C) applications focus on a genuine itinerary, compliant stay days, the correct main destination and consular district, complete funding/accommodation/insurance and leaving on time; long-term residence/work/study follows the destination country's national visa rules. This is a general preparation framework.",
+        "sections": [
+          {
+            "title_zh": "申根短期停留与领区",
+            "title_en": "Schengen short stay and consular district",
+            "items": [
+              {
+                "zh": "核对 90/180 天规则：在任意 180 天内累计申根短期停留通常不超过 90 天；按官方计算方式核对过往出入境记录再安排行程。",
+                "en": "Check the 90/180 rule: short Schengen stays generally total no more than 90 days in any 180-day period; review past travel under the official calculation before planning."
+              },
+              {
+                "zh": "按主要目的地原则选择申请国：通常向停留天数最多的国家申请；停留时间相当则向首次入境国申请；只访问一国的向该国申请。",
+                "en": "Choose the application country under the main-destination rule: normally the country with the longest stay; if stays are equal, the first entry country; if visiting one country only, that country."
+              },
+              {
+                "zh": "按主要目的地国家/领区预约签证中心或使领馆；不同国家的材料清单、预约平台和代办规定不同，以对应官方页面为准。",
+                "en": "Book the visa centre or mission for the main destination/consular district; document lists, booking systems and agent rules differ by country and follow the relevant official pages."
+              },
+              {
+                "zh": "按行程选择单次/多次入境；申请多次签证需要能说明后续访问需求、频率与回国约束力。",
+                "en": "Match single/multiple entries to the itinerary; multiple-entry requests should explain later visit needs, frequency and ties to home."
+              }
+            ]
+          },
+          {
+            "title_zh": "行程、保险、住宿与资金",
+            "title_en": "Itinerary, insurance, accommodation and funds",
+            "items": [
+              {
+                "zh": "逐日行程写清日期、城市、交通与住宿，并与机票、酒店和保险日期一致；不要出现行程与申请停留期矛盾。",
+                "en": "A day-by-day itinerary should state dates, cities, transport and accommodation consistent with flights, hotels and insurance; do not contradict the requested stay."
+              },
+              {
+                "zh": "旅行医疗保险按申根官方要求覆盖停留期和地区，核对保额、有效期与条款是否满足对应国家签证中心清单。",
+                "en": "Travel medical insurance should cover the stay and area as officially required; check amount, validity and terms against the relevant visa-centre list."
+              },
+              {
+                "zh": "资金证明应能覆盖停留期间费用，按官方认可形式准备；学生/无收入者准备资助人关系与资助材料。",
+                "en": "Proof of funds should cover the stay in an officially accepted form; students or people without income add sponsor relationship and funding documents."
+              },
+              {
+                "zh": "探亲/访友/商务/会议按目的补充关系、邀请、注册或派遣材料；商务访问不得从事未经许可的工作。",
+                "en": "Family/friend/business/conference visits add relationship, invitation, registration or dispatch documents; business visitors must not work without permission."
+              }
+            ]
+          },
+          {
+            "title_zh": "材料一致性与约束力",
+            "title_en": "Consistency and ties",
+            "items": [
+              {
+                "zh": "在职/在读/退休/自雇材料写清身份、收入、准假/返校/经营情况；出行日期应与假期、学业或工作安排相符。",
+                "en": "Employment/study/retirement/self-employment documents should state status, income and leave/school/business arrangements; travel dates should fit leave, study or work schedules."
+              },
+              {
+                "zh": "户口、家庭、房产或资产只是整体约束力的一部分，不是单独的「必过文件」；按官方清单提供，避免堆砌无关材料。",
+                "en": "Household registration, family, property or assets are only part of overall ties, not standalone guarantee documents; follow the official list and avoid irrelevant bulk."
+              },
+              {
+                "zh": "申请表内容与护照、旧签证、申根出入境记录一致；如实申报拒签、指纹/生物信息记录及行程目的。",
+                "en": "Keep application details consistent with passports, old visas and Schengen travel history; declare refusals, fingerprints/biometrics and purpose truthfully."
+              },
+              {
+                "zh": "不要购买虚假酒店、保险、邀请函或伪造流水；住宿/邀请/资金材料应能核实，虚假材料会留下跨国记录。",
+                "en": "Do not buy false hotel, insurance, invitation or bank documents; accommodation/invitation/funding should be verifiable, as false documents leave multi-country records."
+              }
+            ]
+          },
+          {
+            "title_zh": "生物信息、补件与获签后",
+            "title_en": "Biometrics, requests and after approval",
+            "items": [
+              {
+                "zh": "按要求采集指纹/照片（VIS）；部分申请人可能符合豁免条件，以签证中心/使领馆最新说明为准。",
+                "en": "Provide fingerprints/photos (VIS) as required; some applicants may be exempt under current visa-centre/mission guidance."
+              },
+              {
+                "zh": "可能被要求补件、面谈或说明行程；按通知逐项回复并保留提交凭证与联系方式。",
+                "en": "You may be asked for documents, an interview or itinerary explanations; respond point by point and keep submission receipts and contact details."
+              },
+              {
+                "zh": "获签后核对姓名、签证类型、有效期、停留天数、入境次数及签发国是否对应主要目的地；申根签证上停留天数与有效期不是同一概念。",
+                "en": "After approval check name, visa type, validity, duration of stay, entries and whether the issuing country matches the main destination; validity and permitted stay are different."
+              },
+              {
+                "zh": "入境时准备保险、行程、住宿和资金备查，在获准停留期内离境；需要延长或变更按当地主管机关规定办理，勿逾期停留。",
+                "en": "Carry insurance, itinerary, accommodation and funds for checks at entry and leave within the permitted stay; apply under local authority rules for extensions/changes and do not overstay."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代主要目的地国使领馆或签证中心的最新要求，也不构成法律意见或结果保证。",
+            "en": "This is a general preparation framework, not a substitute for current main-destination mission or visa-centre requirements, legal advice or a guarantee."
+          },
+          {
+            "zh": "90/180 天计算、主要目的地、保险、预约与材料清单可能按国家调整；请以对应官方页面和签证中心清单为准。",
+            "en": "The 90/180 calculation, main-destination rule, insurance, appointments and document lists may differ by country; follow the relevant official pages and visa-centre list."
+          },
+          {
+            "zh": "所有材料必须真实且互相一致；虚假材料、逾期停留或违规工作可能影响未来申根申请与入境。",
+            "en": "All documents must be truthful and consistent; false documents, overstaying or unauthorized work can affect future Schengen applications and entry."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "欧盟：如何申请申根签证",
@@ -1573,6 +2343,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "澳大利亚签证由内政部（Department of Home Affairs）审理，绝大多数申请通过 ImmiAccount 在线提交。访客、学生、工作和移民是不同的签证类别，需先确认类别和资格，再按清单上传材料；部分申请人会被要求做生物信息、健康或品格检查。",
       "summary_en": "Australian visas are assessed by the Department of Home Affairs and most applications are lodged online through ImmiAccount. Visitor, student, work and migration streams are separate; confirm the subclass and eligibility first, then upload documents. Some applicants are asked for biometrics, health or character checks.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "澳大利亚访客、学生和工作签证的核心是「真实目的、资金可承担、符合真实学生等要求、遵守签证条件」。请通过 ImmiAccount/官方渠道核对最新子类与材料清单；以下为通用准备框架。",
+        "intro_en": "Australian visitor, student and work visas centre on genuine purpose, affordable funding, meeting genuine-student and other requirements, and following conditions. Check current subclasses and document lists through ImmiAccount/official channels; this is a general preparation framework.",
+        "sections": [
+          {
+            "title_zh": "选对子类与官方账户",
+            "title_en": "Choose the right subclass and official account",
+            "items": [
+              {
+                "zh": "按旅游、探亲、商务、学习、工作或家庭等目的选择对应子类；核对官方资格、停留期与入境次数。",
+                "en": "Choose the subclass matching tourism, family visit, business, study, work or family purpose; check official eligibility, stay and entries."
+              },
+              {
+                "zh": "通过 ImmiAccount/官方在线系统提交、缴费、上传材料并查看通知；只使用官方渠道核实消息和状态。",
+                "en": "Lodge, pay, upload documents and check notices through ImmiAccount/official online systems; verify messages and status only through official channels."
+              },
+              {
+                "zh": "如实填报个人信息、旅行史、拒签/违规记录及家庭等事项；申请表、上传文件与护照信息一致。",
+                "en": "Declare personal details, travel history, refusals/breaches and family matters truthfully; application, uploads and passport must agree."
+              },
+              {
+                "zh": "按官方通知完成生物信息、体检、无犯罪或其他要求（如适用），保留确认与收据。",
+                "en": "Complete biometrics, health exams, police certificates or other requirements as instructed (if applicable), keeping confirmations and receipts."
+              }
+            ]
+          },
+          {
+            "title_zh": "资金、真实目的与真实学生",
+            "title_en": "Funding, genuine purpose and Genuine Student",
+            "items": [
+              {
+                "zh": "访客：准备行程、住宿、邀请人/接待方、往返安排和资金，说明谁承担费用及访问的临时性。",
+                "en": "Visitors: prepare itinerary, accommodation, inviter/host, return arrangements and funds, explaining who pays and the temporary nature of the visit."
+              },
+              {
+                "zh": "学生：核对录取/CoE、学费与生活费资金、资助人关系/收入及学习计划；按官方最新真实学生（Genuine Student）要求准备说明与证据。",
+                "en": "Students: check admission/CoE, tuition and living funds, sponsor relationship/income and study plan; prepare statements and evidence under the current Genuine Student requirement."
+              },
+              {
+                "zh": "工作/技能类：按官方要求准备雇主/提名、技能评估、语言或资格材料，说明职位与经验/资格匹配。",
+                "en": "Work/skilled streams: prepare employer/nomination, skills assessment, English or qualification documents as required, explaining how the role matches experience/qualifications."
+              },
+              {
+                "zh": "商务访问：会议/洽谈、派遣或邀请与行程一致；访客身份不得从事未经许可的工作。",
+                "en": "Business visits: align meetings/negotiations, dispatch or invitation with itinerary; visitor status does not permit unauthorized work."
+              }
+            ]
+          },
+          {
+            "title_zh": "约束力与材料一致性",
+            "title_en": "Ties and consistency",
+            "items": [
+              {
+                "zh": "访客/学生需说明与母国的联系及按期离境或完成学业后的安排；工作、家庭、资产和学业记录综合呈现。",
+                "en": "Visitors/students should explain ties to home and return or post-study plans; present work, family, assets and study records as a coherent whole."
+              },
+              {
+                "zh": "避免模板化陈述或虚假材料；学习计划、选校专业、资金来源与个人背景应能相互解释。",
+                "en": "Avoid templated statements or false documents; study plans, institution/course choice, funding and background should explain each other."
+              },
+              {
+                "zh": "申请表、上传文件、体检/生物信息与护照保持一致；被要求补件时逐项回应并保留提交凭证。",
+                "en": "Keep application, uploads, health/biometrics and passport consistent; answer document requests point by point and keep receipts."
+              },
+              {
+                "zh": "拒签后查看拒签理由与决定信，针对具体原因补充证据或调整计划；不要原样重复提交。",
+                "en": "After refusal review the reasons and decision letter, then add evidence or change plans for the specific issues; do not resubmit unchanged."
+              }
+            ]
+          },
+          {
+            "title_zh": "签证条件与入境后",
+            "title_en": "Visa conditions and after arrival",
+            "items": [
+              {
+                "zh": "获批后核对签证子类、有效期、入境次数、停留期与条件（如工作/学习限制）；通过官方系统核对电子签证状态。",
+                "en": "After approval check subclass, validity, entries, stay and conditions such as work/study limits; verify eVisa status in the official system."
+              },
+              {
+                "zh": "入境时遵守签证条件并随身保留批准信、录取/雇主、住宿和资金等关键材料；如实回答官员提问。",
+                "en": "Follow conditions at entry and carry approval, admission/employer, accommodation and funding evidence; answer officers truthfully."
+              },
+              {
+                "zh": "学生/工作者遵守出勤、工作限制以及课程/雇主或住址变更通知等规则；延期、转换或再次入境提前申请。",
+                "en": "Students/workers follow attendance, work limits and course/employer/address change rules; apply early for extensions, switching or re-entry."
+              },
+              {
+                "zh": "逾期停留、违规工作或违反学生/工作条件可能影响未来申请；计划变化及时核对内政部官方说明。",
+                "en": "Overstaying, unauthorized work or breaching student/work conditions can affect future applications; check Home Affairs guidance when plans change."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代澳大利亚内政部/使领馆的最新子类规则与材料清单，也不保证签证结果。",
+            "en": "This is a general preparation framework, not a substitute for current Department of Home Affairs/mission subclass rules and document lists, and does not guarantee an outcome."
+          },
+          {
+            "zh": "真实学生、资金、健康/品行与英语等要求会调整；请以官方 ImmiAccount 通知和官方页面为准。",
+            "en": "Genuine Student, funding, health/character and English requirements change; follow official ImmiAccount notices and official pages."
+          },
+          {
+            "zh": "申请表与材料必须真实一致；虚假信息或隐瞒记录可能导致拒签、撤销和长期入境限制。",
+            "en": "Applications and documents must be truthful and consistent; false information or concealed history can lead to refusal, revocation and long-term entry restrictions."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "澳大利亚内政部：签证列表",
@@ -1781,6 +2661,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "新西兰签证由新西兰移民局（Immigration New Zealand，INZ）审理，多数申请在线提交。访客、学生、工作和居民是不同的申请路径，需先核对资格和材料清单；部分申请需要生物信息、体检或品格证明，签证通常以电子签证形式签发。",
       "summary_en": "New Zealand visas are assessed by Immigration New Zealand (INZ), mostly online. Visitor, student, work and resident pathways are separate; check eligibility and the document list first. Some applications need biometrics, medicals or character evidence, and visas are usually issued electronically.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "新西兰访客、学生和工作签证的核心是「真实目的、足够资金与返程安排、符合健康/品行要求、遵守签证条件」。请通过 Immigration New Zealand 官方在线系统核对最新要求；以下为通用准备框架。",
+        "intro_en": "New Zealand visitor, student and work visas centre on genuine purpose, sufficient funds and return arrangements, meeting health/character requirements and following conditions. Check current requirements through Immigration New Zealand's official online system; this is a general preparation framework.",
+        "sections": [
+          {
+            "title_zh": "选择签证与官方申请",
+            "title_en": "Choose the visa and apply officially",
+            "items": [
+              {
+                "zh": "按旅游、探亲、商务、过境、学习或工作目的选择对应访客/学生/工作签证，核对资格和停留条件。",
+                "en": "Choose the matching visitor/student/work visa for tourism, family, business, transit, study or work and check eligibility and stay conditions."
+              },
+              {
+                "zh": "通过 Immigration New Zealand 官方在线账户提交、缴费、上传材料并查看消息；如实申报历史记录。",
+                "en": "Apply, pay, upload documents and check messages through the official Immigration New Zealand online account; declare history truthfully."
+              },
+              {
+                "zh": "按要求准备护照、照片、行程/住宿、资金、在职/在读等材料；生物信息、体检或无犯罪按官方通知完成。",
+                "en": "Prepare passport, photos, itinerary/accommodation, funds and employment/study evidence as required; complete biometrics, medicals or police certificates as instructed."
+              },
+              {
+                "zh": "工作类别可能需要雇主支持或工作许可相关文件（以官方最新规则为准），核对雇主与职位信息真实匹配。",
+                "en": "Work categories may require employer support or work-permit-related documents under current rules; check employer and role details genuinely match."
+              }
+            ]
+          },
+          {
+            "title_zh": "资金、行程与约束力",
+            "title_en": "Funding, itinerary and ties",
+            "items": [
+              {
+                "zh": "访客：准备往返/续程安排、住宿、资金或邀请人/担保人资助证明，说明访问目的与费用承担者。",
+                "en": "Visitors: prepare return/onward arrangements, accommodation, funds or inviter/sponsor funding evidence, explaining purpose and who pays."
+              },
+              {
+                "zh": "学生：核对录取、学费/生活费资金、资助人关系/收入及学习计划；按官方要求确认资金形式与持有周期。",
+                "en": "Students: check admission, tuition/living funds, sponsor relationship/income and study plan; confirm fund form and holding period under official requirements."
+              },
+              {
+                "zh": "在职/自雇/退休/在读：用证明、收入/税务、营业执照、在读/准假等说明身份与假期安排，行程与假期一致。",
+                "en": "Employed/self-employed/retired/students: explain status and leave with letters, income/tax, licences or enrolment/leave documents; align travel with leave."
+              },
+              {
+                "zh": "探亲/商务邀请与申请表一致；访客身份不得从事未经许可的工作或长期学习。",
+                "en": "Family/business invitations must match the application; visitor status does not permit unauthorized work or long-term study."
+              }
+            ]
+          },
+          {
+            "title_zh": "真实性与材料逻辑",
+            "title_en": "Genuineness and document logic",
+            "items": [
+              {
+                "zh": "访问目的、行程、资金、工作/学业和家庭联系应相互印证；避免模板化材料或无法解释来源的存款。",
+                "en": "Purpose, itinerary, funding, work/study and family ties should corroborate each other; avoid templated documents or deposits with unclear sources."
+              },
+              {
+                "zh": "学生申请要能解释选校/专业与背景和未来规划的关系；工作申请要能解释职位与资格/经验匹配。",
+                "en": "Study applications should explain institution/course choice relative to background and plans; work applications should explain role fit with qualifications/experience."
+              },
+              {
+                "zh": "如实回答健康、品行、拒签/违规及其他申报问题，必要时补充说明；不要隐瞒或提交虚假材料。",
+                "en": "Answer health, character, refusal/breach and other declarations truthfully, adding explanations where needed; do not conceal or submit false documents."
+              },
+              {
+                "zh": "被要求补件/体检/面试时按 INZ 指示完成并保留凭证；拒签后先看理由，再补强或调整计划。",
+                "en": "Respond to document, medical or interview requests as INZ instructs and keep evidence; after refusal read the reasons before adding evidence or changing plans."
+              }
+            ]
+          },
+          {
+            "title_zh": "获签后与停留期间",
+            "title_en": "After approval and while in New Zealand",
+            "items": [
+              {
+                "zh": "核对签证类别、有效期、入境次数、停留期与条件（工作/学习等）；电子签证通过官方系统核对。",
+                "en": "Check visa category, validity, entries, stay and conditions such as work/study; verify the eVisa in the official system."
+              },
+              {
+                "zh": "入境时回答官员并携带批准信、录取/雇主、住宿与资金等关键材料；遵守签证条件。",
+                "en": "Answer officers at entry and carry approval, admission/employer, accommodation and funding evidence; follow visa conditions."
+              },
+              {
+                "zh": "需要延期、转换类别或离境再入境时提前向 INZ 申请；不要逾期停留或违反工作/学习限制。",
+                "en": "Apply to INZ in advance for extensions, category changes or re-entry; do not overstay or breach work/study limits."
+              },
+              {
+                "zh": "健康/品行、保险或计划变化可能影响停留与未来申请，变化时及时核对官方说明并保存记录。",
+                "en": "Health/character, insurance or plan changes can affect stay and future applications; check official guidance and keep records when circumstances change."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代 Immigration New Zealand 的最新规则与材料清单，也不保证签证结果。",
+            "en": "This is a general preparation framework, not a substitute for current Immigration New Zealand rules and document lists, and does not guarantee an outcome."
+          },
+          {
+            "zh": "资金、健康/品行、英语与工作类别要求会调整；请以 INZ 官方账户通知和官方页面为准。",
+            "en": "Funding, health/character, English and work-category requirements change; follow INZ official account notices and official pages."
+          },
+          {
+            "zh": "所有材料必须真实一致；虚假信息或隐瞒记录可能导致拒签、撤销或未来入境限制。",
+            "en": "All documents must be truthful and consistent; false information or concealed history can lead to refusal, revocation or future entry restrictions."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "新西兰移民局：官网",
@@ -1989,6 +2979,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "日本短期访问签证通常通过日本驻华使领馆指定的签证申请中心或代办机构递交，个人能否直接申请取决于使领馆和签证类型。留学、工作等长期停留一般先取得在留资格认定证明书（COE），再向使领馆申请签证。",
       "summary_en": "Short-term visits are usually submitted through designated visa centres or authorised agents in China; whether individuals can apply directly depends on the embassy and visa type. Long stays such as study or work generally require a Certificate of Eligibility (COE) before the embassy visa application.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "日本短期签证重点看「行程真实、身份/在职/在读与资金合理、按期回国」；多数中国内地短期申请通过使领馆指定代办机构递交。留学、工作等长期目的通常先取得在留资格认定证明书（COE），再申请签证。",
+        "intro_en": "Japanese short-stay visas focus on a genuine itinerary, credible employment/study status and funding, and returning on time; most short-stay applications from mainland China are submitted through mission-designated agencies. Long-term study/work usually starts with a Certificate of Eligibility (COE), then a visa application.",
+        "sections": [
+          {
+            "title_zh": "选择签证与受理渠道",
+            "title_en": "Visa selection and submission channel",
+            "items": [
+              {
+                "zh": "按旅游、探亲、商务等目的选择短期签证；多数中国内地申请人通过日本驻华使领馆指定代办机构/旅行社递交，按领馆说明确认是否可个人送签。",
+                "en": "Choose the short-stay visa for tourism, family visit or business; most mainland Chinese applicants submit through mission-designated agencies/travel agents, checking mission rules on direct submission."
+              },
+              {
+                "zh": "留学、工作、家族滞在等长期目的通常先由日方学校/雇主/担保人办理在留资格认定证明书（COE），再申请对应签证。",
+                "en": "Long-term study, work or dependant purposes usually require the Japanese school/employer/sponsor to obtain a Certificate of Eligibility (COE) first, then the matching visa."
+              },
+              {
+                "zh": "按居住地/领区选择使领馆与指定代办机构，核对最新表格版本、照片规格、材料清单与受理时间。",
+                "en": "Use the mission and designated agency for your residence/consular district and check the current form version, photo specifications, document list and submission hours."
+              },
+              {
+                "zh": "商务/探亲/留学等按目的准备邀请、派遣、关系或录取材料，不要用旅游材料套用其他目的。",
+                "en": "Prepare invitation, dispatch, relationship or admission documents for business/family/study purposes; do not use tourism paperwork for a different purpose."
+              }
+            ]
+          },
+          {
+            "title_zh": "行程、在职/在读与资金",
+            "title_en": "Itinerary, employment/study and funding",
+            "items": [
+              {
+                "zh": "旅游：准备逐日行程（日期、城市、住宿、交通）及往返机票、酒店/住宿确认，行程天数应与假期匹配。",
+                "en": "Tourism: prepare a day-by-day itinerary (dates, cities, accommodation, transport) with return flights and hotel/accommodation confirmation, matching available leave."
+              },
+              {
+                "zh": "在职证明写清职位、收入、入职时间和准假；企业主/自雇补充营业执照、流水/税务等；学生/退休按身份准备在读、准假或退休材料。",
+                "en": "Employment letters should state position, income, start date and approved leave; owners/freelancers add licences and statements/tax; students/retirees prepare enrolment, leave or retirement evidence."
+              },
+              {
+                "zh": "资金证明应能覆盖旅行费用，因他人资助时说明关系与资助人材料；避免无法解释来源或突然大额入账。",
+                "en": "Funding should cover travel costs; if someone else pays, explain the relationship and provide sponsor evidence; avoid unexplained or sudden large deposits."
+              },
+              {
+                "zh": "探亲/访友准备关系与邀请人在留/身份/收入材料；商务准备派遣函、邀请函、公司资料与会议日程（按官方清单）。",
+                "en": "Family/friend visits need relationship and inviter status/residence/income documents; business visits need dispatch and invitation letters, company details and agenda as officially listed."
+              }
+            ]
+          },
+          {
+            "title_zh": "材料一致性与可信度",
+            "title_en": "Consistency and credibility",
+            "items": [
+              {
+                "zh": "行程、酒店、机票、假期、收入和申请表应相互一致；不要提供虚假行程、酒店或模板化材料。",
+                "en": "Itinerary, hotels, flights, leave, income and application should agree; do not submit false itineraries/hotels or templated documents."
+              },
+              {
+                "zh": "首次出境、年轻或自由职业申请人更应清楚说明工作/学业/家庭/资产联系与费用来源的合理性。",
+                "en": "First-time travellers, younger applicants or freelancers should clearly explain work/study/family/asset ties and the reasonableness of funding sources."
+              },
+              {
+                "zh": "留学/工作长期签证核对学校/雇主/COE 信息、学历/语言/经费与未来计划是否一致。",
+                "en": "For long-term study/work, check school/employer/COE details, qualifications/language/funding and future plans for consistency."
+              },
+              {
+                "zh": "只用使领馆指定代办机构，保留材料副本与收据；警惕「包过」承诺、虚假邀请或伪造材料。",
+                "en": "Use only mission-designated agencies and keep document copies and receipts; beware guaranteed-approval claims, fake invitations or forged documents."
+              }
+            ]
+          },
+          {
+            "title_zh": "获签后与入境停留",
+            "title_en": "After approval and while in Japan",
+            "items": [
+              {
+                "zh": "核对签证类型、有效期、停留期、入境次数与姓名/护照号；短期停留期以签证和入境章为准。",
+                "en": "Check visa type, validity, permitted stay, entries and name/passport number; short-stay duration follows the visa and entry stamp."
+              },
+              {
+                "zh": "入境时如实回答并携带行程、住宿、返程及邀请等材料；短期访问不得从事有收入工作或与资格不符的活动。",
+                "en": "Answer truthfully at entry and carry itinerary, accommodation, return and invitation evidence; short-stay visitors must not engage in paid work or activities outside their status."
+              },
+              {
+                "zh": "长期留学/工作按日本官方要求办理在留卡、住所登记、资格变更或更新；短期延期/变更提前向入国管理局咨询。",
+                "en": "Long-term students/workers complete residence cards, address registration, status changes or renewals under Japanese rules; consult Immigration for short-stay extensions/changes in advance."
+              },
+              {
+                "zh": "逾期停留或从事资格外活动会影响未来入境与申请；行程或身份变化及时核对使领馆/入管官方规定。",
+                "en": "Overstaying or working outside status can affect future entry and applications; check mission/Immigration rules when travel or status changes."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代日本驻华使领馆、指定代办机构或出入国在留管理厅的最新要求，也不保证签证结果。",
+            "en": "This is a general preparation framework, not a substitute for current Japanese mission, designated-agency or Immigration Services Agency requirements, and does not guarantee an outcome."
+          },
+          {
+            "zh": "签证材料与受理方式可能按领区/代办机构调整；请以使领馆最新清单和指定机构通知为准。",
+            "en": "Visa documents and submission methods may differ by consular district/agency; follow the mission's current list and designated-agency notices."
+          },
+          {
+            "zh": "所有材料必须真实一致；虚假行程、邀请或材料可能导致拒签、撤销或未来入境限制。",
+            "en": "All documents must be truthful and consistent; false itineraries, invitations or documents can lead to refusal, revocation or future entry restrictions."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "日本外务省：签证信息",
@@ -2196,6 +3296,116 @@
       "updated_en": "Content reviewed: 2026-12-23",
       "summary_zh": "韩国签证由韩国驻华使领馆按领区受理，申请前需确认访问目的、签证类别和所属领区，并按官方清单准备材料。部分签证类别需要邀请方、学校或雇主材料；K-ETA 仅适用于部分国家和地区，是否适用请以韩国官方最新名单为准。",
       "summary_en": "South Korean visas are handled by Korean diplomatic missions in China by consular district. Confirm your purpose, visa category and district first, then prepare documents from the official checklist. Some categories need host, school or employer documents; K-ETA applies only to eligible nationalities/regions, so check the official list.",
+      "deep_service": {
+        "title_zh": "深度服务：申请策略与材料主线",
+        "title_en": "Deep service: application strategy and evidence",
+        "intro_zh": "韩国短期访问、留学和工作签证重点是「目的真实、材料齐全、在职/在读与资金可信、按期回国」。请按大韩民国驻华使领馆、签证申请中心或指定代办机构的最新要求递交；以下为通用准备框架。",
+        "intro_en": "Korean short-stay, study and work visas focus on genuine purpose, complete documents, credible employment/study and funding, and returning on time. Submit under current requirements of the ROK missions in China, visa application centres or designated agencies; this is a general preparation framework.",
+        "sections": [
+          {
+            "title_zh": "选择签证类别与受理渠道",
+            "title_en": "Visa category and submission channel",
+            "items": [
+              {
+                "zh": "按旅游、商务、探亲、留学、工作或家庭等目的选择对应签证类别；核对官方资格、停留期与入境次数。",
+                "en": "Choose the visa category for tourism, business, family visit, study, work or family purpose; check official eligibility, stay and entries."
+              },
+              {
+                "zh": "按领区/居住地通过韩国驻华使领馆、签证申请中心或指定代办机构预约/递交，核对最新表格与材料清单。",
+                "en": "Book or submit through the ROK mission, visa application centre or designated agency for your consular district/residence, checking current forms and document lists."
+              },
+              {
+                "zh": "留学/工作/家庭类别按学校、雇主或邀请方准备录取、在学/雇佣、邀请/派遣或关系材料；不同类别文件要求不同。",
+                "en": "Study/work/family categories need admission, enrolment/employment, invitation/dispatch or relationship documents from school/employer/inviter; requirements differ by category."
+              },
+              {
+                "zh": "如实填写申请表、旅行史、拒签/违规记录等；姓名与护照信息保持一致。",
+                "en": "Answer the form, travel history, refusals/breaches and other questions truthfully; keep name and passport details consistent."
+              }
+            ]
+          },
+          {
+            "title_zh": "行程、在职/在读与资金",
+            "title_en": "Itinerary, employment/study and funding",
+            "items": [
+              {
+                "zh": "旅游：准备行程、住宿与往返安排（按清单）；商务：邀请函、派遣函、公司资料与会议日程，内容与行程一致。",
+                "en": "Tourism: prepare itinerary, accommodation and return arrangements as listed; business: invitation and dispatch letters, company details and agenda consistent with the trip."
+              },
+              {
+                "zh": "在职证明写清职位、收入、入职时间和准假；企业主/自由职业补充营业执照、流水/税务等；学生/退休按身份准备材料。",
+                "en": "Employment letters should state position, income, start date and leave; owners/freelancers add licences and statements/tax; students/retirees prepare status evidence."
+              },
+              {
+                "zh": "资金证明应能覆盖停留费用，按官方清单提供流水/存款/收入等；由他人资助时说明关系与资助人材料。",
+                "en": "Funding should cover the stay using statements/savings/income as officially listed; if another person pays, explain the relationship and provide sponsor documents."
+              },
+              {
+                "zh": "探亲/访友按官方要求提供关系与邀请人身份/居留/收入/住址等材料，说明访问目的与停留安排。",
+                "en": "Family/friend visits provide relationship and inviter identity/residence/income/address documents as required, explaining purpose and stay."
+              }
+            ]
+          },
+          {
+            "title_zh": "材料一致性与可信度",
+            "title_en": "Consistency and credibility",
+            "items": [
+              {
+                "zh": "申请表、行程、住宿、在职/在读、收入与资金材料应相互一致；避免模板化、虚假材料或无法解释的临时大额入账。",
+                "en": "Application, itinerary, accommodation, employment/study, income and funding should agree; avoid templates, false documents or unexplained sudden large deposits."
+              },
+              {
+                "zh": "年轻、自由职业或首次出境申请人应更清楚说明工作/学业/家庭/资产联系与回国约束力。",
+                "en": "Younger, freelance or first-time travellers should clearly explain work/study/family/asset ties and incentives to return."
+              },
+              {
+                "zh": "被要求补件/面试/说明时按官方通知逐项回应并保留凭证；拒签后先看理由再补充或调整，不原样重复。",
+                "en": "Respond to document, interview or explanation requests point by point and keep evidence; after refusal read the reasons before supplementing or changing plans, not resubmitting unchanged."
+              },
+              {
+                "zh": "只使用使领馆、签证申请中心或指定机构渠道；警惕「包过」承诺、虚假邀请函或伪造材料。",
+                "en": "Use only mission, visa-centre or designated-agency channels; beware guaranteed-approval claims, fake invitations or forged documents."
+              }
+            ]
+          },
+          {
+            "title_zh": "获签后与入境停留",
+            "title_en": "After approval and while in Korea",
+            "items": [
+              {
+                "zh": "核对签证类别、有效期、停留期、入境次数与姓名/护照号；以签证和入境章为准。",
+                "en": "Check visa category, validity, permitted stay, entries and name/passport number; the visa and entry stamp control."
+              },
+              {
+                "zh": "入境时遵守访问目的与申报，随身保留行程/住宿/邀请/录取等材料；访客不得未经许可工作或长期学习。",
+                "en": "Follow the stated purpose at entry and carry itinerary/accommodation/invitation/admission evidence; visitors must not work or study long-term without permission."
+              },
+              {
+                "zh": "留学/工作按官方要求办理外国人登录/居留卡、资格变更或延期；住址、学校或雇主变化按规定申报。",
+                "en": "Students/workers complete alien registration/residence cards, status changes or extensions as required; report address, school or employer changes under the rules."
+              },
+              {
+                "zh": "逾期停留或违反签证条件可能影响未来申请与入境；行程或身份变化提前核对官方规定。",
+                "en": "Overstaying or breaching visa conditions can affect future applications and entry; check official rules in advance when travel or status changes."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "本页是通用准备框架，不替代韩国驻华使领馆、签证申请中心或法务部出入境部门的最新要求，也不保证签证结果。",
+            "en": "This is a general preparation framework, not a substitute for current ROK mission, visa-centre or immigration requirements, and does not guarantee an outcome."
+          },
+          {
+            "zh": "不同领区/签证类别的材料、预约与代办规则可能不同；请以使领馆和签证申请中心最新清单为准。",
+            "en": "Documents, appointments and agency rules may differ by consular district/category; follow the mission and visa-centre's current list."
+          },
+          {
+            "zh": "所有材料必须真实一致；虚假信息、邀请或材料可能导致拒签、撤销或未来入境限制。",
+            "en": "All documents must be truthful and consistent; false information, invitations or documents can lead to refusal, revocation or future entry restrictions."
+          }
+        ]
+      },
       "official_links": [
         {
           "label_zh": "大韩民国签证门户（Visa Portal）",

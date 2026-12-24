@@ -43,6 +43,34 @@ class VisaGuideDataTest(unittest.TestCase):
             if rid == "np":
                 self.assertIn("徒步", guide["faq"][1]["q_zh"])
 
+    def test_developed_destination_deep_service(self):
+        by_id = {g["id"]: g for g in guides()}
+        expected = {
+            "us": "DS-160",
+            "ca": "IRCC",
+            "uk": "eVisa",
+            "eu": "90/180",
+            "au": "Genuine Student",
+            "nz": "INZ",
+            "jp": "COE",
+            "kr": "签证申请中心",
+        }
+        for rid, keyword in expected.items():
+            deep = by_id[rid].get("deep_service")
+            self.assertIsInstance(deep, dict, rid)
+            for key in ("title_zh", "title_en", "intro_zh", "intro_en"):
+                self.assertTrue(deep.get(key), (rid, key))
+            self.assertGreaterEqual(len(deep.get("sections", [])), 4, rid)
+            for sec in deep["sections"]:
+                self.assertTrue(sec.get("title_zh") and sec.get("title_en"), (rid, sec))
+                self.assertGreaterEqual(len(sec.get("items", [])), 3, (rid, sec))
+                for item in sec["items"]:
+                    self.assertTrue(item.get("zh") and item.get("en"), (rid, item))
+            self.assertGreaterEqual(len(deep.get("reminders", [])), 2, rid)
+            for reminder in deep["reminders"]:
+                self.assertTrue(reminder.get("zh") and reminder.get("en"), (rid, reminder))
+            self.assertIn(keyword, json.dumps(deep, ensure_ascii=False), rid)
+
     def test_every_guide_has_official_sources_and_core_sections(self):
         from pipeline.site import all_meta
 
@@ -130,8 +158,27 @@ class VisaGuideDataTest(unittest.TestCase):
         joined = " | ".join(invite_names)
         for expected in ("CES", "NAMM Show", "Display Week", "IBS", "AHR Expo", "AAPEX",
                          "Seafood Expo North America", "Sweets & Snacks Expo", "Global Pet Expo",
-                         "Hardlines Supplier Event", "OTC", "BIO", "EASA"):
+                         "Hardlines Supplier Event", "OTC", "BIO", "EASA",
+                         "NVIDIA GTC", "AI & Big Data Expo North America", "AI DevWorld",
+                         "ACM CHI", "IEEE ICC", "SXSW", "AWS re:Invent", "SUPERZOO",
+                         "Petfood Forum", "Natural Products Expo West", "Summer Fancy Food Show",
+                         "National Restaurant Association Show", "Las Vegas Market (Winter)",
+                         "Las Vegas Market (Summer)", "NY NOW (Winter)", "NY NOW (Summer)",
+                         "Toy Fair New York", "The Inspired Home Show"):
             self.assertIn(expected, joined)
+        self.assertGreaterEqual(len(invite_names), 32)
+        rich_items = []
+        for group in invite["groups"]:
+            for item in group["items"]:
+                if item.get("status_zh"):
+                    for base in ("status", "apply", "lead"):
+                        self.assertTrue(item.get(f"{base}_zh") and item.get(f"{base}_en"), (base, item))
+                    rich_items.append(item)
+        self.assertEqual(len(rich_items), 22)
+        joined_apply = " ".join(item["apply_en"] for item in rich_items)
+        for email in ("enquiries@techexevent.com", "info@devnetwork.com",
+                      "expowest@newhope.com", "registration@andmore.com"):
+            self.assertIn(email, joined_apply)
         self.assertTrue(invite.get("reminders"))
         for reminder in invite["reminders"]:
             self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)
@@ -402,6 +449,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("localIsoDate", visa_js)
         self.assertIn("invitation_letters", visa_js)
         self.assertIn("renderInvitationLetters", visa_js)
+        self.assertIn("renderDeepService", visa_js)
+        self.assertIn("deepService", visa_js)
         self.assertIn("localField", visa_js)
         self.assertIn("administrative_processing", visa_js)
         self.assertIn("renderAdministrativeProcessing", visa_js)
@@ -429,6 +478,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".backup-preview", visa_css)
         self.assertIn(".timeline-actions", visa_css)
         self.assertIn(".invite-grid", visa_css)
+        self.assertIn(".deep-service", visa_css)
         self.assertIn(".invite-card", visa_css)
         self.assertIn(".sample-box", visa_css)
         self.assertIn(".template-box", visa_css)

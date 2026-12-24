@@ -22,7 +22,9 @@
     extended: { zh: "扩展资料", en: "Further reading" },
     officialSource: { zh: "官方来源", en: "Official source" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
+    deepService: { zh: "深度服务：申请策略与材料主线", en: "Deep service: application strategy and evidence" },
     invitationLetters: { zh: "展会/会议签证支持信（邀请函）", en: "Trade show / conference visa support letters" },
+    invitationApply: { zh: "申请方式", en: "How to apply" },
     adminProcessing: { zh: "行政审核（Administrative Processing / 221(g)）", en: "Administrative Processing (221(g))" },
     b1b2Purposes: { zh: "B1/B2 常见合法目的", en: "Common legitimate B1/B2 purposes" },
     studentLeaveLetter: { zh: "在读学生准假证明（英文模板）", en: "Student leave approval letter (English template)" },
@@ -738,6 +740,16 @@
       else if (altText.toLowerCase().includes(q)) out.push({ label, text: altText });
     };
     add(L("sectionSummary"), g[`summary_${lang}`], g[`summary_${alt}`]);
+    if (g.deep_service) {
+      const deep = g.deep_service;
+      add(L("deepService"), localField(deep, "title", lang), localField(deep, "title", alt));
+      add(L("deepService"), localField(deep, "intro", lang), localField(deep, "intro", alt));
+      for (const sec of deep.sections || []) {
+        add(L("deepService"), localField(sec, "title", lang), localField(sec, "title", alt));
+        for (const item of sec.items || []) add(L("deepService"), item[lang], item[alt]);
+      }
+      for (const reminder of deep.reminders || []) add(L("deepService"), reminder[lang], reminder[alt]);
+    }
     if (g.appointment) {
       add(L("appointment"), g.appointment[`districts_${lang}`], g.appointment[`districts_${alt}`]);
       add(L("appointment"), g.appointment[`booking_${lang}`], g.appointment[`booking_${alt}`]);
@@ -751,6 +763,9 @@
         add(L("invitationLetters"), localField(group, "title", lang), localField(group, "title", alt));
         for (const item of group.items || []) {
           add(L("invitationLetters"), localField(item, "name", lang), localField(item, "name", alt));
+          add(L("invitationLetters"), localField(item, "status", lang), localField(item, "status", alt));
+          add(L("invitationLetters"), localField(item, "apply", lang), localField(item, "apply", alt));
+          add(L("invitationLetters"), localField(item, "lead", lang), localField(item, "lead", alt));
           add(L("invitationLetters"), localField(item, "note", lang), localField(item, "note", alt));
         }
       }
@@ -1369,6 +1384,37 @@ ${links}
     else guideEl.prepend(nav);
   }
 
+  function renderDeepService(g) {
+    const data = g.deep_service;
+    if (!data) return;
+    const wrap = node("section", "deep-service");
+    wrap.append(node("h3", "", localField(data, "title") || L("deepService")));
+    const intro = localField(data, "intro");
+    if (intro) wrap.append(node("p", "invite-intro", intro));
+    if (Array.isArray(data.sections) && data.sections.length) {
+      const grid = node("div", "invite-grid");
+      for (const sec of data.sections) {
+        const card = node("section", "invite-card");
+        card.append(node("h4", "", localField(sec, "title")));
+        const ul = node("ul", "invite-list");
+        for (const item of sec.items || []) {
+          const li = node("li", "invite-item");
+          li.append(node("p", "invite-note", pickText(item)));
+          ul.append(li);
+        }
+        card.append(ul);
+        grid.append(card);
+      }
+      wrap.append(grid);
+    }
+    if (Array.isArray(data.reminders) && data.reminders.length) {
+      const ul = node("ul", "invite-reminders");
+      for (const reminder of data.reminders) ul.append(node("li", "", pickText(reminder)));
+      if (ul.childNodes.length) wrap.append(ul);
+    }
+    guideEl.append(wrap);
+  }
+
   function renderInvitationLetters(g) {
     const data = g.invitation_letters;
     if (!data) return;
@@ -1386,6 +1432,10 @@ ${links}
           li.append(node("strong", "", localField(item, "name")));
           const meta = [localField(item, "city"), localField(item, "dates")].filter(Boolean).join(" · ");
           if (meta) li.append(node("span", "invite-meta", meta));
+          const statusLead = [localField(item, "status"), localField(item, "lead")].filter(Boolean).join(" · ");
+          if (statusLead) li.append(node("span", "invite-meta invite-status", statusLead));
+          const apply = localField(item, "apply");
+          if (apply) li.append(node("p", "invite-note invite-apply", `${L("invitationApply")}: ${apply}`));
           const note = localField(item, "note");
           if (note) li.append(node("p", "invite-note", note));
           list.append(li);
@@ -1566,6 +1616,7 @@ ${links}
       guideEl.append(ul);
     }
 
+    renderDeepService(g);
     renderInvitationLetters(g);
     renderAdministrativeProcessing(g);
     renderB1B2Purposes(g);

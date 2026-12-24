@@ -103,7 +103,9 @@
     steps: T("办理步骤", "Application steps"),
     faq: T("常见问题", "FAQ"),
     universities: T("大学参考（QS）", "University reference (QS)"),
+    deepService: T("深度服务：申请策略与材料主线", "Deep service: application strategy and evidence"),
     invitationLetters: T("展会/会议签证支持信（邀请函）", "Trade show / conference visa support letters"),
+    invitationApply: T("申请方式", "How to apply"),
     adminProcessing: T("行政审核（Administrative Processing / 221(g)）", "Administrative Processing (221(g))"),
     b1b2Purposes: T("B1/B2 常见合法目的", "Common legitimate B1/B2 purposes"),
     studentLeaveLetter: T("在读学生准假证明（英文模板）", "Student leave approval letter (English template)"),
@@ -1116,6 +1118,8 @@
       wrap.append(sec);
     }
 
+    const deepSec = renderDeepService(guide);
+    if (deepSec) wrap.append(deepSec);
     const inviteSec = renderInvitationSection(guide);
     if (inviteSec) wrap.append(inviteSec);
     const adminSec = renderAdminProcessing(guide);
@@ -1260,6 +1264,37 @@
     return window.TWIFATimelineIcs.build({ name: `${guideTitle(guide)} — ${t("timeline")}`, events });
   }
 
+  function renderDeepService(guide) {
+    const data = guide.deep_service;
+    if (!data) return null;
+    const sec = section(pick(data, "title") || t("deepService"));
+    sec.classList.add("deep-service");
+    const intro = pick(data, "intro");
+    if (intro) sec.append(el("p", "section-sub", intro));
+    if (Array.isArray(data.sections) && data.sections.length) {
+      const grid = el("div", "invite-grid");
+      for (const group of data.sections) {
+        const card = el("div", "invite-card");
+        card.append(el("h4", "", pick(group, "title")));
+        const list = el("div", "invite-list");
+        for (const item of group.items || []) {
+          const row = el("div", "invite-item");
+          row.append(el("p", "invite-note", item[state.lang] || item.zh || item.en || ""));
+          list.append(row);
+        }
+        card.append(list);
+        grid.append(card);
+      }
+      sec.append(grid);
+    }
+    const reminders = el("ul", "invite-reminders");
+    for (const reminder of data.reminders || []) {
+      reminders.append(el("li", "", reminder[state.lang] || reminder.zh || reminder.en || ""));
+    }
+    if (reminders.childNodes.length) sec.append(reminders);
+    return sec;
+  }
+
   function renderInvitationSection(guide) {
     const data = guide.invitation_letters;
     if (!data) return null;
@@ -1276,6 +1311,10 @@
         row.append(el("strong", "", pick(item, "name")));
         const meta = [pick(item, "city"), pick(item, "dates")].filter(Boolean).join(" · ");
         if (meta) row.append(el("span", "invite-meta", meta));
+        const statusLead = [pick(item, "status"), pick(item, "lead")].filter(Boolean).join(" · ");
+        if (statusLead) row.append(el("span", "invite-meta invite-status", statusLead));
+        const apply = pick(item, "apply");
+        if (apply) row.append(el("p", "invite-note invite-apply", `${t("invitationApply")}: ${apply}`));
         const note = pick(item, "note");
         if (note) row.append(el("p", "invite-note", note));
         list.append(row);
