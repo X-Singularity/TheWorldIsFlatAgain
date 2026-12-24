@@ -372,6 +372,7 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 .compare-list { margin: 0; padding-left: 18px; color: #cbd6e0; }
 .compare-list li { margin: 3px 0; }
 .compare-steps { padding-left: 20px; }
+.deep-service .invite-card { border-color: rgba(230, 184, 92, .32); }
 .invite-intro { margin: 0 0 12px; color: #d4dfe9; font-size: 13px; max-width: 90ch; }
 .invite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
 .invite-card { border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; background: rgba(23, 37, 49, .42); }
