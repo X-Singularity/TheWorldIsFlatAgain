@@ -121,6 +121,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn('id="guide-tag-filter"', page)
         self.assertIn('id="guide-region-filter"', page)
         self.assertIn('id="search-results"', page)
+        self.assertIn('id="compare-tray"', page)
+        self.assertIn('id="compare-view"', page)
         self.assertNotIn("innerHTML", script)
         self.assertNotIn("<script src=\"http", page)
         for needle in (".guide-layout", ".official-link", "@media"):
@@ -288,6 +290,14 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("renderTagFilter", visa_js)
         self.assertIn("matchesFilters", visa_js)
         self.assertIn("guideTags", visa_js)
+        self.assertIn('qp.get("compare")', visa_js)
+        self.assertIn("renderCompare", visa_js)
+        self.assertIn("renderCompareTray", visa_js)
+        self.assertIn("toggleCompare", visa_js)
+        self.assertIn("syncCompareUrl", visa_js)
+        self.assertIn("buildCompareText", visa_js)
+        self.assertIn("copyCompareSummary", visa_js)
+        self.assertIn("compare-open", visa_js)
         self.assertIn("index.html?tag=", script)
         self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
@@ -299,6 +309,11 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".tag-filter", visa_css)
         self.assertIn(".tag-chip", visa_css)
         self.assertIn(".gb-tags", visa_css)
+        self.assertIn(".compare-view", visa_css)
+        self.assertIn(".compare-tray", visa_css)
+        self.assertIn(".compare-table", visa_css)
+        self.assertIn(".compare-pick", visa_css)
+        self.assertIn("body.compare-open .guide-layout", visa_css)
 
     def test_purpose_filter_is_linked_from_landing(self):
         from pipeline import site
