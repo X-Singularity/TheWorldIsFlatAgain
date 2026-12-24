@@ -3960,6 +3960,669 @@
         "work",
         "family"
       ]
+    },
+    {
+      "id": "tr",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "土耳其签证",
+      "title_en": "Turkey (Türkiye) visa",
+      "subtitle_zh": "旅游、电子签证、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴土耳其（Türkiye）需按目的确认旅游/访问电子签证（e-Visa）、普通使领馆签证、学生、工作或家庭居留类别；e-Visa 通常通过土耳其官方电子签证门户办理，其他类别可能需要使领馆或学校/雇主/担保人支持。免签、e-Visa 适用对象、停留期和居留规则会调整，请以土耳其外交部、移民管理总局、驻华使领馆及官方电子签证门户最新说明为准；入境后还需遵守停留和居留许可规定。",
+      "summary_en": "Mainland Chinese travellers to Türkiye (Turkey) should confirm the matching tourism/visit e-Visa, mission-issued visa, student, work or family residence category; e-Visas are usually handled through Türkiye's official e-Visa portal, while other categories may need a mission or school/employer/sponsor. Visa-free rules, e-Visa eligibility, stay periods and residence rules change; follow the Ministry of Foreign Affairs, Directorate of Migration Management, missions in China and official e-Visa portal, and observe stay and residence-permit rules after arrival.",
+      "official_links": [
+        {
+          "label_zh": "土耳其官方电子签证门户",
+          "label_en": "Türkiye official e-Visa portal",
+          "url": "https://www.evisa.gov.tr/en/"
+        },
+        {
+          "label_zh": "土耳其外交部（英文）",
+          "label_en": "Ministry of Foreign Affairs of Türkiye (English)",
+          "url": "https://www.mfa.gov.tr/default.en.mfa"
+        },
+        {
+          "label_zh": "土耳其移民管理总局",
+          "label_en": "Directorate of Migration Management of Türkiye",
+          "url": "https://www.goc.gov.tr/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴土耳其目的与签证/居留类别相符（旅游访问、学习、工作、家庭等），并核对土耳其外交部、移民管理总局和驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa/residence category (tourism/visit, study, work, family, etc.) and current Turkish Ministry of Foreign Affairs, migration-management and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、往返或续程机票、住宿和资金证明；是否符合 e-Visa 条件、停留期和入境次数以官方门户和最新政策为准。",
+          "en": "Tourism/visit categories usually need a valid passport, return/onward ticket, accommodation and funds; e-Visa eligibility, stay and entries follow the official portal and current policy."
+        },
+        {
+          "zh": "学生、工作或家庭居留通常需要学校录取/担保、雇主工作许可或家庭关系及担保人材料，并获得相应签证/居留许可。",
+          "en": "Study, work or family residence normally requires school admission/sponsorship, an employer work permit or family relationship and sponsor evidence, plus the matching visa/residence permit."
+        },
+        {
+          "zh": "出发前核对护照有效期和空白页、e-Visa/签证上的姓名/护照号/有效期以及入境口岸和停留规则。",
+          "en": "Before travel check passport validity and blank pages, name/passport number/validity on the e-Visa/visa, plus entry and stay rules."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问电子签证（e-Visa）",
+          "name_en": "Tourism / visit e-Visa",
+          "desc_zh": "符合条件的短期旅游或访问可在线申请 e-Visa；适用对象、停留期和入境次数按土耳其官方门户最新规定。",
+          "desc_en": "Eligible short tourism or visits may apply online for an e-Visa; eligibility, stay and entries follow current official portal rules."
+        },
+        {
+          "name_zh": "普通使领馆签证",
+          "name_en": "Mission-issued visa",
+          "desc_zh": "不符合 e-Visa 或需要长期/特定目的时，按目的向土耳其驻华使领馆申请签证，需预约和相应材料。",
+          "desc_en": "If e-Visa is unavailable or a long-term/specific purpose applies, apply for a visa at a Turkish mission in China with appointment and supporting documents."
+        },
+        {
+          "name_zh": "学生签证/学生居留许可",
+          "name_en": "Student visa / student residence permit",
+          "desc_zh": "在土耳其认可教育机构就读，通常需录取/学校支持并办理学生签证和入境后的学生居留许可。",
+          "desc_en": "Study at a recognised Turkish institution; admission/school support and a student visa plus post-arrival student residence permit are usually required."
+        },
+        {
+          "name_zh": "工作/家庭等居留许可",
+          "name_en": "Work / family residence permits",
+          "desc_zh": "受雇工作需雇主工作许可并申请工作居留；家庭团聚/受养人需关系和担保材料，长期居留者按移民管理总局规定办理。",
+          "desc_en": "Employment requires an employer work permit and work residence; family reunification/dependants need relationship and sponsor evidence, with long-term permits handled under migration-management rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看土耳其官方 e-Visa 门户、外交部、移民管理总局和驻华使领馆页面，确认是否符合 e-Visa 或需普通签证，以及学习/工作/家庭对应类别。",
+          "detail_en": "Check the official Turkish e-Visa portal, Ministry of Foreign Affairs, migration management and mission pages for e-Visa or mission visa eligibility and the study/work/family category."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对格式和有效期。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check format and validity on the official checklist."
+        },
+        {
+          "title_zh": "在线申请 e-Visa 或预约使领馆",
+          "title_en": "Apply for e-Visa online or book a mission",
+          "detail_zh": "符合条件的旅客通过官方 e-Visa 门户申请并缴费；其他类别按驻华使领馆预约和签证中心流程提交，保存申请编号与批准文件。",
+          "detail_en": "Eligible travellers apply and pay through the official e-Visa portal; other cases follow mission appointments and visa-centre procedures, keeping reference numbers and approvals."
+        },
+        {
+          "title_zh": "核对批准与入境要求",
+          "title_en": "Verify approval and entry requirements",
+          "detail_zh": "核对 e-Visa/签证姓名、护照号、有效期、入境次数和停留期，检查护照有效期、机票/住宿及保险等要求。",
+          "detail_en": "Verify name, passport number, validity, entries and stay on the e-Visa/visa, and check passport validity, tickets/accommodation and insurance requirements."
+        },
+        {
+          "title_zh": "入境后办理居留许可与延期",
+          "title_en": "Handle residence permits and extensions after arrival",
+          "detail_zh": "学生、工作或家庭居留者按移民管理总局要求申请居留许可、登记和延期；访问者如需延期请在到期前向官方确认。",
+          "detail_en": "Students, workers and family residents apply for residence permits, registration and extensions under migration-management rules; visitors needing an extension should confirm officially before expiry."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以土耳其官方和航空公司为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against official Turkish and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 e-Visa 或使领馆要求提供符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation page as required by the e-Visa portal or mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报或其他材料。",
+          "detail_en": "Prepare insurance, health declarations or other documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证、居留许可与出入境记录",
+          "name_en": "Previous visas, residence permits and travel records",
+          "detail_zh": "如有旧护照、旧签证或居留许可，按要求携带或上传以说明记录。",
+          "detail_en": "Carry or upload old passports, visas or residence permits where required to explain your history."
+        }
+      ],
+      "fees": {
+        "zh": "e-Visa、普通签证、居留许可和工作许可等费用按土耳其官方标准收取，可能另计加急、保险、翻译、认证或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "e-Visa, mission visa, residence-permit and work-permit fees follow official Turkish standards, with possible expedited, insurance, translation, authentication or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "e-Visa 和使领馆签证审理时间、预约和节假日安排会变化；学生/工作/家庭类别还涉及工作许可、入境后居留许可和登记。请预留时间并核对官方说明。",
+        "en": "e-Visa and mission visa processing, appointments and holiday schedules change; study/work/family cases may also involve work permits and post-arrival residence permits and registration. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章/签证类型和获准停留期；签证有效期不等于每次入境允许停留期，也不要逾期停留。",
+          "en": "At entry check the entry stamp/visa type and granted stay; visa validity is not the same as the stay permitted on each entry, and do not overstay."
+        },
+        {
+          "zh": "学生、工作或家庭居留者按移民管理总局要求申请居留许可、完成地址/身份登记，并随身携带证明。",
+          "en": "Students, workers and family residents apply for residence permits and complete address/identity registration as required, carrying evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向土耳其移民管理总局/官方渠道确认；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Türkiye's migration management or official channels in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去土耳其需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Türkiye?",
+          "a_zh": "取决于土耳其最新签证/免签和 e-Visa 政策、目的和停留天数；请查看土耳其官方 e-Visa 门户、外交部和驻华使领馆最新说明。",
+          "a_en": "It depends on current Turkish visa/visa-free and e-Visa policy, purpose and stay length; check the official e-Visa portal, Ministry of Foreign Affairs and missions in China."
+        },
+        {
+          "q_zh": "土耳其电子签证在哪里申请？",
+          "q_en": "Where do I apply for a Türkiye e-Visa?",
+          "a_zh": "通过土耳其官方电子签证门户 evisa.gov.tr 申请；警惕仿冒网站和非官方代办，提交前核对护照信息和停留期。",
+          "a_en": "Apply through Türkiye's official e-Visa portal evisa.gov.tr; avoid lookalike sites and unofficial agents, and verify passport details and stay before submitting."
+        },
+        {
+          "q_zh": "旅游签证可以在土耳其工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Türkiye?",
+          "a_zh": "不可以。工作需雇主办理工作许可和相应居留许可，长期学习需学生签证/学生居留许可；旅游/访问签证只允许短期访问活动。",
+          "a_en": "No. Work requires an employer-sponsored work permit and matching residence permit, and long-term study requires a student visa/residence permit; tourism/visit visas cover short visits only."
+        },
+        {
+          "q_zh": "入境后需要办理居留许可吗？",
+          "q_en": "Do I need a residence permit after arrival?",
+          "a_zh": "长期学习、工作或家庭居留者通常需要在规定时间内向移民管理总局申请居留许可；短期访问是否需延期或登记按签证类型和官方规定。",
+          "a_en": "Long-term students, workers and family residents usually must apply for a residence permit with the migration authority within the required period; short visits follow visa-specific extension/registration rules."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "签证/免签规则、e-Visa 适用对象、费用和停留期会调整，请在购票和出发前核对土耳其官方 e-Visa 门户、外交部、移民管理总局和驻华使领馆最新说明。",
+          "en": "Visa/visa-free rules, e-Visa eligibility, fees and stay periods change; check the official e-Visa portal, Ministry of Foreign Affairs, migration management and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游签证下工作。",
+          "en": "Use only the official e-Visa portal or legitimate mission/sponsor channels; do not buy false work/residence documents or work under a tourist visa."
+        },
+        {
+          "zh": "逾期停留、未办理居留许可或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing residence permits or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "土耳其 e-Visa 通过官方门户在线申请，不按中国领区递交；需要使领馆办理的签证/领事事项按土耳其驻华使领馆公布辖区预约办理。",
+        "districts_en": "Türkiye e-Visas are applied for online via the official portal rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Turkish missions in China.",
+        "booking_zh": "符合条件的申请人通过 evisa.gov.tr 在线提交并缴费；其他类别按使领馆预约和签证中心流程办理，保存申请编号、批准文件和付款凭据。",
+        "booking_en": "Eligible applicants submit and pay online at evisa.gov.tr; other categories follow mission appointments and visa-centre procedures, keeping reference numbers, approvals and payment receipts.",
+        "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准上的姓名、护照号、有效期和停留期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, validity and stay; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "kh",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "柬埔寨签证",
+      "title_en": "Cambodia visa",
+      "subtitle_zh": "旅游、电子签证、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴柬埔寨需按目的确认旅游/访问签证、电子签证（e-Visa）、落地签或使领馆签证、学生、工作或家庭居留类别；旅游签证通常可通过柬埔寨官方电子签证门户或使领馆申请，部分情形可能适用落地签；学生、工作或家庭居留需学校、雇主或担保人支持。签证政策、e-Visa 适用对象、费用和停留期会调整，请核对柬埔寨外交部、移民总局及驻华使领馆最新说明。",
+      "summary_en": "Mainland Chinese travellers to Cambodia should confirm the matching tourism/visit visa, e-Visa, visa on arrival or mission visa, student, work or family residence category; tourist visas are usually handled through Cambodia's official e-Visa portal or a mission, with visa on arrival possible in some cases; study, work or family residence needs school, employer or sponsor support. Visa policy, e-Visa eligibility, fees and stay periods change; follow the Ministry of Foreign Affairs, General Department of Immigration and missions in China.",
+      "official_links": [
+        {
+          "label_zh": "柬埔寨官方电子签证门户",
+          "label_en": "Cambodia official e-Visa portal",
+          "url": "https://www.evisa.gov.kh/"
+        },
+        {
+          "label_zh": "柬埔寨外交与国际合作部",
+          "label_en": "Ministry of Foreign Affairs and International Cooperation of Cambodia",
+          "url": "https://www.mfaic.gov.kh/"
+        },
+        {
+          "label_zh": "柬埔寨移民总局",
+          "label_en": "General Department of Immigration of Cambodia",
+          "url": "https://www.immigration.gov.kh/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴柬埔寨目的与签证类别相符（旅游访问、学习、工作、家庭等），并核对柬埔寨外交部、移民总局和驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa category (tourism/visit, study, work, family, etc.) and current Cambodian Ministry of Foreign Affairs, immigration and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、照片、往返或续程机票、住宿和资金证明；e-Visa/落地签/使领馆签证的适用条件和停留期按官方最新政策。",
+          "en": "Tourism/visit categories usually need a valid passport, photo, return/onward ticket, accommodation and funds; e-Visa/visa-on-arrival/mission-visa eligibility and stay follow current official policy."
+        },
+        {
+          "zh": "学生、工作或家庭等长期居留通常需要学校录取/担保、雇主工作许可或家庭关系及担保人材料，并在入境后办理相应居留/延期手续。",
+          "en": "Study, work or family long-term residence normally requires school admission/sponsorship, an employer work permit or family relationship and sponsor evidence, plus post-arrival residence/extension formalities."
+        },
+        {
+          "zh": "出发前核对护照有效期、签证/批准上的入境口岸和停留期，并注意航班、口岸和健康/保险要求。",
+          "en": "Before travel check passport validity, the entry port and stay on the visa/approval, plus flight, port and health/insurance requirements."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问签证（e-Visa、落地签或使领馆签证）",
+          "name_en": "Tourist / visit visa (e-Visa, visa on arrival or mission visa)",
+          "desc_zh": "短期旅游、探亲或访问；可通过官方 e-Visa 门户、使领馆或符合条件的落地签办理，停留期以批准和入境章为准。",
+          "desc_en": "Short tourism, family visit or visit; apply through the official e-Visa portal, a mission or eligible visa on arrival, with stay set by the approval and entry stamp."
+        },
+        {
+          "name_zh": "电子签证（e-Visa）",
+          "name_en": "e-Visa",
+          "desc_zh": "通过柬埔寨官方电子签证门户在线申请；适用对象、入境口岸、有效期和停留期按官方最新规则。",
+          "desc_en": "Apply online via Cambodia's official e-Visa portal; eligibility, entry ports, validity and stay follow current official rules."
+        },
+        {
+          "name_zh": "学生签证/学生居留",
+          "name_en": "Student visa / study residence",
+          "desc_zh": "在柬埔寨认可教育机构就读，由学校/担保方支持办理学生签证、居留或延期，需录取和资金等材料。",
+          "desc_en": "Study at a recognised Cambodian institution; the school/sponsor supports the student visa, residence or extension, with admission and funds evidence."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "受雇工作需雇主工作许可并支持相应签证/居留；家庭/受养人需关系和担保材料，按柬埔寨移民规定办理。",
+          "desc_en": "Employment requires an employer work permit and matching visa/residence; family/dependants need relationship and sponsor evidence under Cambodian immigration rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看柬埔寨官方 e-Visa 门户、外交部、移民总局和驻华使领馆页面，确认旅游/访问、学生、工作或家庭类别及 e-Visa/落地签/使领馆渠道。",
+          "detail_en": "Check Cambodia's official e-Visa portal, Ministry of Foreign Affairs, immigration and missions in China for the visit, study, work or family category and e-Visa/visa-on-arrival/mission channel."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对格式和有效期。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check format and validity on the official checklist."
+        },
+        {
+          "title_zh": "在线申请或通过使领馆/担保方提交",
+          "title_en": "Apply online or via mission/sponsor",
+          "detail_zh": "符合条件的旅游/访问者通过官方 e-Visa 门户申请，或按使领馆/落地签流程；学生/工作/家庭按学校、雇主或担保人指引办理。",
+          "detail_en": "Eligible visitors apply through the official e-Visa portal or mission/visa-on-arrival process; study/work/family cases follow school, employer or sponsor guidance."
+        },
+        {
+          "title_zh": "缴费并核对批准信息",
+          "title_en": "Pay and verify the approval",
+          "detail_zh": "按官方渠道缴费，核对姓名、护照号、签证类别、入境口岸、有效期和停留期，保存批准函、缴费凭据和照片。",
+          "detail_en": "Pay through official channels and verify name, passport number, category, entry port, validity and stay; keep the approval, payment receipt and photo."
+        },
+        {
+          "title_zh": "入境后办理登记、居留与延期",
+          "title_en": "Register, manage residence and extend after arrival",
+          "detail_zh": "入境时核对入境章；长期学习/工作/居留者按移民总局要求办理居留、工作许可或延期；访问者如需延期应在到期前向官方申请。",
+          "detail_en": "Check the entry stamp; long-term students/workers/residents complete residence, work permits or extensions with the immigration department; visitors extend officially before expiry if needed."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以柬埔寨官方和航空公司为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against official Cambodian and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 e-Visa 或使领馆要求提供符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation page as required by the e-Visa portal or mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报或其他材料。",
+          "detail_en": "Prepare insurance, health declarations or other documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证、居留证件与出入境记录",
+          "name_en": "Previous visas, residence documents and travel records",
+          "detail_zh": "如有旧护照、旧签证或居留证件，按要求携带或上传以说明记录。",
+          "detail_en": "Carry or upload old passports, visas or residence documents where required to explain your history."
+        }
+      ],
+      "fees": {
+        "zh": "签证、e-Visa、落地签、居留/延期和工作许可等费用按柬埔寨官方标准收取，可能另计加急、保险、翻译或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "Visa, e-Visa, visa-on-arrival, residence/extension and work-permit fees follow official Cambodian standards, with possible expedited, insurance, translation or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "签证和 e-Visa 审理时间、落地签排队、使领馆预约和节假日安排会变化；学生/工作/家庭类别还涉及居留、工作许可或延期。请预留时间并核对官方说明。",
+        "en": "Visa and e-Visa processing, visa-on-arrival queues, mission appointments and holiday schedules change; study/work/family cases may involve residence, work permits or extensions. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证类别和获准停留期；签证有效期不等于每次入境允许停留期，也不要逾期停留。",
+          "en": "At entry check the entry stamp, visa category and granted stay; visa validity is not the same as the stay permitted on each entry, and do not overstay."
+        },
+        {
+          "zh": "长期学习、工作或居留者按柬埔寨移民总局要求办理居留、工作许可、登记或延期，并随身携带证明。",
+          "en": "Long-term students, workers and residents complete residence, work permits, registration or extensions under Cambodian immigration rules and carry evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向柬埔寨移民总局/官方渠道确认；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Cambodia's immigration department or official channels in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去柬埔寨需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Cambodia?",
+          "a_zh": "取决于柬埔寨最新签证/e-Visa/落地签政策、目的和停留天数；请查看柬埔寨官方 e-Visa 门户、外交部、移民总局和驻华使领馆最新说明。",
+          "a_en": "It depends on current Cambodian visa/e-Visa/visa-on-arrival policy, purpose and stay length; check the official e-Visa portal, Ministry of Foreign Affairs, immigration and missions in China."
+        },
+        {
+          "q_zh": "柬埔寨电子签证在哪里申请？",
+          "q_en": "Where do I apply for a Cambodian e-Visa?",
+          "a_zh": "通过柬埔寨官方电子签证门户 evisa.gov.kh 申请；警惕仿冒网站和非官方代办，提交前核对护照信息和入境口岸。",
+          "a_en": "Apply through Cambodia's official e-Visa portal evisa.gov.kh; avoid lookalike sites and unofficial agents, and verify passport details and entry port before submitting."
+        },
+        {
+          "q_zh": "旅游签证可以在柬埔寨工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Cambodia?",
+          "a_zh": "不可以。工作需雇主工作许可和相应居留/签证，长期学习需学校支持的学生签证/居留；旅游/访问签证只允许短期访问活动。",
+          "a_en": "No. Work requires an employer work permit and matching residence/visa, and long-term study requires a school-sponsored student visa/residence; tourist/visit visas cover short visits only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分签证类别可按柬埔寨移民总局规定申请延期，是否可行和可延长时间取决于签证类别；请在到期前向官方核对流程。",
+          "a_en": "Some visa categories may be extended under Cambodian immigration rules, depending on the category and allowed duration; check the official procedure before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "签证政策、e-Visa/落地签适用对象、费用和停留期会调整，请在购票和出发前核对柬埔寨官方 e-Visa 门户、外交部、移民总局和驻华使领馆最新说明。",
+          "en": "Visa policy, e-Visa/visa-on-arrival eligibility, fees and stay periods change; check the official e-Visa portal, Ministry of Foreign Affairs, immigration and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游签证下工作。",
+          "en": "Use only the official e-Visa portal or legitimate mission/sponsor channels; do not buy false work/residence documents or work under a tourist visa."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "柬埔寨 e-Visa 通过官方门户在线申请，不按中国领区递交；需要使领馆办理的签证/领事事项按柬埔寨驻华使领馆公布辖区办理，落地签在指定口岸按官方规定办理。",
+        "districts_en": "Cambodian e-Visas are applied for online via the official portal rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Cambodian missions in China, and visa on arrival is handled at designated ports under official rules.",
+        "booking_zh": "符合条件的申请人通过 evisa.gov.kh 在线提交并缴费，或按使领馆预约/落地签流程办理；学生/工作/家庭类别按学校、雇主或担保人指引补充材料，保存批准函和收据。",
+        "booking_en": "Eligible applicants submit and pay online at evisa.gov.kh or follow mission/visa-on-arrival procedures; study/work/family cases add documents per school, employer or sponsor guidance, keeping approvals and receipts.",
+        "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "lk",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "斯里兰卡签证",
+      "title_en": "Sri Lanka visa",
+      "subtitle_zh": "旅游、电子旅行许可、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, ETA/e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴斯里兰卡需按目的确认旅游/访问电子旅行许可（ETA/e-Visa）、使领馆签证、学生、工作或家庭居留类别；短期访问通常通过斯里兰卡官方 ETA 系统申请，其他类别可能需学校/雇主/担保人支持或向移民与出入境管理局、驻华使领馆申请。ETA/e-Visa 政策、费用、停留期和入境要求会调整，请以斯里兰卡移民与出入境管理局、外交部及驻华使领馆最新说明为准；入境后需遵守签证/居留和登记规定。",
+      "summary_en": "Mainland Chinese travellers to Sri Lanka should confirm the matching tourism/visit Electronic Travel Authorization (ETA/e-Visa), mission visa, student, work or family residence category; short visits usually apply through Sri Lanka's official ETA system, while other categories may need school/employer/sponsor support or applications to the Department of Immigration and Emigration or a mission. ETA/e-Visa policy, fees, stay periods and entry requirements change; follow the Department of Immigration and Emigration, Ministry of Foreign Affairs and missions in China, and observe visa/residence and registration rules after arrival.",
+      "official_links": [
+        {
+          "label_zh": "斯里兰卡官方 ETA 电子旅行许可系统",
+          "label_en": "Sri Lanka official ETA portal",
+          "url": "https://eta.gov.lk/"
+        },
+        {
+          "label_zh": "斯里兰卡移民与出入境管理局",
+          "label_en": "Department of Immigration and Emigration of Sri Lanka",
+          "url": "https://www.immigration.gov.lk/"
+        },
+        {
+          "label_zh": "斯里兰卡外交部",
+          "label_en": "Ministry of Foreign Affairs of Sri Lanka",
+          "url": "https://www.mfa.gov.lk/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴斯里兰卡目的与签证/许可类别相符（旅游访问、学习、工作、家庭等），并核对斯里兰卡移民与出入境管理局、外交部及驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa/permit category (tourism/visit, study, work, family, etc.) and current Sri Lankan immigration, foreign affairs and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、照片、往返或续程机票、住宿和资金证明；ETA/e-Visa 或使领馆签证的适用条件和停留期以官方最新政策为准。",
+          "en": "Tourism/visit categories usually need a valid passport, photo, return/onward ticket, accommodation and funds; ETA/e-Visa or mission visa eligibility and stay follow current official policy."
+        },
+        {
+          "zh": "学生、工作或家庭居留通常需要学校录取/担保、雇主支持或家庭关系及担保人材料，并取得相应签证/居留许可或延期。",
+          "en": "Study, work or family residence normally requires school admission/sponsorship, employer support or family relationship and sponsor evidence, plus the matching visa/residence permit or extension."
+        },
+        {
+          "zh": "出发前核对护照有效期、ETA/签证上的姓名/护照号/有效期、入境口岸和停留期，并注意保险/健康要求。",
+          "en": "Before travel check passport validity, name/passport number/validity on the ETA/visa, entry port and stay, plus insurance/health requirements."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问电子旅行许可（ETA/e-Visa）",
+          "name_en": "Tourism / visit ETA (e-Visa)",
+          "desc_zh": "短期旅游或访问通过斯里兰卡官方 ETA 系统在线申请；适用对象、费用、停留期和入境次数按官方最新规定。",
+          "desc_en": "Short tourism or visits apply online through Sri Lanka's official ETA system; eligibility, fees, stay and entries follow current official rules."
+        },
+        {
+          "name_zh": "使领馆签证（特定目的）",
+          "name_en": "Mission-issued visa (specific purposes)",
+          "desc_zh": "不适合 ETA 或需要特定/长期目的时，按目的向斯里兰卡驻华使领馆申请签证，需预约和相应材料。",
+          "desc_en": "When ETA is unsuitable or a specific/long-term purpose applies, apply for a visa at a Sri Lankan mission in China with appointment and supporting documents."
+        },
+        {
+          "name_zh": "学生签证/学生居留",
+          "name_en": "Student visa / study residence",
+          "desc_zh": "在斯里兰卡认可教育机构就读，需录取/学校支持并办理学生签证、居留或延期。",
+          "desc_en": "Study at a recognised Sri Lankan institution; admission/school support and a student visa, residence or extension are required."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "受雇工作需雇主支持并办理工作签证/居留；家庭/受养人需关系和担保材料，按移民与出入境管理局规定办理。",
+          "desc_en": "Employment requires employer support and a work visa/residence; family/dependants need relationship and sponsor evidence under Immigration and Emigration rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看斯里兰卡官方 ETA 门户、移民与出入境管理局、外交部和驻华使领馆页面，确认是否符合 ETA 或需使领馆签证及学习/工作/家庭类别。",
+          "detail_en": "Check Sri Lanka's official ETA portal, Immigration and Emigration, Ministry of Foreign Affairs and missions in China for ETA or mission visa eligibility and the study/work/family category."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对格式和有效期。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check format and validity on the official checklist."
+        },
+        {
+          "title_zh": "在线申请 ETA 或预约使领馆",
+          "title_en": "Apply for ETA online or book a mission",
+          "detail_zh": "符合条件的旅客通过官方 ETA 门户申请并缴费；其他类别按驻华使领馆预约和流程提交，保存申请编号和批准文件。",
+          "detail_en": "Eligible travellers apply and pay through the official ETA portal; other categories follow mission appointments and procedures, keeping reference numbers and approvals."
+        },
+        {
+          "title_zh": "缴费并核对批准信息",
+          "title_en": "Pay and verify the approval",
+          "detail_zh": "按官方渠道缴费，核对 ETA/签证姓名、护照号、有效期、入境口岸和停留期，保存批准函和付款凭据。",
+          "detail_en": "Pay through official channels and verify name, passport number, validity, entry port and stay on the ETA/visa; keep the approval and payment receipt."
+        },
+        {
+          "title_zh": "入境后办理居留、登记与延期",
+          "title_en": "Handle residence, registration and extensions after arrival",
+          "detail_zh": "入境时核对入境章；长期学习/工作/居留者按移民与出入境管理局要求办理签证/居留/登记或延期；访问者如需延期应在到期前向官方申请。",
+          "detail_en": "Check the entry stamp; long-term students/workers/residents complete visa/residence/registration or extensions with Immigration and Emigration; visitors extend officially before expiry if needed."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以斯里兰卡官方和航空公司为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against official Sri Lankan and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 ETA 或使领馆要求提供符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation page as required by the ETA portal or mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可/支持材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit/support papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报或其他材料。",
+          "detail_en": "Prepare insurance, health declarations or other documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证、居留证件与出入境记录",
+          "name_en": "Previous visas, residence documents and travel records",
+          "detail_zh": "如有旧护照、旧签证或居留证件，按要求携带或上传以说明记录。",
+          "detail_en": "Carry or upload old passports, visas or residence documents where required to explain your history."
+        }
+      ],
+      "fees": {
+        "zh": "ETA/e-Visa、使领馆签证、居留/延期和工作许可等费用按斯里兰卡官方标准收取，可能另计加急、保险、翻译或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "ETA/e-Visa, mission visa, residence/extension and work-permit fees follow official Sri Lankan standards, with possible expedited, insurance, translation or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "ETA/e-Visa 和使领馆签证审理时间、预约和节假日安排会变化；学生/工作/家庭类别还涉及签证、居留或延期。请预留时间并核对官方说明。",
+        "en": "ETA/e-Visa and mission visa processing, appointments and holiday schedules change; study/work/family cases may involve visas, residence or extensions. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证/ETA 类别和获准停留期；签证有效期不等于每次入境允许停留期，也不要逾期停留。",
+          "en": "At entry check the entry stamp, visa/ETA category and granted stay; visa validity is not the same as the stay permitted on each entry, and do not overstay."
+        },
+        {
+          "zh": "长期学习、工作或居留者按移民与出入境管理局要求办理签证、居留、登记或延期，并随身携带证明。",
+          "en": "Long-term students, workers and residents complete visas, residence, registration or extensions under Immigration and Emigration rules and carry evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向斯里兰卡移民与出入境管理局/官方渠道确认；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Sri Lanka's Immigration and Emigration or official channels in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去斯里兰卡需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Sri Lanka?",
+          "a_zh": "取决于斯里兰卡最新 ETA/e-Visa/签证政策和停留天数；请查看斯里兰卡官方 ETA 门户、移民与出入境管理局、外交部及驻华使领馆最新说明。",
+          "a_en": "It depends on current Sri Lankan ETA/e-Visa/visa policy and stay length; check the official ETA portal, Immigration and Emigration, Ministry of Foreign Affairs and missions in China."
+        },
+        {
+          "q_zh": "斯里兰卡 ETA 在哪里申请？",
+          "q_en": "Where do I apply for a Sri Lanka ETA?",
+          "a_zh": "通过斯里兰卡官方 ETA 门户 eta.gov.lk 申请；警惕仿冒网站和非官方代办，提交前核对护照信息和停留期。",
+          "a_en": "Apply through Sri Lanka's official ETA portal eta.gov.lk; avoid lookalike sites and unofficial agents, and verify passport details and stay before submitting."
+        },
+        {
+          "q_zh": "旅游签证可以在斯里兰卡工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Sri Lanka?",
+          "a_zh": "不可以。工作需雇主支持并办理工作签证/居留，长期学习需学校支持的学生签证/居留；旅游/访问 ETA 只允许短期访问活动。",
+          "a_en": "No. Work requires employer support and a work visa/residence, and long-term study requires a school-sponsored student visa/residence; tourist/visit ETAs cover short visits only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分签证/ETA 类别可按斯里兰卡移民与出入境管理局规定申请延期，是否可行和可延长时间取决于类别；请在到期前向官方核对流程。",
+          "a_en": "Some visa/ETA categories may be extended under Sri Lankan Immigration and Emigration rules, depending on the category and allowed duration; check the official procedure before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "ETA/e-Visa 政策、费用、停留期和入境要求会调整，请在购票和出发前核对斯里兰卡官方 ETA 门户、移民与出入境管理局、外交部及驻华使领馆最新说明。",
+          "en": "ETA/e-Visa policy, fees, stay periods and entry requirements change; check the official ETA portal, Immigration and Emigration, Ministry of Foreign Affairs and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 ETA 门户或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游/访问 ETA 下工作。",
+          "en": "Use only the official ETA portal or legitimate mission/sponsor channels; do not buy false work/residence documents or work under a tourist/visit ETA."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "斯里兰卡 ETA 通过官方门户在线申请，不按中国领区递交；需要使领馆办理的签证/领事事项按斯里兰卡驻华使领馆公布辖区预约办理。",
+        "districts_en": "Sri Lankan ETAs are applied for online via the official portal rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Sri Lankan missions in China.",
+        "booking_zh": "符合条件的申请人通过 eta.gov.lk 在线提交并缴费；其他类别按使领馆预约和流程办理，学生/工作/家庭按学校、雇主或担保人指引补充材料，保存批准函和收据。",
+        "booking_en": "Eligible applicants submit and pay online at eta.gov.lk; other categories follow mission appointments and procedures, with study/work/family cases adding documents per school, employer or sponsor guidance, keeping approvals and receipts.",
+        "notes_zh": "核对网站是否为官方 ETA 门户，检查批准上的姓名、护照号、有效期、入境口岸和停留期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official ETA portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
     }
   ]
 }
