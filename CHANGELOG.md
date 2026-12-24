@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.29 — 2026-12-24
+
+- Added a bilingual **trade-show / conference visa support letter** section to
+  the US guide: 4 groups and 14 events (CES, NAMM Show, Display Week, ISA Sign
+  Expo, IBS/KBIS, AHR Expo, AAPEX, Seafood Expo North America, Sweets & Snacks
+  Expo, Global Pet Expo, Hardlines Supplier Event, OTC, BIO, EASA) with venue,
+  dates, notes and 4 reminders about legal requirements, approval guarantees,
+  official-page changes, registration confirmations and group agents.
+- Rendered as grouped cards in `/visa/` and 易签宝, indexed by cross-guide
+  search; invitation schema docs, print styles and tests updated.
+
 ## v0.5.28 — 2026-12-24
 
 - Added visa guide comparison to 易签宝: compare checkboxes on Guides cards
