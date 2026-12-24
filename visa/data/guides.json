@@ -146,37 +146,58 @@
         {
           "label_zh": "VisitTheUSA PDF（扩展资料）",
           "label_en": "VisitTheUSA PDF (further reading)",
-          "url": "files/VisitTheUSA.pdf"
+          "url": "files/VisitTheUSA.pdf",
+          "source_url": "https://www.visittheusa.com/",
+          "source_label_zh": "VisitTheUSA 官网",
+          "source_label_en": "VisitTheUSA official site"
         },
         {
           "label_zh": "I-765 表格（就业授权申请）",
           "label_en": "Form I-765 (Application for Employment Authorization)",
-          "url": "files/us/i-765.pdf"
+          "url": "files/us/i-765.pdf",
+          "source_url": "https://www.uscis.gov/i-765",
+          "source_label_zh": "USCIS I-765 官方页面",
+          "source_label_en": "USCIS I-765 official page"
         },
         {
           "label_zh": "I-765 填表说明",
           "label_en": "Form I-765 instructions",
-          "url": "files/us/i-765-instructions.pdf"
+          "url": "files/us/i-765-instructions.pdf",
+          "source_url": "https://www.uscis.gov/i-765",
+          "source_label_zh": "USCIS I-765 表格与说明官方页面",
+          "source_label_en": "USCIS I-765 form and instructions page"
         },
         {
           "label_zh": "I-765WS 经济需求工作表",
           "label_en": "Form I-765WS worksheet",
-          "url": "files/us/i-765ws.pdf"
+          "url": "files/us/i-765ws.pdf",
+          "source_url": "https://www.uscis.gov/i-765",
+          "source_label_zh": "USCIS I-765 表格与说明官方页面",
+          "source_label_en": "USCIS I-765 form and instructions page"
         },
         {
           "label_zh": "更改 DS-160 条形码说明（中文）",
           "label_en": "Changing the DS-160 barcode — instructions (Chinese)",
-          "url": "files/us/ds-160-change-barcode-cn.pdf"
+          "url": "files/us/ds-160-change-barcode-cn.pdf",
+          "source_url": "https://www.ustraveldocs.com/cn/",
+          "source_label_zh": "美国签证中国申请服务（ustraveldocs）",
+          "source_label_en": "U.S. visa application service in China (ustraveldocs)"
         },
         {
           "label_zh": "EducationUSA：美国本科留学指南",
           "label_en": "EducationUSA — If You Want to Study in the United States: Undergraduate Study",
-          "url": "files/us/educationusa-undergraduate-study.pdf"
+          "url": "files/us/educationusa-undergraduate-study.pdf",
+          "source_url": "https://educationusa.state.gov/",
+          "source_label_zh": "EducationUSA 官网（美国国务院）",
+          "source_label_en": "EducationUSA official site (U.S. Department of State)"
         },
         {
           "label_zh": "EducationUSA：短期留学优先事项工作表",
           "label_en": "EducationUSA — Define Your Priorities (short-term study)",
-          "url": "files/us/educationusa-define-priorities-short-term.pdf"
+          "url": "files/us/educationusa-define-priorities-short-term.pdf",
+          "source_url": "https://educationusa.state.gov/",
+          "source_label_zh": "EducationUSA 官网（美国国务院）",
+          "source_label_en": "EducationUSA official site (U.S. Department of State)"
         }
       ],
       "eligibility": [

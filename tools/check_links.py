@@ -43,6 +43,10 @@ def urls_from_guides(data: dict) -> dict[str, set[str]]:
                 url = link.get("url")
                 if isinstance(url, str) and url.startswith(("http://", "https://")):
                     out.setdefault(url, set()).add(f"guide:{gid}:portal:{pid}")
+        for link in guide.get("extended_links", []):
+            url = link.get("source_url")
+            if isinstance(url, str) and url.startswith(("http://", "https://")):
+                out.setdefault(url, set()).add(f"guide:{gid}:extended:{link.get('url', '?')}")
     return out
 
 
