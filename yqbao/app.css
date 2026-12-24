@@ -160,6 +160,7 @@ button { cursor: pointer; }
 .invite-item { display: grid; gap: 2px; }
 .invite-item strong { font-size: 13px; }
 .invite-meta { color: var(--accent); font-size: 11px; }
+.invite-status { color: var(--accent); }
 .invite-note { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .invite-reminders { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .invite-reminders li { margin: 4px 0; }

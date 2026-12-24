@@ -158,8 +158,27 @@ class VisaGuideDataTest(unittest.TestCase):
         joined = " | ".join(invite_names)
         for expected in ("CES", "NAMM Show", "Display Week", "IBS", "AHR Expo", "AAPEX",
                          "Seafood Expo North America", "Sweets & Snacks Expo", "Global Pet Expo",
-                         "Hardlines Supplier Event", "OTC", "BIO", "EASA"):
+                         "Hardlines Supplier Event", "OTC", "BIO", "EASA",
+                         "NVIDIA GTC", "AI & Big Data Expo North America", "AI DevWorld",
+                         "ACM CHI", "IEEE ICC", "SXSW", "AWS re:Invent", "SUPERZOO",
+                         "Petfood Forum", "Natural Products Expo West", "Summer Fancy Food Show",
+                         "National Restaurant Association Show", "Las Vegas Market (Winter)",
+                         "Las Vegas Market (Summer)", "NY NOW (Winter)", "NY NOW (Summer)",
+                         "Toy Fair New York", "The Inspired Home Show"):
             self.assertIn(expected, joined)
+        self.assertGreaterEqual(len(invite_names), 32)
+        rich_items = []
+        for group in invite["groups"]:
+            for item in group["items"]:
+                if item.get("status_zh"):
+                    for base in ("status", "apply", "lead"):
+                        self.assertTrue(item.get(f"{base}_zh") and item.get(f"{base}_en"), (base, item))
+                    rich_items.append(item)
+        self.assertEqual(len(rich_items), 22)
+        joined_apply = " ".join(item["apply_en"] for item in rich_items)
+        for email in ("enquiries@techexevent.com", "info@devnetwork.com",
+                      "expowest@newhope.com", "registration@andmore.com"):
+            self.assertIn(email, joined_apply)
         self.assertTrue(invite.get("reminders"))
         for reminder in invite["reminders"]:
             self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)

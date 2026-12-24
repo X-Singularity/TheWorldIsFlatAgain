@@ -393,8 +393,8 @@
       "invitation_letters": {
         "title_zh": "展会/会议签证支持信（邀请函）",
         "title_en": "Trade show / conference visa support letters",
-        "intro_zh": "美国法律并不强制要求商务签证申请人必须提交邀请函；邀请函只是说明赴美目的、行程和费用的辅助材料，不等于签证获批。以下是官网明确写明支持发放签证支持信（Visa Letter of Invitation / visa support letter）的 2027 年主要专业贸易展和会议示例，常见规则是完成注册、缴费，再按主办方要求提交护照信息申请；少数小型展或纯零售展不提供。展期、地点和规则以主办方官网最新说明为准。",
-        "intro_en": "U.S. law does not require business visa applicants to submit an invitation letter; a letter is supporting evidence of purpose, itinerary and funding only and never guarantees approval. Below are selected 2027 trade shows and conferences whose official guidance states they provide visa support letters (Visa Letter of Invitation / visa support letter); the usual process is to complete registration and payment, then submit passport details as instructed. A few small or consumer-only shows do not provide letters. Dates, venues and rules follow the organiser's current official guidance.",
+        "intro_zh": "美国法律并不强制要求商务签证申请人必须提交邀请函；邀请函只是说明赴美目的、行程和费用的辅助材料，不等于签证获批。以下整理 2027 年主要专业贸易展和会议示例，条目标注签证信状态（✅ 明确支持 / 🟡 需核对官网）、申请方式和建议提前时间；常见规则是完成注册、缴费并按主办方要求申请。展期、地点和规则以主办方官网最新说明为准。",
+        "intro_en": "U.S. law does not require business visa applicants to submit an invitation letter; a letter is supporting evidence of purpose, itinerary and funding only and never guarantees approval. Below are selected 2027 trade shows and conferences, with visa-letter status (✅ confirmed / 🟡 check official site), how to apply and suggested lead time; the usual process is to complete registration, pay and apply as instructed. Dates, venues and rules follow the organiser's current official guidance.",
         "groups": [
           {
             "title_zh": "电子、ICT、显示、光电",
@@ -403,12 +403,18 @@
               {
                 "name_zh": "CES 国际消费电子展",
                 "name_en": "CES (Consumer Electronics Show)",
-                "city_zh": "拉斯维加斯",
-                "city_en": "Las Vegas",
-                "dates_zh": "1 月 6–9 日",
-                "dates_en": "Jan 6–9",
-                "note_zh": "注册审核通过后可申请邀请函，官方说明具体流程。",
-                "note_en": "Apply for an invitation letter after registration approval; follow the official process."
+                "city_zh": "拉斯维加斯（多场馆）",
+                "city_en": "Las Vegas (multiple venues)",
+                "dates_zh": "2027 年 1 月 6–9 日",
+                "dates_en": "Jan 6–9, 2027",
+                "note_zh": "消费科技、AI 硬件、机器人；官网国际访客页面通常会说明签证支持流程。",
+                "note_en": "Consumer tech, AI hardware and robotics; the official international-visitor page normally explains visa-support steps.",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "行业惯例可提供注册证明 / 签证支持材料；部分组团渠道协助，以官网国际访客页面为准。",
+                "apply_en": "Industry practice may provide registration confirmation / visa support materials; some group channels assist; follow the official international-visitor page.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
               },
               {
                 "name_zh": "The NAMM Show（音乐器材展）",
@@ -443,8 +449,126 @@
             ]
           },
           {
-            "title_zh": "建材、暖通、汽车",
-            "title_en": "Building, HVAC and automotive",
+            "title_zh": "AI、算力、通信与科技大会",
+            "title_en": "AI, computing, communications and tech conferences",
+            "items": [
+              {
+                "name_zh": "NVIDIA GTC 2027",
+                "name_en": "NVIDIA GTC 2027",
+                "city_zh": "圣何塞",
+                "city_en": "San Jose",
+                "dates_zh": "2027 年 3 月 14–18 日（Workshop 14 日，主会 15–18）",
+                "dates_en": "Mar 14–18, 2027 (workshop Mar 14; main Mar 15–18)",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后联系组委会；当前 FAQ 未直接写签证信，往届同类大会支持。",
+                "apply_en": "Register and pay, then contact the organiser; the current FAQ does not explicitly mention a visa letter, but similar past events have supported it.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "AI 算力、大模型、GPU 与开发者大会；地点 San Jose McEnery Convention Center。",
+                "note_en": "AI computing, foundation models, GPUs and developer conference; venue San Jose McEnery Convention Center."
+              },
+              {
+                "name_zh": "AI & Big Data Expo North America",
+                "name_en": "AI & Big Data Expo North America",
+                "city_zh": "圣何塞",
+                "city_en": "San Jose",
+                "dates_zh": "2027 年 6 月 16–17 日",
+                "dates_en": "Jun 16–17, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "付费票 / 参展商 / 演讲者，发邮件 enquiries@techexevent.com 申请；免费票不可。",
+                "apply_en": "Paid ticket / exhibitor / speaker: email enquiries@techexevent.com; free tickets are not eligible.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "AI、大数据、边缘计算与自动化；付费票种方可申请。",
+                "note_en": "AI, big data, edge computing and automation; paid tickets only."
+              },
+              {
+                "name_zh": "AI DevWorld",
+                "name_en": "AI DevWorld",
+                "city_zh": "加州（以官网为准）",
+                "city_en": "California (check official site)",
+                "dates_zh": "2027 年（以官网公布为准）",
+                "dates_en": "2027 (check official site)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "付费 Pro / Premium 等实体票持有者；邮件 info@devnetwork.com，提供 Eventbrite 订单号；免费 / Open 票不发。",
+                "apply_en": "Paid Pro / Premium in-person ticket holders: email info@devnetwork.com with the Eventbrite order number; free / Open tickets are not eligible.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "AI 开发、Agent 与 AI 产品；仅付费实体票可申请。",
+                "note_en": "AI development, agents and AI products; paid in-person tickets only."
+              },
+              {
+                "name_zh": "ACM CHI 2027",
+                "name_en": "ACM CHI 2027",
+                "city_zh": "匹兹堡",
+                "city_en": "Pittsburgh",
+                "dates_zh": "2027 年 5 月 10–14 日",
+                "dates_en": "May 10–14, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "在 ACM 专用支持信平台提交；一般先注册；作者 / 演讲者有例外通道。",
+                "apply_en": "Submit through ACM's dedicated support-letter platform; registration is usually required first; authors/speakers have a separate channel.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "人机交互、AI 交互与 HCI；地点 David L. Lawrence Convention Center。",
+                "note_en": "Human-computer interaction, AI interaction and HCI; venue David L. Lawrence Convention Center."
+              },
+              {
+                "name_zh": "IEEE ICC 2027",
+                "name_en": "IEEE ICC 2027",
+                "city_zh": "美国（以官网为准）",
+                "city_en": "United States (check official site)",
+                "dates_zh": "2027 年（官网排期）",
+                "dates_en": "2027 (schedule per official site)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "全额缴费参会者、作者、演讲者、委员会成员；在线表单提交，处理约 3–5 个工作日。",
+                "apply_en": "Full-fee attendees, authors, speakers and committee members; submit the online form, processed in about 3–5 business days.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "通信、网络与 AI 通信；2027 排期与地点以官网为准。",
+                "note_en": "Communications, networking and AI communications; check the official site for 2027 schedule and venue."
+              },
+              {
+                "name_zh": "SXSW",
+                "name_en": "SXSW",
+                "city_zh": "奥斯汀",
+                "city_en": "Austin",
+                "dates_zh": "2027 年 3 月 15–21 日",
+                "dates_en": "Mar 15–21, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "大型综合科创大会，往届可申请参会证明；单独签证信政策要核对当年官网。",
+                "apply_en": "Large integrated tech/creative conference; attendance confirmation has been available in past years; confirm the current year's visa-letter policy.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "科技、AI、媒体与创业；签证信政策需核对当年官网。",
+                "note_en": "Tech, AI, media and startups; check the current-year official site for visa-letter policy."
+              },
+              {
+                "name_zh": "AWS re:Invent",
+                "name_en": "AWS re:Invent",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "待官宣",
+                "dates_en": "To be announced",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "亚马逊云旗舰大会，往年惯例提供注册证明，部分情况可申请支持信。",
+                "apply_en": "AWS flagship conference; past years have provided registration confirmation and, in some cases, support letters.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "云、AI 与基础设施；日期与签证支持以官网公告为准。",
+                "note_en": "Cloud, AI and infrastructure; check official announcements for dates and visa support."
+              }
+            ]
+          },
+          {
+            "title_zh": "建材、暖通、汽车与五金",
+            "title_en": "Building, HVAC, automotive and hardware",
             "items": [
               {
                 "name_zh": "IBS 国际建筑商展（可搭配 KBIS）",
@@ -475,42 +599,6 @@
                 "dates_en": "Nov 2–4",
                 "note_zh": "注册时勾选签证邀请函选项，发放个性化信件。",
                 "note_en": "Select the visa invitation letter option during registration for a personalised letter."
-              }
-            ]
-          },
-          {
-            "title_zh": "食品、消费品、宠物",
-            "title_en": "Food, consumer goods and pets",
-            "items": [
-              {
-                "name_zh": "Seafood Expo North America 北美水产展",
-                "name_en": "Seafood Expo North America",
-                "city_zh": "波士顿",
-                "city_en": "Boston",
-                "dates_zh": "3 月",
-                "dates_en": "March",
-                "note_zh": "专业贸易展，可申请参会证明或签证信。",
-                "note_en": "Trade show; attendees may request an attendance confirmation or visa letter."
-              },
-              {
-                "name_zh": "Sweets & Snacks Expo 糖果零食展",
-                "name_en": "Sweets & Snacks Expo",
-                "city_zh": "印第安纳波利斯",
-                "city_en": "Indianapolis",
-                "dates_zh": "以官网为准",
-                "dates_en": "Check official site",
-                "note_zh": "注册获批后约 3 个工作日内通过邮件发送邀请函。",
-                "note_en": "Invitation letters are emailed about three business days after registration approval."
-              },
-              {
-                "name_zh": "Global Pet Expo 宠物用品展",
-                "name_en": "Global Pet Expo",
-                "city_zh": "奥兰多",
-                "city_en": "Orlando",
-                "dates_zh": "3 月",
-                "dates_en": "March",
-                "note_zh": "行业专业展，支持签证支持材料。",
-                "note_en": "Industry trade show that supports visa support materials."
               },
               {
                 "name_zh": "Hardlines Supplier Event 五金展",
@@ -521,6 +609,248 @@
                 "dates_en": "March",
                 "note_zh": "参展商需完成展位合同及押金后申请邀请函；演讲者另有支持通道。",
                 "note_en": "Exhibitors may apply after completing the booth contract and deposit; speakers have a separate support channel."
+              }
+            ]
+          },
+          {
+            "title_zh": "食品、水产与餐饮",
+            "title_en": "Food, seafood and foodservice",
+            "items": [
+              {
+                "name_zh": "Seafood Expo North America 北美水产展",
+                "name_en": "Seafood Expo North America",
+                "city_zh": "波士顿",
+                "city_en": "Boston",
+                "dates_zh": "2027 年 3 月 7–9 日",
+                "dates_en": "Mar 7–9, 2027",
+                "note_zh": "水产食品专业贸易展；地点 Thomas M. Menino Convention & Exhibition Center。",
+                "note_en": "Seafood trade show; venue Thomas M. Menino Convention & Exhibition Center.",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件联系组委会国际访客渠道申请。",
+                "apply_en": "After registering, email the organiser's international-visitor channel to request.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead"
+              },
+              {
+                "name_zh": "Sweets & Snacks Expo 糖果零食展",
+                "name_en": "Sweets & Snacks Expo",
+                "city_zh": "印第安纳波利斯",
+                "city_en": "Indianapolis",
+                "dates_zh": "2027 年 5 月 18–20 日（Supplier Showcase 5 月 17–18 日）",
+                "dates_en": "May 18–20, 2027 (Supplier Showcase May 17–18)",
+                "note_zh": "糖果、零食；地点 Indiana Convention Center。",
+                "note_en": "Sweets and snacks; venue Indiana Convention Center.",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册时选择申请；注册获批后约 3 个工作日内邮件发出。",
+                "apply_en": "Select the request at registration; emailed within about 3 business days after approval.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
+              },
+              {
+                "name_zh": "Summer Fancy Food Show",
+                "name_en": "Summer Fancy Food Show",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 7 月 25–27 日",
+                "dates_en": "Jul 25–27, 2027",
+                "status_zh": "✅ 明确支持（同主办方标准流程）",
+                "status_en": "✅ Confirmed (organiser standard process)",
+                "apply_zh": "注册时勾选签证信选项，审核后邮件发送。",
+                "apply_en": "Tick the visa-letter option at registration; emailed after review.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "特色高端进口食品；地点 Jacob K. Javits Convention Center。",
+                "note_en": "Specialty and premium imported foods; venue Jacob K. Javits Convention Center."
+              },
+              {
+                "name_zh": "Natural Products Expo West",
+                "name_en": "Natural Products Expo West",
+                "city_zh": "阿纳海姆",
+                "city_en": "Anaheim",
+                "dates_zh": "2027 年 3 月 3–5 日（教育 3 月 2 日起）",
+                "dates_en": "Mar 3–5, 2027 (education from Mar 2)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册时勾选需要签证信，录入信息；注册完成后邮件发送；客服：expowest@newhope.com。",
+                "apply_en": "Tick the visa-letter request at registration and enter details; emailed after registration; support: expowest@newhope.com.",
+                "lead_zh": "官网建议至少提前 90 天",
+                "lead_en": "Official site recommends at least 90 days ahead",
+                "note_zh": "天然食品、膳食补充剂与天然消费品；地点 Anaheim Convention Center。",
+                "note_en": "Natural foods, supplements and natural consumer products; venue Anaheim Convention Center."
+              },
+              {
+                "name_zh": "National Restaurant Association Show",
+                "name_en": "National Restaurant Association Show",
+                "city_zh": "芝加哥",
+                "city_en": "Chicago",
+                "dates_zh": "2027 年 5 月 22–25 日",
+                "dates_en": "May 22–25, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后邮件申请。",
+                "apply_en": "Apply by email after registering and paying.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "餐饮与食品服务；地点 McCormick Place。",
+                "note_en": "Restaurants and foodservice; venue McCormick Place."
+              }
+            ]
+          },
+          {
+            "title_zh": "宠物",
+            "title_en": "Pets",
+            "items": [
+              {
+                "name_zh": "Global Pet Expo 宠物用品展",
+                "name_en": "Global Pet Expo",
+                "city_zh": "奥兰多",
+                "city_en": "Orlando",
+                "dates_zh": "2027 年 3 月 17–19 日",
+                "dates_en": "Mar 17–19, 2027",
+                "note_zh": "宠物用品行业专业展；地点 Orange County Convention Center。",
+                "note_en": "Pet trade show; venue Orange County Convention Center.",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册完成；符合国家条件会出现地球图标可自助生成；参展商在 Exhibitor Resource Center 操作。",
+                "apply_en": "Complete registration; eligible countries show a globe icon for self-service generation; exhibitors use the Exhibitor Resource Center.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead"
+              },
+              {
+                "name_zh": "SUPERZOO",
+                "name_en": "SUPERZOO",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 8 月 11–13 日（教育 8 月 10–11 日）",
+                "dates_en": "Aug 11–13, 2027 (education Aug 10–11)",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "先注册、资质审核通过后申请邀请函；官网国际访客页面写明提供。",
+                "apply_en": "Register first; apply for the invitation letter after qualification review; the official international-visitor page states it is provided.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "宠物用品展；地点 Mandalay Bay Convention Center。",
+                "note_en": "Pet products show; venue Mandalay Bay Convention Center."
+              },
+              {
+                "name_zh": "Petfood Forum",
+                "name_en": "Petfood Forum",
+                "city_zh": "堪萨斯城",
+                "city_en": "Kansas City",
+                "dates_zh": "2027 年 4 月 26–28 日",
+                "dates_en": "Apr 26–28, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册缴费后，发邮件给组委会国际访客邮箱索要。",
+                "apply_en": "After registering and paying, email the organiser's international-visitor mailbox to request.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "宠物食品专业会议；地点 Kansas City Convention Center。",
+                "note_en": "Petfood industry conference; venue Kansas City Convention Center."
+              }
+            ]
+          },
+          {
+            "title_zh": "家居、礼品与消费品",
+            "title_en": "Home, gift and consumer goods",
+            "items": [
+              {
+                "name_zh": "Las Vegas Market（冬季场）",
+                "name_en": "Las Vegas Market (Winter)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 1 月 24–28 日",
+                "dates_en": "Jan 24–28, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "注册并提交贸易资质、审核通过；在 Registration Resource Center 点 Visa Information 自助打印；注册咨询：registration@andmore.com。",
+                "apply_en": "Register and submit trade credentials for review; after approval print it yourself via Visa Information in the Registration Resource Center; enquiries: registration@andmore.com.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "家居、礼品与软装消费品；冬季场，地点 World Market Center。",
+                "note_en": "Home, gift and soft-furnishing consumer goods; winter edition at World Market Center."
+              },
+              {
+                "name_zh": "Las Vegas Market（夏季场）",
+                "name_en": "Las Vegas Market (Summer)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "2027 年 7 月 25–29 日",
+                "dates_en": "Jul 25–29, 2027",
+                "status_zh": "✅ 明确支持",
+                "status_en": "✅ Confirmed",
+                "apply_zh": "流程与冬季场一致：注册并提交贸易资质、审核通过后在 Registration Resource Center 自助打印；注册咨询：registration@andmore.com。",
+                "apply_en": "Same process as winter: register and submit trade credentials, then self-print via the Registration Resource Center after approval; enquiries: registration@andmore.com.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "家居、礼品与软装消费品；夏季场，流程与冬季场一致。",
+                "note_en": "Home, gift and soft-furnishing consumer goods; summer edition follows the same process as winter."
+              },
+              {
+                "name_zh": "NY NOW（冬季场）",
+                "name_en": "NY NOW (Winter)",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 1 月 31 日–2 月 2 日",
+                "dates_en": "Jan 31–Feb 2, 2027",
+                "status_zh": "✅ 明确支持（主办方常规政策）",
+                "status_en": "✅ Confirmed (organiser standard policy)",
+                "apply_zh": "买家资质审核通过后邮件申请；参展商付清展位合同款项后申请。",
+                "apply_en": "Buyers apply by email after qualification review; exhibitors apply after paying the booth contract in full.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "礼品与生活方式消费品；冬季场，地点 Javits Center。",
+                "note_en": "Gifts and lifestyle consumer goods; winter edition at Javits Center."
+              },
+              {
+                "name_zh": "NY NOW（夏季场）",
+                "name_en": "NY NOW (Summer)",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 8 月 8–10 日",
+                "dates_en": "Aug 8–10, 2027",
+                "status_zh": "✅ 明确支持（主办方常规政策）",
+                "status_en": "✅ Confirmed (organiser standard policy)",
+                "apply_zh": "买家资质审核通过后邮件申请；参展商付清展位合同款项后申请。",
+                "apply_en": "Buyers apply by email after qualification review; exhibitors apply after paying the booth contract in full.",
+                "lead_zh": "建议提前约 90 天",
+                "lead_en": "About 90 days ahead",
+                "note_zh": "礼品与生活方式消费品；夏季场，流程同冬季场。",
+                "note_en": "Gifts and lifestyle consumer goods; summer edition follows the winter process."
+              },
+              {
+                "name_zh": "Toy Fair New York",
+                "name_en": "Toy Fair New York",
+                "city_zh": "纽约",
+                "city_en": "New York",
+                "dates_zh": "2027 年 2 月 20–23 日",
+                "dates_en": "Feb 20–23, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件联系组委会国际访客窗口。",
+                "apply_en": "After registering, email the organiser's international-visitor desk.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "玩具与儿童消费品；地点 Jacob K. Javits Convention Center。",
+                "note_en": "Toys and children's consumer goods; venue Jacob K. Javits Convention Center."
+              },
+              {
+                "name_zh": "The Inspired Home Show",
+                "name_en": "The Inspired Home Show",
+                "city_zh": "芝加哥",
+                "city_en": "Chicago",
+                "dates_zh": "2027 年 3 月 9–11 日",
+                "dates_en": "Mar 9–11, 2027",
+                "status_zh": "🟡 需核对官网",
+                "status_en": "🟡 Check official site",
+                "apply_zh": "注册完成后邮件申请。",
+                "apply_en": "Apply by email after registering.",
+                "lead_zh": "建议提前约 60–90 天",
+                "lead_en": "About 60–90 days ahead",
+                "note_zh": "家居用品与餐厨消费品；地点 McCormick Place。",
+                "note_en": "Housewares and tabletop consumer goods; venue McCormick Place."
               }
             ]
           },
@@ -563,8 +893,8 @@
         ],
         "reminders": [
           {
-            "zh": "政策会变：最终以该展会官网“Visa / International Attendee”页面为准；展期、地点和申请流程也可能调整。",
-            "en": "Policy changes: follow the event's official “Visa / International Attendee” page; dates, venues and application steps may also change."
+            "zh": "政策会变：✅/🟡 状态基于整理时官网信息，最终以该展会官网“Visa / International Attendee”页面为准；展期、地点和申请流程也可能调整。",
+            "en": "Policy changes: ✅/🟡 statuses reflect official information at compilation; always follow the event's official “Visa / International Attendee” page, as dates, venues and application steps may also change."
           },
           {
             "zh": "美国法律并不强制要求商务/旅游签证申请人必须提交邀请函；邀请函只是辅助材料，不等于签证获批。",

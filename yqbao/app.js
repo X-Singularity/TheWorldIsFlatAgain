@@ -105,6 +105,7 @@
     universities: T("大学参考（QS）", "University reference (QS)"),
     deepService: T("深度服务：申请策略与材料主线", "Deep service: application strategy and evidence"),
     invitationLetters: T("展会/会议签证支持信（邀请函）", "Trade show / conference visa support letters"),
+    invitationApply: T("申请方式", "How to apply"),
     adminProcessing: T("行政审核（Administrative Processing / 221(g)）", "Administrative Processing (221(g))"),
     b1b2Purposes: T("B1/B2 常见合法目的", "Common legitimate B1/B2 purposes"),
     studentLeaveLetter: T("在读学生准假证明（英文模板）", "Student leave approval letter (English template)"),
@@ -1310,6 +1311,10 @@
         row.append(el("strong", "", pick(item, "name")));
         const meta = [pick(item, "city"), pick(item, "dates")].filter(Boolean).join(" · ");
         if (meta) row.append(el("span", "invite-meta", meta));
+        const statusLead = [pick(item, "status"), pick(item, "lead")].filter(Boolean).join(" · ");
+        if (statusLead) row.append(el("span", "invite-meta invite-status", statusLead));
+        const apply = pick(item, "apply");
+        if (apply) row.append(el("p", "invite-note invite-apply", `${t("invitationApply")}: ${apply}`));
         const note = pick(item, "note");
         if (note) row.append(el("p", "invite-note", note));
         list.append(row);
