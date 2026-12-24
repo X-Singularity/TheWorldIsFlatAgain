@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: link-check
@@ -23,5 +24,50 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore link check history
+        uses: actions/cache/restore@v4
+        with:
+          path: link-check-history.json
+          key: link-check-history-${{ github.run_id }}
+          restore-keys: |
+            link-check-history-
+
       - name: Check official links in visa guides and planning data
-        run: python tools/check_links.py
+        id: check
+        continue-on-error: true
+        run: python tools/check_links.py --json link-check-report.json --history link-check-history.json --summary link-check-summary.md
+
+      - name: Save link check history
+        if: always() && hashFiles('link-check-history.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: link-check-history.json
+          key: link-check-history-${{ github.run_id }}
+
+      - name: Write job summary
+        if: always() && hashFiles('link-check-summary.md') != ''
+        run: cat link-check-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload link check report
+        if: always() && hashFiles('link-check-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-report
+          path: |
+            link-check-report.json
+            link-check-history.json
+            link-check-summary.md
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Create or update dead-link issue
+        if: always() && hashFiles('link-check-report.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/link_check_issue.py --report link-check-report.json
+
+      - name: Fail when dead links were found
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "Link check failed; see the job summary, report artifact and the dead-link issue."
+          exit 1

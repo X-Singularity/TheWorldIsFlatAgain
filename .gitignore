@@ -14,6 +14,9 @@ __pycache__/
 dist/
 *.zip
 /VisitTheUSA.pdf
+/link-check-report.json
+/link-check-history.json
+/link-check-summary.md
 
 # Assembled static sites for local preview and GitHub Pages (built in CI)
 _site/
