@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.25 — 2026-12-24
+
+- Added local `.ics` calendar export for visa guide timelines and 易签宝:
+  RFC 5545 all-day events with stable UIDs, text escaping/75-byte folding,
+  step descriptions, official links and localized filenames.
+- Shared `visa/timeline-ics.js` helper wired into both pages; export buttons
+  are disabled without a target date; 易签宝 service-worker cache bumped to
+  `yqbao-v4` with the helper precached; docs, live check and tests updated.
+
 ## v0.5.24 — 2026-12-24
 
 - Added local-only JSON backup/restore shared by the visa guides and 易签宝:
