@@ -2,10 +2,10 @@
 
 Standalone static pages at `/visa/`:
 
-- `index.html` — 14 visa/exit-entry guides for mainland Chinese residents:
+- `index.html` — 17 visa/exit-entry guides for mainland Chinese residents:
   US, Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea,
-  Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and
-  exit-entry documents guide.
+  Hong Kong, Singapore, Malaysia, Thailand, UAE, Indonesia, Vietnam,
+  Philippines, plus a Chinese passport and exit-entry documents guide.
 - `plan.html` — local-only information self-check for study/work/skilled/family
   pathways (Canada, Australia, United Kingdom, EU Schengen, New Zealand, Japan,
   South Korea, United States, Hong Kong, Singapore)
@@ -69,8 +69,9 @@ Rules for adding or updating a guide:
 - For map-backed guides, the guide `id` must match a public region in
   `regions/<id>/region.json` and `region_id` is that id; the guide page links
   back to `../<id>/`.
-- Standalone guides (currently `hk`, `sg` and `cn`, which have no public region
-  site) set `"region_id": null` so no map link is rendered. `cn` also sets
+- Standalone guides (currently `hk`, `sg`, `cn`, `my`, `th`, `ae`, `id`, `vn`
+  and `ph`, which have no public region site) set `"region_id": null` so no map
+  link is rendered. `cn`, `my`, `th`, `ae`, `id`, `vn` and `ph` also set
   `"plan_region": null` and `"show_universities": false` to hide the planning
   CTA and QS list.
 - Every guide carries `tags`: a non-empty list drawn from `visit`, `study`,

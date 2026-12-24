@@ -28,7 +28,7 @@ included GitHub Pages workflow.
 
 **Latest release:** [releases and artifacts](https://github.com/X-Singularity/TheWorldIsFlatAgain/releases/latest)
 — v0.5.x: visa-region layout (19 deployed sites plus paused Taiwan/Hong Kong/Macao),
-a Winkel Tripel world overview, 14 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
+a Winkel Tripel world overview, 17 bilingual visa application guides (with the US VisitTheUSA PDF), a local-only
 study/migration planning self-check, the translated region-neutral Almanac and the
 project slogan. Releases attach
 `theworldisflatagain-site.zip` (the assembled site, without the large PDF),
@@ -43,7 +43,7 @@ rebuild with `uv run python tools/build_world.py`.
 **Visa guides:** [open the guides](https://x-singularity.github.io/TheWorldIsFlatAgain/visa/) —
 official portals, eligibility, common visa categories, application steps, backwards application timelines, in-page contents and cross-guide search, tickable/printable/exportable document checklists (txt/Markdown/HTML),
 fee/processing notes, after-arrival notes and FAQs by visa region for mainland Chinese residents (MVP: United
-States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, plus a Chinese passport and exit-entry documents guide). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
+States, Canada, United Kingdom, EU Schengen, Australia, New Zealand, Japan, South Korea, Hong Kong, Singapore, Malaysia, Thailand, UAE, Indonesia, Vietnam, Philippines, plus a Chinese passport and exit-entry documents guide). The US guide also bundles a `VisitTheUSA.pdf` under **Further reading**; see [`visa/files/`](../../visa/files/). Source: [`visa/`](../../visa/).
 
 **Regional universities:** every regional map's top bar has a **Universities** entry that opens an Almanac page listing the universities located in that region that rank in the QS World University Rankings 2027 global top 100, with global rank, city and official QS links. Snapshot and rebuild script: [`universities/`](../../universities/).
 

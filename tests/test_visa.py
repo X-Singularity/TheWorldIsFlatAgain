@@ -22,7 +22,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue(DATA["disclaimer_en"].strip())
         ids = {g["id"] for g in guides()}
         self.assertGreaterEqual(len(ids), 3)
-        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg", "cn", "my", "th", "ae"} <= ids, ids)
+        self.assertTrue({"us", "ca", "uk", "eu", "au", "nz", "jp", "kr", "hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph"} <= ids, ids)
         self.assertEqual(len(ids), len(guides()), "duplicate guide ids")
 
     def test_every_guide_has_official_sources_and_core_sections(self):
@@ -33,7 +33,7 @@ class VisaGuideDataTest(unittest.TestCase):
             rid = g["id"]
             region_id = g.get("region_id")
             if region_id is None:
-                self.assertIn(rid, {"hk", "sg", "cn", "my", "th", "ae"}, rid)
+                self.assertIn(rid, {"hk", "sg", "cn", "my", "th", "ae", "id", "vn", "ph"}, rid)
             else:
                 self.assertEqual(rid, region_id, rid)
                 self.assertIn(region_id, metas, rid)
@@ -85,13 +85,15 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertTrue({"study", "work", "skilled"} <= set(by_id["sg"]["tags"]))
         self.assertEqual(by_id["cn"]["tags"], ["documents"])
         self.assertTrue({"visit", "study", "work", "family"} <= set(by_id["ae"]["tags"]))
+        for rid in ("id", "vn", "ph"):
+            self.assertTrue({"visit", "study", "work", "family"} <= set(by_id[rid]["tags"]))
         self.assertEqual(by_id["hk"].get("university_country"), "Hong Kong SAR China")
         self.assertEqual(by_id["sg"].get("university_country"), "Singapore")
         self.assertIsNone(by_id["cn"].get("plan_region"))
         self.assertFalse(by_id["cn"].get("show_universities"))
         self.assertEqual(by_id["my"].get("university_country"), "Malaysia")
         self.assertTrue(by_id["my"].get("show_universities"))
-        for rid in ("th", "ae"):
+        for rid in ("th", "ae", "id", "vn", "ph"):
             self.assertIsNone(by_id[rid].get("plan_region"))
             self.assertFalse(by_id[rid].get("show_universities"))
         self.assertTrue((VISA / "data" / "universities.json").is_file())
@@ -309,6 +311,8 @@ class VisaGuideDataTest(unittest.TestCase):
                 self.assertIn(f'href="./visa/?tag={tag}"', landing)
             self.assertIn("签证快速筛选", landing)
             self.assertIn("Visa quick filters", landing)
+            self.assertIn(f'data-zh="{len(guides())} 个指南"', landing)
+            self.assertIn(f'data-en="{len(guides())} guides"', landing)
 
     def test_landing_and_region_links_show_guide_updates(self):
         from pipeline import site

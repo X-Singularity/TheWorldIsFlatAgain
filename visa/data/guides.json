@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "disclaimer_zh": "本页是公开信息整理，不是法律意见或签证代办，也不保证签证结果。费用、材料、预约规则和审理时间会调整，请以目的地国家使领馆和官方签证网站的最新说明为准；提交前建议逐项核对官方清单。",
   "disclaimer_en": "This page is general information, not legal advice or visa representation, and does not guarantee any outcome. Fees, documents, appointment rules and processing times change; always check the destination country's embassy and official visa website before applying.",
   "guides": [
@@ -3290,6 +3290,669 @@
         "booking_en": "Apply through the UAE portal/official eVisa channel or via the airline/hotel/employer/sponsor; keep the visa/permit and reference number.",
         "notes_zh": "不同酋长国和类别由 GDRFA Dubai 或 ICP 等办理；以阿联酋政府门户和官方渠道为准，警惕非官方代办。",
         "notes_en": "Emirates and categories use GDRFA Dubai or ICP channels; follow the UAE portal and official channels and avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "id",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "印度尼西亚签证",
+      "title_en": "Indonesia visa",
+      "subtitle_zh": "旅游、电子签证、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴印度尼西亚（巴厘岛、雅加达等）需按目的确认旅游/访问、电子签证（e-Visa/e-VOA）、学生、工作或家庭居留类别；签证通常通过印尼移民总局官方电子签证门户或由担保人、学校、雇主等渠道办理。免签、落地签、e-Visa 的适用条件和停留期会调整，出发前请核对印尼移民总局、印尼外交部及驻华使领馆最新说明；入境后还需遵守停留许可、居留许可和延期规定。",
+      "summary_en": "Mainland Chinese travellers to Indonesia (Bali, Jakarta and beyond) should confirm the matching tourism/visit, e-Visa/e-VOA, student, work or family residence category; applications usually go through the Directorate General of Immigration's official e-Visa portal or a sponsor, school or employer. Visa-free, visa-on-arrival and e-Visa eligibility and stay periods change; check the Indonesian Directorate General of Immigration, Ministry of Foreign Affairs and missions in China before travel, and follow stay-permit, residence-permit and extension rules after arrival.",
+      "official_links": [
+        {
+          "label_zh": "印尼移民总局官方电子签证门户",
+          "label_en": "Indonesia Directorate General of Immigration — official e-Visa portal",
+          "url": "https://evisa.imigrasi.go.id/"
+        },
+        {
+          "label_zh": "印度尼西亚外交部",
+          "label_en": "Ministry of Foreign Affairs of the Republic of Indonesia",
+          "url": "https://kemlu.go.id/"
+        },
+        {
+          "label_zh": "印度尼西亚驻华大使馆（北京）",
+          "label_en": "Embassy of Indonesia in Beijing",
+          "url": "https://kemlu.go.id/beijing/en"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴印尼目的与签证/入境许可类别相符（旅游访问、学习、工作、家庭等），并核对印尼移民总局和驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa/entry-permit category (tourism/visit, study, work, family, etc.) and current Directorate General of Immigration and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、往返或续程机票、住宿和资金证明；是否符合免签、落地签或需要 e-Visa 以官方最新政策为准。",
+          "en": "Tourism/visit categories usually need a valid passport, return/onward ticket, accommodation and funds; whether visa-free entry, visa on arrival or an e-Visa applies follows current official policy."
+        },
+        {
+          "zh": "学生、工作或家庭居留通常需要学校录取/担保、雇主工作许可或家庭关系及担保人材料，不能持旅游/访问许可工作或长期学习。",
+          "en": "Study, work or family residence normally requires school admission/sponsorship, an employer work permit or family relationship and sponsor evidence; tourism/visit permits do not authorise work or long-term study."
+        },
+        {
+          "zh": "出发前核对护照有效期和空白页、入境口岸、签证/入境许可类型及获准停留期，必要时准备旅行保险和健康材料。",
+          "en": "Before departure check passport validity and blank pages, entry port, visa/entry-permit type and granted stay, and prepare travel insurance or health documents where required."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问（免签、落地签或 e-Visa 视政策）",
+          "name_en": "Tourism / visit (visa-free, visa on arrival or e-Visa as applicable)",
+          "desc_zh": "短期旅游、探亲或访问；是否符合免签/落地签以及可停留天数按印尼官方最新政策确认。",
+          "desc_en": "Short tourism, family visit or visit; eligibility for visa-free/visa-on-arrival entry and permitted stay follow current Indonesian policy."
+        },
+        {
+          "name_zh": "电子签证（e-Visa / e-VOA）",
+          "name_en": "e-Visa / e-VOA",
+          "desc_zh": "通过印尼移民总局官方电子签证门户在线申请；适合符合对应类别的短期访问或特定目的，批准后按许可停留。",
+          "desc_en": "Online applications through the official immigration e-Visa portal for eligible short visits or specified purposes; stay according to the approved permit."
+        },
+        {
+          "name_zh": "学生签证/学习居留许可",
+          "name_en": "Student visa / study residence permit",
+          "desc_zh": "在印尼认可教育机构就读，通常由学校/担保方协助申请学习许可或居留许可（ITAS/KITAS 等），需录取和资金等材料。",
+          "desc_en": "Study at a recognised Indonesian institution; the school/sponsor usually helps apply for a study or residence permit (ITAS/KITAS etc.), with admission and funds evidence."
+        },
+        {
+          "name_zh": "工作/家庭等居留许可",
+          "name_en": "Work / family residence permits",
+          "desc_zh": "受雇工作需雇主办理工作许可和居留许可；家庭团聚/受养人需关系及担保人材料；具体类别按移民总局规定办理。",
+          "desc_en": "Employment requires an employer-sponsored work and residence permit; family reunification/dependants need relationship and sponsor evidence; follow immigration rules for the exact category."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与适用入境许可",
+          "title_en": "Confirm purpose and applicable permit",
+          "detail_zh": "查看印尼移民总局与驻华使领馆页面，确认免签/落地签/e-Visa 条件，以及学生、工作或家庭居留对应的签证/许可类别。",
+          "detail_en": "Check the Indonesian immigration and mission pages for visa-free/visa-on-arrival/e-Visa conditions and the permit matching study, work or family residence."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对有效期与翻译/认证要求。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check validity and translation/legalisation requirements on the official checklist."
+        },
+        {
+          "title_zh": "通过官方门户或担保方提交",
+          "title_en": "Apply via the official portal or sponsor",
+          "detail_zh": "旅游/访问可通过官方 e-Visa 门户或合规担保渠道；学生/工作/家庭通常由学校、雇主或担保人提交；保存申请编号和批准文件。",
+          "detail_en": "Tourism/visit may use the official e-Visa portal or a legitimate sponsor channel; study/work/family usually goes through the school, employer or sponsor; keep reference numbers and approvals."
+        },
+        {
+          "title_zh": "缴费并核对入境许可",
+          "title_en": "Pay and verify the entry permit",
+          "detail_zh": "按官方金额和渠道缴费，核对签证/入境许可上的姓名、护照号、有效期、入境次数和停留期。",
+          "detail_en": "Pay fees through official channels and verify name, passport number, validity, entries and stay period on the visa/entry permit."
+        },
+        {
+          "title_zh": "入境后办理居留与延期事项",
+          "title_en": "Handle residence and extensions after arrival",
+          "detail_zh": "学生、工作、家庭居留者按移民局要求完成登记、居留许可（ITAS/KITAS 等）和报告义务；访问者如需延期，在到期前向官方申请。",
+          "detail_en": "Students, workers and family residents complete registration, residence permits (ITAS/KITAS etc.) and reporting duties; visitors needing an extension apply officially before expiry."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对有效期（常见要求为入境时至少 6 个月，以官方为准）和空白页。",
+          "detail_en": "Check validity (commonly at least six months on entry, confirm officially) and blank pages."
+        },
+        {
+          "name_zh": "照片与申请信息",
+          "name_en": "Photo and application details",
+          "detail_zh": "按 e-Visa 或担保渠道要求提供符合规格的照片和完整个人信息。",
+          "detail_en": "Provide a compliant photo and complete personal details as required by the e-Visa or sponsor channel."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助/资金材料；工作准备雇主合同与工作许可材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、疫苗接种或健康申报材料。",
+          "detail_en": "Prepare insurance, vaccination or health-declaration documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证/居留许可与延期记录",
+          "name_en": "Previous visas/permits and extension records",
+          "detail_zh": "如有旧护照、旧签证或居留许可，按规定携带或上传以说明出入境和居留记录。",
+          "detail_en": "Carry or upload old passports, visas or permits where required to show entry/residence history."
+        }
+      ],
+      "fees": {
+        "zh": "签证、电子签证、落地签、居留许可（ITAS/KITAS 等）和延期费用按印尼移民总局官方标准收取，可能另计保险、体检或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "Visa, e-Visa, visa-on-arrival, residence-permit (ITAS/KITAS etc.) and extension fees follow official Indonesian immigration standards, with possible insurance, medical or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "审理时间按签证/居留类别、入境口岸、担保渠道、补件和移民局工作量而异；电子签证通常在线处理，学生/工作/家庭居留还涉及入境后登记和居留许可步骤。请预留时间并核对官方说明。",
+        "en": "Processing varies by category, entry port, sponsor channel, document requests and immigration workload; e-Visas are usually handled online, while study/work/family residence involves post-arrival registration and permit steps. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章/电子记录、签证类型和获准停留期；免签/落地签和 e-Visa 的停留规则以官方为准，不等于可工作。",
+          "en": "At entry check the entry stamp/electronic record, visa type and granted stay; visa-free/visa-on-arrival and e-Visa rules follow official guidance and do not authorise work."
+        },
+        {
+          "zh": "学生、工作或家庭居留者按移民局要求办理居留许可、登记和报告（如 ITAS/KITAS、住址登记等），随身携带身份证明。",
+          "en": "Students, workers and family residents should complete residence permits, registration and reporting (e.g. ITAS/KITAS, address registration) as required and carry identification."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向印尼移民局确认流程；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm procedures with Indonesian immigration in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去印尼需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Indonesia?",
+          "a_zh": "取决于印尼最新免签/落地签/e-Visa 政策、目的和停留天数；请查看印尼移民总局、e-Visa 门户及驻华使领馆最新说明。",
+          "a_en": "It depends on current Indonesian visa-free/visa-on-arrival/e-Visa policy, purpose and stay length; check the immigration department, e-Visa portal and missions in China."
+        },
+        {
+          "q_zh": "应该在哪里申请印尼电子签证？",
+          "q_en": "Where should I apply for an Indonesian e-Visa?",
+          "a_zh": "通过印尼移民总局官方电子签证门户 evisa.imigrasi.go.id 或官方认可的担保渠道办理；警惕仿冒网站和非官方代办。",
+          "a_en": "Use the official Directorate General of Immigration e-Visa portal evisa.imigrasi.go.id or an officially recognised sponsor channel; avoid lookalike sites and unofficial agents."
+        },
+        {
+          "q_zh": "旅游签证可以在印尼工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in Indonesia?",
+          "a_zh": "不可以。工作需雇主办理工作许可和居留许可，长期学习需学生签证/学习居留许可；旅游/访问许可以允许的短期访问活动为限。",
+          "a_en": "No. Work requires an employer-sponsored work and residence permit and long-term study requires a student visa/study permit; tourism/visit permits cover permitted short visits only."
+        },
+        {
+          "q_zh": "入境后可以延期或转换居留身份吗？",
+          "q_en": "Can I extend my stay or change status after arrival?",
+          "a_zh": "部分类别可按官方规定在到期前向移民局申请延期或转换，是否可行取决于签证/许可类别；请提前核对官方流程。",
+          "a_en": "Some categories can apply to immigration before expiry to extend or change status, depending on the visa/permit type; check the official procedure in advance."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "免签、落地签、电子签证和居留规则会调整，请在购票和出发前核对印尼移民总局、e-Visa 门户及驻华使领馆最新说明。",
+          "en": "Visa-free, visa-on-arrival, e-Visa and residence rules change; check Indonesian immigration, the e-Visa portal and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户或可靠担保方；不要购买虚假工作/居留材料，也不要在旅游/访问许可下工作。",
+          "en": "Use only the official e-Visa portal or a reliable sponsor; do not buy false work/residence documents or work under a tourism/visit permit."
+        },
+        {
+          "zh": "逾期停留、未办理居留许可或违反工作规定可能导致罚款、驱逐和入境限制；不同岛屿/地方政府可能另有登记或收费规定。",
+          "en": "Overstaying, missing residence permits or breaching work conditions can lead to fines, deportation and entry bans; local islands/authorities may have additional registration or levy rules."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "印尼旅游/访问签证主要通过官方 e-Visa 门户在线申请或由担保方办理，不按中国领区递交；需要使领馆办理的事项按印尼驻华使领馆（如北京、上海、广州等）公布辖区办理。",
+        "districts_en": "Indonesian tourism/visit visas are mostly applied for online via the official e-Visa portal or a sponsor rather than by Chinese consular district; matters requiring a mission follow the consular districts published by Indonesian missions in China (e.g. Beijing, Shanghai, Guangzhou).",
+        "booking_zh": "通过官方 e-Visa 门户在线提交并缴费，或按学校/雇主/担保人的官方流程办理；保存批准函、申请编号和付款凭据。",
+        "booking_en": "Submit and pay online through the official e-Visa portal, or follow the official school/employer/sponsor process; keep approvals, reference numbers and payment receipts.",
+        "notes_zh": "核对网站域名是否为官方 e-Visa 门户；不同签证类别、入境口岸和居留许可由移民局系统办理，警惕非官方代办。",
+        "notes_en": "Verify that the site is the official e-Visa portal; categories, entry ports and residence permits are handled in the immigration system—avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "vn",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "越南签证",
+      "title_en": "Vietnam visa",
+      "subtitle_zh": "旅游、电子签证、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴越南需按目的确认旅游/访问、电子签证（e-Visa）或使领馆签证、学生、工作或家庭居留类别；电子签证通常通过越南官方电子签证门户办理，其他类别可能由学校、雇主或担保方支持。签证豁免、e-Visa 适用对象、停留期和入境口岸规则会调整，请以越南出入境管理局、越南外交部、驻华使领馆及官方 e-Visa 门户最新说明为准；入境后需遵守临时居留和登记规定。",
+      "summary_en": "Mainland Chinese travellers to Vietnam should confirm the matching tourism/visit, e-Visa or mission-issued visa, student, work or family residence category; e-Visas are usually handled through Vietnam's official e-Visa portal, while other categories may be sponsored by a school, employer or family. Visa exemptions, e-Visa eligibility, stay periods and entry ports change; follow the Vietnam Immigration Department, Ministry of Foreign Affairs, missions in China and official e-Visa portal, and comply with temporary-residence and registration rules after arrival.",
+      "official_links": [
+        {
+          "label_zh": "越南官方电子签证门户",
+          "label_en": "Vietnam official e-Visa portal",
+          "url": "https://evisa.gov.vn/"
+        },
+        {
+          "label_zh": "越南出入境管理局",
+          "label_en": "Vietnam Immigration Department",
+          "url": "https://xuatnhapcanh.gov.vn/en"
+        },
+        {
+          "label_zh": "越南外交部",
+          "label_en": "Ministry of Foreign Affairs of Vietnam",
+          "url": "https://mofa.gov.vn/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴越目的与签证/居留类别相符（旅游访问、学习、工作、家庭等），并核对越南官方最新签证豁免和 e-Visa 规则。",
+          "en": "Your purpose matches the visa/residence category (tourism/visit, study, work, family, etc.) and current Vietnamese visa-exemption and e-Visa rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、照片、往返或续程机票、住宿和资金证明；部分情形可能适用签证豁免或 e-Visa，以官方为准。",
+          "en": "Tourism/visit categories usually need a valid passport, photo, return/onward ticket, accommodation and funds; some travellers may qualify for visa exemption or an e-Visa under official rules."
+        },
+        {
+          "zh": "学生、工作或家庭居留通常需要学校录取、雇主工作许可或家庭关系及担保人材料，并可能需要临时居留卡/长期签证。",
+          "en": "Study, work or family residence normally requires school admission, an employer work permit or family relationship and sponsor evidence, and may involve a temporary residence card/long-term visa."
+        },
+        {
+          "zh": "出发前核对护照有效期、e-Visa 批准上的入境口岸/日期以及签证或豁免允许的停留期，避免逾期。",
+          "en": "Before travel check passport validity, the entry port/date on any e-Visa approval and the stay allowed by the visa or exemption, and avoid overstaying."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问签证",
+          "name_en": "Tourist / visit visa",
+          "desc_zh": "短期旅游、探亲或访问；可查看是否符合签证豁免、e-Visa 或使领馆签证条件，停留期以批准和入境章为准。",
+          "desc_en": "Short tourism, family visit or visit; check whether visa exemption, e-Visa or a mission visa applies, with stay set by the approval and entry stamp."
+        },
+        {
+          "name_zh": "电子签证（e-Visa）",
+          "name_en": "e-Visa",
+          "desc_zh": "通过越南官方 e-Visa 门户在线申请；适用对象、单次/多次入境、停留期和允许入境口岸按官方最新规则。",
+          "desc_en": "Apply online via Vietnam's official e-Visa portal; eligibility, single/multiple entry, stay and permitted entry ports follow current official rules."
+        },
+        {
+          "name_zh": "学生签证/学习居留",
+          "name_en": "Student visa / study residence",
+          "desc_zh": "在越南认可教育机构就读，由学校/担保方协助办理签证、临时居留或居留卡，需录取和资助等材料。",
+          "desc_en": "Study at a recognised Vietnamese institution; the school/sponsor helps with the visa, temporary residence or residence card, with admission and funding evidence."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "工作需雇主办理工作许可并支持签证/临时居留卡；家庭探亲、配偶/子女等需关系及担保材料，具体按越南出入境规定。",
+          "desc_en": "Employment requires an employer-sponsored work permit and visa/temporary residence card; family visits or spouse/children need relationship and sponsor evidence under Vietnamese immigration rules."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证路径",
+          "title_en": "Confirm purpose and visa route",
+          "detail_zh": "查看越南官方 e-Visa 门户、出入境管理局和驻华使领馆页面，确认是否符合签证豁免、e-Visa、使领馆签证或学习/工作/家庭类别。",
+          "detail_en": "Check Vietnam's official e-Visa portal, immigration department and missions in China for visa exemption, e-Visa, mission visa or study/work/family categories."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对格式和有效期。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check format and validity on the official checklist."
+        },
+        {
+          "title_zh": "在线或通过担保方提交申请",
+          "title_en": "Apply online or through a sponsor",
+          "detail_zh": "符合条件的旅游/访问者通过官方 e-Visa 门户申请；其他情形按使领馆或学校/雇主/担保方流程提交，保存申请编号和批准函。",
+          "detail_en": "Eligible visitors apply through the official e-Visa portal; other cases follow the mission or school/employer/sponsor process, keeping reference numbers and approval letters."
+        },
+        {
+          "title_zh": "缴费并核对签证/批准信息",
+          "title_en": "Pay and verify the visa/approval",
+          "detail_zh": "按官方渠道缴费，核对姓名、护照号、入境口岸、有效期、入境次数和停留期，建议打印或离线保存批准文件。",
+          "detail_en": "Pay through official channels and verify name, passport number, entry port, validity, entries and stay; print or save the approval offline."
+        },
+        {
+          "title_zh": "入境后办理登记、居留与延期",
+          "title_en": "Register, manage residence and extend after arrival",
+          "detail_zh": "入境时核对入境章；住宿方/担保方按当地规定登记临时居留；学习/工作/家庭居留按官方要求办理居留卡或延期。",
+          "detail_en": "Check the entry stamp; the accommodation host/sponsor registers temporary residence as required; study/work/family residents complete residence cards or extensions officially."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页及个人信息页清晰度，要求以越南官方为准。",
+          "detail_en": "Check passport validity, blank pages and a clear personal-data page against official Vietnamese requirements."
+        },
+        {
+          "name_zh": "照片与申请表/信息",
+          "name_en": "Photo and application details",
+          "detail_zh": "按 e-Visa 或使领馆要求上传/提交符合规格的照片及完整个人信息。",
+          "detail_en": "Upload or provide a compliant photo and complete personal details as required by the e-Visa portal or mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报或其他材料。",
+          "detail_en": "Prepare insurance, health declarations or other documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证/居留卡与出入境记录",
+          "name_en": "Previous visas/residence cards and travel records",
+          "detail_zh": "如有旧护照、旧签证或临时居留卡，按要求携带或上传以说明记录。",
+          "detail_en": "Carry or upload old passports, visas or temporary residence cards where required to explain your history."
+        }
+      ],
+      "fees": {
+        "zh": "签证、电子签证、签证豁免相关费用、临时居留卡和工作许可等费用按越南官方标准收取，可能另计加急、保险、翻译或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "Visa, e-Visa, exemption-related, temporary-residence-card and work-permit fees follow official Vietnamese standards, with possible expedited, insurance, translation or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "e-Visa 和使领馆签证的审理时间、加急选项和节假日安排会变化；学习、工作和家庭居留还涉及工作许可、临时居留卡或入境后登记。请预留时间并核对官方说明。",
+        "en": "e-Visa and mission visa processing, expedited options and holiday schedules change; study, work and family residence may also involve work permits, temporary residence cards or post-arrival registration. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证/豁免类型和获准停留期；签证有效期不等于每次入境允许停留期。",
+          "en": "At entry check the entry stamp, visa/exemption type and granted stay; visa validity is not the same as the stay permitted on each entry."
+        },
+        {
+          "zh": "住宿方/担保方按越南规定办理临时居留登记；学习、工作或家庭居留者按官方要求办理临时居留卡、工作许可或延期。",
+          "en": "The accommodation host/sponsor registers temporary residence under Vietnamese rules; students, workers and family residents complete temporary residence cards, work permits or extensions officially."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向越南出入境管理部门确认；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm with Vietnamese immigration in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去越南需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for Vietnam?",
+          "a_zh": "取决于越南最新签证豁免/e-Visa 政策、目的、停留天数和入境口岸；请查看越南官方 e-Visa 门户、出入境管理局及驻华使领馆最新说明。",
+          "a_en": "It depends on current Vietnamese visa-exemption/e-Visa policy, purpose, stay length and entry port; check the official e-Visa portal, immigration department and missions in China."
+        },
+        {
+          "q_zh": "越南电子签证在哪里申请？",
+          "q_en": "Where do I apply for a Vietnam e-Visa?",
+          "a_zh": "通过越南官方电子签证门户 evisa.gov.vn 申请；不要使用仿冒网站或非官方代办，提交前核对护照信息和入境口岸。",
+          "a_en": "Apply through Vietnam's official e-Visa portal evisa.gov.vn; avoid lookalike sites and unofficial agents, and verify passport details and entry port before submitting."
+        },
+        {
+          "q_zh": "旅游签证可以在越南工作吗？",
+          "q_en": "Can I work in Vietnam on a tourist visa?",
+          "a_zh": "不可以。工作需雇主办理工作许可并支持相应签证/临时居留卡；旅游/访问签证只允许旅游或访问活动。",
+          "a_en": "No. Work requires an employer-sponsored work permit and matching visa/temporary residence card; a tourist/visit visa covers tourism or visit activities only."
+        },
+        {
+          "q_zh": "e-Visa 可以从任意口岸入境吗？",
+          "q_en": "Can I enter through any port with an e-Visa?",
+          "a_zh": "不是。e-Visa 批准会列明允许入境口岸和有效期；请按批准和官方最新口岸清单安排行程。",
+          "a_en": "No. The e-Visa approval lists permitted entry ports and validity; plan travel according to the approval and current official port list."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "签证豁免、e-Visa 适用对象、停留期和入境口岸规则会调整，请在购票和出发前核对越南官方 e-Visa 门户、出入境管理局及驻华使领馆最新说明。",
+          "en": "Visa exemption, e-Visa eligibility, stay periods and entry-port rules change; check the official e-Visa portal, immigration department and missions in China before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游/访问签证下工作。",
+          "en": "Use only the official e-Visa portal or legitimate mission/sponsor channels; do not buy false work/residence documents or work under a tourist/visit visa."
+        },
+        {
+          "zh": "逾期停留、未办理临时居留登记或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing temporary-residence registration or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "越南电子签证通过官方门户在线申请，不按中国领区递交；需要使领馆办理的签证/领事事项按越南驻华使领馆（如北京、上海、广州、南宁、昆明等）公布辖区办理。",
+        "districts_en": "Vietnam e-Visas are applied for online via the official portal rather than by Chinese consular district; visas and consular matters requiring a mission follow the districts published by Vietnamese missions in China (e.g. Beijing, Shanghai, Guangzhou, Nanning, Kunming).",
+        "booking_zh": "符合条件的申请人通过 evisa.gov.vn 在线提交并缴费；其他情形按使领馆预约或学校/雇主/担保方官方流程办理，保存批准函和付款凭据。",
+        "booking_en": "Eligible applicants submit and pay online at evisa.gov.vn; other cases follow mission appointments or the official school/employer/sponsor process, keeping approvals and payment receipts.",
+        "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
+      },
+      "tags": [
+        "visit",
+        "study",
+        "work",
+        "family"
+      ]
+    },
+    {
+      "id": "ph",
+      "region_id": null,
+      "plan_region": null,
+      "show_universities": false,
+      "title_zh": "菲律宾签证",
+      "title_en": "Philippines visa",
+      "subtitle_zh": "旅游、电子签证、留学、工作与家庭居留",
+      "subtitle_en": "Tourism, e-Visa, study, work and family residence",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
+      "summary_zh": "中国内地居民赴菲律宾需按目的确认旅游/访问、电子签证（e-Visa）或使领馆签证、学生、工作或家庭居留类别；签证可通过菲律宾官方电子签证门户或驻华使领馆办理，学生/工作/家庭类别通常需要学校、雇主或担保人支持。签证豁免、e-Visa 适用对象、停留期和入境口岸规则会调整，请以菲律宾外交部、移民局、驻华使领馆及官方 e-Visa 门户最新说明为准；入境后需遵守签证条件和居留登记规定。",
+      "summary_en": "Mainland Chinese travellers to the Philippines should confirm the matching tourism/visit, e-Visa or mission-issued visa, student, work or family residence category; applications go through the official Philippine e-Visa portal or missions in China, while study/work/family categories usually need a school, employer or sponsor. Visa exemptions, e-Visa eligibility, stay periods and entry-port rules change; follow the Department of Foreign Affairs, Bureau of Immigration, missions in China and official e-Visa portal, and observe visa conditions and residence registration after arrival.",
+      "official_links": [
+        {
+          "label_zh": "菲律宾官方电子签证门户",
+          "label_en": "Philippine official e-Visa portal",
+          "url": "https://evisa.gov.ph/"
+        },
+        {
+          "label_zh": "菲律宾移民局",
+          "label_en": "Philippine Bureau of Immigration",
+          "url": "https://immigration.gov.ph/"
+        },
+        {
+          "label_zh": "菲律宾外交部",
+          "label_en": "Department of Foreign Affairs of the Philippines",
+          "url": "https://dfa.gov.ph/"
+        }
+      ],
+      "eligibility": [
+        {
+          "zh": "赴菲目的与签证类别相符（旅游/访问、学习、工作、家庭等），并核对菲律宾外交部、移民局和驻华使领馆最新规则。",
+          "en": "Your purpose matches the visa category (tourism/visit, study, work, family, etc.) and current Department of Foreign Affairs, Bureau of Immigration and mission rules."
+        },
+        {
+          "zh": "旅游/访问类通常需要有效护照、照片、往返或续程机票、住宿和资金证明；是否符合电子签证或使领馆签证条件以官方为准。",
+          "en": "Tourism/visit categories usually need a valid passport, photo, return/onward ticket, accommodation and funds; eligibility for e-Visa or mission-issued visas follows official guidance."
+        },
+        {
+          "zh": "学生、工作或家庭居留通常需要学校录取/担保、雇主工作许可或家庭关系及担保人材料，并按菲律宾移民局要求办理学生许可/工作签证/居留手续。",
+          "en": "Study, work or family residence normally requires school admission/sponsorship, an employer work permit or family relationship and sponsor evidence, plus Bureau of Immigration study permits/work visas/residence formalities."
+        },
+        {
+          "zh": "出发前核对护照有效期、签证/批准上的入境口岸和停留期，并注意航班、口岸和健康/保险要求。",
+          "en": "Before travel check passport validity, the entry port and stay on the visa/approval, plus flight, port and health/insurance requirements."
+        }
+      ],
+      "types": [
+        {
+          "name_zh": "旅游/访问签证（临时访客等）",
+          "name_en": "Tourist / visit visa (temporary visitor etc.)",
+          "desc_zh": "短期旅游、探亲或访问；签证类别、停留期和是否可延期以菲律宾官方批准为准。",
+          "desc_en": "Short tourism, family visit or visit; category, stay and extension eligibility follow the official Philippine approval."
+        },
+        {
+          "name_zh": "电子签证（e-Visa）",
+          "name_en": "e-Visa",
+          "desc_zh": "通过菲律宾官方电子签证门户在线申请；适用对象、入境口岸和停留期按官方最新规则。",
+          "desc_en": "Apply online via the official Philippine e-Visa portal; eligibility, entry ports and stay follow current official rules."
+        },
+        {
+          "name_zh": "学生签证/学习许可",
+          "name_en": "Student visa / study permit",
+          "desc_zh": "在菲律宾认可教育机构就读，通常需要学校录取/担保并办理学生签证、特别学习许可等，具体按移民局要求。",
+          "desc_en": "Study at a recognised Philippine institution; admission/sponsorship and a student visa or special study permit are usually required under immigration rules."
+        },
+        {
+          "name_zh": "工作/家庭等长期居留",
+          "name_en": "Work / family long-term residence",
+          "desc_zh": "受雇工作需雇主办理工作签证/工作许可；家庭/受养人需关系和担保材料；长期居留者注意移民局登记和身份证件要求。",
+          "desc_en": "Employment requires an employer-sponsored work visa/permit; family/dependants need relationship and sponsor evidence; long-term residents should observe immigration registration and ID requirements."
+        }
+      ],
+      "steps": [
+        {
+          "title_zh": "确认目的与签证类别",
+          "title_en": "Confirm purpose and visa category",
+          "detail_zh": "查看菲律宾外交部、移民局、驻华使领馆和官方 e-Visa 门户，确认旅游/访问、学生、工作或家庭类别及申请渠道。",
+          "detail_en": "Check the Philippine Department of Foreign Affairs, Bureau of Immigration, missions in China and official e-Visa portal for the visit, study, work or family category and channel."
+        },
+        {
+          "title_zh": "准备申请材料",
+          "title_en": "Prepare application documents",
+          "detail_zh": "准备护照、照片、行程/住宿、资金证明，以及录取/雇佣/担保或家庭关系等材料；按官方清单核对格式和有效期。",
+          "detail_en": "Prepare passport, photo, itinerary/accommodation, funds and admission/employment/sponsor or family documents; check format and validity on the official checklist."
+        },
+        {
+          "title_zh": "通过官方门户或使领馆申请",
+          "title_en": "Apply via the official portal or mission",
+          "detail_zh": "按签证类别通过菲律宾官方 e-Visa 门户或驻华使领馆递交；学生/工作/家庭类别按学校、雇主或担保人指引补充材料。",
+          "detail_en": "Apply through the official Philippine e-Visa portal or a mission in China according to category; study/work/family cases add documents as directed by the school, employer or sponsor."
+        },
+        {
+          "title_zh": "缴费并核对签证/批准",
+          "title_en": "Pay and verify the visa/approval",
+          "detail_zh": "按官方渠道缴费，核对姓名、护照号、签证类别、入境口岸、有效期和停留期，保存批准函和收据。",
+          "detail_en": "Pay through official channels and verify name, passport number, category, entry port, validity and stay; keep the approval and receipts."
+        },
+        {
+          "title_zh": "入境后办理登记、居留与延期",
+          "title_en": "Register, manage residence and extend after arrival",
+          "detail_zh": "入境时核对入境章和获准停留期；长期学习/工作/居留者按移民局要求办理许可、登记和身份证件；需要延期时提前申请。",
+          "detail_en": "Check the entry stamp and granted stay; long-term students/workers/residents complete permits, registration and ID requirements with immigration; apply to extend before expiry."
+        }
+      ],
+      "documents": [
+        {
+          "name_zh": "有效护照",
+          "name_en": "Valid passport",
+          "detail_zh": "核对护照有效期、空白页和个人信息页，要求以菲律宾官方和航空公司为准。",
+          "detail_en": "Check passport validity, blank pages and personal-data page against official Philippine and airline requirements."
+        },
+        {
+          "name_zh": "照片与申请表/确认页",
+          "name_en": "Photo and form/confirmation",
+          "detail_zh": "按 e-Visa 或使领馆要求提供符合规格的照片、申请表和确认页。",
+          "detail_en": "Provide a compliant photo, application form and confirmation page as required by the e-Visa portal or mission."
+        },
+        {
+          "name_zh": "行程、住宿与资金证明",
+          "name_en": "Itinerary, accommodation and funds",
+          "detail_zh": "旅游/访问类准备往返或续程机票、酒店/住址和资金材料。",
+          "detail_en": "For tourism/visit prepare return/onward tickets, hotel/address and funds evidence."
+        },
+        {
+          "name_zh": "录取/雇佣/担保材料",
+          "name_en": "Admission / employment / sponsor documents",
+          "detail_zh": "学生准备学校录取和资助材料；工作准备雇主合同与工作许可材料；家庭准备关系和担保人证明。",
+          "detail_en": "Students prepare admission and funding documents; workers prepare the employer contract and work-permit papers; family applicants prepare relationship and sponsor evidence."
+        },
+        {
+          "name_zh": "旅行保险与健康材料（如适用）",
+          "name_en": "Travel insurance and health documents (if applicable)",
+          "detail_zh": "按官方或航空公司要求准备保险、健康申报或其他材料。",
+          "detail_en": "Prepare insurance, health declarations or other documents if required by officials or the airline."
+        },
+        {
+          "name_zh": "旧签证、居留证件与出入境记录",
+          "name_en": "Previous visas, residence documents and travel records",
+          "detail_zh": "如有旧护照、旧签证或居留证件，按要求携带或上传以说明记录。",
+          "detail_en": "Carry or upload old passports, visas or residence documents where required to explain your history."
+        }
+      ],
+      "fees": {
+        "zh": "签证、电子签证、学生许可、工作签证/许可和居留相关费用按菲律宾官方标准收取，可能另计加急、保险、翻译、认证或担保服务费；具体金额和支付方式以官方渠道为准。",
+        "en": "Visa, e-Visa, study-permit, work-visa/permit and residence-related fees follow official Philippine standards, with possible expedited, insurance, translation, authentication or sponsor-service costs; check official channels for amounts and payment methods."
+      },
+      "timing": {
+        "zh": "签证和电子签证审理时间、使领馆预约和节假日安排会变化；学生/工作/家庭类别还涉及学校、雇主或移民局的额外审批和入境后登记。请预留时间并核对官方说明。",
+        "en": "Visa and e-Visa processing, mission appointments and holiday schedules change; study/work/family cases may also involve school, employer or immigration approvals and post-arrival registration. Allow time and check official guidance."
+      },
+      "after_arrival": [
+        {
+          "zh": "入境时核对入境章、签证类别和获准停留期；签证有效期不等于每次入境允许停留期。",
+          "en": "At entry check the entry stamp, visa category and granted stay; visa validity is not the same as the stay permitted on each entry."
+        },
+        {
+          "zh": "长期学习、工作或居留者按菲律宾移民局要求办理学生许可、工作签证、居留登记或身份证件（如适用），并随身携带证明。",
+          "en": "Long-term students, workers and residents complete study permits, work visas, residence registration or ID documents as required by the Bureau of Immigration and carry evidence."
+        },
+        {
+          "zh": "需要延期、转换身份或离境再入境时，提前向菲律宾移民局确认流程；逾期停留可能产生罚款和入境限制。",
+          "en": "For extensions, status changes or re-entry confirm procedures with the Philippine Bureau of Immigration in advance; overstaying can lead to fines and entry restrictions."
+        }
+      ],
+      "faq": [
+        {
+          "q_zh": "中国护照去菲律宾需要签证吗？",
+          "q_en": "Do Chinese passport holders need a visa for the Philippines?",
+          "a_zh": "取决于菲律宾最新签证政策、目的和停留天数；请查看菲律宾外交部、移民局、驻华使领馆和官方 e-Visa 门户最新说明。",
+          "a_en": "It depends on current Philippine visa policy, purpose and stay length; check the Department of Foreign Affairs, Bureau of Immigration, missions in China and official e-Visa portal."
+        },
+        {
+          "q_zh": "菲律宾电子签证在哪里申请？",
+          "q_en": "Where do I apply for a Philippine e-Visa?",
+          "a_zh": "通过菲律宾官方电子签证门户 evisa.gov.ph 或驻华使领馆官方渠道办理；警惕仿冒网站和非官方代办。",
+          "a_en": "Apply through the official Philippine e-Visa portal evisa.gov.ph or official mission channels; avoid lookalike sites and unofficial agents."
+        },
+        {
+          "q_zh": "旅游签证可以在菲律宾工作或长期学习吗？",
+          "q_en": "Can I work or study long-term on a tourist visa in the Philippines?",
+          "a_zh": "不可以。工作需雇主办理工作签证/许可，长期学习需学校录取并办理学生签证/学习许可；旅游签证只允许短期访问活动。",
+          "a_en": "No. Work requires an employer-sponsored work visa/permit and long-term study requires school admission and a student visa/study permit; a tourist visa covers short visit activities only."
+        },
+        {
+          "q_zh": "入境后可以延期吗？",
+          "q_en": "Can I extend my stay after arrival?",
+          "a_zh": "部分签证类别可按菲律宾移民局规定申请延期，是否可行和可延长时间取决于签证类别；请在到期前向移民局核对官方流程。",
+          "a_en": "Some visa categories may be extended under Bureau of Immigration rules, depending on the category and allowed duration; check the official procedure before expiry."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "签证政策、电子签证适用对象、停留期和入境口岸规则会调整，请在购票和出发前核对菲律宾外交部、移民局、驻华使领馆及官方 e-Visa 门户最新说明。",
+          "en": "Visa policy, e-Visa eligibility, stay periods and entry-port rules change; check the Department of Foreign Affairs, Bureau of Immigration, missions in China and official e-Visa portal before booking and departure."
+        },
+        {
+          "zh": "只使用官方 e-Visa 门户或正规使领馆/担保方渠道；不要购买虚假工作/居留材料，也不要在旅游签证下工作。",
+          "en": "Use only the official e-Visa portal or legitimate mission/sponsor channels; do not buy false work/residence documents or work under a tourist visa."
+        },
+        {
+          "zh": "逾期停留、未办理学生/工作/居留手续或违规工作可能导致罚款、驱逐和入境限制。",
+          "en": "Overstaying, missing study/work/residence formalities or unauthorised work can lead to fines, deportation and entry bans."
+        }
+      ],
+      "appointment": {
+        "districts_zh": "菲律宾签证可通过官方电子签证门户在线申请，或按菲律宾驻华使领馆（如北京、上海、广州、厦门等）公布辖区预约递交；不同类别和辖区要求以使领馆为准。",
+        "districts_en": "Philippine visas may be applied for online via the official e-Visa portal or by appointment with the Philippine mission in China covering your district (e.g. Beijing, Shanghai, Guangzhou, Xiamen); category and district rules follow the mission.",
+        "booking_zh": "通过官方 e-Visa 门户或使领馆官方预约渠道提交并缴费；学生/工作/家庭类别按学校、雇主或担保人指引补充材料，保存批准函和收据。",
+        "booking_en": "Submit and pay via the official e-Visa portal or mission appointment channel; study/work/family cases add documents as directed by the school, employer or sponsor, keeping approvals and receipts.",
+        "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
+        "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
       "tags": [
         "visit",
