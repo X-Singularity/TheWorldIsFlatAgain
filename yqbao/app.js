@@ -145,6 +145,17 @@
     planDisclaimer: T("仅作信息整理与自我核对，不构成法律建议，也不保证签证结果；请以官方最新说明为准。", "Organized information for self-checking only; not legal advice and no outcome is guaranteed. Follow the latest official guidance."),
     moreTitle: T("更多", "More"),
     moreLead: T("完整站点入口、数据说明与本机记录管理。", "Full site shortcuts, data notes and local record controls."),
+    installTitle: T("安装到主屏幕", "Install to home screen"),
+    installText: T("可安装为独立应用，离线也能查看已缓存的指南与本地记录。", "Install as a standalone app to open cached guides and local records offline."),
+    installBtn: T("安装易签宝", "Install Yiqianbao"),
+    installIos: T("在 iPhone/iPad 的 Safari 中点击“分享”按钮，然后选择“添加到主屏幕”。", "On iPhone/iPad Safari, tap Share and choose “Add to Home Screen”."),
+    installStandalone: T("易签宝已作为独立应用运行。", "Yiqianbao is already running as a standalone app."),
+    installUnavailable: T("当前浏览器未提供自动安装入口，可使用浏览器菜单中的“安装应用”或“添加到主屏幕”。", "This browser did not expose an automatic install prompt; use the browser menu’s “Install app” or “Add to Home Screen”."),
+    installAccepted: T("已接受安装提示。", "Install prompt accepted."),
+    installDismissed: T("已取消安装提示。", "Install prompt dismissed."),
+    updateAvailable: T("新版本已准备好，刷新后使用最新内容。", "A new version is ready; refresh to use the latest content."),
+    refreshNow: T("刷新现在", "Refresh now"),
+    offlineNotice: T("当前处于离线状态，可继续查看已缓存的指南和本地记录。", "You are offline; cached guides and local records remain available."),
     fullVisa: T("完整签证模块", "Full visa module"),
     fullPlan: T("完整规划自测", "Full planning check"),
     worldMap: T("世界地图", "World map"),
@@ -195,6 +206,11 @@
     moreStatus: "",
     pendingImport: null,
     compareIds: [],
+    installPrompt: null,
+    installed: false,
+    pwaStatus: "",
+    updateAvailable: false,
+    offline: typeof navigator !== "undefined" && navigator.onLine === false,
     loaded: false,
   };
 
@@ -528,6 +544,7 @@
       /* ignore */
     }
     applyStatic();
+    renderPwaNotices();
     if (state.loaded) renderRoute();
   }
 
@@ -1662,12 +1679,97 @@
     renderView();
   }
 
+  function isStandaloneMode() {
+    return Boolean(
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+      || navigator.standalone === true,
+    );
+  }
+
+  function isIosDevice() {
+    const ua = navigator.userAgent || "";
+    return /iphone|ipad|ipod/i.test(ua)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  async function promptInstall() {
+    const promptEvent = state.installPrompt;
+    if (!promptEvent) return;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      state.installPrompt = null;
+      state.pwaStatus = choice && choice.outcome === "accepted" ? t("installAccepted") : t("installDismissed");
+    } catch {
+      state.installPrompt = null;
+      state.pwaStatus = t("installUnavailable");
+    }
+    if (state.loaded && state.tab === "more") renderView();
+  }
+
+  function renderPwaNotices() {
+    const host = document.getElementById("pwa-notices");
+    if (!host) return;
+    host.textContent = "";
+    if (state.offline) {
+      host.append(el("div", "notice notice-offline", t("offlineNotice")));
+    }
+    if (state.updateAvailable) {
+      const notice = el("div", "notice notice-update");
+      notice.append(el("span", "notice-text", t("updateAvailable")));
+      notice.append(button(t("refreshNow"), "pill-btn primary", () => location.reload()));
+      host.append(notice);
+    }
+    host.hidden = !host.childNodes.length;
+  }
+
+  function setupServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    const showUpdate = () => {
+      if (!hadController || state.updateAvailable) return;
+      state.updateAvailable = true;
+      renderPwaNotices();
+    };
+    navigator.serviceWorker.register("sw.js").then((registration) => {
+      if (registration.waiting && hadController) showUpdate();
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed") showUpdate();
+        });
+      });
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      showUpdate();
+    });
+  }
+
   function renderMore() {
     const wrap = el("div", "stack");
     const head = el("section", "hero-card");
     head.append(el("h2", "", t("moreTitle")));
     head.append(el("p", "lead", t("moreLead")));
     wrap.append(head);
+
+    const install = section(t("installTitle"));
+    if (isStandaloneMode() || state.installed) {
+      install.append(el("p", "muted", t("installStandalone")));
+    } else if (isIosDevice()) {
+      install.append(el("p", "muted", t("installIos")));
+    } else if (state.installPrompt) {
+      install.append(el("p", "muted", t("installText")));
+      install.append(button(t("installBtn"), "pill-btn primary", promptInstall));
+    } else {
+      install.append(el("p", "muted", t("installUnavailable")));
+    }
+    if (state.pwaStatus) install.append(el("p", "status-line", state.pwaStatus));
+    wrap.append(install);
 
     const links = section(t("moreTitle"));
     const list = el("div", "link-list");
@@ -1810,9 +1912,27 @@
     window.addEventListener("hashchange", () => {
       if (state.loaded) renderRoute();
     });
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      state.installPrompt = event;
+      if (state.loaded && state.tab === "more") renderView();
+    });
+    window.addEventListener("appinstalled", () => {
+      state.installed = true;
+      state.installPrompt = null;
+      state.pwaStatus = "";
+      if (state.loaded && state.tab === "more") renderView();
+    });
+    window.addEventListener("offline", () => {
+      state.offline = true;
+      renderPwaNotices();
+    });
+    window.addEventListener("online", () => {
+      state.offline = false;
+      renderPwaNotices();
+    });
+    renderPwaNotices();
+    setupServiceWorker();
     loadData();
   }
 
