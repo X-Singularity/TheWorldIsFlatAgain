@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.31 — 2026-12-24
+
+- Improved 易签宝 PWA install/update/offline experience: captures
+  `beforeinstallprompt` for an Install button in More, handles
+  `appinstalled`/standalone mode, shows iOS Share → Add to Home Screen hints
+  and a generic browser-menu hint.
+- Added Service Worker update detection (`waiting`/`updatefound`/
+  `controllerchange`) with a “new version ready — refresh now” banner that
+  preserves local records, plus online/offline notices via `#pwa-notices`;
+  docs and tests updated.
+
 ## v0.5.30 — 2026-12-24
 
 - Added three practical bilingual sections to the US guide:
