@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.37 — 2026-12-24
+
+- Added a local TD3 passport MRZ parser to `/visa/form.html`: paste two
+  44-character lines, validate check digits, preview parsed fields and confirm
+  before applying them to the local profile/form reference. Includes alpha-3
+  nationality mapping, bilingual labels and invalid-input protection.
+
 ## v0.5.36 — 2026-12-24
 
 - Added `/visa/scan.html`: a local-only document scanner/collator for choosing
