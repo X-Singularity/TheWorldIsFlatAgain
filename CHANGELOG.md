@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.20 — 2026-12-24
+
+- Added visa guide review dates to homepage region cards and the visa card's
+  “last updated” line, world overview legend cards/selection/tooltips, and
+  易签宝 destination cards; region-page visa links include the date in their
+  title.
+- Dates are derived from `guides.json` `updated_*` stamps; the world overview
+  loads guides optionally so the map still works if unavailable. Added the
+  shared favicon to the world overview and updated docs/tests.
+
 ## v0.5.19 — 2026-12-24
 
 - Added purpose/audience quick filters to the visa guide page: **All, Visit,
