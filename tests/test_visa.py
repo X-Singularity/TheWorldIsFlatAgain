@@ -96,6 +96,27 @@ class VisaGuideDataTest(unittest.TestCase):
         for rid in ("th", "ae", "id", "vn", "ph", "tr", "kh", "lk"):
             self.assertIsNone(by_id[rid].get("plan_region"))
             self.assertFalse(by_id[rid].get("show_universities"))
+        invite = by_id["us"].get("invitation_letters")
+        self.assertIsInstance(invite, dict)
+        for key in ("title_zh", "title_en", "intro_zh", "intro_en"):
+            self.assertTrue(invite.get(key), key)
+        self.assertGreaterEqual(len(invite.get("groups", [])), 4)
+        invite_names = []
+        for group in invite["groups"]:
+            self.assertTrue(group.get("title_zh") and group.get("title_en"), group)
+            self.assertTrue(group.get("items"), group)
+            for item in group["items"]:
+                for base in ("name", "city", "dates", "note"):
+                    self.assertTrue(item.get(f"{base}_zh") and item.get(f"{base}_en"), (base, item))
+                invite_names.append(item["name_en"])
+        joined = " | ".join(invite_names)
+        for expected in ("CES", "NAMM Show", "Display Week", "IBS", "AHR Expo", "AAPEX",
+                         "Seafood Expo North America", "Sweets & Snacks Expo", "Global Pet Expo",
+                         "Hardlines Supplier Event", "OTC", "BIO", "EASA"):
+            self.assertIn(expected, joined)
+        self.assertTrue(invite.get("reminders"))
+        for reminder in invite["reminders"]:
+            self.assertTrue(reminder.get("zh") and reminder.get("en"), reminder)
         self.assertTrue((VISA / "data" / "universities.json").is_file())
 
         portals = by_id["eu"].get("country_portals")
@@ -314,6 +335,9 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("TWIFATimelineIcs", visa_js)
         self.assertIn("timeline-ics-btn", visa_js)
         self.assertIn("localIsoDate", visa_js)
+        self.assertIn("invitation_letters", visa_js)
+        self.assertIn("renderInvitationLetters", visa_js)
+        self.assertIn("localField", visa_js)
         self.assertIn("index.html?tag=", script)
         self.assertIn("goalGuideLink", script)
         self.assertNotIn("innerHTML", visa_js)
@@ -333,6 +357,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn(".backup-box", visa_css)
         self.assertIn(".backup-preview", visa_css)
         self.assertIn(".timeline-actions", visa_css)
+        self.assertIn(".invite-grid", visa_css)
+        self.assertIn(".invite-card", visa_css)
 
     def test_purpose_filter_is_linked_from_landing(self):
         from pipeline import site

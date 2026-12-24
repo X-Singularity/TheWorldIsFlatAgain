@@ -11,8 +11,8 @@
       "title_en": "United States visa",
       "subtitle_zh": "非移民签证（旅游/商务、学生、工作等）",
       "subtitle_en": "Nonimmigrant visas (visitor, student, work, exchange and more)",
-      "updated_zh": "内容整理：2026-12-23",
-      "updated_en": "Content reviewed: 2026-12-23",
+      "updated_zh": "内容整理：2026-12-24",
+      "updated_en": "Content reviewed: 2026-12-24",
       "summary_zh": "美国签证通常需要先确定签证类别、填写 DS-160、缴费并预约面谈（部分情况可能符合免面谈条件，以官方最新规则为准）。签证有效期不等于每次入境允许停留期，入境时由海关与边境保护局官员决定。",
       "summary_en": "Most U.S. visa applications start with choosing the right category, completing Form DS-160, paying the fee and scheduling an interview; interview-waiver eligibility changes and must be checked officially. Visa validity is not the same as the length of stay granted at entry, which a CBP officer decides.",
       "official_links": [
@@ -279,7 +279,197 @@
         "study",
         "work",
         "family"
-      ]
+      ],
+      "invitation_letters": {
+        "title_zh": "展会/会议签证支持信（邀请函）",
+        "title_en": "Trade show / conference visa support letters",
+        "intro_zh": "美国法律并不强制要求商务签证申请人必须提交邀请函；邀请函只是说明赴美目的、行程和费用的辅助材料，不等于签证获批。以下是官网明确写明支持发放签证支持信（Visa Letter of Invitation / visa support letter）的 2027 年主要专业贸易展和会议示例，常见规则是完成注册、缴费，再按主办方要求提交护照信息申请；少数小型展或纯零售展不提供。展期、地点和规则以主办方官网最新说明为准。",
+        "intro_en": "U.S. law does not require business visa applicants to submit an invitation letter; a letter is supporting evidence of purpose, itinerary and funding only and never guarantees approval. Below are selected 2027 trade shows and conferences whose official guidance states they provide visa support letters (Visa Letter of Invitation / visa support letter); the usual process is to complete registration and payment, then submit passport details as instructed. A few small or consumer-only shows do not provide letters. Dates, venues and rules follow the organiser's current official guidance.",
+        "groups": [
+          {
+            "title_zh": "电子、ICT、显示、光电",
+            "title_en": "Electronics, ICT, displays and optoelectronics",
+            "items": [
+              {
+                "name_zh": "CES 国际消费电子展",
+                "name_en": "CES (Consumer Electronics Show)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "1 月 6–9 日",
+                "dates_en": "Jan 6–9",
+                "note_zh": "注册审核通过后可申请邀请函，官方说明具体流程。",
+                "note_en": "Apply for an invitation letter after registration approval; follow the official process."
+              },
+              {
+                "name_zh": "The NAMM Show（音乐器材展）",
+                "name_en": "The NAMM Show (music equipment)",
+                "city_zh": "阿纳海姆",
+                "city_en": "Anaheim",
+                "dates_zh": "1 月",
+                "dates_en": "January",
+                "note_zh": "在线表单会自动生成 PDF 邀请函并发送给参会者。",
+                "note_en": "An online form automatically generates and emails a PDF invitation letter to attendees."
+              },
+              {
+                "name_zh": "Display Week（显示周）",
+                "name_en": "Display Week",
+                "city_zh": "圣何塞",
+                "city_en": "San Jose",
+                "dates_zh": "6 月 8–10 日",
+                "dates_en": "Jun 8–10",
+                "note_zh": "提供签证支持指引，注册后可申请签证信。",
+                "note_en": "Provides visa-support guidance; apply for a visa letter after registration."
+              },
+              {
+                "name_zh": "ISA Sign Expo 标识广告展",
+                "name_en": "ISA Sign Expo",
+                "city_zh": "以官网为准",
+                "city_en": "Check official site",
+                "dates_zh": "以官网为准",
+                "dates_en": "Check official site",
+                "note_zh": "注册时勾选需要签证邀请函，系统会自动邮件发送。",
+                "note_en": "Tick the visa invitation letter option during registration; the letter is emailed automatically."
+              }
+            ]
+          },
+          {
+            "title_zh": "建材、暖通、汽车",
+            "title_en": "Building, HVAC and automotive",
+            "items": [
+              {
+                "name_zh": "IBS 国际建筑商展（可搭配 KBIS）",
+                "name_en": "IBS (International Builders' Show; alongside KBIS)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "以官网为准",
+                "dates_en": "Check official site",
+                "note_zh": "参会者和参展商完成注册后，在确认邮件中按流程申请签证信。",
+                "note_en": "Attendees and exhibitors apply for a visa letter through the confirmation email after registering."
+              },
+              {
+                "name_zh": "AHR Expo 暖通制冷展",
+                "name_en": "AHR Expo (heating, ventilation, air conditioning and refrigeration)",
+                "city_zh": "芝加哥",
+                "city_en": "Chicago",
+                "dates_zh": "1 月",
+                "dates_en": "January",
+                "note_zh": "行业老牌展会，常规支持签证支持函。",
+                "note_en": "Long-running industry show that routinely supports visa support letters."
+              },
+              {
+                "name_zh": "AAPEX 汽车售后展",
+                "name_en": "AAPEX (automotive aftermarket)",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "11 月 2–4 日",
+                "dates_en": "Nov 2–4",
+                "note_zh": "注册时勾选签证邀请函选项，发放个性化信件。",
+                "note_en": "Select the visa invitation letter option during registration for a personalised letter."
+              }
+            ]
+          },
+          {
+            "title_zh": "食品、消费品、宠物",
+            "title_en": "Food, consumer goods and pets",
+            "items": [
+              {
+                "name_zh": "Seafood Expo North America 北美水产展",
+                "name_en": "Seafood Expo North America",
+                "city_zh": "波士顿",
+                "city_en": "Boston",
+                "dates_zh": "3 月",
+                "dates_en": "March",
+                "note_zh": "专业贸易展，可申请参会证明或签证信。",
+                "note_en": "Trade show; attendees may request an attendance confirmation or visa letter."
+              },
+              {
+                "name_zh": "Sweets & Snacks Expo 糖果零食展",
+                "name_en": "Sweets & Snacks Expo",
+                "city_zh": "印第安纳波利斯",
+                "city_en": "Indianapolis",
+                "dates_zh": "以官网为准",
+                "dates_en": "Check official site",
+                "note_zh": "注册获批后约 3 个工作日内通过邮件发送邀请函。",
+                "note_en": "Invitation letters are emailed about three business days after registration approval."
+              },
+              {
+                "name_zh": "Global Pet Expo 宠物用品展",
+                "name_en": "Global Pet Expo",
+                "city_zh": "奥兰多",
+                "city_en": "Orlando",
+                "dates_zh": "3 月",
+                "dates_en": "March",
+                "note_zh": "行业专业展，支持签证支持材料。",
+                "note_en": "Industry trade show that supports visa support materials."
+              },
+              {
+                "name_zh": "Hardlines Supplier Event 五金展",
+                "name_en": "Hardlines Supplier Event",
+                "city_zh": "拉斯维加斯",
+                "city_en": "Las Vegas",
+                "dates_zh": "3 月",
+                "dates_en": "March",
+                "note_zh": "参展商需完成展位合同及押金后申请邀请函；演讲者另有支持通道。",
+                "note_en": "Exhibitors may apply after completing the booth contract and deposit; speakers have a separate support channel."
+              }
+            ]
+          },
+          {
+            "title_zh": "其他行业代表性（惯例提供，以当年官网为准）",
+            "title_en": "Other representative industries (commonly offered; confirm with the current official site)",
+            "items": [
+              {
+                "name_zh": "OTC 海上油气技术大会",
+                "name_en": "OTC (Offshore Technology Conference)",
+                "city_zh": "休斯顿",
+                "city_en": "Houston",
+                "dates_zh": "5 月",
+                "dates_en": "May",
+                "note_zh": "传统上为国际参会者提供会议签证支持信。",
+                "note_en": "Traditionally provides conference visa support letters for international attendees."
+              },
+              {
+                "name_zh": "BIO 生物技术大会",
+                "name_en": "BIO International Convention",
+                "city_zh": "以官网为准",
+                "city_en": "Check official site",
+                "dates_zh": "以官网为准",
+                "dates_en": "Check official site",
+                "note_zh": "生命科学领域，注册后申请签证支持函是惯例。",
+                "note_en": "Life-sciences event where requesting a visa support letter after registration is customary."
+              },
+              {
+                "name_zh": "EASA 电机维修年会",
+                "name_en": "EASA Annual Convention (electrical apparatus service)",
+                "city_zh": "新奥尔良",
+                "city_en": "New Orleans",
+                "dates_zh": "6 月",
+                "dates_en": "June",
+                "note_zh": "官网写明可在线提交申请邀请函，用于培训和年会参会。",
+                "note_en": "Official guidance states an invitation letter can be requested online for training and convention attendance."
+              }
+            ]
+          }
+        ],
+        "reminders": [
+          {
+            "zh": "政策会变：最终以该展会官网“Visa / International Attendee”页面为准；展期、地点和申请流程也可能调整。",
+            "en": "Policy changes: follow the event's official “Visa / International Attendee” page; dates, venues and application steps may also change."
+          },
+          {
+            "zh": "美国法律并不强制要求商务/旅游签证申请人必须提交邀请函；邀请函只是辅助材料，不等于签证获批。",
+            "en": "U.S. law does not require business/tourism visa applicants to submit an invitation letter; it is supporting material only and never guarantees approval."
+          },
+          {
+            "zh": "部分展会只给注册确认单，不叫正式邀请函，但同样可以作为 B1/B2 辅助材料。",
+            "en": "Some events issue only a registration confirmation rather than a formal invitation letter; it can still serve as supporting material for a B1/B2 application."
+          },
+          {
+            "zh": "组团公司经常协助对接主办方出函，适合国内企业批量办理；请核实主办方和代办方的正式流程。",
+            "en": "Group-travel companies often help coordinate letters from organisers for Chinese companies applying in batches; verify the official process with the organiser and agent."
+          }
+        ]
+      }
     },
     {
       "id": "ca",

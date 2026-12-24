@@ -22,6 +22,7 @@
     extended: { zh: "扩展资料", en: "Further reading" },
     officialSource: { zh: "官方来源", en: "Official source" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
+    invitationLetters: { zh: "展会/会议签证支持信（邀请函）", en: "Trade show / conference visa support letters" },
     appointment: { zh: "领区与预约提示", en: "Consular districts and appointments" },
     appointmentDistricts: { zh: "领区/受理地点", en: "Consular district / where to apply" },
     appointmentBooking: { zh: "预约与递交", en: "Appointment and submission" },
@@ -164,6 +165,11 @@
     if (!obj) return "";
     if (typeof obj === "string") return obj;
     return obj[lang] || obj.zh || obj.en || "";
+  }
+  function localField(obj, base, language) {
+    if (!obj) return "";
+    const code = language || lang;
+    return obj[`${base}_${code}`] || obj[`${base}_zh`] || obj[`${base}_en`] || "";
   }
   function readChecks(key) {
     try {
@@ -733,6 +739,18 @@
       add(L("appointment"), g.appointment[`notes_${lang}`], g.appointment[`notes_${alt}`]);
     }
     for (const item of g.eligibility || []) add(L("eligibility"), item[lang], item[alt]);
+    if (g.invitation_letters) {
+      const inv = g.invitation_letters;
+      add(L("invitationLetters"), localField(inv, "intro", lang), localField(inv, "intro", alt));
+      for (const group of inv.groups || []) {
+        add(L("invitationLetters"), localField(group, "title", lang), localField(group, "title", alt));
+        for (const item of group.items || []) {
+          add(L("invitationLetters"), localField(item, "name", lang), localField(item, "name", alt));
+          add(L("invitationLetters"), localField(item, "note", lang), localField(item, "note", alt));
+        }
+      }
+      for (const reminder of inv.reminders || []) add(L("invitationLetters"), reminder[lang], reminder[alt]);
+    }
     for (const item of g.types || []) {
       add(L("types"), item[`name_${lang}`], item[`name_${alt}`]);
       add(L("types"), item[`desc_${lang}`], item[`desc_${alt}`]);
@@ -1317,6 +1335,39 @@ ${links}
     else guideEl.prepend(nav);
   }
 
+  function renderInvitationLetters(g) {
+    const data = g.invitation_letters;
+    if (!data) return;
+    guideEl.append(node("h3", "", localField(data, "title") || L("invitationLetters")));
+    const intro = localField(data, "intro");
+    if (intro) guideEl.append(node("p", "invite-intro", intro));
+    if (Array.isArray(data.groups) && data.groups.length) {
+      const grid = node("div", "invite-grid");
+      for (const group of data.groups) {
+        const card = node("section", "invite-card");
+        card.append(node("h4", "", localField(group, "title")));
+        const list = node("ul", "invite-list");
+        for (const item of group.items || []) {
+          const li = node("li", "invite-item");
+          li.append(node("strong", "", localField(item, "name")));
+          const meta = [localField(item, "city"), localField(item, "dates")].filter(Boolean).join(" · ");
+          if (meta) li.append(node("span", "invite-meta", meta));
+          const note = localField(item, "note");
+          if (note) li.append(node("p", "invite-note", note));
+          list.append(li);
+        }
+        card.append(list);
+        grid.append(card);
+      }
+      guideEl.append(grid);
+    }
+    if (Array.isArray(data.reminders) && data.reminders.length) {
+      const ul = node("ul", "invite-reminders");
+      for (const reminder of data.reminders) ul.append(node("li", "", pickText(reminder)));
+      if (ul.childNodes.length) guideEl.append(ul);
+    }
+  }
+
   function renderGuide() {
     guideEl.textContent = "";
     const g = state.data.guides.find((item) => item.id === state.guideId) || state.data.guides[0];
@@ -1389,6 +1440,8 @@ ${links}
       for (const item of g.eligibility) ul.append(node("li", "", pickText(item)));
       guideEl.append(ul);
     }
+
+    renderInvitationLetters(g);
 
     if (Array.isArray(g.types) && g.types.length) {
       guideEl.append(node("h3", "", L("types")));

@@ -99,6 +99,7 @@
     steps: T("办理步骤", "Application steps"),
     faq: T("常见问题", "FAQ"),
     universities: T("大学参考（QS）", "University reference (QS)"),
+    invitationLetters: T("展会/会议签证支持信（邀请函）", "Trade show / conference visa support letters"),
     timelineHint: T("输入目标递交/出发日期和提前周数，倒推材料准备节点；日期只保存在本机。", "Enter a target date and lead weeks to work backward through preparation; dates stay on this device."),
     startDate: T("目标日期", "Target date"),
     leadWeeks: T("提前周数", "Weeks ahead"),
@@ -1089,6 +1090,9 @@
       wrap.append(sec);
     }
 
+    const inviteSec = renderInvitationSection(guide);
+    if (inviteSec) wrap.append(inviteSec);
+
     if ((guide.documents || []).length) wrap.append(renderChecklist(guide));
     if ((guide.steps || []).length) wrap.append(renderTimeline(guide));
 
@@ -1222,6 +1226,38 @@
       };
     });
     return window.TWIFATimelineIcs.build({ name: `${guideTitle(guide)} — ${t("timeline")}`, events });
+  }
+
+  function renderInvitationSection(guide) {
+    const data = guide.invitation_letters;
+    if (!data) return null;
+    const sec = section(pick(data, "title") || t("invitationLetters"));
+    const intro = pick(data, "intro");
+    if (intro) sec.append(el("p", "section-sub", intro));
+    const grid = el("div", "invite-grid");
+    for (const group of data.groups || []) {
+      const card = el("div", "invite-card");
+      card.append(el("h4", "", pick(group, "title")));
+      const list = el("div", "invite-list");
+      for (const item of group.items || []) {
+        const row = el("div", "invite-item");
+        row.append(el("strong", "", pick(item, "name")));
+        const meta = [pick(item, "city"), pick(item, "dates")].filter(Boolean).join(" · ");
+        if (meta) row.append(el("span", "invite-meta", meta));
+        const note = pick(item, "note");
+        if (note) row.append(el("p", "invite-note", note));
+        list.append(row);
+      }
+      card.append(list);
+      grid.append(card);
+    }
+    sec.append(grid);
+    const reminders = el("ul", "invite-reminders");
+    for (const reminder of data.reminders || []) {
+      reminders.append(el("li", "", reminder[state.lang] || reminder.zh || reminder.en || ""));
+    }
+    if (reminders.childNodes.length) sec.append(reminders);
+    return sec;
   }
 
   function renderTimeline(guide) {
