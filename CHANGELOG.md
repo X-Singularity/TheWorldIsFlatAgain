@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.24 — 2026-12-24
+
+- Added local-only JSON backup/restore shared by the visa guides and 易签宝:
+  `twifa-local-backup` v1 covers checklists, timelines, saved applications and
+  optional language preference, with validation/normalization, preview counts,
+  merge or replace import and localized status.
+- Visa sidebar and 易签宝 More tab now export/import backups; fixed duplicate
+  More-tab re-renders; 易签宝 service-worker cache bumped to `yqbao-v3` with
+  `local-backup.js` precached; docs, live check and tests updated.
+
 ## v0.5.23 — 2026-12-24
 
 - Added local-only side-by-side comparison for 2–3 visa guides: compare
