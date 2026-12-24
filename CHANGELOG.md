@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.33 — 2026-12-24
+
+- Added structured **Deep service** strategy/evidence sections to 8 developed
+  destination guides (`us`, `ca`, `uk`, `eu`, `au`, `nz`, `jp`, `kr`), each with
+  4 bilingual preparation sections and reminders; rendered in `/visa/` (with
+  TOC and cross-guide search indexing) and 易签宝.
+- Expanded the US **trade-show / conference visa support letter** data with the
+  2027 CSV details: 7 groups / 32 events (18 new unique events including
+  NVIDIA GTC, AI & Big Data Expo, AI DevWorld, ACM CHI, IEEE ICC, SXSW, AWS
+  re:Invent and more), with **22 entries** showing visa-letter status, how to
+  apply and suggested lead time.
+- Synced docs/tests and bumped the 易签宝 service worker cache to `yqbao-v7`.
+
 ## v0.5.32 — 2026-12-24
 
 - Added three bilingual visa guides: **Maldives** (`mv`), **Nepal** (`np`) and
