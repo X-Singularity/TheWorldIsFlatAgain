@@ -50,6 +50,9 @@ class VisaGuideDataTest(unittest.TestCase):
                 self.assertTrue(link.get("label_zh") and link.get("label_en"), (rid, link))
                 self.assertTrue((VISA / link["url"]).resolve().is_relative_to(VISA.resolve()), (rid, link))
                 self.assertTrue((VISA / link["url"]).is_file(), (rid, link))
+                if link.get("source_url"):
+                    self.assertTrue(link["source_url"].startswith("https://"), (rid, link))
+                    self.assertTrue(link.get("source_label_zh") and link.get("source_label_en"), (rid, link))
             for section in ("eligibility", "types", "steps", "documents", "after_arrival", "faq", "notes"):
                 self.assertTrue(g.get(section), f"{rid}: {section}")
             for key in ("fees", "timing"):
@@ -250,6 +253,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("computeTimeline", visa_js)
         self.assertIn("renderPortals", visa_js)
         self.assertIn("renderAppointment", visa_js)
+        self.assertIn("source_url", visa_js)
+        self.assertIn("extended-item", visa_js)
         self.assertIn("buildToc", visa_js)
         self.assertIn("searchHits", visa_js)
         self.assertIn("renderSearch", visa_js)

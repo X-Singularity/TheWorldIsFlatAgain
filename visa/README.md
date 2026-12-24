@@ -40,7 +40,8 @@ engine.
         {"label_zh": "…", "label_en": "…", "url": "https://…"}
       ],
       "extended_links": [
-        {"label_zh": "VisitTheUSA PDF（扩展资料）", "label_en": "VisitTheUSA PDF (further reading)", "url": "files/VisitTheUSA.pdf"}
+        {"label_zh": "VisitTheUSA PDF（扩展资料）", "label_en": "VisitTheUSA PDF (further reading)", "url": "files/VisitTheUSA.pdf",
+         "source_url": "https://www.visittheusa.com/", "source_label_zh": "VisitTheUSA 官网", "source_label_en": "VisitTheUSA official site"}
       ],
       "eligibility": [{"zh": "…", "en": "…"}],
       "types": [
@@ -83,6 +84,9 @@ Rules for adding or updating a guide:
   `visa/files/us/` such as the I-765 packet, DS-160 change instructions and
   EducationUSA handbooks); these files are copied into `/visa/files/` when the
   site is assembled. Personal documents must never be added to the repo.
+  Extended links may also carry `source_url` plus `source_label_zh` /
+  `source_label_en` to show the official download page next to the local file;
+  source URLs are included in `tools/check_links.py`.
 - `data/universities.json` is a copy of the QS top-100 snapshot written by
   `tools/build_universities.py`. The guide page filters it by `region_id`
   (map-backed guides), or by `university_country` for standalone guides such as

@@ -20,6 +20,7 @@
     portals: { zh: "主要目的国官方入口", en: "Main destination-country portals" },
     portalsNote: { zh: "申根区各国签证中心、预约平台和材料清单按目的国/领区不同；以下为主要目的地官方入口示例，其他国家请查其驻华使领馆官网。", en: "Visa centres, appointment platforms and checklists differ by destination country and consular district; below are sample official portals for main destinations. For other countries, check the relevant mission in China." },
     extended: { zh: "扩展资料", en: "Further reading" },
+    officialSource: { zh: "官方来源", en: "Official source" },
     eligibility: { zh: "适用人群与基本条件", en: "Who can apply and basic requirements" },
     appointment: { zh: "领区与预约提示", en: "Consular districts and appointments" },
     appointmentDistricts: { zh: "领区/受理地点", en: "Consular district / where to apply" },
@@ -821,11 +822,21 @@ ${links}
       guideEl.append(node("h3", "", L("extended")));
       const links = node("div", "official-links extended-links");
       for (const link of g.extended_links) {
+        const item = node("span", "extended-item");
         const a = node("a", "official-link extended-link", link[`label_${zh()}`] || link.label_zh || link.url);
         a.href = link.url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        links.append(a);
+        item.append(a);
+        if (link.source_url) {
+          const sourceLabel = link[`source_label_${zh()}`] || link.source_label_zh || link.source_url;
+          const source = node("a", "source-link", `${L("officialSource")}: ${sourceLabel} ↗`);
+          source.href = link.source_url;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          item.append(source);
+        }
+        links.append(item);
       }
       guideEl.append(links);
     }

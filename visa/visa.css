@@ -196,6 +196,9 @@ h1 {
 .official-link:hover { border-color: var(--gold); color: #fff; }
 .official-link::after { content: "↗"; font-size: 12px; opacity: .75; }
 .extended-link { border-color: #3d5a48; background: #13231d; color: #cfe8d1; }
+.extended-item { display: inline-flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.source-link { font-size: 11px; color: var(--dim); text-decoration: none; }
+.source-link:hover { color: var(--link); text-decoration: underline; }
 .types { display: grid; gap: 10px; }
 .type-card {
   border: 1px solid var(--line);
