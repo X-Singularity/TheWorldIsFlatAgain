@@ -14,7 +14,9 @@ Standalone static pages at `/visa/`:
   Canada, UK, EU Schengen, Australia, New Zealand, Japan, South Korea) and
   consistency check. Details persist only in browser localStorage
   (`twifa.profile.v1`), with copy, txt/Markdown export, print/PDF and local
-  JSON export/import; nothing is uploaded.
+  JSON export/import; nothing is uploaded. Includes a local TD3 passport MRZ
+  parser: paste the two 44-character lines, validate check digits, preview,
+  then confirm before applying parsed fields to the profile.
 - `scan.html` — local-only document scanner/collator: choose images or capture
   photos, reorder, rotate 90°, cycle trim, choose quality (high/standard/compact)
   and PDF page size (A4/Letter), then export a merged multi-page PDF or JPEGs

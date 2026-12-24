@@ -21,6 +21,7 @@
     <a href="../world/">World / 世界总图</a>
     <a href="index.html">Visa guides / 签证指南</a>
     <a href="plan.html">Planning / 规划自测</a>
+    <a href="scan.html">Scan / 扫描整理</a>
   </nav>
   <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
 </header>
@@ -45,6 +46,28 @@
   <section class="profile-layout" aria-label="本地资料卡与填表参考">
     <form id="profile-form" class="form-card" autocomplete="off">
       <h2 data-zh="我的资料（仅本机）" data-en="My details (local only)">我的资料（仅本机）</h2>
+      <section class="mrz-box" aria-labelledby="mrz-title">
+        <h3 id="mrz-title" data-zh="护照 MRZ 解析（本地）" data-en="Passport MRZ parser (local)">护照 MRZ 解析（本地）</h3>
+        <p class="form-note"
+           data-zh="粘贴护照资料页底部两行机读区（TD3，两行各 44 字符）。解析与校验位验证都在本浏览器完成，确认后才会写入资料卡。"
+           data-en="Paste the two machine-readable lines at the bottom of the passport bio page (TD3, 44 characters each). Parsing and check-digit validation happen in this browser; nothing writes to the profile until you confirm.">
+          粘贴护照资料页底部两行机读区（TD3，两行各 44 字符）。解析与校验位验证都在本浏览器完成，确认后才会写入资料卡。
+        </p>
+        <textarea id="mrz-input" class="mrz-input" rows="3" spellcheck="false" autocomplete="off"
+                  data-placeholder-zh="P&lt;CHN... (第 1 行 44 字符)&#10;... (第 2 行 44 字符)"
+                  data-placeholder-en="P&lt;CHN... (line 1, 44 chars)&#10;... (line 2, 44 chars)"
+                  placeholder="P&lt;CHN... (第 1 行 44 字符)&#10;... (第 2 行 44 字符)"></textarea>
+        <div class="mrz-actions">
+          <button id="mrz-parse" class="profile-btn" type="button"
+                  data-zh="解析 MRZ" data-en="Parse MRZ">解析 MRZ</button>
+          <button id="mrz-apply" class="profile-btn" type="button" disabled
+                  data-zh="写入资料卡" data-en="Apply to profile">写入资料卡</button>
+          <button id="mrz-clear" class="profile-btn" type="button"
+                  data-zh="清空 MRZ" data-en="Clear MRZ">清空 MRZ</button>
+        </div>
+        <p id="mrz-status" class="profile-status" role="status" aria-live="polite"></p>
+        <div id="mrz-preview" class="mrz-preview" hidden></div>
+      </section>
       <div id="profile-fields" class="fields"></div>
       <p class="form-note"
          data-zh="字段可留空；生成的填表参考会标记「待填写」。不同官方表格字段与顺序可能不同，请最终以官方页面为准。"

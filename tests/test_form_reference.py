@@ -23,6 +23,8 @@ class FormReferenceTest(unittest.TestCase):
             'id="profile-copy"', 'id="profile-export-txt"', 'id="profile-export-md"',
             'id="profile-print"', 'id="profile-export-json"', 'id="profile-import"',
             'id="profile-clear"', 'id="profile-file"', 'id="profile-status"',
+            'id="mrz-input"', 'id="mrz-parse"', 'id="mrz-apply"', 'id="mrz-clear"',
+            'id="mrz-status"', 'id="mrz-preview"', 'data-placeholder-zh',
             'id="print-summary"', 'id="lang"', "data-zh", "data-en", "localStorage",
         ):
             self.assertIn(needle, page)
@@ -33,12 +35,15 @@ class FormReferenceTest(unittest.TestCase):
             "copyText", "downloadFile", "exportProfileJson", "importProfileText",
             "FileReader", "localStorage", "window.print()", "twifa-local-profile",
             "passportSixMonths", "departureBeforeArrival", "payerNameMissing",
+            "parseMrz", "mrzCheckDigit", "mrzCharValue", "mrzIsoDate",
+            "mrzNames", "COUNTRY_NAMES", "mrzCompositeDigit", "parseMrzAction",
+            "applyMrz", "clearMrz", "data-placeholder-zh",
             "us", "ca", "uk", "eu", "au", "nz", "jp", "kr",
         ):
             self.assertIn(needle, script)
         for forbidden in ("innerHTML", "fetch(", "XMLHttpRequest", "POST"):
             self.assertNotIn(forbidden, script)
-        for needle in ("@media print", ".field-grid", ".field-wide", ".ref-table", ".ref-copy", ".check-list"):
+        for needle in ("@media print", ".field-grid", ".field-wide", ".mrz-box", ".mrz-input", ".ref-table", ".ref-copy", ".check-list"):
             self.assertIn(needle, css)
 
     def test_entry_links_and_assembly(self):
