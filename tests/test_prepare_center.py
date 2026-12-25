@@ -30,6 +30,7 @@ class PrepareCenterTest(unittest.TestCase):
         for needle in (
             "twifa.prepare.v1", "twifa.profile.v1", "twifa.checklist.v1.",
             "twifa.timeline.v1.", "twifa.interview.v1", "twifa.letters.v1",
+            "twifa.appstatus.v1", "status.html", "overviewStatus",
             "usaciv.lang", "fetch(\"data/guides.json\")", "PROFILE_CORE",
             "INTERVIEW_SUPPORTED", "profileStats", "checklistStats",
             "timelineStats", "interviewStats", "lettersStats", "buildSteps",
