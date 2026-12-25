@@ -95,6 +95,7 @@ class YqbaoAppTest(unittest.TestCase):
             "formReference",
             "scanTool",
             "interviewPrep",
+            "letterTemplates",
             "renderAdminProcessing",
             "renderB1B2Purposes",
             "renderStudentLeaveLetter",
@@ -128,7 +129,7 @@ class YqbaoAppTest(unittest.TestCase):
     def test_service_worker_caches_shell_and_data(self):
         sw = (YQBAO / "sw.js").read_text(encoding="utf-8")
         for needle in (
-            "yqbao-v11",
+            "yqbao-v12",
             "caches.open",
             "./index.html",
             "./app.js",
