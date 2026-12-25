@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行程单、说明信与在职准假证明模板 · Local letter templates — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only travel itinerary, visa cover letter and employment/leave certificate templates. Prefill from your local profile, edit, copy, export or print; nothing is uploaded.">
+<meta property="og:title" content="行程单、说明信与在职准假证明模板 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only travel itinerary, cover letter and employment/leave certificate templates; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/letters.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/letters.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="letters.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="form.html">Form reference / 填表参考</a>
+    <a href="interview.html">Interview / 面谈问答</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地文书模板" data-en="Local letter templates">本地文书模板</p>
+    <h1 data-zh="行程单、说明信、在职准假证明" data-en="Itinerary, cover letter, employment letter">行程单、说明信、在职准假证明</h1>
+    <p class="lede"
+       data-zh="从本地资料卡预填申请人、雇主和行程信息，生成英文行程单、签证说明信或在职/准假证明草稿；可修改、复制、导出并打印。"
+       data-en="Prefill applicant, employer and trip details from your local profile, then generate draft English itineraries, visa cover letters or employment/leave certificates — edit, copy, export and print.">
+      从本地资料卡预填申请人、雇主和行程信息，生成英文行程单、签证说明信或在职/准假证明草稿；可修改、复制、导出并打印。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="资料只保存在当前浏览器，不上传；模板仅整理真实信息，不伪造材料；正式在职/准假证明应使用公司抬头纸并由公司签字/盖章，最终以官方要求为准。"
+       data-en="Details stay in this browser and are never uploaded. Templates only organise truthful information; formal employment/leave letters should use company letterhead with signature/seal, and official requirements always prevail.">
+      资料只保存在当前浏览器，不上传；模板仅整理真实信息，不伪造材料；正式在职/准假证明应使用公司抬头纸并由公司签字/盖章，最终以官方要求为准。
+    </p>
+  </section>
+
+  <section class="letters-layout" aria-label="本地文书模板">
+    <aside class="letters-card">
+      <h2 data-zh="模板与资料" data-en="Template and details">模板与资料</h2>
+      <div class="field">
+        <label for="letter-type" data-zh="文书类型" data-en="Document type">文书类型</label>
+        <select id="letter-type">
+          <option value="itinerary" data-zh="行程单（Travel Itinerary）" data-en="Travel itinerary">行程单（Travel Itinerary）</option>
+          <option value="cover" data-zh="签证说明信（Cover Letter）" data-en="Visa cover letter">签证说明信（Cover Letter）</option>
+          <option value="employment" data-zh="在职/准假证明（Employment &amp; Leave Letter）" data-en="Employment &amp; leave letter">在职/准假证明（Employment &amp; Leave Letter）</option>
+        </select>
+      </div>
+      <div id="letters-fields" class="fields"></div>
+      <div class="letters-actions">
+        <button id="letters-sync-profile" class="letter-btn" type="button"
+                data-zh="从本地资料卡填入" data-en="Prefill from local profile">从本地资料卡填入</button>
+        <button id="letters-copy" class="letter-btn" type="button"
+                data-zh="复制全文" data-en="Copy full text">复制全文</button>
+        <button id="letters-export-txt" class="letter-btn" type="button"
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="letters-export-md" class="letter-btn" type="button"
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="letters-print" class="letter-btn" type="button"
+                data-zh="打印 / 保存 PDF" data-en="Print / Save PDF">打印 / 保存 PDF</button>
+        <button id="letters-clear" class="letter-btn danger" type="button"
+                data-zh="清空本页" data-en="Clear this page">清空本页</button>
+      </div>
+      <p id="letters-status" class="letters-status" role="status" aria-live="polite"></p>
+      <p class="form-note"
+         data-zh="模板正文为英文，便于打印/提交；空白字段会在正文显示为方括号占位，请补齐真实信息后再使用。"
+         data-en="Templates are in English for printing/submission; blank fields appear as bracketed placeholders — fill in real details before use.">
+        模板正文为英文，便于打印/提交；空白字段会在正文显示为方括号占位，请补齐真实信息后再使用。
+      </p>
+    </aside>
+
+    <section class="letters-main" aria-live="polite">
+      <div class="letters-head">
+        <h2 data-zh="预览" data-en="Preview">预览</h2>
+        <a class="official-link" href="form.html" data-zh="打开填表资料卡 ↗" data-en="Open profile card ↗">打开填表资料卡 ↗</a>
+      </div>
+      <article id="letter-preview" class="letter-paper"></article>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页模板仅辅助整理真实申请信息，不构成法律意见、签证代办或获签保证；请以目的地使领馆、官方签证网站和官方表格为准。"
+     data-en="These templates only help organise truthful application information; they are not legal advice, visa representation or a guarantee. Follow the destination mission, official visa website and official forms.">
+    本页模板仅辅助整理真实申请信息，不构成法律意见、签证代办或获签保证；请以目的地使领馆、官方签证网站和官方表格为准。
+  </p>
+</footer>
+
+<script src="letters.js"></script>
+</body>
+</html>

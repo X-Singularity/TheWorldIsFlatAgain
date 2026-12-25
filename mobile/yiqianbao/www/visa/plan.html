@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留学/移民规划自测 · Study &amp; migration planning check — TheWorldIsFlatAgain</title>
+<meta name="description" content="A local-only information self-check for study, work, skilled-migration and family pathways in Canada, Australia, the UK, EU Schengen, New Zealand, Japan, South Korea, the US, Hong Kong and Singapore.">
+<meta property="og:title" content="留学/移民规划自测 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only information self-check for study, work, skilled-migration and family pathways.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/plan.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="plan.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="留学 / 移民规划" data-en="Study / migration planning">留学 / 移民规划</p>
+    <h1 data-zh="先看看哪些路径值得了解" data-en="See which pathways are worth exploring">先看看哪些路径值得了解</h1>
+    <p class="lede"
+       data-zh="选择一个地区和一个主要目标，根据年龄、学历、语言、经验和预算做本地信息筛选。结果只是下一步查资料的方向，不是资格评估或签证/录取承诺。"
+       data-en="Pick a destination and a main goal, then use age, education, language, experience and budget for a local information screen. Results only point to what to research next — they are not an eligibility assessment or a promise of a visa or admission.">
+      选择一个地区和一个主要目标，根据年龄、学历、语言、经验和预算做本地信息筛选。结果只是下一步查资料的方向，不是资格评估或签证/录取承诺。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="所有计算在浏览器本地完成，不上传、不保存你的答案。"
+       data-en="Everything is calculated locally in your browser; your answers are not uploaded or saved.">
+      所有计算在浏览器本地完成，不上传、不保存你的答案。
+    </p>
+  </section>
+
+  <section class="plan-layout" aria-label="留学与移民规划自测">
+    <form id="plan-form" class="form-card" autocomplete="off">
+      <h2 data-zh="你的情况" data-en="Your situation">你的情况</h2>
+      <div id="fields" class="fields"></div>
+      <p class="form-note"
+         data-zh="缺少某些条件也可以先看；结果会提示还需要核对的项目。"
+         data-en="You can still run the check with gaps; the results show what still needs checking.">
+        缺少某些条件也可以先看；结果会提示还需要核对的项目。
+      </p>
+      <div class="plan-actions">
+        <button id="plan-copy" class="plan-btn" type="button" disabled
+                data-zh="复制结果摘要" data-en="Copy summary">复制结果摘要</button>
+        <button id="plan-export-txt" class="plan-btn" type="button" disabled
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="plan-export-md" class="plan-btn" type="button" disabled
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="plan-export-html" class="plan-btn" type="button" disabled
+                data-zh="导出 HTML" data-en="Export HTML">导出 HTML</button>
+        <button id="plan-print" class="plan-btn" type="button" disabled
+                data-zh="打印结果" data-en="Print result">打印结果</button>
+      </div>
+      <p id="plan-copy-status" class="plan-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="results" class="results" aria-live="polite" aria-label="建议路径"></section>
+  </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为信息筛选工具，不构成法律意见、资格评估或签证代办；请以官方机构和持牌专业人士为准。"
+     data-en="This page is an information-screening tool, not legal advice, eligibility assessment or visa representation; rely on official authorities and licensed professionals.">
+    本页为信息筛选工具，不构成法律意见、资格评估或签证代办；请以官方机构和持牌专业人士为准。
+  </p>
+</footer>
+
+<script src="plan.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>易签宝 · Visa Assistant — TheWorldIsFlatAgain</title>
+<meta name="description" content="易签宝：签证辅助工具，提供 23 个目的地签证指南、材料清单、办理时间线与规划自测；本地优先，不上传个人材料。">
+<meta name="theme-color" content="#0c141c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="易签宝">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app-shell">
+  <header class="app-head">
+    <div class="app-brand">
+      <span class="brand-mark" aria-hidden="true">★</span>
+      <div>
+        <h1>易签宝</h1>
+        <p class="tagline" data-zh="签证辅助工具 · 本地优先" data-en="Visa assistant · local-first">签证辅助工具 · 本地优先</p>
+      </div>
+    </div>
+    <button id="lang" class="lang-btn" type="button" aria-label="Switch to English">EN</button>
+  </header>
+
+  <div id="pwa-notices" class="pwa-notices" aria-live="polite" hidden></div>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航">
+    <button class="tab" type="button" data-tab="home" aria-label="首页">
+      <span class="tab-ic" aria-hidden="true">🏠</span><span data-zh="首页" data-en="Home">首页</span>
+    </button>
+    <button class="tab" type="button" data-tab="guides" aria-label="指南">
+      <span class="tab-ic" aria-hidden="true">📖</span><span data-zh="指南" data-en="Guides">指南</span>
+    </button>
+    <button class="tab" type="button" data-tab="my" aria-label="我的申请">
+      <span class="tab-ic" aria-hidden="true">📋</span><span data-zh="我的申请" data-en="My apps">我的申请</span>
+    </button>
+    <button class="tab" type="button" data-tab="plan" aria-label="规划">
+      <span class="tab-ic" aria-hidden="true">🎯</span><span data-zh="规划" data-en="Plan">规划</span>
+    </button>
+    <button class="tab" type="button" data-tab="more" aria-label="更多">
+      <span class="tab-ic" aria-hidden="true">⋯</span><span data-zh="更多" data-en="More">更多</span>
+    </button>
+  </nav>
+</div>
+<noscript><p style="padding:24px">易签宝需要启用 JavaScript 才能使用。/ Yiqianbao requires JavaScript.</p></noscript>
+<script src="../visa/local-backup.js"></script>
+<script src="../visa/timeline-ics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

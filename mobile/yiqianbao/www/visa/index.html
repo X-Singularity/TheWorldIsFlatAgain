@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>签证申请指南 · Visa guides — TheWorldIsFlatAgain</title>
+<meta name="description" content="Visa application guides for mainland Chinese residents by visa region: United States, Canada, United Kingdom, EU Schengen, Japan and more.">
+<meta property="og:title" content="签证申请指南 · Visa guides — TheWorldIsFlatAgain">
+<meta property="og:description" content="Visa application guides by visa region for mainland Chinese residents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="visa.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="plan.html" data-zh="规划自测" data-en="Planning check">规划自测</a>
+    <a href="form.html" data-zh="填表参考" data-en="Form reference">填表参考</a>
+    <a href="scan.html" data-zh="扫描整理" data-en="Scan &amp; merge">扫描整理</a>
+    <a href="interview.html" data-zh="面谈问答" data-en="Interview prep">面谈问答</a>
+    <a href="letters.html" data-zh="文书模板" data-en="Letter templates">文书模板</a>
+    <a href="prepare.html" data-zh="准备中心" data-en="Prep center">准备中心</a>
+    <a href="status.html" data-zh="申请状态" data-en="App status">申请状态</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="签证指南" data-en="Visa guides">签证指南</p>
+    <h1 data-zh="签证申请指南" data-en="Visa application guides">签证申请指南</h1>
+    <p class="lede"
+       data-zh="按中国大陆居民申请签证的地区整理的官方入口、常见类别、办理步骤、材料清单和注意事项。先选一个签证地区开始。"
+       data-en="Official portals, common categories, steps, document checklists and practical notes by visa region for mainland Chinese residents. Pick a region to begin.">
+      按中国大陆居民申请签证的地区整理的官方入口、常见类别、办理步骤、材料清单和注意事项。先选一个签证地区开始。
+    </p>
+    <p class="plan-cta"><a class="official-link" href="plan.html" data-zh="做留学/移民规划自测 →" data-en="Try the study/migration planning check →">做留学/移民规划自测 →</a> <a class="official-link" href="form.html" data-zh="打开本地资料卡与填表参考 →" data-en="Open the local profile &amp; form reference →">打开本地资料卡与填表参考 →</a> <a class="official-link" href="scan.html" data-zh="本地证件扫描与 PDF 整理 →" data-en="Local document scanner &amp; PDF merge →">本地证件扫描与 PDF 整理 →</a> <a class="official-link" href="interview.html" data-zh="面谈与递签问答准备 →" data-en="Interview &amp; submission Q&amp;A prep →">面谈与递签问答准备 →</a> <a class="official-link" href="letters.html" data-zh="行程单/说明信/在职准假模板 →" data-en="Itinerary, cover &amp; employment letter templates →">行程单/说明信/在职准假模板 →</a> <a class="official-link" href="prepare.html" data-zh="签证准备中心 →" data-en="Visa preparation center →">签证准备中心 →</a> <a class="official-link" href="status.html" data-zh="申请状态与预约追踪 →" data-en="Application status &amp; appointment tracker →">申请状态与预约追踪 →</a></p>
+    <p id="disclaimer" class="disclaimer"></p>
+  </section>
+
+  <section id="compare-view" class="compare-view" hidden aria-live="polite"></section>
+
+  <section class="guide-layout" aria-label="签证申请指南">
+    <aside class="guide-nav" aria-label="签证地区">
+      <h2 data-zh="签证地区" data-en="Visa regions">签证地区</h2>
+      <div class="guide-search">
+        <input id="guide-search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索签证类别、材料、步骤或 FAQ" aria-label="搜索签证指南">
+        <div id="guide-tag-filter" class="tag-filter" role="group" aria-label="按目的/人群筛选"></div>
+        <select id="guide-region-filter" aria-label="按地区筛选"></select>
+      </div>
+      <div id="compare-tray" class="compare-tray" hidden></div>
+      <div id="search-results" class="search-results" hidden></div>
+      <div id="guide-list" class="guide-list" role="list"></div>
+      <p class="guide-note" data-zh="另含中国护照与出入境证件、马来西亚、泰国、阿联酋、印度尼西亚、越南、菲律宾、土耳其、柬埔寨、斯里兰卡、马尔代夫、尼泊尔和老挝指南；香港指南已单列；澳门及台湾地区暂不提供指南。"
+         data-en="Includes Chinese passport/exit-entry documents plus Malaysia, Thailand, UAE, Indonesia, Vietnam, Philippines, Turkey, Cambodia, Sri Lanka, Maldives, Nepal and Laos guides; a Hong Kong guide is included separately; Macao and Taiwan are not covered yet.">
+        另含中国护照与出入境证件、马来西亚、泰国、阿联酋、印度尼西亚、越南、菲律宾、土耳其、柬埔寨、斯里兰卡、马尔代夫、尼泊尔和老挝指南；香港指南已单列；澳门及台湾地区暂不提供指南。
+      </p>
+      <div class="backup-box">
+        <p class="backup-note" data-zh="清单、时间线、资料卡、面谈、文书与申请状态均保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。"
+           data-en="Checklists, timelines, profile, interview notes, letters and application status stay in this browser; export a JSON backup or import one (nothing is uploaded).">
+          清单、时间线、资料卡、面谈、文书与申请状态均保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。
+        </p>
+        <div class="backup-actions">
+          <button id="backup-export" class="link-btn" type="button" data-zh="导出备份" data-en="Export backup">导出备份</button>
+          <button id="backup-import" class="link-btn" type="button" data-zh="导入备份" data-en="Import backup">导入备份</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+        <div id="backup-preview" class="backup-preview" hidden></div>
+      </div>
+    </aside>
+
+    <article id="guide" class="guide" aria-live="polite"></article>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为公开信息整理，不是法律意见或签证代办；请以官方最新说明为准。"
+     data-en="General information only; not legal advice or visa representation. Always check the latest official guidance.">
+    本页为公开信息整理，不是法律意见或签证代办；请以官方最新说明为准。
+  </p>
+</footer>
+
+<script src="local-backup.js"></script>
+<script src="timeline-ics.js"></script>
+<script src="visa.js"></script>
+</body>
+</html>

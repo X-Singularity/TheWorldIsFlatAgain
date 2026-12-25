@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>申请状态与预约追踪 · Application status tracker — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only visa application status and appointment tracker: record stages, appointment/submission/decision dates and notes, export .ics calendar events. Nothing is uploaded.">
+<meta property="og:title" content="申请状态与预约追踪 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only visa application status, appointment and decision-date tracker with .ics export; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/status.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/status.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="status.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="prepare.html">Prep center / 准备中心</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地状态追踪" data-en="Local status tracker">本地状态追踪</p>
+    <h1 data-zh="申请到哪一步了？约了什么时间？" data-en="Where is your application, and what dates matter?">申请到哪一步了？约了什么时间？</h1>
+    <p class="lede"
+       data-zh="按目的地记录申请阶段、预约/生物信息、递交/面谈、补件截止与出结果日期，查看倒计时并导出日历提醒。"
+       data-en="Track each destination's stage, appointment/biometrics, submission/interview, document deadline and decision date, with countdowns and calendar reminders.">
+      按目的地记录申请阶段、预约/生物信息、递交/面谈、补件截止与出结果日期，查看倒计时并导出日历提醒。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="状态与备注只保存在当前浏览器（localStorage），不上传；不会保存护照/签证扫描件，也不会修改准备中心的其他记录。"
+       data-en="Status and notes stay in this browser's localStorage and are never uploaded; no passport/visa scans are stored, and other preparation records are not modified.">
+      状态与备注只保存在当前浏览器（localStorage），不上传；不会保存护照/签证扫描件，也不会修改准备中心的其他记录。
+    </p>
+  </section>
+
+  <section class="status-layout" aria-label="申请状态与预约追踪">
+    <aside class="status-card">
+      <h2 data-zh="选择与更新申请" data-en="Select and update application">选择与更新申请</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="status-destination" data-zh="目的地/签证指南" data-en="Destination / visa guide">目的地/签证指南</label>
+          <select id="status-destination"></select>
+        </div>
+        <div class="field">
+          <label for="status-stage" data-zh="当前阶段" data-en="Current stage">当前阶段</label>
+          <select id="status-stage">
+            <option value="preparing" data-zh="准备中" data-en="Preparing">准备中</option>
+            <option value="scheduled" data-zh="已预约/生物信息" data-en="Appointment / biometrics booked">已预约/生物信息</option>
+            <option value="submitted" data-zh="已递交/已面谈" data-en="Submitted / interviewed">已递交/已面谈</option>
+            <option value="processing" data-zh="审理中/行政审核" data-en="Processing / administrative review">审理中/行政审核</option>
+            <option value="request" data-zh="补件/补充材料" data-en="Additional documents requested">补件/补充材料</option>
+            <option value="approved" data-zh="已获签" data-en="Approved">已获签</option>
+            <option value="refused" data-zh="拒签" data-en="Refused">拒签</option>
+            <option value="withdrawn" data-zh="撤回/暂缓" data-en="Withdrawn / on hold">撤回/暂缓</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="status-appointment_date" data-zh="预约/生物信息日期" data-en="Appointment / biometrics date">预约/生物信息日期</label>
+          <input id="status-appointment_date" type="date">
+        </div>
+        <div class="field">
+          <label for="status-appointment_time" data-zh="预约时间（可选）" data-en="Appointment time (optional)">预约时间（可选）</label>
+          <input id="status-appointment_time" type="time">
+        </div>
+        <div class="field field-wide">
+          <label for="status-center" data-zh="领区/签证中心/地点" data-en="Consular district / visa centre / location">领区/签证中心/地点</label>
+          <input id="status-center" type="text">
+        </div>
+        <div class="field">
+          <label for="status-submission_date" data-zh="递交/面谈日期" data-en="Submission / interview date">递交/面谈日期</label>
+          <input id="status-submission_date" type="date">
+        </div>
+        <div class="field">
+          <label for="status-decision_date" data-zh="预计/实际出结果日期" data-en="Expected / actual decision date">预计/实际出结果日期</label>
+          <input id="status-decision_date" type="date">
+        </div>
+        <div class="field">
+          <label for="status-request_due" data-zh="补件截止日期" data-en="Additional documents deadline">补件截止日期</label>
+          <input id="status-request_due" type="date">
+        </div>
+        <div class="field">
+          <label for="status-passport_status" data-zh="护照状态" data-en="Passport status">护照状态</label>
+          <input id="status-passport_status" type="text" data-placeholder-zh="如：在馆 / 已取回 / 已收到" data-placeholder-en="e.g. held / collected / received">
+        </div>
+        <div class="field field-wide">
+          <label for="status-notes" data-zh="备注（可选）" data-en="Notes (optional)">备注（可选）</label>
+          <textarea id="status-notes" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="status-actions">
+        <button id="status-copy" class="status-btn" type="button"
+                data-zh="复制摘要" data-en="Copy summary">复制摘要</button>
+        <button id="status-export-txt" class="status-btn" type="button"
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="status-export-md" class="status-btn" type="button"
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="status-export-ics" class="status-btn" type="button"
+                data-zh="导出日历 .ics" data-en="Export calendar .ics">导出日历 .ics</button>
+        <button id="status-print" class="status-btn" type="button"
+                data-zh="打印 / 保存 PDF" data-en="Print / Save PDF">打印 / 保存 PDF</button>
+        <button id="status-clear" class="status-btn danger" type="button"
+                data-zh="清除当前记录" data-en="Clear this record">清除当前记录</button>
+      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      <p class="form-note"
+         data-zh="日期与阶段会随输入自动保存在本浏览器；导出 .ics 可将预约、递交、补件截止和出结果日期加入日历。官方预约/结果通知仍以使领馆或签证中心为准。"
+         data-en="Dates and stages auto-save in this browser; exporting .ics adds appointment, submission, deadline and decision dates to your calendar. Official bookings/results still follow the mission or visa centre.">
+        日期与阶段会随输入自动保存在本浏览器；导出 .ics 可将预约、递交、补件截止和出结果日期加入日历。官方预约/结果通知仍以使领馆或签证中心为准。
+      </p>
+    </aside>
+
+    <div class="status-main">
+      <section id="status-current" class="status-current" aria-live="polite"></section>
+      <section class="status-overview-wrap">
+        <div class="overview-head">
+          <h2 data-zh="已记录的申请" data-en="Recorded applications">已记录的申请</h2>
+          <span id="status-count" class="status-count"></span>
+        </div>
+        <div id="status-overview" class="status-overview"></div>
+      </section>
+    </div>
+  </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为本地状态整理工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆和官方签证网站为准。"
+     data-en="This is a local status-organising tool, not legal advice, visa representation or a guarantee; follow the destination mission and official visa website.">
+    本页为本地状态整理工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆和官方签证网站为准。
+  </p>
+</footer>
+
+<script src="timeline-ics.js"></script>
+<script src="status.js"></script>
+</body>
+</html>
