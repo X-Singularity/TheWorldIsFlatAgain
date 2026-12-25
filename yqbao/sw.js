@@ -1,6 +1,6 @@
 // Service worker for 易签宝 (Yiqianbao). Caches the app shell and visa data for
 // offline use; answers network-first when possible and falls back to cache.
-const VERSION = "yqbao-v11";
+const VERSION = "yqbao-v12";
 const CACHE = VERSION;
 const SHELL = [
   "./",

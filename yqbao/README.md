@@ -8,8 +8,8 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
 
 - Five bottom tabs: **Home**, **Guides**, **My apps**, **Plan**, **More**.
 - **More** links to the `/visa/` local profile card & form reference tool, the
-  local document scanner/PDF merge tool, interview/submission Q&A prep and the
-  full planning check.
+  local document scanner/PDF merge tool, interview/submission Q&A prep,
+  itinerary/cover/employment letter templates and the full planning check.
 - **Home / Guides**: quick search and purpose chips (visit, study, work, family,
   skilled/talent, exit documents) over all 23 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
@@ -65,7 +65,7 @@ merged with or used to replace existing records.
   records remain available while offline.
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v11`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v12`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.
