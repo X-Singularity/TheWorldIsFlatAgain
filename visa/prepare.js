@@ -10,6 +10,7 @@
   const TIMELINE_PREFIX = "twifa.timeline.v1.";
   const INTERVIEW_KEY = "twifa.interview.v1";
   const LETTERS_KEY = "twifa.letters.v1";
+  const APPSTATUS_KEY = "twifa.appstatus.v1";
   const INTERVIEW_SUPPORTED = new Set(["us", "ca", "uk", "eu", "au", "nz", "jp", "kr"]);
   const PROFILE_CORE = [
     "surname", "given_name", "birth_date", "nationality", "passport_number",
@@ -26,6 +27,17 @@
       ? storedLang
       : "zh";
   if (qp.get("lang") === "zh" || qp.get("lang") === "en") localStorage.setItem(LANG_KEY, lang);
+
+  const STATUS_STAGES = {
+    preparing: { zh: "准备中", en: "Preparing" },
+    scheduled: { zh: "已预约/生物信息", en: "Appointment / biometrics booked" },
+    submitted: { zh: "已递交/已面谈", en: "Submitted / interviewed" },
+    processing: { zh: "审理中/行政审核", en: "Processing / administrative review" },
+    request: { zh: "补件/补充材料", en: "Additional documents requested" },
+    approved: { zh: "已获签", en: "Approved" },
+    refused: { zh: "拒签", en: "Refused" },
+    withdrawn: { zh: "撤回/暂缓", en: "Withdrawn / on hold" },
+  };
 
   const LABEL = {
     title: { zh: "签证准备中心", en: "Visa preparation center" },
@@ -46,6 +58,12 @@
     overviewChecklist: { zh: "当前指南清单", en: "Current checklist" },
     overviewInterview: { zh: "面谈问答", en: "Interview prep" },
     overviewTimeline: { zh: "目标日期", en: "Target date" },
+    overviewStatus: { zh: "申请状态", en: "Application status" },
+    statusNotRecorded: { zh: "未记录", en: "Not recorded" },
+    stepStatus: { zh: "记录申请状态与预约", en: "Track application status and bookings" },
+    stepStatusDetail: { zh: "当前阶段：{stage}；下一个日期：{date}。", en: "Current stage: {stage}; next date: {date}." },
+    stepStatusEmpty: { zh: "还没有申请状态记录；可记录阶段、预约、递交、补件截止和出结果日期。", en: "No application status yet; record stages, appointments, submission, deadlines and decision dates." },
+    openStatus: { zh: "打开状态追踪 ↗", en: "Open status tracker ↗" },
     profileDetail: { zh: "{n} / {total} 项核心字段", en: "{n} / {total} core fields" },
     checklistDetail: { zh: "{n} / {total} 份材料已勾选", en: "{n} / {total} documents ticked" },
     checklistEmpty: { zh: "该指南暂无材料清单", en: "No document checklist" },
@@ -252,6 +270,22 @@
     return { type, filled };
   }
 
+  function statusStats() {
+    const raw = readJSON(APPSTATUS_KEY, {});
+    const record = raw && typeof raw === "object" ? raw[state.dest] : null;
+    if (!record || typeof record !== "object") return null;
+    const stage = STATUS_STAGES[record.stage] ? record.stage : "preparing";
+    const dates = ["appointment_date", "submission_date", "request_due", "decision_date"]
+      .map((key) => (typeof record[key] === "string" ? record[key] : ""))
+      .filter((value) => parseDate(value));
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    const upcoming = dates.filter((value) => value >= todayIso).sort();
+    const next = upcoming.length ? upcoming[0] : (dates.sort()[dates.length - 1] || "");
+    return { stage, stageLabel: STATUS_STAGES[stage][lang], next };
+  }
+
   function letterTypeLabel(type) {
     if (type === "cover") return L("typeCover");
     if (type === "employment") return L("typeEmployment");
@@ -332,6 +366,19 @@
       });
     }
 
+    const appStatus = statusStats();
+    steps.push({
+      id: "status",
+      counted: false,
+      title: L("stepStatus"),
+      detail: appStatus
+        ? L("stepStatusDetail").replace("{stage}", appStatus.stageLabel).replace("{date}", appStatus.next || L("timelineNotSet"))
+        : L("stepStatusEmpty"),
+      status: appStatus ? "done" : "todo",
+      href: "status.html",
+      link: L("openStatus"),
+    });
+
     steps.push({
       id: "letters",
       counted: false,
@@ -366,6 +413,7 @@
     const summary = progressSummary(steps);
     const next = steps.find((step) => step.counted !== false && step.status !== "done")
       || steps.find((step) => step.id === "letters" && step.status !== "done")
+      || steps.find((step) => step.id === "status" && step.status !== "done")
       || steps.find((step) => step.id === "scan");
     const head = node("h2", "", L("nextTitle"));
     if (summary.done >= summary.total) {
@@ -445,6 +493,13 @@
       else dateDetail = L("timelinePast").replace("{n}", Math.abs(timeline.days));
     }
     overviewEl.append(overviewCard(L("overviewTimeline"), dateValue, dateDetail, timeline.date && timeline.days !== null && timeline.days >= 0 ? 100 : 0));
+    const appStatus = statusStats();
+    overviewEl.append(overviewCard(
+      L("overviewStatus"),
+      appStatus ? appStatus.stageLabel : "—",
+      appStatus ? (appStatus.next || L("timelineNotSet")) : L("statusNotRecorded"),
+      appStatus ? 100 : 0,
+    ));
   }
 
   function renderSteps(steps) {
