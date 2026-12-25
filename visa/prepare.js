@@ -104,6 +104,18 @@
     copied: { zh: "准备摘要已复制到剪贴板。", en: "Preparation summary copied to clipboard." },
     copyFailed: { zh: "复制失败，请手动选择文本。", en: "Copy failed; select the text manually." },
     exported: { zh: "已导出准备摘要。", en: "Preparation summary exported." },
+    backupExported: { zh: "已导出全部本地数据备份。", en: "Local backup exported." },
+    backupReady: { zh: "已读取备份，请选择合并或覆盖导入。", en: "Backup loaded. Choose merge or replace." },
+    backupInvalid: { zh: "备份文件无效或版本不受支持。", en: "Backup file is invalid or its version is unsupported." },
+    backupPreview: {
+      zh: "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏、{profile} 项资料卡、{interview} 条面谈回答（{checked} 项已准备）、{letters} 项文书草稿、{status} 个申请状态。合并会保留现有内容并补充缺失项；覆盖会清除现有清单、时间线、收藏和本地工具资料。",
+      en: "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s), {my} saved item(s), {profile} profile field(s), {interview} interview answer(s) ({checked} marked ready), {letters} letter field(s) and {status} application status record(s). Merge keeps existing records and fills missing fields; replace clears existing checklists, timelines, saved items and local tool data.",
+    },
+    backupMerge: { zh: "合并导入", en: "Merge import" },
+    backupReplace: { zh: "覆盖导入", en: "Replace import" },
+    backupCancel: { zh: "取消", en: "Cancel" },
+    backupMerged: { zh: "已合并导入本地记录。", en: "Local records merged." },
+    backupReplaced: { zh: "已覆盖导入本地记录。", en: "Local records replaced." },
     summaryTitle: { zh: "签证准备中心 — 准备摘要", en: "Visa preparation center — preparation summary" },
     summaryDestination: { zh: "目的地", en: "Destination" },
     summaryProgress: { zh: "核心步骤", en: "Core steps" },
@@ -125,6 +137,11 @@
   const printSummaryEl = document.getElementById("print-summary");
   const langButton = document.getElementById("lang");
   const disclaimerEl = document.getElementById("disclaimer");
+  const backupExportBtn = document.getElementById("prepare-backup-export");
+  const backupImportBtn = document.getElementById("prepare-backup-import");
+  const backupFileInput = document.getElementById("prepare-backup-file");
+  const backupStatusEl = document.getElementById("prepare-backup-status");
+  const backupPreviewEl = document.getElementById("prepare-backup-preview");
 
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -154,6 +171,7 @@
     loaded: false,
     dest: savedDest(),
     statusTimer: 0,
+    pendingImport: null,
   };
 
   function saveDest() {
@@ -611,6 +629,93 @@
     setStatus(L("exported"), true);
   }
 
+  function setBackupStatus(text) {
+    if (backupStatusEl) backupStatusEl.textContent = text || "";
+  }
+
+  function exportBackup() {
+    if (!window.TWIFABackup) {
+      setBackupStatus(L("backupInvalid"));
+      return;
+    }
+    const data = window.TWIFABackup.collect();
+    const today = new Date().toISOString().slice(0, 10);
+    downloadFile(
+      `twifa-local-backup-${today}.json`,
+      `${JSON.stringify(data, null, 2)}\n`,
+      "application/json;charset=utf-8",
+    );
+    setBackupStatus(L("backupExported"));
+  }
+
+  function renderBackupPreview() {
+    if (!backupPreviewEl) return;
+    backupPreviewEl.textContent = "";
+    if (!state.pendingImport || !window.TWIFABackup) {
+      backupPreviewEl.hidden = true;
+      return;
+    }
+    backupPreviewEl.hidden = false;
+    const s = window.TWIFABackup.summary(state.pendingImport);
+    const message = L("backupPreview")
+      .replace("{lists}", s.checklistGuides)
+      .replace("{items}", s.checklistItems)
+      .replace("{timelines}", s.timelines)
+      .replace("{my}", s.my)
+      .replace("{profile}", s.profileFields)
+      .replace("{interview}", s.interviewAnswers)
+      .replace("{checked}", s.interviewChecked)
+      .replace("{letters}", s.lettersFields)
+      .replace("{status}", s.statusRecords);
+    backupPreviewEl.append(node("p", "", message));
+    const actions = node("div", "backup-actions");
+    const merge = node("button", "prepare-btn", L("backupMerge"));
+    merge.type = "button";
+    merge.addEventListener("click", () => applyPendingImport("merge"));
+    const replace = node("button", "prepare-btn", L("backupReplace"));
+    replace.type = "button";
+    replace.addEventListener("click", () => applyPendingImport("replace"));
+    const cancel = node("button", "prepare-btn", L("backupCancel"));
+    cancel.type = "button";
+    cancel.addEventListener("click", () => {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus("");
+    });
+    actions.append(merge, replace, cancel);
+    backupPreviewEl.append(actions);
+  }
+
+  function applyPendingImport(mode) {
+    if (!state.pendingImport || !window.TWIFABackup) return;
+    try {
+      const backup = state.pendingImport;
+      window.TWIFABackup.apply(backup, mode);
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus(L(mode === "merge" ? "backupMerged" : "backupReplaced"));
+      renderAll();
+    } catch {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus(L("backupInvalid"));
+    }
+  }
+
+  async function handleBackupFile(file) {
+    if (!file || !window.TWIFABackup) return;
+    try {
+      const text = await file.text();
+      state.pendingImport = window.TWIFABackup.parse(text);
+      renderBackupPreview();
+      setBackupStatus(L("backupReady"));
+    } catch {
+      state.pendingImport = null;
+      renderBackupPreview();
+      setBackupStatus(L("backupInvalid"));
+    }
+  }
+
   function setLang(next) {
     lang = next === "en" ? "en" : "zh";
     try {
@@ -642,6 +747,15 @@
   if (exportTxtBtn) exportTxtBtn.addEventListener("click", () => exportSummary("txt"));
   if (exportMdBtn) exportMdBtn.addEventListener("click", () => exportSummary("md"));
   if (printBtn) printBtn.addEventListener("click", () => window.print());
+  if (backupExportBtn) backupExportBtn.addEventListener("click", exportBackup);
+  if (backupImportBtn && backupFileInput) {
+    backupImportBtn.addEventListener("click", () => backupFileInput.click());
+    backupFileInput.addEventListener("change", () => {
+      const file = backupFileInput.files && backupFileInput.files[0];
+      backupFileInput.value = "";
+      if (file) handleBackupFile(file);
+    });
+  }
 
   applyStatic();
   setStatus(L("loading"), false);

@@ -180,15 +180,15 @@
     disclaimerText: T("本工具只整理通用规则与官方链接，不替代官方要求或持牌移民/法律意见；费用、审理时间和政策可能变化，请始终以官方最新说明为准。", "This tool organizes general rules and official links only. It does not replace official requirements or licensed immigration/legal advice; fees, processing times and policies change."),
     dataTitle: T("本机记录", "On-device records"),
     dataText: T("当前保存了 {my} 个申请收藏、{checks} 条已勾选材料、{timelines} 个时间线日期。", "Currently saved: {my} pinned applications, {checks} checked documents, {timelines} timeline dates."),
-    backupNote: T("清单、时间线和收藏仅保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。", "Checklists, timelines and saved apps stay in this browser; export a JSON backup or import one (nothing is uploaded)."),
+    backupNote: T("清单、时间线、收藏、资料卡、面谈、文书与申请状态仅保存在本浏览器；可导出 JSON 备份或从备份导入（不会上传）。", "Checklists, timelines, saved apps, profile, interview notes, letters and application status stay in this browser; export a JSON backup or import one (nothing is uploaded)."),
     exportLocal: T("导出备份", "Export backup"),
     importLocal: T("导入备份", "Import backup"),
     backupExported: T("已导出本地备份。", "Local backup exported."),
     backupReady: T("已读取备份。请选择合并或覆盖导入。", "Backup loaded. Choose merge or replace."),
     backupInvalid: T("备份文件无效或版本不受支持。", "Backup file is invalid or its version is unsupported."),
     backupPreview: T(
-      "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏。合并会保留现有记录；覆盖会清除现有清单、时间线和收藏。",
-      "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s) and {my} saved item(s). Merge keeps existing records; replace clears existing checklists, timelines and saved items.",
+      "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏、{profile} 项资料卡、{interview} 条面谈回答（{checked} 项已准备）、{letters} 项文书草稿、{status} 个申请状态。合并会保留现有内容并补充缺失项；覆盖会清除现有清单、时间线、收藏和本地工具资料。",
+      "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s), {my} saved item(s), {profile} profile field(s), {interview} interview answer(s) ({checked} marked ready), {letters} letter field(s) and {status} application status record(s). Merge keeps existing records and fills missing fields; replace clears existing checklists, timelines, saved items and local tool data.",
     ),
     backupMerge: T("合并导入", "Merge import"),
     backupReplace: T("覆盖导入", "Replace import"),
@@ -1900,7 +1900,12 @@
           .replace("{lists}", s.checklistGuides)
           .replace("{items}", s.checklistItems)
           .replace("{timelines}", s.timelines)
-          .replace("{my}", s.my),
+          .replace("{my}", s.my)
+          .replace("{profile}", s.profileFields)
+          .replace("{interview}", s.interviewAnswers)
+          .replace("{checked}", s.interviewChecked)
+          .replace("{letters}", s.lettersFields)
+          .replace("{status}", s.statusRecords),
       ));
       const importActions = el("div", "import-actions");
       importActions.append(

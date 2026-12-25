@@ -74,6 +74,16 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 .prepare-btn:disabled { opacity: .45; cursor: default; }
 .prepare-status { margin: 8px 0 0; min-height: 18px; color: var(--gold-soft); font-size: 12px; }
 .form-note { margin: 12px 0 0; color: var(--dim); font-size: 12px; line-height: 1.5; }
+.backup-box {
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.backup-box h2 { margin: 0 0 8px; font-size: 13.5px; color: var(--gold-soft); letter-spacing: .04em; }
+.backup-preview {
+  margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(201, 164, 92, .3);
+  border-radius: 8px; background: rgba(201, 164, 92, .06); color: #d8c9a9; font-size: 12px;
+}
+.backup-preview p { margin: 0 0 8px; line-height: 1.5; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .prepare-main { display: grid; gap: 14px; min-height: 300px; }
 .next-step {
   border: 1px solid rgba(201, 164, 92, .4); border-radius: 12px; padding: 16px 18px;

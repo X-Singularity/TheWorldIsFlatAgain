@@ -88,8 +88,8 @@
     backupReady: { zh: "已读取备份。请选择合并或覆盖导入。", en: "Backup loaded. Choose merge or replace." },
     backupInvalid: { zh: "备份文件无效或版本不受支持。", en: "Backup file is invalid or its version is unsupported." },
     backupPreview: {
-      zh: "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏。合并会保留现有记录；覆盖会清除现有清单、时间线和收藏。",
-      en: "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s) and {my} saved item(s). Merge keeps existing records; replace clears existing checklists, timelines and saved items.",
+      zh: "备份包含 {lists} 组材料清单（{items} 项）、{timelines} 个时间线、{my} 个收藏、{profile} 项资料卡、{interview} 条面谈回答（{checked} 项已准备）、{letters} 项文书草稿、{status} 个申请状态。合并会保留现有内容并补充缺失项；覆盖会清除现有清单、时间线、收藏和本地工具资料。",
+      en: "Backup contains {lists} checklist group(s) ({items} items), {timelines} timeline(s), {my} saved item(s), {profile} profile field(s), {interview} interview answer(s) ({checked} marked ready), {letters} letter field(s) and {status} application status record(s). Merge keeps existing records and fills missing fields; replace clears existing checklists, timelines, saved items and local tool data.",
     },
     backupMerge: { zh: "合并导入", en: "Merge import" },
     backupReplace: { zh: "覆盖导入", en: "Replace import" },
@@ -649,7 +649,12 @@
       .replace("{lists}", s.checklistGuides)
       .replace("{items}", s.checklistItems)
       .replace("{timelines}", s.timelines)
-      .replace("{my}", s.my);
+      .replace("{my}", s.my)
+      .replace("{profile}", s.profileFields)
+      .replace("{interview}", s.interviewAnswers)
+      .replace("{checked}", s.interviewChecked)
+      .replace("{letters}", s.lettersFields)
+      .replace("{status}", s.statusRecords);
     backupPreviewEl.append(node("p", "backup-preview-text", message));
     const actions = node("div", "backup-actions");
     const merge = node("button", "link-btn", L("backupMerge"));
