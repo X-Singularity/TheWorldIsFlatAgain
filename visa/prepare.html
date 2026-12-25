@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>签证准备中心 · Visa preparation center — TheWorldIsFlatAgain</title>
+<meta name="description" content="Local-only visa preparation center: overview of your profile, checklist, timeline, interview prep and letter drafts with next-step suggestions. Nothing is uploaded.">
+<meta property="og:title" content="签证准备中心 — TheWorldIsFlatAgain">
+<meta property="og:description" content="Local-only overview of your visa preparation records and next steps; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/prepare.html">
+<link rel="canonical" href="https://x-singularity.github.io/TheWorldIsFlatAgain/visa/prepare.html">
+<link rel="icon" type="image/png" href="../yqbao/icons/icon-192.png">
+<link rel="stylesheet" href="prepare.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><span class="star" aria-hidden="true">★</span> TheWorldIsFlatAgain</a>
+  <nav class="bar-nav" aria-label="Site links">
+    <a href="../">Home / 首页</a>
+    <a href="../world/">World / 世界总图</a>
+    <a href="index.html">Visa guides / 签证指南</a>
+    <a href="form.html">Form reference / 填表参考</a>
+    <a href="letters.html">Letters / 文书模板</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-zh="本地准备中心" data-en="Local preparation center">本地准备中心</p>
+    <h1 data-zh="把准备进度放在一张总览里" data-en="See all your preparation progress in one place">把准备进度放在一张总览里</h1>
+    <p class="lede"
+       data-zh="读取浏览器本地的资料卡、材料清单、时间线、面谈问答与文书草稿，按目的地显示准备步骤、整体进度和下一步建议。"
+       data-en="Read your browser-local profile, document checklist, timeline, interview notes and letter drafts to show preparation steps, overall progress and next-step suggestions by destination.">
+      读取浏览器本地的资料卡、材料清单、时间线、面谈问答与文书草稿，按目的地显示准备步骤、整体进度和下一步建议。
+    </p>
+    <p id="disclaimer" class="disclaimer"></p>
+    <p class="privacy"
+       data-zh="本页只读取当前浏览器已保存的本地记录，不上传、不改写你的资料；没有记录的工具会显示为「未开始」。"
+       data-en="This page only reads local records already saved in this browser; nothing is uploaded and your data is not modified. Tools without saved records show as not started.">
+      本页只读取当前浏览器已保存的本地记录，不上传、不改写你的资料；没有记录的工具会显示为「未开始」。
+    </p>
+  </section>
+
+  <section class="prepare-layout" aria-label="签证准备中心">
+    <aside class="prepare-card">
+      <h2 data-zh="选择目的地" data-en="Choose a destination">选择目的地</h2>
+      <div class="field">
+        <label for="prepare-destination" data-zh="目的地/签证指南" data-en="Destination / visa guide">目的地/签证指南</label>
+        <select id="prepare-destination"></select>
+      </div>
+      <p class="prepare-guide-link"><a id="prepare-guide-link" href="index.html">打开完整指南 ↗</a></p>
+      <div class="prepare-actions">
+        <button id="prepare-copy" class="prepare-btn" type="button"
+                data-zh="复制准备摘要" data-en="Copy summary">复制准备摘要</button>
+        <button id="prepare-export-txt" class="prepare-btn" type="button"
+                data-zh="导出 .txt" data-en="Export .txt">导出 .txt</button>
+        <button id="prepare-export-md" class="prepare-btn" type="button"
+                data-zh="导出 Markdown" data-en="Export Markdown">导出 Markdown</button>
+        <button id="prepare-print" class="prepare-btn" type="button"
+                data-zh="打印 / 保存 PDF" data-en="Print / Save PDF">打印 / 保存 PDF</button>
+      </div>
+      <p id="prepare-status" class="prepare-status" role="status" aria-live="polite"></p>
+      <p class="form-note"
+         data-zh="进度根据本机已保存资料计算，仅供参考；资料卡、清单、时间线、面谈与文书分别保存在各自页面，可在对应页面修改或清空。"
+         data-en="Progress is calculated from local records for reference only; profile, checklist, timeline, interview notes and letters are stored by their own pages and can be edited or cleared there.">
+        进度根据本机已保存资料计算，仅供参考；资料卡、清单、时间线、面谈与文书分别保存在各自页面，可在对应页面修改或清空。
+      </p>
+    </aside>
+
+    <div class="prepare-main">
+      <section id="prepare-next" class="next-step" aria-live="polite"></section>
+      <section id="prepare-overview" class="overview-grid" aria-live="polite"></section>
+      <section class="steps-wrap">
+        <div class="steps-head">
+          <h2 data-zh="准备步骤" data-en="Preparation steps">准备步骤</h2>
+          <span id="prepare-progress" class="prepare-count"></span>
+        </div>
+        <div id="prepare-steps" class="steps"></div>
+      </section>
+    </div>
+  </section>
+  <pre id="print-summary" class="print-summary" aria-hidden="true"></pre>
+</main>
+
+<footer class="foot">
+  <p data-zh="本页为本地准备进度整理工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆和官方签证网站要求为准。"
+     data-en="This is a local preparation overview tool, not legal advice, visa representation or a guarantee; follow the destination mission and official visa website.">
+    本页为本地准备进度整理工具，不构成法律意见、签证代办或获签保证；请以目的地使领馆和官方签证网站要求为准。
+  </p>
+</footer>
+
+<script src="prepare.js"></script>
+</body>
+</html>
