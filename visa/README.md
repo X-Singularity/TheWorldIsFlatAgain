@@ -34,6 +34,11 @@ Standalone static pages at `/visa/`:
   edits in `twifa.letters.v1`, generates day lines from travel dates, and
   supports copy/txt/Markdown export/print; templates only organise truthful
   information and never upload data.
+- `prepare.html` — local-only **visa preparation center**: reads existing
+  browser records (profile, checklist, timeline, interview notes, letter draft)
+  for the selected destination, shows overview metrics, preparation steps and
+  next-step suggestions, with copy/txt/Markdown export/print. It never uploads
+  or modifies the source records.
 
 Both pages are assembled by `pipeline/site.py` (`assemble_visa`) and deployed by
 the Pages workflow. They share the project's dark palette but not the map
