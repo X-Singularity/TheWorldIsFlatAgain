@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.41 — 2026-12-24
+
+- Added `/visa/status.html`: local-only application status and appointment
+  tracker with 8 stages, appointment/submission/deadline/decision dates,
+  passport status, notes, overview list, next-step guidance and `.ics` calendar
+  export via `timeline-ics.js`; data stays in `twifa.appstatus.v1`.
+- Integrated application status into `/visa/prepare.html` (overview card, step
+  card, next-step suggestion); entry links added in `/visa/` and 易签宝 More;
+  docs/tests updated; service worker bumped to `yqbao-v14`.
+
 ## v0.5.40 — 2026-12-24
 
 - Added `/visa/letters.html`: local-only travel itinerary, visa cover letter and
