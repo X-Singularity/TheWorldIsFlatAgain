@@ -67,6 +67,23 @@
          data-en="Progress is calculated from local records for reference only; profile, checklist, timeline, interview notes and letters are stored by their own pages and can be edited or cleared there.">
         进度根据本机已保存资料计算，仅供参考；资料卡、清单、时间线、面谈与文书分别保存在各自页面，可在对应页面修改或清空。
       </p>
+      <section class="backup-box" aria-labelledby="prepare-backup-title">
+        <h2 id="prepare-backup-title" data-zh="本地备份与恢复" data-en="Local backup &amp; restore">本地备份与恢复</h2>
+        <p class="form-note"
+           data-zh="导出包含清单、时间线、收藏、资料卡、面谈回答、文书草稿和申请状态的 JSON 备份；导入不会上传。"
+           data-en="Export a JSON backup with checklists, timelines, saved apps, profile, interview notes, letters and application status; import never uploads.">
+          导出包含清单、时间线、收藏、资料卡、面谈回答、文书草稿和申请状态的 JSON 备份；导入不会上传。
+        </p>
+        <div class="prepare-actions">
+          <button id="prepare-backup-export" class="prepare-btn" type="button"
+                  data-zh="导出全部本地数据" data-en="Export all local data">导出全部本地数据</button>
+          <button id="prepare-backup-import" class="prepare-btn" type="button"
+                  data-zh="导入备份" data-en="Import backup">导入备份</button>
+          <input id="prepare-backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="prepare-backup-status" class="prepare-status" role="status" aria-live="polite"></p>
+        <div id="prepare-backup-preview" class="backup-preview" hidden></div>
+      </section>
     </aside>
 
     <div class="prepare-main">
@@ -91,6 +108,7 @@
   </p>
 </footer>
 
+<script src="local-backup.js"></script>
 <script src="prepare.js"></script>
 </body>
 </html>

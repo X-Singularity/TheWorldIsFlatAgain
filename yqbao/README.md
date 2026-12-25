@@ -52,8 +52,10 @@ so checklists and timelines are shared within the same origin:
 
 Backups use the shared `visa/local-backup.js` helper and JSON format
 `twifa-local-backup` version 1 (`checklists`, `timelines`, `my`, optional
-`lang`). Export/import stays in the browser; imports are validated and can be
-merged with or used to replace existing records.
+`lang`, plus new-tool sections `profile`, `interview`, `letters`, `appstatus`).
+Export/import stays in the browser; imports are validated and can be merged with
+(existing fields win, missing fields filled) or used to replace existing
+records.
 
 ## PWA and offline
 
@@ -66,7 +68,7 @@ merged with or used to replace existing records.
   records remain available while offline.
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v14`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v15`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.

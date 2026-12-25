@@ -19,6 +19,10 @@ class LocalBackupTest(unittest.TestCase):
             "twifa.checklist.v1.",
             "twifa.timeline.v1.",
             "yqbao.my.v1",
+            "twifa.profile.v1",
+            "twifa.interview.v1",
+            "twifa.letters.v1",
+            "twifa.appstatus.v1",
             "function collect()",
             "function parse(raw)",
             "function summary(backup)",
@@ -28,6 +32,15 @@ class LocalBackupTest(unittest.TestCase):
             "checklists",
             "timelines",
             "data.my",
+            "normalizeProfile",
+            "normalizeInterview",
+            "normalizeLetters",
+            "normalizeAppStatus",
+            "profileFields",
+            "interviewAnswers",
+            "interviewChecked",
+            "lettersFields",
+            "statusRecords",
             "invalid-json",
             "unsupported-version",
             "invalid-format",
@@ -47,7 +60,7 @@ class LocalBackupTest(unittest.TestCase):
             self.assertIn(f'id="{page_id}"', visa_index)
         sw = (ROOT / "yqbao" / "sw.js").read_text(encoding="utf-8")
         self.assertIn('"../visa/local-backup.js"', sw)
-        self.assertIn('VERSION = "yqbao-v14"', sw)
+        self.assertIn('VERSION = "yqbao-v15"', sw)
 
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
@@ -62,6 +75,10 @@ class LocalBackupTest(unittest.TestCase):
         yqbao_readme = (ROOT / "yqbao" / "README.md").read_text(encoding="utf-8")
         self.assertIn("twifa-local-backup", visa_readme)
         self.assertIn("twifa-local-backup", yqbao_readme)
+        self.assertIn("twifa.profile.v1", visa_readme)
+        self.assertIn("twifa.appstatus.v1", visa_readme)
+        self.assertIn("profile", yqbao_readme)
+        self.assertIn("appstatus", yqbao_readme)
         self.assertIn("merge", visa_readme.lower())
         self.assertIn("replace", yqbao_readme.lower())
 

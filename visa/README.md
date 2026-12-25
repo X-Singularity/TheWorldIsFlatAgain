@@ -171,11 +171,15 @@ Rules for adding or updating a guide:
   the clipboard or printed via `@media print`; all calculations are local.
 - Local records can be exported/imported as a versioned JSON backup
   (`format: "twifa-local-backup"`, `version: 1`) via the sidebar **Export /
-  Import backup** controls. The shared `local-backup.js` helper validates the
-  file, shows a preview with counts, and lets the user merge or replace
-  checklists (`twifa.checklist.v1.*`), timelines (`twifa.timeline.v1.*`),
-  saved applications (`yqbao.my.v1`) and optional language preference. Nothing
-  is uploaded; the same backup works in `/yqbao/`.
+  Import backup** controls and the preparation center backup card. The shared
+  `local-backup.js` helper validates the file, shows a preview with counts, and
+  lets the user merge or replace checklists (`twifa.checklist.v1.*`), timelines
+  (`twifa.timeline.v1.*`), saved applications (`yqbao.my.v1`), optional
+  language preference, profile (`twifa.profile.v1`), interview notes
+  (`twifa.interview.v1`), letter drafts (`twifa.letters.v1`) and application
+  status records (`twifa.appstatus.v1`). Merge preserves existing fields and
+  fills missing ones; replace clears existing local records and writes the
+  backup sections. Nothing is uploaded; the same backup works in `/yqbao/`.
 - Document checkboxes are stored only in the browser (`twifa.checklist.v1.<id>`);
   clearing ticks removes the key. No checklist data is uploaded.
 - Each guide's **Application timeline / 办理时间线** takes a planned travel date
