@@ -35,6 +35,8 @@
     appointmentDistricts: { zh: "领区/受理地点", en: "Consular district / where to apply" },
     appointmentBooking: { zh: "预约与递交", en: "Appointment and submission" },
     appointmentNote: { zh: "注意", en: "Note" },
+    chinaOffices: { zh: "中国大陆使领馆/签证申请中心", en: "Embassies, consulates and visa application centres in mainland China" },
+    chinaOfficeAddress: { zh: "地址", en: "Address" },
     types: { zh: "常见签证类别", en: "Common visa categories" },
     steps: { zh: "办理步骤", en: "Application steps" },
     documents: { zh: "材料清单", en: "Document checklist" },
@@ -756,6 +758,13 @@
       add(L("appointment"), g.appointment[`booking_${lang}`], g.appointment[`booking_${alt}`]);
       add(L("appointment"), g.appointment[`notes_${lang}`], g.appointment[`notes_${alt}`]);
     }
+    if (g.china_offices) {
+      add(L("chinaOffices"), g.china_offices[`note_${lang}`], g.china_offices[`note_${alt}`]);
+      for (const office of g.china_offices.offices || []) {
+        add(L("chinaOffices"), office[`name_${lang}`], office[`name_${alt}`]);
+        add(L("chinaOffices"), office[`address_${lang}`], office[`address_${alt}`]);
+      }
+    }
     for (const item of g.eligibility || []) add(L("eligibility"), item[lang], item[alt]);
     if (g.invitation_letters) {
       const inv = g.invitation_letters;
@@ -996,6 +1005,38 @@
     }
   }
 
+  function renderChinaOffices(g) {
+    const data = g.china_offices;
+    const offices = data && Array.isArray(data.offices) ? data.offices : [];
+    if (!offices.length) return;
+    guideEl.append(node("h3", "", L("chinaOffices")));
+    const note = data[`note_${lang}`] || data[`note_${zh()}`];
+    if (note) guideEl.append(node("p", "appointment-note", note));
+    const grid = node("div", "china-office-grid");
+    for (const office of offices) {
+      const card = node("div", "china-office-card");
+      const head = node("div", "china-office-head");
+      const city = office[`city_${lang}`] || office[`city_${zh()}`];
+      if (city) head.append(node("span", "china-office-city", city));
+      const type = office[`type_${lang}`] || office[`type_${zh()}`];
+      if (type) head.append(node("span", "china-office-type", type));
+      card.append(head);
+      const name = office[`name_${lang}`] || office[`name_${zh()}`];
+      if (name) card.append(node("strong", "china-office-name", name));
+      const address = office[`address_${lang}`] || office[`address_${zh()}`];
+      if (address) card.append(node("p", "china-office-address", `${L("chinaOfficeAddress")}: ${address}`));
+      if (office.url) {
+        const a = node("a", "china-office-source", `${L("officialSource")} ↗`);
+        a.href = office.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        card.append(a);
+      }
+      grid.append(card);
+    }
+    guideEl.append(grid);
+  }
+
   function renderPortals(g) {
     if (!Array.isArray(g.country_portals) || !g.country_portals.length) return;
     guideEl.append(node("h3", "", L("portals")));
@@ -1151,6 +1192,17 @@
         lines.push(`${formatDate(row.date)} — ${row.step[`title_${zh()}`] || row.step.title_zh || ""}`);
       }
     }
+    if (g.china_offices && Array.isArray(g.china_offices.offices) && g.china_offices.offices.length) {
+      lines.push("", `== ${L("chinaOffices")} ==`);
+      const note = g.china_offices[`note_${lang}`] || g.china_offices.note_zh;
+      if (note) lines.push(note);
+      for (const office of g.china_offices.offices) {
+        const city = office[`city_${lang}`] || office.city_zh || "";
+        const name = office[`name_${lang}`] || office.name_zh || "";
+        const address = office[`address_${lang}`] || office.address_zh || "";
+        lines.push(`- ${[city, name].filter(Boolean).join(" · ")}${address ? ` — ${address}` : ""}${office.url ? ` (${office.url})` : ""}`);
+      }
+    }
     if (Array.isArray(g.official_links) && g.official_links.length) {
       lines.push("", `== ${L("official")} ==`);
       for (const link of g.official_links) {
@@ -1221,6 +1273,17 @@
         lines.push(`| ${formatDate(row.date)} | ${title} | ${row.weeksBefore} ${L("timelineWeeks")} |`);
       }
     }
+    if (g.china_offices && Array.isArray(g.china_offices.offices) && g.china_offices.offices.length) {
+      lines.push("", `## ${L("chinaOffices")}`, "");
+      const note = g.china_offices[`note_${lang}`] || g.china_offices.note_zh;
+      if (note) lines.push(note, "");
+      for (const office of g.china_offices.offices) {
+        const city = office[`city_${lang}`] || office.city_zh || "";
+        const name = office[`name_${lang}`] || office.name_zh || "";
+        const address = office[`address_${lang}`] || office.address_zh || "";
+        lines.push(`- **${[city, name].filter(Boolean).join(" · ")}**${address ? ` — ${address}` : ""}${office.url ? ` [${L("officialSource")}](${office.url})` : ""}`);
+      }
+    }
     if (Array.isArray(g.official_links) && g.official_links.length) {
       lines.push("", `## ${L("official")}`, "");
       for (const link of g.official_links) {
@@ -1261,6 +1324,15 @@
           return `<li><strong>${escapeHtml(formatDate(row.date))}</strong> — ${stepTitle} (${escapeHtml(row.weeksBefore)} ${escapeHtml(L("timelineWeeks"))})</li>`;
         }).join("")}</ol>`
       : "";
+    const offices = g.china_offices && Array.isArray(g.china_offices.offices) && g.china_offices.offices.length
+      ? `<h2>${escapeHtml(L("chinaOffices"))}</h2>${g.china_offices[`note_${lang}`] ? `<p>${escapeHtml(g.china_offices[`note_${lang}`])}</p>` : ""}<ul>${g.china_offices.offices.map((office) => {
+          const city = escapeHtml(office[`city_${lang}`] || office.city_zh || "");
+          const name = escapeHtml(office[`name_${lang}`] || office.name_zh || "");
+          const address = escapeHtml(office[`address_${lang}`] || office.address_zh || "");
+          const source = office.url ? ` <a href="${escapeHtml(office.url)}">${escapeHtml(L("officialSource"))}</a>` : "";
+          return `<li><strong>${[city, name].filter(Boolean).join(" · ")}</strong>${address ? ` — <span>${address}</span>` : ""}${source}</li>`;
+        }).join("")}</ul>`
+      : "";
     const links = Array.isArray(g.official_links) && g.official_links.length
       ? `<h2>${escapeHtml(L("official"))}</h2><ul>${g.official_links.map((link) => {
           const label = escapeHtml(link[`label_${zh()}`] || link.label_zh || link.url);
@@ -1296,6 +1368,7 @@ blockquote { border-left: 3px solid #c9a45c; margin: 18px 0 0; padding: 8px 12px
 ${docs}
 </ul>
 ${timelineHtml}
+${offices}
 ${links}
 <blockquote>${disclaimer}</blockquote>
 </body>
@@ -1659,6 +1732,8 @@ ${links}
     }
 
     renderAppointment(g);
+
+    renderChinaOffices(g);
 
     renderPortals(g);
 
