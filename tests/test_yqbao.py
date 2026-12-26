@@ -154,7 +154,7 @@ class YqbaoAppTest(unittest.TestCase):
             out = Path(tmp)
             dest = site.assemble_yqbao(out)
             for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js",
-                         "icons/icon-192.png", "icons/icon-512.png"):
+                         "privacy.html", "icons/icon-192.png", "icons/icon-512.png"):
                 self.assertTrue((dest / name).is_file(), name)
             # The app fetches sibling data from the assembled /visa/data directory.
             self.assertFalse((dest / "data" / "guides.json").exists())
