@@ -179,7 +179,7 @@ def assemble_yqbao(out: Path = DEFAULT_OUT) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js"):
+    for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js", "privacy.html"):
         shutil.copy2(YQBAO / name, dest / name)
     copy_tree(YQBAO / "icons", dest / "icons")
     return dest
