@@ -371,6 +371,14 @@ button { cursor: pointer; }
 .pill-btn:hover { border-color: var(--accent); }
 
 .link-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.office-list { display: grid; gap: 9px; }
+.office-item { padding: 11px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--line); display: grid; gap: 4px; }
+.office-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.office-city { color: var(--accent); font-size: 12px; font-weight: 700; }
+.office-type { color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px; font-size: 10.5px; }
+.office-item strong { font-size: 13px; }
+.office-address { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.office-source { justify-self: start; color: var(--accent); font-size: 11.5px; text-decoration: none; }
 .official-chip {
   display: inline-flex;
   align-items: center;
