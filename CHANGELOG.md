@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.42 — 2026-12-26
+
+- Added `/yqbao/privacy.html`: bilingual privacy policy for 易签宝 / Yiqianbao,
+  included in the built site and App Store privacy-policy URL.
+- Added mainland China embassy/consulate and visa application centre address
+  cards for 21 visa guides: detailed offices for US, Canada, UK, EU main
+  destinations, Australia, New Zealand, Japan and South Korea, plus Beijing
+  embassy addresses for the remaining 13 online/e-visa guides. Addresses are
+  rendered in the visa guides and 易签宝, and included in search/export output.
+- Service worker cache bumped to `yqbao-v15`.
+
 ## v0.5.41 — 2026-12-24
 
 - Added `/visa/status.html`: local-only application status and appointment
