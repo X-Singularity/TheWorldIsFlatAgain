@@ -24,13 +24,15 @@ class FormReferenceTest(unittest.TestCase):
             'id="profile-print"', 'id="profile-export-json"', 'id="profile-import"',
             'id="profile-clear"', 'id="profile-file"', 'id="profile-status"',
             'id="mrz-input"', 'id="mrz-parse"', 'id="mrz-apply"', 'id="mrz-clear"',
-            'id="mrz-status"', 'id="mrz-preview"', 'data-placeholder-zh',
+            'id="mrz-status"', 'id="mrz-preview"', 'id="family-list"',
+            'id="family-add"', 'id="family-clear"', 'data-placeholder-zh',
             'id="print-summary"', 'id="lang"', "data-zh", "data-en", "localStorage",
         ):
             self.assertIn(needle, page)
         self.assertNotIn('<script src="http', page)
         for needle in (
-            "twifa.profile.v1", "usaciv.lang", "DESTINATIONS", "FIELDS", "GROUPS",
+            "twifa.profile.v1", "twifa.family.v1", "FAMILY_FIELDS", "readFamily",
+            "renderFamily", "normalizeFamilyMember", "usaciv.lang", "DESTINATIONS", "FIELDS", "GROUPS",
             "checkProfile", "renderReference", "renderChecks", "buildReferenceText",
             "copyText", "downloadFile", "exportProfileJson", "importProfileText",
             "FileReader", "localStorage", "window.print()", "twifa-local-profile",
@@ -43,7 +45,7 @@ class FormReferenceTest(unittest.TestCase):
             self.assertIn(needle, script)
         for forbidden in ("innerHTML", "fetch(", "XMLHttpRequest", "POST"):
             self.assertNotIn(forbidden, script)
-        for needle in ("@media print", ".field-grid", ".field-wide", ".mrz-box", ".mrz-input", ".ref-table", ".ref-copy", ".check-list"):
+        for needle in ("@media print", ".field-grid", ".field-wide", ".mrz-box", ".mrz-input", ".ref-table", ".ref-copy", ".check-list", ".family-box", ".family-card", ".family-grid"):
             self.assertIn(needle, css)
 
     def test_entry_links_and_assembly(self):
