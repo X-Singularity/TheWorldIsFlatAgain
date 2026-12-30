@@ -83,6 +83,7 @@
     myQuick: T("我的申请", "My apps"),
     explore: T("探索目的地", "Explore destinations"),
     guideUpdated: T("指南更新 {date}", "Guide updated {date}"),
+    guideToc: T("本页目录", "On this page"),
     showAll: T("查看全部 {n} 个指南 →", "Show all {n} guides →"),
     noResults: T("没有匹配的指南，换个关键词或筛选试试。", "No matching guides. Try another keyword or filter."),
     resetFilters: T("重置筛选", "Reset filters"),
@@ -1090,6 +1091,34 @@
     return sec;
   }
 
+  function buildGuideToc(wrap, head) {
+    const sections = [...wrap.querySelectorAll("section.card-section")];
+    const links = [];
+    sections.forEach((sec, index) => {
+      const title = sec.querySelector("h3");
+      if (!title) return;
+      const label = title.textContent.replace(/\s*\d+\s*\/\s*\d+\s*$/, "").trim();
+      if (!label || label === t("guideToc")) return;
+      const id = `guide-sec-${index}`;
+      sec.id = id;
+      links.push({ id, label });
+    });
+    if (links.length < 3) return;
+    const toc = section(t("guideToc"));
+    toc.classList.add("guide-toc");
+    const row = el("div", "toc-links");
+    for (const link of links) {
+      const btn = button(link.label, "toc-link", () => {
+        const target = document.getElementById(link.id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      row.append(btn);
+    }
+    toc.append(row);
+    if (head && head.nextSibling) wrap.insertBefore(toc, head.nextSibling);
+    else wrap.append(toc);
+  }
+
   function renderGuide(guideId) {
     view.textContent = "";
     const guide = guideById(guideId);
@@ -1229,6 +1258,7 @@
       wrap.append(sec);
     }
 
+    buildGuideToc(wrap, head);
     view.append(wrap);
   }
 
