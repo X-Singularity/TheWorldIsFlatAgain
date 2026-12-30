@@ -55,6 +55,13 @@
     documents: T("出境证件", "Exit documents"),
     homeTitle: T("今天准备去哪里的签证？", "Where are you applying today?"),
     homeLead: T("{n} 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for {n} destinations; your records stay on this device."),
+    startTitle: T("3 步开始", "Start in 3 steps"),
+    startHint: T("选目的、选目的地、填目标日期；会自动加入“我的申请”并预填时间线。", "Pick a purpose, a destination and a target date; it will add the guide to My apps and prefill the timeline."),
+    startPurpose: T("① 主要目的", "1. Purpose"),
+    startDestination: T("② 目的地", "2. Destination"),
+    startDate: T("③ 目标日期（可选）", "3. Target date (optional)"),
+    startChoose: T("请选择", "Choose"),
+    startButton: T("开始准备 →", "Start preparing →"),
     planQuick: T("规划自测", "Plan check"),
     guidesQuick: T("全部指南", "All guides"),
     compareTitle: T("签证指南对比", "Compare visa guides"),
@@ -1021,6 +1028,84 @@
     return wrap;
   }
 
+  function startWizardSection() {
+    const sec = el("section", "card-section start-wizard");
+    sec.append(el("h3", "", t("startTitle")));
+    sec.append(el("p", "section-sub", t("startHint")));
+    const grid = el("div", "wizard-grid");
+
+    const purposeField = el("label", "wizard-field");
+    purposeField.append(el("span", "", t("startPurpose")));
+    const purpose = document.createElement("select");
+    purpose.className = "wizard-input";
+    const purposes = [
+      ["visit", t("visit")],
+      ["study", t("study")],
+      ["work", t("work")],
+      ["family", t("family")],
+      ["skilled", t("skilled")],
+      ["documents", state.lang === "zh" ? "出境证件" : "Exit documents"],
+    ];
+    for (const [value, label] of purposes) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      purpose.append(option);
+    }
+    purposeField.append(purpose);
+
+    const destField = el("label", "wizard-field");
+    destField.append(el("span", "", t("startDestination")));
+    const destination = document.createElement("select");
+    destination.className = "wizard-input";
+    destField.append(destination);
+
+    const dateField = el("label", "wizard-field");
+    dateField.append(el("span", "", t("startDate")));
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.className = "wizard-input";
+    dateField.append(dateInput);
+
+    const refreshDestinations = () => {
+      const selectedPurpose = purpose.value;
+      const matches = state.guides.filter((g) => guideTags(g).includes(selectedPurpose));
+      destination.textContent = "";
+      if (!matches.length) {
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = t("startChoose");
+        destination.append(empty);
+        return;
+      }
+      for (const g of matches) {
+        const option = document.createElement("option");
+        option.value = g.id;
+        option.textContent = guideTitle(g);
+        destination.append(option);
+      }
+    };
+    purpose.addEventListener("change", refreshDestinations);
+    refreshDestinations();
+
+    grid.append(purposeField, destField, dateField);
+    sec.append(grid);
+    const action = button(t("startButton"), "pill-btn primary wizard-start", () => {
+      const g = guideById(destination.value);
+      if (!g) return;
+      if (dateInput.value) {
+        const current = readTimeline(g.id);
+        writeTimeline(g.id, { date: dateInput.value, lead: current.lead || 8 });
+      }
+      ensureMy(g.id);
+      state.query = "";
+      state.tag = "all";
+      goGuide(g.id);
+    });
+    sec.append(action);
+    return sec;
+  }
+
   function renderHome() {
     const wrap = el("div", "stack");
     const hero = el("section", "hero-card");
@@ -1033,6 +1118,7 @@
     quick.append(button(`📋 ${t("myQuick")}`, "quick-btn", () => setTab("my")));
     hero.append(quick);
     wrap.append(hero);
+    wrap.append(startWizardSection());
     const overview = progressOverviewSection();
     if (overview) wrap.append(overview);
     wrap.append(el("h3", "list-meta", t("explore")));
