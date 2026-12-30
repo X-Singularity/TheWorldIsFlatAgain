@@ -313,6 +313,7 @@ ol.steps span { color: var(--dim); font-size: 14px; }
 .china-office-name { color: var(--ink); font-size: 14px; }
 .china-office-address { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.55; }
 .china-office-source { font-size: 12px; }
+.china-office-report { display: inline-block; margin-top: 10px; font-size: 12px; }
 .info-card { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; background: rgba(23, 37, 49, .42); }
 .info-card b { display: block; color: var(--gold-soft); font-size: 13px; margin-bottom: 4px; }
 .info-card p { margin: 0; color: var(--dim); font-size: 13px; }
