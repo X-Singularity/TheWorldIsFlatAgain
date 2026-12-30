@@ -1,0 +1,1010 @@
+{
+  "version": 1,
+  "ranking": "QS World University Rankings 2027",
+  "publisher": "QS Quacquarelli Symonds",
+  "homepage": "https://www.topuniversities.com/world-university-rankings",
+  "scope": "Global top 100",
+  "retrieved": "2026-12-22",
+  "universities": [
+    {
+      "rank": 1,
+      "rank_display": "1",
+      "name": "Massachusetts Institute of Technology (MIT)",
+      "city": "Cambridge",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/massachusetts-institute-technology-mit"
+    },
+    {
+      "rank": 2,
+      "rank_display": "=2",
+      "name": "Imperial College London",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/imperial-college-london"
+    },
+    {
+      "rank": 2,
+      "rank_display": "=2",
+      "name": "Stanford University",
+      "city": "Stanford",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/stanford-university"
+    },
+    {
+      "rank": 4,
+      "rank_display": "4",
+      "name": "University of Oxford",
+      "city": "Oxford",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-oxford"
+    },
+    {
+      "rank": 5,
+      "rank_display": "5",
+      "name": "Harvard University",
+      "city": "Cambridge",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/harvard-university"
+    },
+    {
+      "rank": 6,
+      "rank_display": "6",
+      "name": "University of Cambridge",
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-cambridge"
+    },
+    {
+      "rank": 7,
+      "rank_display": "7",
+      "name": "California Institute of Technology (Caltech)",
+      "city": "Pasadena",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/california-institute-technology-caltech"
+    },
+    {
+      "rank": 8,
+      "rank_display": "=8",
+      "name": "ETH Zurich",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/eth-zurich"
+    },
+    {
+      "rank": 8,
+      "rank_display": "=8",
+      "name": "UCL",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/ucl"
+    },
+    {
+      "rank": 10,
+      "rank_display": "10",
+      "name": "National University of Singapore (NUS)",
+      "city": "Singapore",
+      "country": "Singapore",
+      "country_zh": "新加坡",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/national-university-singapore-nus"
+    },
+    {
+      "rank": 11,
+      "rank_display": "11",
+      "name": "The University of Hong Kong",
+      "city": "Hong Kong",
+      "country": "Hong Kong SAR China",
+      "country_zh": "中国香港",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/university-hong-kong"
+    },
+    {
+      "rank": 12,
+      "rank_display": "12",
+      "name": "Nanyang Technological University, Singapore (NTU Singapore)",
+      "city": "Singapore",
+      "country": "Singapore",
+      "country_zh": "新加坡",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/nanyang-technological-university-singapore-ntu-singapore"
+    },
+    {
+      "rank": 13,
+      "rank_display": "13",
+      "name": "Peking University",
+      "city": "Beijing",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/peking-university"
+    },
+    {
+      "rank": 14,
+      "rank_display": "14",
+      "name": "Tsinghua University",
+      "city": "Beijing",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/tsinghua-university"
+    },
+    {
+      "rank": 15,
+      "rank_display": "15",
+      "name": "University of Pennsylvania",
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-pennsylvania"
+    },
+    {
+      "rank": 16,
+      "rank_display": "=16",
+      "name": "Cornell University",
+      "city": "Ithaca",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/cornell-university"
+    },
+    {
+      "rank": 16,
+      "rank_display": "=16",
+      "name": "Yale University",
+      "city": "New Haven",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/yale-university"
+    },
+    {
+      "rank": 18,
+      "rank_display": "18",
+      "name": "The Chinese University of Hong Kong (CUHK)",
+      "city": "Hong Kong",
+      "country": "Hong Kong SAR China",
+      "country_zh": "中国香港",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/chinese-university-hong-kong-cuhk"
+    },
+    {
+      "rank": 19,
+      "rank_display": "19",
+      "name": "The University of New South Wales (UNSW Sydney)",
+      "city": "Sydney",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-new-south-wales-unsw-sydney"
+    },
+    {
+      "rank": 20,
+      "rank_display": "=20",
+      "name": "Johns Hopkins University",
+      "city": "Baltimore",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/johns-hopkins-university"
+    },
+    {
+      "rank": 20,
+      "rank_display": "=20",
+      "name": "University of California, Berkeley (UCB)",
+      "city": "Berkeley",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-california-berkeley-ucb"
+    },
+    {
+      "rank": 22,
+      "rank_display": "=22",
+      "name": "EPFL – École polytechnique fédérale de Lausanne",
+      "city": "Lausanne",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/epfl-ecole-polytechnique-federale-de-lausanne"
+    },
+    {
+      "rank": 22,
+      "rank_display": "=22",
+      "name": "The University of Melbourne",
+      "city": "Melbourne",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-melbourne"
+    },
+    {
+      "rank": 24,
+      "rank_display": "24",
+      "name": "University of Chicago",
+      "city": "Chicago",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-chicago"
+    },
+    {
+      "rank": 25,
+      "rank_display": "25",
+      "name": "Technical University of Munich",
+      "city": "Munich",
+      "country": "Germany",
+      "country_zh": "德国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/technical-university-munich"
+    },
+    {
+      "rank": 26,
+      "rank_display": "26",
+      "name": "Fudan University",
+      "city": "Shanghai",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/fudan-university"
+    },
+    {
+      "rank": 27,
+      "rank_display": "27",
+      "name": "Princeton University",
+      "city": "Princeton",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/princeton-university"
+    },
+    {
+      "rank": 28,
+      "rank_display": "28",
+      "name": "The University of Sydney",
+      "city": "Sydney",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-sydney"
+    },
+    {
+      "rank": 29,
+      "rank_display": "29",
+      "name": "Australian National University (ANU)",
+      "city": "Canberra",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/australian-national-university-anu"
+    },
+    {
+      "rank": 30,
+      "rank_display": "30",
+      "name": "McGill University",
+      "city": "Montreal",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "region_id": "ca",
+      "url": "https://www.topuniversities.com/universities/mcgill-university"
+    },
+    {
+      "rank": 31,
+      "rank_display": "31",
+      "name": "Monash University",
+      "city": "Melbourne",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/monash-university"
+    },
+    {
+      "rank": 32,
+      "rank_display": "32",
+      "name": "University of Toronto",
+      "city": "Toronto",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "region_id": "ca",
+      "url": "https://www.topuniversities.com/universities/university-toronto"
+    },
+    {
+      "rank": 33,
+      "rank_display": "33",
+      "name": "The Hong Kong University of Science and Technology",
+      "city": "Hong Kong",
+      "country": "Hong Kong SAR China",
+      "country_zh": "中国香港",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/hong-kong-university-science-technology"
+    },
+    {
+      "rank": 34,
+      "rank_display": "34",
+      "name": "Université PSL",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/universite-psl"
+    },
+    {
+      "rank": 35,
+      "rank_display": "35",
+      "name": "The University of Edinburgh",
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-edinburgh"
+    },
+    {
+      "rank": 36,
+      "rank_display": "36",
+      "name": "Shanghai Jiao Tong University",
+      "city": "Shanghai",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/shanghai-jiao-tong-university"
+    },
+    {
+      "rank": 37,
+      "rank_display": "37",
+      "name": "King's College London",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/kings-college-london"
+    },
+    {
+      "rank": 38,
+      "rank_display": "38",
+      "name": "Seoul National University",
+      "city": "Seoul",
+      "country": "South Korea",
+      "country_zh": "韩国",
+      "region_id": "kr",
+      "url": "https://www.topuniversities.com/universities/seoul-national-university"
+    },
+    {
+      "rank": 39,
+      "rank_display": "39",
+      "name": "The University of Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "country_zh": "日本",
+      "region_id": "jp",
+      "url": "https://www.topuniversities.com/universities/university-tokyo"
+    },
+    {
+      "rank": 40,
+      "rank_display": "=40",
+      "name": "The University of Manchester",
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-manchester"
+    },
+    {
+      "rank": 40,
+      "rank_display": "=40",
+      "name": "The University of Queensland",
+      "city": "Brisbane",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-queensland"
+    },
+    {
+      "rank": 42,
+      "rank_display": "42",
+      "name": "Yonsei University",
+      "city": "Seoul",
+      "country": "South Korea",
+      "country_zh": "韩国",
+      "region_id": "kr",
+      "url": "https://www.topuniversities.com/universities/yonsei-university"
+    },
+    {
+      "rank": 43,
+      "rank_display": "=43",
+      "name": "Columbia University",
+      "city": "New York City",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/columbia-university"
+    },
+    {
+      "rank": 43,
+      "rank_display": "=43",
+      "name": "Institut Polytechnique de Paris",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/institut-polytechnique-de-paris"
+    },
+    {
+      "rank": 45,
+      "rank_display": "=45",
+      "name": "Northwestern University",
+      "city": "Evanston",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/northwestern-university"
+    },
+    {
+      "rank": 45,
+      "rank_display": "=45",
+      "name": "University of British Columbia",
+      "city": "Vancouver",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "region_id": "ca",
+      "url": "https://www.topuniversities.com/universities/university-british-columbia"
+    },
+    {
+      "rank": 47,
+      "rank_display": "47",
+      "name": "Zhejiang University",
+      "city": "Hangzhou",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/zhejiang-university"
+    },
+    {
+      "rank": 48,
+      "rank_display": "48",
+      "name": "Delft University of Technology",
+      "city": "Delft",
+      "country": "Netherlands",
+      "country_zh": "荷兰",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/delft-university-technology"
+    },
+    {
+      "rank": 49,
+      "rank_display": "49",
+      "name": "University of California, Los Angeles (UCLA)",
+      "city": "Los Angeles",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-california-los-angeles-ucla"
+    },
+    {
+      "rank": 50,
+      "rank_display": "50",
+      "name": "The Hong Kong Polytechnic University",
+      "city": "Hong Kong",
+      "country": "Hong Kong SAR China",
+      "country_zh": "中国香港",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/hong-kong-polytechnic-university"
+    },
+    {
+      "rank": 51,
+      "rank_display": "51",
+      "name": "University of Michigan-Ann Arbor",
+      "city": "Ann Arbor",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-michigan-ann-arbor"
+    },
+    {
+      "rank": 52,
+      "rank_display": "=52",
+      "name": "City University of Hong Kong (CityUHK)",
+      "city": "Kowloon",
+      "country": "Hong Kong SAR China",
+      "country_zh": "中国香港",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/city-university-hong-kong-cityuhk"
+    },
+    {
+      "rank": 52,
+      "rank_display": "=52",
+      "name": "Korea University",
+      "city": "Seoul",
+      "country": "South Korea",
+      "country_zh": "韩国",
+      "region_id": "kr",
+      "url": "https://www.topuniversities.com/universities/korea-university"
+    },
+    {
+      "rank": 54,
+      "rank_display": "54",
+      "name": "National Taiwan University (NTU)",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "country_zh": "中国台湾",
+      "region_id": null,
+      "url": "https://www.topuniversities.com/universities/national-taiwan-university-ntu"
+    },
+    {
+      "rank": 55,
+      "rank_display": "55",
+      "name": "Carnegie Mellon University",
+      "city": "Pittsburgh",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/carnegie-mellon-university"
+    },
+    {
+      "rank": 56,
+      "rank_display": "56",
+      "name": "Universiti Malaya (UM)",
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "country_zh": "马来西亚",
+      "region_id": "sea",
+      "url": "https://www.topuniversities.com/universities/universiti-malaya-um"
+    },
+    {
+      "rank": 57,
+      "rank_display": "57",
+      "name": "University of Bristol",
+      "city": "Bristol",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-bristol"
+    },
+    {
+      "rank": 58,
+      "rank_display": "58",
+      "name": "New York University (NYU)",
+      "city": "New York City",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/new-york-university-nyu"
+    },
+    {
+      "rank": 59,
+      "rank_display": "59",
+      "name": "KU Leuven",
+      "city": "Leuven",
+      "country": "Belgium",
+      "country_zh": "比利时",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/ku-leuven"
+    },
+    {
+      "rank": 60,
+      "rank_display": "60",
+      "name": "University of Amsterdam",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "country_zh": "荷兰",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/university-amsterdam"
+    },
+    {
+      "rank": 61,
+      "rank_display": "61",
+      "name": "Ludwig-Maximilians-Universität München",
+      "city": "Munich",
+      "country": "Germany",
+      "country_zh": "德国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/ludwig-maximilians-universitat-munchen"
+    },
+    {
+      "rank": 62,
+      "rank_display": "62",
+      "name": "The London School of Economics and Political Science (LSE)",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/london-school-economics-political-science-lse"
+    },
+    {
+      "rank": 63,
+      "rank_display": "63",
+      "name": "KFUPM",
+      "city": "Dhahran",
+      "country": "Saudi Arabia",
+      "country_zh": "沙特阿拉伯",
+      "region_id": "me",
+      "url": "https://www.topuniversities.com/universities/kfupm"
+    },
+    {
+      "rank": 64,
+      "rank_display": "64",
+      "name": "Kyoto University",
+      "city": "Kyoto",
+      "country": "Japan",
+      "country_zh": "日本",
+      "region_id": "jp",
+      "url": "https://www.topuniversities.com/universities/kyoto-university"
+    },
+    {
+      "rank": 65,
+      "rank_display": "65",
+      "name": "KAIST",
+      "city": "Daejeon",
+      "country": "South Korea",
+      "country_zh": "韩国",
+      "region_id": "kr",
+      "url": "https://www.topuniversities.com/universities/kaist"
+    },
+    {
+      "rank": 66,
+      "rank_display": "66",
+      "name": "Brown University",
+      "city": "Providence",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/brown-university"
+    },
+    {
+      "rank": 67,
+      "rank_display": "67",
+      "name": "The University of Auckland",
+      "city": "Auckland",
+      "country": "New Zealand",
+      "country_zh": "新西兰",
+      "region_id": "nz",
+      "url": "https://www.topuniversities.com/universities/university-auckland"
+    },
+    {
+      "rank": 68,
+      "rank_display": "=68",
+      "name": "University of Warwick",
+      "city": "England",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-warwick"
+    },
+    {
+      "rank": 68,
+      "rank_display": "=68",
+      "name": "University of Birmingham",
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-birmingham"
+    },
+    {
+      "rank": 70,
+      "rank_display": "70",
+      "name": "Duke University",
+      "city": "Durham",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/duke-university"
+    },
+    {
+      "rank": 71,
+      "rank_display": "71",
+      "name": "Lund University",
+      "city": "Lund",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/lund-university"
+    },
+    {
+      "rank": 72,
+      "rank_display": "72",
+      "name": "University of Texas at Austin",
+      "city": "Austin",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-texas-austin"
+    },
+    {
+      "rank": 73,
+      "rank_display": "73",
+      "name": "Sorbonne University",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/sorbonne-university"
+    },
+    {
+      "rank": 74,
+      "rank_display": "74",
+      "name": "University of Illinois Urbana-Champaign",
+      "city": "Champaign",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-illinois-urbana-champaign"
+    },
+    {
+      "rank": 75,
+      "rank_display": "75",
+      "name": "Trinity College Dublin, The University of Dublin",
+      "city": "Dublin",
+      "country": "Ireland",
+      "country_zh": "爱尔兰",
+      "region_id": "eur",
+      "url": "https://www.topuniversities.com/universities/trinity-college-dublin-university-dublin"
+    },
+    {
+      "rank": 76,
+      "rank_display": "76",
+      "name": "Université Paris-Saclay",
+      "city": "Paris",
+      "country": "France",
+      "country_zh": "法国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/universite-paris-saclay"
+    },
+    {
+      "rank": 77,
+      "rank_display": "=77",
+      "name": "The University of Western Australia",
+      "city": "Perth",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-western-australia"
+    },
+    {
+      "rank": 77,
+      "rank_display": "=77",
+      "name": "University of Leeds",
+      "city": "Leeds",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-leeds"
+    },
+    {
+      "rank": 79,
+      "rank_display": "79",
+      "name": "Adelaide University",
+      "city": "Adelaide",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/adelaide-university"
+    },
+    {
+      "rank": 80,
+      "rank_display": "80",
+      "name": "University of Glasgow",
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-glasgow"
+    },
+    {
+      "rank": 81,
+      "rank_display": "81",
+      "name": "University of California, San Diego (UCSD)",
+      "city": "San Diego",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-california-san-diego-ucsd"
+    },
+    {
+      "rank": 82,
+      "rank_display": "=82",
+      "name": "KTH Royal Institute of Technology",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/kth-royal-institute-technology"
+    },
+    {
+      "rank": 82,
+      "rank_display": "=82",
+      "name": "The University of Sheffield",
+      "city": "Sheffield",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-sheffield"
+    },
+    {
+      "rank": 84,
+      "rank_display": "84",
+      "name": "Universidad de Buenos Aires (UBA)",
+      "city": "Ciudad Autónoma de Bs. A.",
+      "country": "Argentina",
+      "country_zh": "阿根廷",
+      "region_id": "lac",
+      "url": "https://www.topuniversities.com/universities/universidad-de-buenos-aires-uba"
+    },
+    {
+      "rank": 85,
+      "rank_display": "85",
+      "name": "Durham University",
+      "city": "Durham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/durham-university"
+    },
+    {
+      "rank": 86,
+      "rank_display": "86",
+      "name": "Universität Heidelberg",
+      "city": "69117 Heidelberg",
+      "country": "Germany",
+      "country_zh": "德国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/universitat-heidelberg"
+    },
+    {
+      "rank": 87,
+      "rank_display": "=87",
+      "name": "Politecnico di Milano",
+      "city": "Milan",
+      "country": "Italy",
+      "country_zh": "意大利",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/politecnico-di-milano"
+    },
+    {
+      "rank": 87,
+      "rank_display": "=87",
+      "name": "The University of Technology Sydney (UTS)",
+      "city": "Sydney",
+      "country": "Australia",
+      "country_zh": "澳大利亚",
+      "region_id": "au",
+      "url": "https://www.topuniversities.com/universities/university-technology-sydney-uts"
+    },
+    {
+      "rank": 87,
+      "rank_display": "=87",
+      "name": "Uppsala University",
+      "city": "Uppsala",
+      "country": "Sweden",
+      "country_zh": "瑞典",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/uppsala-university"
+    },
+    {
+      "rank": 90,
+      "rank_display": "=90",
+      "name": "Nanjing University",
+      "city": "Nanjing",
+      "country": "China",
+      "country_zh": "中国",
+      "region_id": "china",
+      "url": "https://www.topuniversities.com/universities/nanjing-university"
+    },
+    {
+      "rank": 90,
+      "rank_display": "=90",
+      "name": "University of Copenhagen",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "country_zh": "丹麦",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/university-copenhagen"
+    },
+    {
+      "rank": 92,
+      "rank_display": "=92",
+      "name": "Pennsylvania State University",
+      "city": "University Park",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/pennsylvania-state-university"
+    },
+    {
+      "rank": 92,
+      "rank_display": "=92",
+      "name": "University of Washington",
+      "city": "Seattle",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/university-washington"
+    },
+    {
+      "rank": 94,
+      "rank_display": "94",
+      "name": "Boston University",
+      "city": "Boston",
+      "country": "United States",
+      "country_zh": "美国",
+      "region_id": "us",
+      "url": "https://www.topuniversities.com/universities/boston-university"
+    },
+    {
+      "rank": 95,
+      "rank_display": "95",
+      "name": "The University of Osaka",
+      "city": "Osaka City",
+      "country": "Japan",
+      "country_zh": "日本",
+      "region_id": "jp",
+      "url": "https://www.topuniversities.com/universities/university-osaka"
+    },
+    {
+      "rank": 96,
+      "rank_display": "96",
+      "name": "University of Alberta",
+      "city": "Edmonton",
+      "country": "Canada",
+      "country_zh": "加拿大",
+      "region_id": "ca",
+      "url": "https://www.topuniversities.com/universities/university-alberta"
+    },
+    {
+      "rank": 97,
+      "rank_display": "=97",
+      "name": "Institute of Science Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "country_zh": "日本",
+      "region_id": "jp",
+      "url": "https://www.topuniversities.com/universities/institute-science-tokyo"
+    },
+    {
+      "rank": 97,
+      "rank_display": "=97",
+      "name": "University of Nottingham",
+      "city": "Nottingham",
+      "country": "United Kingdom",
+      "country_zh": "英国",
+      "region_id": "uk",
+      "url": "https://www.topuniversities.com/universities/university-nottingham"
+    },
+    {
+      "rank": 98,
+      "rank_display": "=98",
+      "name": "Freie Universitaet Berlin",
+      "city": "Berlin",
+      "country": "Germany",
+      "country_zh": "德国",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/freie-universitaet-berlin"
+    },
+    {
+      "rank": 98,
+      "rank_display": "=98",
+      "name": "University of Zurich",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "country_zh": "瑞士",
+      "region_id": "eu",
+      "url": "https://www.topuniversities.com/universities/university-zurich"
+    }
+  ]
+}

@@ -71,6 +71,21 @@
         <div id="mrz-preview" class="mrz-preview" hidden></div>
       </section>
       <div id="profile-fields" class="fields"></div>
+      <section class="family-box" aria-labelledby="family-title">
+        <h3 id="family-title" data-zh="同行家人 / 同行人（本地）" data-en="Family / travel companions (local)">同行家人 / 同行人（本地）</h3>
+        <p class="form-note"
+           data-zh="记录同行的配偶、子女、父母或其他成员，方便一起准备材料；资料只保存在本浏览器，不上传。"
+           data-en="Keep spouse, children, parents or other travel companions for joint preparation; details stay in this browser and are not uploaded.">
+          记录同行的配偶、子女、父母或其他成员，方便一起准备材料；资料只保存在本浏览器，不上传。
+        </p>
+        <div id="family-list" class="family-list"></div>
+        <div class="family-actions">
+          <button id="family-add" class="profile-btn" type="button"
+                  data-zh="添加同行人" data-en="Add traveller">添加同行人</button>
+          <button id="family-clear" class="profile-btn danger" type="button"
+                  data-zh="清空同行人" data-en="Clear companions">清空同行人</button>
+        </div>
+      </section>
       <p class="form-note"
          data-zh="字段可留空；生成的填表参考会标记「待填写」。不同官方表格字段与顺序可能不同，请最终以官方页面为准。"
          data-en="Fields may be left blank; the reference marks them as missing. Official forms may differ in fields and order — always follow the official page.">
@@ -111,6 +126,7 @@
   </p>
 </footer>
 
+<script src="native-share.js"></script>
 <script src="form.js"></script>
 </body>
 </html>

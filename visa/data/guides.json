@@ -385,6 +385,7 @@
         "notes_en": "Choose the district of your long-term residence; if you recently moved or have a special category, confirm cross-district or waiver rules officially; appointment slots change dynamically."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "美国非移民签证面谈通常在北京、上海、广州、沈阳或武汉使领馆办理；各馆辖区、是否开放面谈及预约名额以 ustraveldocs 预约系统为准。",
         "note_en": "U.S. nonimmigrant visa interviews are generally handled in Beijing, Shanghai, Guangzhou, Shenyang or Wuhan; check ustraveldocs for districts, openings and appointments.",
         "offices": [
@@ -1497,6 +1498,7 @@
         "notes_en": "Visa-centre cities, service fees and booking methods can change; follow IRCC account messages and VFS; visitor visas are usually applied for online without an interview."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "加拿大签证申请中心（VFS Global）主要受理生物信息采集和护照递送；签证申请仍以 IRCC 在线递交为主，中心名单和地址以 VFS 官网为准。",
         "note_en": "Canada Visa Application Centres (VFS Global) mainly handle biometrics and passport delivery; applications are submitted online through IRCC. Check VFS for the full centre list.",
         "offices": [
@@ -1865,6 +1867,7 @@
         "notes_en": "Districts and centres change; check GOV.UK before booking. Follow official notices for eVisa/BRP and other status-proving steps."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "英国签证申请中心（VFS Global）按领区采集生物信息并接收护照/材料；先在 GOV.UK 在线申请并预约，具体中心和服务以 VFS 官网为准。",
         "note_en": "UK visa application centres (VFS Global) collect biometrics and receive passports/documents by consular district; apply and book on GOV.UK first and confirm details with VFS.",
         "offices": [
@@ -2541,6 +2544,7 @@
         "notes_en": "Booking platforms, districts and windows differ by country; cross-district submissions may not be accepted—follow the destination mission/centre website."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "申根签证按主要目的地国递交；以下为部分主要目的国驻华使馆/领事地址示例（北京），实际签证申请中心地址、领区和预约以目的国官方入口为准。",
         "note_en": "Schengen visa applications go to the main destination country; below are sample addresses of selected main destination-country missions in Beijing. Confirm the visa-centre address, district and booking with the destination country's official portal.",
         "offices": [
@@ -2930,6 +2934,7 @@
         "notes_en": "Online applications are not assigned by city district, but biometrics/medical locations follow notices; use ImmiAccount messages and the Home Affairs website."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "澳大利亚签证主要通过 ImmiAccount 在线递交；生物信息采集、体检等按内政部通知到指定中心办理。以下为澳大利亚驻华使领馆地址，签证中心/生物信息点以官方通知为准。",
         "note_en": "Australian visas are mainly applied for online through ImmiAccount; biometrics and health checks are completed at designated centres as instructed. Below are Australian missions in China; confirm visa-centre/biometrics locations in the official notice.",
         "offices": [
@@ -3298,6 +3303,7 @@
         "notes_en": "Online is the main channel; check INZ for current centres and service fees, and confirm the visa category and checklist before submitting."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "新西兰签证以在线申请为主；如需签证中心服务，以下为 INZ 官网列出的中国签证申请中心地址，预约和材料要求按 INZ/VFS 官方说明办理。",
         "note_en": "New Zealand visas are mainly applied for online; where a visa application centre is needed, these are the China centres listed by INZ. Follow INZ/VFS instructions for appointments and documents.",
         "offices": [
@@ -3666,6 +3672,7 @@
         "notes_en": "Designated agencies and acceptance scope differ by district—do not use non-designated agents; a visa application is not the same as status of residence."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "日本签证按长期居住地所属领区向日本驻华使领馆或指定代办机构申请；使领馆地址以各馆官网为准。",
         "note_en": "Japan visas are handled by the Japanese mission for your consular district or its designated agency; confirm addresses on each mission's official site.",
         "offices": [
@@ -4044,6 +4051,7 @@
         "notes_en": "Districts, centres and appointment rules may change; follow mission/centre notices and avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "韩国签证按领区向韩国驻华使领馆或大韩民国签证申请中心递交；部分类别需预约或通过指定代办机构，具体以使领馆/签证中心公告为准。",
         "note_en": "South Korea visas are submitted to the Korean mission or Korea Visa Application Centre for your district; some categories require appointments or designated agencies—follow official notices.",
         "offices": [
@@ -4574,6 +4582,7 @@
         "notes_en": "Singapore does not use consular-district visa submission; avoid unofficial agents and follow ICA/MOM official sites."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -5005,6 +5014,7 @@
         "notes_en": "Official platforms, registration and entry rules can change; follow the Immigration Department, eVisa and Education Malaysia notices."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -5225,6 +5235,7 @@
         "notes_en": "Mission districts and e-Visa availability can differ; follow the Thai MFA, Thai e-Visa and mission notices."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -5445,6 +5456,7 @@
         "notes_en": "Emirates and categories use GDRFA Dubai or ICP channels; follow the UAE portal and official channels and avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -5683,6 +5695,7 @@
         "notes_en": "Verify that the site is the official e-Visa portal; categories, entry ports and residence permits are handled in the immigration system—avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -5921,6 +5934,7 @@
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -6159,6 +6173,7 @@
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -6397,6 +6412,7 @@
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, validity and stay; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -6635,6 +6651,7 @@
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -6873,6 +6890,7 @@
         "notes_en": "Confirm the site is the official ETA portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -7111,6 +7129,7 @@
         "notes_en": "Confirm the site is an official Immigration/IMUGA domain and check name, passport number, validity, entry port, stay and hotel/island accommodation; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -7349,6 +7368,7 @@
         "notes_en": "Confirm the site is an official Department of Immigration domain and check the visa's name, passport number, validity, entries and stay; check trekking/mountaineering permits separately from the visa and avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
@@ -7587,6 +7607,7 @@
         "notes_en": "Confirm the site is the official Lao e-Visa portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
       },
       "china_offices": {
+        "verified": "2026-12-26",
         "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
         "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
         "offices": [
