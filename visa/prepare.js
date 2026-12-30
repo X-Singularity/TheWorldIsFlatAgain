@@ -11,6 +11,46 @@
   const INTERVIEW_KEY = "twifa.interview.v1";
   const LETTERS_KEY = "twifa.letters.v1";
   const APPSTATUS_KEY = "twifa.appstatus.v1";
+  const IDENTITY_KEY = "twifa.identity.v1";
+  const IDENTITY_LABELS = {
+    employee: { zh: "在职受雇", en: "Employed" },
+    self_employed: { zh: "自雇/企业主", en: "Self-employed / business owner" },
+    student: { zh: "在读学生", en: "Student" },
+    retired: { zh: "退休", en: "Retired" },
+    unemployed: { zh: "无业/其他", en: "Unemployed / other" },
+  };
+  const IDENTITY_ITEMS = {
+    employee: [
+      { zh: "在职证明（职位、收入、入职时间、准假/保留职位说明）", en: "Employment letter (position, income, start date, leave/return-to-work statement)" },
+      { zh: "近 6 个月工资流水或银行流水", en: "Last 6 months of salary/bank statements" },
+      { zh: "社保或个税记录（如适用）", en: "Social insurance or tax records (if applicable)" },
+      { zh: "公司营业执照复印件（如商务/公司要求）", en: "Company business licence copy (if required for business/company)" },
+    ],
+    self_employed: [
+      { zh: "营业执照 / 公司注册证明", en: "Business licence / company registration" },
+      { zh: "公司银行流水、纳税记录或经营流水", en: "Company bank statements, tax records or business transaction records" },
+      { zh: "公司简介、合同或业务证明", en: "Company profile, contracts or business proof" },
+      { zh: "法人/股东身份证明及股权关系材料（如适用）", en: "Legal representative/shareholder proof and ownership documents (if applicable)" },
+    ],
+    student: [
+      { zh: "在读证明 / 学生证", en: "Enrolment certificate / student ID" },
+      { zh: "学校准假证明（如假期出行）", en: "School leave approval letter (if travelling during term)" },
+      { zh: "成绩单或在学证明（按官方要求）", en: "Transcript or proof of study (as required)" },
+      { zh: "父母/资助人关系及资金证明", en: "Parent/sponsor relationship and funding documents" },
+    ],
+    retired: [
+      { zh: "退休证或退休证明", en: "Retirement certificate or proof of retirement" },
+      { zh: "养老金流水或收入证明", en: "Pension statements or income proof" },
+      { zh: "存款/银行流水", en: "Savings/bank statements" },
+      { zh: "房产、家庭关系等约束力材料（如适用）", en: "Property, family ties or other ties to home (if applicable)" },
+    ],
+    unemployed: [
+      { zh: "资金证明（本人/配偶/资助人）", en: "Proof of funds (self/spouse/sponsor)" },
+      { zh: "资助人关系证明及收入证明", en: "Sponsor relationship and income proof" },
+      { zh: "房产、家庭关系等约束力材料（如适用）", en: "Property, family ties or other ties to home (if applicable)" },
+      { zh: "当前身份/收入来源的简短说明（如适用）", en: "Short explanation of current status/income source (if applicable)" },
+    ],
+  };
   const INTERVIEW_SUPPORTED = new Set(["us", "ca", "uk", "eu", "au", "nz", "jp", "kr"]);
   const PROFILE_CORE = [
     "surname", "given_name", "birth_date", "nationality", "passport_number",
@@ -110,6 +150,11 @@
     summarySteps: { zh: "准备步骤", en: "Preparation steps" },
     summaryNext: { zh: "下一步建议", en: "Suggested next step" },
     summaryNote: { zh: "仅基于本浏览器本地记录整理，请以官方要求为准。", en: "Based only on local records in this browser; follow official requirements." },
+    identityTitle: { zh: "按身份的材料补充清单", en: "Identity-specific document reminders" },
+    identityIntro: { zh: "根据资料卡职业状态「{identity}」生成；可在资料卡中修改职业状态。", en: "Generated from your profile employment status \"{identity}\"; change it in the profile." },
+    identityEmpty: { zh: "还没有填写资料卡职业状态；先到资料卡选择职业状态后，这里会显示对应的补充材料。", en: "No employment status in the local profile yet; choose one in the profile to see identity-specific reminders." },
+    identityProgress: { zh: "已勾选 {done} / {total} 项", en: "{done} / {total} checked" },
+    openIdentityProfile: { zh: "打开资料卡 ↗", en: "Open profile ↗" },
     typeItinerary: { zh: "行程单", en: "Itinerary" },
     typeCover: { zh: "说明信", en: "Cover letter" },
     typeEmployment: { zh: "在职/准假证明", en: "Employment/leave letter" },
@@ -121,6 +166,9 @@
   const overviewEl = document.getElementById("prepare-overview");
   const stepsEl = document.getElementById("prepare-steps");
   const progressEl = document.getElementById("prepare-progress");
+  const identityIntroEl = document.getElementById("prepare-identity-intro");
+  const identityListEl = document.getElementById("prepare-identity-list");
+  const identityProgressEl = document.getElementById("prepare-identity-progress");
   const statusEl = document.getElementById("prepare-status");
   const printSummaryEl = document.getElementById("print-summary");
   const langButton = document.getElementById("lang");
@@ -284,6 +332,63 @@
     const upcoming = dates.filter((value) => value >= todayIso).sort();
     const next = upcoming.length ? upcoming[0] : (dates.sort()[dates.length - 1] || "");
     return { stage, stageLabel: STATUS_STAGES[stage][lang], next };
+  }
+
+  function identityStats() {
+    const profile = readJSON(PROFILE_KEY, {});
+    const id = profile && typeof profile.occupation === "string" && IDENTITY_ITEMS[profile.occupation]
+      ? profile.occupation
+      : "";
+    const items = id ? IDENTITY_ITEMS[id] : [];
+    const all = readJSON(IDENTITY_KEY, {});
+    const raw = all && Array.isArray(all[id]) ? all[id] : [];
+    const checked = [...new Set(raw.filter((i) => Number.isInteger(i) && i >= 0 && i < items.length))];
+    return { id, items, checked };
+  }
+
+  function writeIdentityChecks(id, indices) {
+    const all = readJSON(IDENTITY_KEY, {});
+    const next = all && typeof all === "object" ? { ...all } : {};
+    next[id] = indices;
+    try {
+      localStorage.setItem(IDENTITY_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  function renderIdentity() {
+    if (!identityListEl || !identityIntroEl || !identityProgressEl) return;
+    const stats = identityStats();
+    identityListEl.textContent = "";
+    if (!stats.id) {
+      identityIntroEl.textContent = L("identityEmpty");
+      identityProgressEl.textContent = "—";
+      const link = node("a", "step-link", L("openIdentityProfile"));
+      link.href = "form.html";
+      identityListEl.append(link);
+      return;
+    }
+    const label = IDENTITY_LABELS[stats.id][lang];
+    identityIntroEl.textContent = L("identityIntro").replace("{identity}", label);
+    identityProgressEl.textContent = L("identityProgress").replace("{done}", stats.checked.length).replace("{total}", stats.items.length);
+    const checked = new Set(stats.checked);
+    stats.items.forEach((item, index) => {
+      const row = node("label", "identity-item");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = checked.has(index);
+      input.addEventListener("change", () => {
+        const next = new Set(identityStats().checked);
+        if (input.checked) next.add(index);
+        else next.delete(index);
+        writeIdentityChecks(stats.id, [...next].sort((a, b) => a - b));
+        renderIdentity();
+        if (printSummaryEl) printSummaryEl.textContent = buildSummaryText("txt");
+      });
+      row.append(input, node("span", "", item[lang]));
+      identityListEl.append(row);
+    });
   }
 
   function letterTypeLabel(type) {
@@ -544,6 +649,12 @@
     const next = steps.find((step) => step.counted !== false && step.status !== "done");
     lines.push("", style === "md" ? `## ${L("summaryNext")}` : L("summaryNext"));
     lines.push(next ? `${next.title} — ${next.detail}` : L("nextAllDoneDetail"));
+    const identity = identityStats();
+    if (identity.id && identity.items.length) {
+      const checkSet = new Set(identity.checked);
+      lines.push("", style === "md" ? `## ${L("identityTitle")}` : L("identityTitle"), `${L("identityIntro").replace("{identity}", IDENTITY_LABELS[identity.id][lang])}`);
+      identity.items.forEach((item, index) => lines.push(`- [${checkSet.has(index) ? "x" : " "}] ${item[lang]}`));
+    }
     lines.push("", L("summaryNote"));
     return lines.join("\n");
   }
@@ -560,6 +671,7 @@
     renderNext(steps);
     renderOverview();
     renderSteps(steps);
+    renderIdentity();
     if (printSummaryEl) printSummaryEl.textContent = buildSummaryText("txt");
   }
 
