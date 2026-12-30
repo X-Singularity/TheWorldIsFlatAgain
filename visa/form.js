@@ -729,6 +729,7 @@
 
   function downloadFile(filename, text, mime) {
     const blob = new Blob([text], { type: mime });
+    if (window.TWIFAShare) { window.TWIFAShare.saveBlob(filename, blob); return; }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
