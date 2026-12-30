@@ -57,6 +57,7 @@
     copyFailed: { zh: "复制失败，请手动选择文本。", en: "Copy failed; select the text manually." },
     exported: { zh: "已导出申请状态摘要。", en: "Application summary exported." },
     exportedIcs: { zh: "已导出日历文件（.ics）。", en: "Calendar file (.ics) exported." },
+    exportedAllIcs: { zh: "已导出全部申请的日历文件（.ics）。", en: "Calendar file (.ics) for all applications exported." },
     icsEmpty: { zh: "还没有可导出的日期；请先填写预约/递交/补件/出结果日期。", en: "No dates to export yet; add an appointment, submission, deadline or decision date first." },
     icsUnavailable: { zh: "日历导出组件不可用。", en: "Calendar export helper is unavailable." },
     noRecord: { zh: "尚未记录这个目的地的申请状态；选择阶段或填写日期后会自动保存到本浏览器。", en: "No application status recorded for this destination yet; choose a stage or enter dates to save locally." },
@@ -487,7 +488,7 @@
     const add = (kind, date, labelKey, description) => {
       if (!parseDate(date)) return;
       events.push({
-        uid: `status-${state.dest}-${kind}@theworldisflatagain`,
+        uid: `status-${guide ? guide.id : state.dest}-${kind}@theworldisflatagain`,
         date,
         summary: `${L(labelKey)} — ${title}`,
         description: description || "",
@@ -522,6 +523,33 @@
     }
     downloadFile(`application-status-${state.dest}.ics`, ics, "text/calendar;charset=utf-8");
     setMessage(L("exportedIcs"), true);
+  }
+
+  function exportAllIcs() {
+    if (!window.TWIFATimelineIcs) {
+      setMessage(L("icsUnavailable"), true);
+      return;
+    }
+    const events = [];
+    for (const guide of state.guides) {
+      const record = state.records[guide.id];
+      if (!record) continue;
+      events.push(...buildIcsEvents(record, guide));
+    }
+    if (!events.length) {
+      setMessage(L("icsEmpty"), true);
+      return;
+    }
+    const ics = window.TWIFATimelineIcs.build({
+      name: `${L("summaryTitle")} — All applications`,
+      events,
+    });
+    if (!ics) {
+      setMessage(L("icsEmpty"), true);
+      return;
+    }
+    downloadFile("application-status-all.ics", ics, "text/calendar;charset=utf-8");
+    setMessage(L("exportedAllIcs"), true);
   }
 
   function updateRecordField(key, value) {
@@ -582,12 +610,14 @@
   const exportTxtBtn = document.getElementById("status-export-txt");
   const exportMdBtn = document.getElementById("status-export-md");
   const exportIcsBtn = document.getElementById("status-export-ics");
+  const exportAllIcsBtn = document.getElementById("status-export-all-ics");
   const printBtn = document.getElementById("status-print");
   const clearBtn = document.getElementById("status-clear");
   if (copyBtn) copyBtn.addEventListener("click", () => copyText(buildSummaryText("txt")));
   if (exportTxtBtn) exportTxtBtn.addEventListener("click", () => exportSummary("txt"));
   if (exportMdBtn) exportMdBtn.addEventListener("click", () => exportSummary("md"));
   if (exportIcsBtn) exportIcsBtn.addEventListener("click", exportIcs);
+  if (exportAllIcsBtn) exportAllIcsBtn.addEventListener("click", exportAllIcs);
   if (printBtn) printBtn.addEventListener("click", () => window.print());
   if (clearBtn) clearBtn.addEventListener("click", clearCurrent);
 
