@@ -24,6 +24,8 @@ xcodebuild -exportArchive -archivePath build/yiqianbao.xcarchive \
 - Team: `55VBBRKTDV`
 - Marketing version: `1.0.0`
 - `www/` contains the bundled app assets; `www/index.html` redirects to `www/yqbao/index.html`.
+- `www/` is synced from the latest assembled site via `scripts/sync_web.py`; rebuild the site before building the iOS app.
+- In the native shell, exported JSON/PDF/text files use the iOS share sheet when Web Share file sharing is available, with normal browser download as fallback.
 - `ios/App/App/Info.plist` includes camera/photo library usage descriptions for the local scan tool.
 - The app icon is generated from `yqbao/icons/icon-512.png`.
 
