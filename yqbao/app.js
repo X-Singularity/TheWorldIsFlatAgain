@@ -98,6 +98,8 @@
     docs: T("材料", "Documents"),
     official: T("官方入口", "Official links"),
     chinaOffices: T("中国大陆使领馆/签证申请中心", "Embassies, consulates & visa centres in mainland China"),
+    chinaOfficesVerified: T("核验日期", "Addresses checked"),
+    chinaOfficesReport: T("地址有误？提交反馈", "Report an address issue"),
     types: T("常见签证类型", "Visa types"),
     documents: T("材料清单", "Document checklist"),
     timeline: T("办理时间线", "Timeline planner"),
@@ -1064,6 +1066,7 @@
     const sec = section(t("chinaOffices"));
     const note = pick(data, "note");
     if (note) sec.append(el("p", "section-sub", note));
+    if (data.verified) sec.append(el("p", "section-sub", `${t("chinaOfficesVerified")}: ${data.verified}`));
     const list = el("div", "office-list");
     for (const office of offices) {
       const card = el("div", "office-item");
@@ -1087,6 +1090,13 @@
       list.append(card);
     }
     sec.append(list);
+    const issueTitle = encodeURIComponent(`Visa office address feedback: ${guideTitle(guide)}`);
+    const issueBody = encodeURIComponent(`Guide: ${guide.id}\nPlease describe the incorrect or outdated office address and include the official source if possible:`);
+    const report = el("a", "office-source", `${t("chinaOfficesReport")} ↗`);
+    report.href = `${REPO_URL}/issues/new?title=${issueTitle}&body=${issueBody}`;
+    report.target = "_blank";
+    report.rel = "noopener noreferrer";
+    sec.append(report);
     return sec;
   }
 

@@ -115,6 +115,7 @@ class VisaGuideDataTest(unittest.TestCase):
             offices = g.get("china_offices")
             if offices:
                 self.assertTrue(offices.get("note_zh") and offices.get("note_en"), rid)
+                self.assertTrue(offices.get("verified"), rid)
                 self.assertTrue(offices.get("offices"), rid)
                 for office in offices["offices"]:
                     for key in ("city_zh", "city_en", "name_zh", "name_en",
@@ -424,6 +425,7 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("renderAppointment", visa_js)
         self.assertIn("renderChinaOffices", visa_js)
         self.assertIn("china_offices", visa_js)
+        self.assertIn("chinaOfficeReportUrl", visa_js)
         self.assertIn("source_url", visa_js)
         self.assertIn("extended-item", visa_js)
         self.assertIn("buildToc", visa_js)
