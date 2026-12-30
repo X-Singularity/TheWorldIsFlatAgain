@@ -97,6 +97,7 @@
     planned: T("计划日期", "Target date"),
     docs: T("材料", "Documents"),
     official: T("官方入口", "Official links"),
+    chinaOffices: T("中国大陆使领馆/签证申请中心", "Embassies, consulates & visa centres in mainland China"),
     types: T("常见签证类型", "Visa types"),
     documents: T("材料清单", "Document checklist"),
     timeline: T("办理时间线", "Timeline planner"),
@@ -1056,6 +1057,39 @@
     renderCompareBar();
   }
 
+  function renderChinaOffices(guide) {
+    const data = guide.china_offices;
+    const offices = data && Array.isArray(data.offices) ? data.offices : [];
+    if (!offices.length) return null;
+    const sec = section(t("chinaOffices"));
+    const note = pick(data, "note");
+    if (note) sec.append(el("p", "section-sub", note));
+    const list = el("div", "office-list");
+    for (const office of offices) {
+      const card = el("div", "office-item");
+      const top = el("div", "office-top");
+      const city = pick(office, "city");
+      const type = pick(office, "type");
+      if (city) top.append(el("span", "office-city", city));
+      if (type) top.append(el("span", "office-type", type));
+      card.append(top);
+      const name = pick(office, "name");
+      if (name) card.append(el("strong", "", name));
+      const address = pick(office, "address");
+      if (address) card.append(el("p", "office-address", address));
+      if (office.url) {
+        const a = el("a", "office-source", `${t("official")} ↗`);
+        a.href = office.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        card.append(a);
+      }
+      list.append(card);
+    }
+    sec.append(list);
+    return sec;
+  }
+
   function renderGuide(guideId) {
     view.textContent = "";
     const guide = guideById(guideId);
@@ -1111,6 +1145,9 @@
       sec.append(chips);
       wrap.append(sec);
     }
+
+    const officesSec = renderChinaOffices(guide);
+    if (officesSec) wrap.append(officesSec);
 
     if ((guide.types || []).length) {
       const sec = section(t("types"));

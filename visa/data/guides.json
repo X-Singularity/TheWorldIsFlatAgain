@@ -384,6 +384,67 @@
         "notes_zh": "按长期居住地选择领区；如近期更换居住地或属于特殊类别，按官方说明确认能否跨区或免面谈；预约名额会动态变化。",
         "notes_en": "Choose the district of your long-term residence; if you recently moved or have a special category, confirm cross-district or waiver rules officially; appointment slots change dynamically."
       },
+      "china_offices": {
+        "note_zh": "美国非移民签证面谈通常在北京、上海、广州、沈阳或武汉使领馆办理；各馆辖区、是否开放面谈及预约名额以 ustraveldocs 预约系统为准。",
+        "note_en": "U.S. nonimmigrant visa interviews are generally handled in Beijing, Shanghai, Guangzhou, Shenyang or Wuhan; check ustraveldocs for districts, openings and appointments.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "美国驻华大使馆",
+            "name_en": "U.S. Embassy Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区安家楼路55号 100600",
+            "address_en": "No. 55 Anjialou Road, Chaoyang District, Beijing 100600",
+            "url": "https://china.usembassy-china.org.cn/embassy-consulates/beijing/"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "美国驻上海总领事馆",
+            "name_en": "U.S. Consulate General Shanghai",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "上海市静安区南京西路1038号梅龙镇广场9楼 200041",
+            "address_en": "9th Floor, Westgate Mall, No. 1038 West Nanjing Road, Jing'an District, Shanghai 200041",
+            "url": "https://china.usembassy-china.org.cn/embassy-consulates/shanghai/"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "美国驻广州总领事馆",
+            "name_en": "U.S. Consulate General Guangzhou",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "广东省广州市天河区珠江新城华就路43号",
+            "address_en": "No. 43 Huajiu Road, Zhujiang New Town, Tianhe District, Guangzhou, Guangdong",
+            "url": "https://china.usembassy-china.org.cn/embassy-consulates/guangzhou"
+          },
+          {
+            "city_zh": "沈阳",
+            "city_en": "Shenyang",
+            "name_zh": "美国驻沈阳总领事馆",
+            "name_en": "U.S. Consulate General Shenyang",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "辽宁省沈阳市沈河区青年大街185号茂业天地购物中心5楼",
+            "address_en": "5th Floor, Maoye Tiandi Shopping Center, No. 185 Qingnian Avenue, Shenhe District, Shenyang, Liaoning",
+            "url": "https://china.usembassy-china.org.cn/embassy-consulates/shenyang/"
+          },
+          {
+            "city_zh": "武汉",
+            "city_en": "Wuhan",
+            "name_zh": "美国驻武汉总领事馆",
+            "name_en": "U.S. Consulate General Wuhan",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "湖北省武汉市江岸区新华路396号民生银行大厦6楼 430015",
+            "address_en": "6th Floor, Minsheng Bank Building, No. 396 Xinhua Road, Jiang'an District, Wuhan, Hubei 430015",
+            "url": "https://china.usembassy-china.org.cn/embassy-consulates/wuhan/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -1435,6 +1496,56 @@
         "notes_zh": "签证中心城市、服务费和预约方式可能调整；以 IRCC 账户消息和 VFS 官网为准；旅游签证通常在线申请，不需要面谈。",
         "notes_en": "Visa-centre cities, service fees and booking methods can change; follow IRCC account messages and VFS; visitor visas are usually applied for online without an interview."
       },
+      "china_offices": {
+        "note_zh": "加拿大签证申请中心（VFS Global）主要受理生物信息采集和护照递送；签证申请仍以 IRCC 在线递交为主，中心名单和地址以 VFS 官网为准。",
+        "note_en": "Canada Visa Application Centres (VFS Global) mainly handle biometrics and passport delivery; applications are submitted online through IRCC. Check VFS for the full centre list.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "加拿大签证申请中心（北京）",
+            "name_en": "Canada Visa Application Centre — Beijing",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "北京市朝阳区光华路9号光华路SOHO二期B1层西门 100020",
+            "address_en": "Guanghua Lu SOHO II, West Gate, Floor B1, No. 9 Guanghua Lu, Chaoyang District, Beijing 100020",
+            "url": "https://visa.vfsglobal.com/chn/zh/can/attend-centre/beijing"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "加拿大签证申请中心（上海）",
+            "name_en": "Canada Visa Application Centre — Shanghai",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "上海市黄浦区四川中路213号久事商务大厦2楼 200002",
+            "address_en": "2/F, Jiushi Commercial Building, 213 Middle Sichuan Road, Huangpu District, Shanghai 200002",
+            "url": "https://visa.vfsglobal.com/chn/zh/can/attend-centre/shanghai"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "加拿大签证申请中心（广州）",
+            "name_en": "Canada Visa Application Centre — Guangzhou",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "广东省广州市海珠区琶洲大道78号广铝国际中心8楼803室 510308",
+            "address_en": "GAL Tower, 8F, Rm. 803, No. 78 Pazhou Avenue, Haizhu District, Guangzhou, Guangdong 510308",
+            "url": "https://visa.vfsglobal.com/chn/zh/can/attend-centre/guangzhou"
+          },
+          {
+            "city_zh": "重庆",
+            "city_en": "Chongqing",
+            "name_zh": "加拿大签证申请中心（重庆）",
+            "name_en": "Canada Visa Application Centre — Chongqing",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "重庆市渝中区民生路235号供销大集保利国际中心30楼 400010",
+            "address_en": "30F, CCOOP International Centre, No. 235 Minsheng Road, Yuzhong District, Chongqing 400010",
+            "url": "https://visa.vfsglobal.com/chn/zh/can/attend-centre/chongqing"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -1752,6 +1863,78 @@
         "booking_en": "Complete the form, pay and book a visa centre on GOV.UK; attend for biometrics and required passport/documents, with priority services where offered.",
         "notes_zh": "领区和中心安排会调整，预约前核对 GOV.UK；eVisa/BRP 等身份证明流程按官方通知办理。",
         "notes_en": "Districts and centres change; check GOV.UK before booking. Follow official notices for eVisa/BRP and other status-proving steps."
+      },
+      "china_offices": {
+        "note_zh": "英国签证申请中心（VFS Global）按领区采集生物信息并接收护照/材料；先在 GOV.UK 在线申请并预约，具体中心和服务以 VFS 官网为准。",
+        "note_en": "UK visa application centres (VFS Global) collect biometrics and receive passports/documents by consular district; apply and book on GOV.UK first and confirm details with VFS.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "英国签证申请中心（北京）",
+            "name_en": "UK Visa Application Centre — Beijing",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "北京市朝阳区光华路9号光华路SOHO二期B1层西门 100020",
+            "address_en": "West Gate, Floor B1, Guanghua Lu SOHO II, No. 9 Guanghua Lu, Chaoyang District, Beijing 100020",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/beijing"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "英国签证申请中心（上海）",
+            "name_en": "UK Visa Application Centre — Shanghai",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "上海市黄浦区四川中路213号久事商务大厦2楼 200002",
+            "address_en": "2/F, Jiushi Commercial Building, 213 Middle Sichuan Road, Huangpu District, Shanghai 200002",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/shanghai"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "英国签证申请中心（广州）",
+            "name_en": "UK Visa Application Centre — Guangzhou",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "广东省广州市海珠区琶洲大道78号广铝国际中心8楼",
+            "address_en": "8th Floor, GAL Tower, No. 78 Pazhou Avenue, Haizhu District, Guangzhou",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/guangzhou"
+          },
+          {
+            "city_zh": "成都",
+            "city_en": "Chengdu",
+            "name_zh": "英国签证申请中心（成都）",
+            "name_en": "UK Visa Application Centre — Chengdu",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "四川省成都市锦江区东御街19号茂业广场A座32层3206室 610011",
+            "address_en": "Room 3206, 32F, Block A, Maoye Plaza, No. 19 Dongyu Street, Jinjiang District, Chengdu, Sichuan 610011",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/Chengdu"
+          },
+          {
+            "city_zh": "重庆",
+            "city_en": "Chongqing",
+            "name_zh": "英国签证申请中心（重庆）",
+            "name_en": "UK Visa Application Centre — Chongqing",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "重庆市渝中区民生路235号供销大集保利国际中心31楼31-C室",
+            "address_en": "Room 31-C, 31st Floor, CCOOP Poly International Centre, No. 235 Minsheng Road, Yuzhong District, Chongqing",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/chongqing"
+          },
+          {
+            "city_zh": "沈阳",
+            "city_en": "Shenyang",
+            "name_zh": "英国签证申请中心（沈阳）",
+            "name_en": "UK Visa Application Centre — Shenyang",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "辽宁省沈阳市和平区南京北街272号北约客置地广场5层",
+            "address_en": "5F, North York Landmark Plaza, No. 272 Nanjing North Street, Heping District, Shenyang, Liaoning",
+            "url": "https://visa.vfsglobal.com/chn/en/gbr/attend-centre/Shenyang"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -2357,6 +2540,78 @@
         "notes_zh": "不同国家的预约平台、领区划分和预约窗口不同；跨区递交可能不被接受，以目的国使领馆/签证中心官网为准。",
         "notes_en": "Booking platforms, districts and windows differ by country; cross-district submissions may not be accepted—follow the destination mission/centre website."
       },
+      "china_offices": {
+        "note_zh": "申根签证按主要目的地国递交；以下为部分主要目的国驻华使馆/领事地址示例（北京），实际签证申请中心地址、领区和预约以目的国官方入口为准。",
+        "note_en": "Schengen visa applications go to the main destination country; below are sample addresses of selected main destination-country missions in Beijing. Confirm the visa-centre address, district and booking with the destination country's official portal.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "法国驻华大使馆",
+            "name_en": "Embassy of France in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区天泽路60号 100600",
+            "address_en": "No. 60 Tianze Road, Chaoyang District, Beijing 100600",
+            "url": "https://cn.ambafrance.org/"
+          },
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "德国驻华大使馆",
+            "name_en": "Embassy of Germany in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东直门外大街17号 100600",
+            "address_en": "No. 17 Dongzhimenwai Dajie, Chaoyang District, Beijing 100600",
+            "url": "https://china.diplo.de/cn-zh"
+          },
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "意大利驻华大使馆",
+            "name_en": "Embassy of Italy in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯东二街2号 100600",
+            "address_en": "No. 2 Sanlitun Dong'Erjie, Chaoyang District, Beijing 100600",
+            "url": "https://ambpechino.esteri.it/zh/"
+          },
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "西班牙驻华大使馆领事处",
+            "name_en": "Consular Section, Embassy of Spain in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯东四街9号 100600",
+            "address_en": "No. 9 Dongsi Street, Sanlitun, Chaoyang District, Beijing 100600",
+            "url": "https://www.exteriores.gob.es/en/Paginas/index.aspx"
+          },
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "荷兰驻华大使馆",
+            "name_en": "Embassy of the Netherlands in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区亮马河南路4号 100600",
+            "address_en": "No. 4 Liangmahe Nanlu, Chaoyang District, Beijing 100600",
+            "url": "https://www.netherlandsworldwide.nl/"
+          },
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "瑞士驻华大使馆",
+            "name_en": "Embassy of Switzerland in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯东五街3号 100600",
+            "address_en": "No. 3 Sanlitun Dongwujie, Chaoyang District, Beijing 100600",
+            "url": "https://www.eda.admin.ch/eda/en/fdfa/visa.html"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -2673,6 +2928,56 @@
         "booking_en": "Create an ImmiAccount, complete the application, upload documents and pay; if biometrics or medicals are requested, book the designated location as instructed.",
         "notes_zh": "在线申请不按城市领区选择，但生物信息/体检地点按通知；以 ImmiAccount 消息和 Home Affairs 官网为准。",
         "notes_en": "Online applications are not assigned by city district, but biometrics/medical locations follow notices; use ImmiAccount messages and the Home Affairs website."
+      },
+      "china_offices": {
+        "note_zh": "澳大利亚签证主要通过 ImmiAccount 在线递交；生物信息采集、体检等按内政部通知到指定中心办理。以下为澳大利亚驻华使领馆地址，签证中心/生物信息点以官方通知为准。",
+        "note_en": "Australian visas are mainly applied for online through ImmiAccount; biometrics and health checks are completed at designated centres as instructed. Below are Australian missions in China; confirm visa-centre/biometrics locations in the official notice.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "澳大利亚驻华大使馆",
+            "name_en": "Australian Embassy Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东直门外大街21号 100600",
+            "address_en": "21 Dongzhimenwai Dajie, Chaoyang District, Beijing 100600",
+            "url": "https://china.embassy.gov.au/bjng/Contact.html"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "澳大利亚驻上海总领事馆",
+            "name_en": "Australian Consulate-General Shanghai",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "上海市静安区南京西路1168号中信泰富广场22楼 200041",
+            "address_en": "Level 22, CITIC Square, 1168 Nanjing Road West, Shanghai 200041",
+            "url": "https://shanghai.china.embassy.gov.au/"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "澳大利亚驻广州总领事馆",
+            "name_en": "Australian Consulate-General Guangzhou",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "广东省广州市天河区珠江新城临江大道3号发展中心12楼 510623",
+            "address_en": "Level 12, Development Centre, No. 3 Linjiang Road, Zhujiang New City, Guangzhou 510623",
+            "url": "https://guangzhou.china.embassy.gov.au/gzho/contact-us.html"
+          },
+          {
+            "city_zh": "成都",
+            "city_en": "Chengdu",
+            "name_zh": "澳大利亚驻成都总领事馆",
+            "name_en": "Australian Consulate-General Chengdu",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "四川省成都市锦江区东御街18号百扬大厦27楼",
+            "address_en": "Floor 27, Square One, 18 Dongyu Street, Jinjiang District, Chengdu",
+            "url": "https://chengdu.china.embassy.gov.au/cxdu/contact-us.html"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -2992,6 +3297,56 @@
         "notes_zh": "在线系统为主，签证中心和服务费以 INZ 官网最新列表为准；提交前确认签证类别和材料清单。",
         "notes_en": "Online is the main channel; check INZ for current centres and service fees, and confirm the visa category and checklist before submitting."
       },
+      "china_offices": {
+        "note_zh": "新西兰签证以在线申请为主；如需签证中心服务，以下为 INZ 官网列出的中国签证申请中心地址，预约和材料要求按 INZ/VFS 官方说明办理。",
+        "note_en": "New Zealand visas are mainly applied for online; where a visa application centre is needed, these are the China centres listed by INZ. Follow INZ/VFS instructions for appointments and documents.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "新西兰签证申请中心（北京）",
+            "name_en": "New Zealand Visa Application Centre — Beijing",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "北京市东城区东水井胡同5号北京INN 2号楼A座9层A区901-919室 100010",
+            "address_en": "Beijing Inn, A901-919, A zone, 9th floor, Building A, Second group, No. 5 Dongshuijing Alley, Dongcheng District, Beijing 100010",
+            "url": "https://www.immigration.govt.nz/contact-us/offices-outside-of-new-zealand-visa-application-centres/"
+          },
+          {
+            "city_zh": "成都",
+            "city_en": "Chengdu",
+            "name_zh": "新西兰签证申请中心（成都）",
+            "name_en": "New Zealand Visa Application Centre — Chengdu",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "四川省成都市锦江区东御街19号茂业广场34楼3205A室",
+            "address_en": "Room 3205A, 34F, No. 19 Maoye Plaza, Dongyu Street, Jinjiang District, Chengdu",
+            "url": "https://www.immigration.govt.nz/contact-us/offices-outside-of-new-zealand-visa-application-centres/"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "新西兰签证申请中心（广州）",
+            "name_en": "New Zealand Visa Application Centre — Guangzhou",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "广东省广州市海珠区琶洲大道78号8楼804室",
+            "address_en": "Room 804, 8th floor, No. 78 Pazhou Avenue, Haizhu District, Guangzhou, Guangdong",
+            "url": "https://www.immigration.govt.nz/contact-us/offices-outside-of-new-zealand-visa-application-centres/"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "新西兰签证申请中心（上海）",
+            "name_en": "New Zealand Visa Application Centre — Shanghai",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "上海市黄浦区四川中路213号久事商务大厦3楼 200002",
+            "address_en": "3F, Jiushi Commercial Building, No. 213 Middle Sichuan Road, Huangpu District, Shanghai 200002",
+            "url": "https://www.immigration.govt.nz/contact-us/offices-outside-of-new-zealand-visa-application-centres/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -3310,6 +3665,67 @@
         "notes_zh": "各领区代办机构名单与受理范围不同，不要向非指定机构递交；签证申请不等于在留资格。",
         "notes_en": "Designated agencies and acceptance scope differ by district—do not use non-designated agents; a visa application is not the same as status of residence."
       },
+      "china_offices": {
+        "note_zh": "日本签证按长期居住地所属领区向日本驻华使领馆或指定代办机构申请；使领馆地址以各馆官网为准。",
+        "note_en": "Japan visas are handled by the Japanese mission for your consular district or its designated agency; confirm addresses on each mission's official site.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "日本国驻华大使馆",
+            "name_en": "Embassy of Japan in China",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区亮马桥东街1号 100600",
+            "address_en": "No. 1 Liangmaqiao Dongjie, Chaoyang District, Beijing 100600",
+            "url": "https://www.cn.emb-japan.go.jp/"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "日本国驻上海总领事馆",
+            "name_en": "Consulate-General of Japan in Shanghai",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "上海市长宁区万山路8号 200336",
+            "address_en": "No. 8 Wanshan Road, Changning District, Shanghai 200336",
+            "url": "https://www.shanghai.cn.emb-japan.go.jp/"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "日本国驻广州总领事馆",
+            "name_en": "Consulate-General of Japan in Guangzhou",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "广东省广州市越秀区环市东路368号花园大厦1-3楼",
+            "address_en": "1-3F, Garden Tower, 368 Huanshi Dong Road, Yuexiu District, Guangzhou, Guangdong",
+            "url": "https://www.guangzhou.cn.emb-japan.go.jp/"
+          },
+          {
+            "city_zh": "沈阳",
+            "city_en": "Shenyang",
+            "name_zh": "日本国驻沈阳总领事馆",
+            "name_en": "Consulate-General of Japan in Shenyang",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "辽宁省沈阳市和平区十四纬路50号 110003",
+            "address_en": "No. 50 Shisiwei Road, Heping District, Shenyang, Liaoning 110003",
+            "url": "https://www.shenyang.cn.emb-japan.go.jp/"
+          },
+          {
+            "city_zh": "重庆",
+            "city_en": "Chongqing",
+            "name_zh": "日本国驻重庆总领事馆",
+            "name_en": "Consulate-General of Japan in Chongqing",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "重庆市渝中区民族路188号环球金融中心42楼",
+            "address_en": "42F, Chongqing World Financial Center, 188 Minzu Road, Yuzhong District, Chongqing",
+            "url": "https://www.chongqing.cn.emb-japan.go.jp/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -3626,6 +4042,78 @@
         "booking_en": "Check the visa centre/mission website for appointment methods, hours and documents; some categories need prior Korean-side recognition/invitation documents.",
         "notes_zh": "领区、签证申请中心和预约要求可能调整；以使领馆/签证中心最新公告为准，警惕非官方代办。",
         "notes_en": "Districts, centres and appointment rules may change; follow mission/centre notices and avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "韩国签证按领区向韩国驻华使领馆或大韩民国签证申请中心递交；部分类别需预约或通过指定代办机构，具体以使领馆/签证中心公告为准。",
+        "note_en": "South Korea visas are submitted to the Korean mission or Korea Visa Application Centre for your district; some categories require appointments or designated agencies—follow official notices.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "大韩民国驻华大使馆",
+            "name_en": "Embassy of the Republic of Korea in China",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东方东路20号 100600",
+            "address_en": "No. 20 Dongfang Donglu, Chaoyang District, Beijing 100600",
+            "url": "https://overseas.mofa.go.kr/cn-zh/index.do"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "大韩民国驻上海总领事馆",
+            "name_en": "Consulate-General of the Republic of Korea in Shanghai",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "上海市长宁区万山路60号",
+            "address_en": "No. 60 Wanshan Road, Changning District, Shanghai",
+            "url": "https://overseas.mofa.go.kr/cn-zh/index.do"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "大韩民国驻广州总领事馆",
+            "name_en": "Consulate-General of the Republic of Korea in Guangzhou",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "广东省广州市海珠区赤岗领事馆区友邻三路18号",
+            "address_en": "18 Youlin San Road, Haizhu District, Guangzhou, Guangdong",
+            "url": "https://overseas.mofa.go.kr/cn-zh/index.do"
+          },
+          {
+            "city_zh": "沈阳",
+            "city_en": "Shenyang",
+            "name_zh": "大韩民国驻沈阳总领事馆",
+            "name_en": "Consulate-General of the Republic of Korea in Shenyang",
+            "type_zh": "总领事馆",
+            "type_en": "Consulate General",
+            "address_zh": "辽宁省沈阳市和平区南十三纬路37号 110003",
+            "address_en": "37 Nan Shisanwei Road, Heping District, Shenyang, Liaoning 110003",
+            "url": "https://overseas.mofa.go.kr/cn-zh/index.do"
+          },
+          {
+            "city_zh": "上海",
+            "city_en": "Shanghai",
+            "name_zh": "大韩民国签证申请中心（上海中心）",
+            "name_en": "Korea Visa Application Centre — Shanghai",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "上海市长宁区仙霞路99号尚嘉中心办公楼31层",
+            "address_en": "31F, L'Avenue, No. 99 Xianxia Road, Changning District, Shanghai",
+            "url": "https://www.visaforkorea-sh.com/"
+          },
+          {
+            "city_zh": "广州",
+            "city_en": "Guangzhou",
+            "name_zh": "大韩民国签证申请中心（广州中心）",
+            "name_en": "Korea Visa Application Centre — Guangzhou",
+            "type_zh": "签证申请中心",
+            "type_en": "Visa Application Centre",
+            "address_zh": "广东省广州市天河区珠江东路28号越秀金融大厦14层09-16单元",
+            "address_en": "Rooms 09-16, 14F, Yuexiu Financial Tower, No. 28 Zhujiang East Road, Tianhe District, Guangzhou",
+            "url": "https://www.visaforkorea-gz.com/"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -4085,6 +4573,23 @@
         "notes_zh": "新加坡不按使领馆领区递交签证申请；警惕非官方代办；以 ICA/MOM 官网为准。",
         "notes_en": "Singapore does not use consular-district visa submission; avoid unofficial agents and follow ICA/MOM official sites."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "新加坡驻华大使馆",
+            "name_en": "Embassy of the Republic of Singapore",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区建国门外秀水北街1号 100600",
+            "address_en": "No. 1 Xiu Shui Bei Jie, Jianguomenwai, Chaoyang District, Beijing 100600",
+            "url": "https://www.mfa.gov.sg/"
+          }
+        ]
+      },
       "tags": [
         "study",
         "work",
@@ -4499,6 +5004,23 @@
         "notes_zh": "官方平台、注册流程和入境要求可能调整；以马来西亚移民局、Visa 系统和 Education Malaysia 最新说明为准。",
         "notes_en": "Official platforms, registration and entry rules can change; follow the Immigration Department, eVisa and Education Malaysia notices."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "马来西亚驻华大使馆",
+            "name_en": "Embassy of Malaysia in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区亮马桥北街2号 100600",
+            "address_en": "No. 2 Liangmaqiao Beijie, Chaoyang District, Beijing 100600",
+            "url": "https://www.kln.gov.my/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -4702,6 +5224,23 @@
         "notes_zh": "各领区使领馆和电子签证适用范围可能不同；以泰国外交部、Thai e-Visa 和使领馆最新说明为准。",
         "notes_en": "Mission districts and e-Visa availability can differ; follow the Thai MFA, Thai e-Visa and mission notices."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "泰王国驻华大使馆",
+            "name_en": "Royal Thai Embassy in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区光华路21号 100600",
+            "address_en": "No. 21 Guanghua Lu, Chaoyang District, Beijing 100600",
+            "url": "https://thaiembbeij.org/cn/embassy/address-map/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -4904,6 +5443,23 @@
         "booking_en": "Apply through the UAE portal/official eVisa channel or via the airline/hotel/employer/sponsor; keep the visa/permit and reference number.",
         "notes_zh": "不同酋长国和类别由 GDRFA Dubai 或 ICP 等办理；以阿联酋政府门户和官方渠道为准，警惕非官方代办。",
         "notes_en": "Emirates and categories use GDRFA Dubai or ICP channels; follow the UAE portal and official channels and avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "阿拉伯联合酋长国驻华大使馆",
+            "name_en": "Embassy of the United Arab Emirates in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东方东路22号亮马桥外交公寓LA10-04 100600",
+            "address_en": "LA 10-04, Liangmaqiao Diplomatic Residence Compound, No. 22 Dongfang Donglu, Chaoyang District, Beijing 100600",
+            "url": "https://www.mofa.gov.ae/"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -5126,6 +5682,23 @@
         "notes_zh": "核对网站域名是否为官方 e-Visa 门户；不同签证类别、入境口岸和居留许可由移民局系统办理，警惕非官方代办。",
         "notes_en": "Verify that the site is the official e-Visa portal; categories, entry ports and residence permits are handled in the immigration system—avoid unofficial agents."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "印度尼西亚共和国驻华大使馆",
+            "name_en": "Embassy of the Republic of Indonesia in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东直门外大街4号 100600",
+            "address_en": "No. 4 Dongzhimenwai Dajie, Chaoyang District, Beijing 100600",
+            "url": "https://kemlu.go.id/beijing/en"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -5346,6 +5919,23 @@
         "booking_en": "Eligible applicants submit and pay online at evisa.gov.vn; other cases follow mission appointments or the official school/employer/sponsor process, keeping approvals and payment receipts.",
         "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "越南社会主义共和国驻华大使馆",
+            "name_en": "Embassy of the Socialist Republic of Viet Nam in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区建国门外光华路32号 100600",
+            "address_en": "No. 32 Guanghua Lu, Jianguomenwai, Chaoyang District, Beijing 100600",
+            "url": "https://mofa.gov.vn/"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -5568,6 +6158,23 @@
         "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "菲律宾共和国驻华大使馆",
+            "name_en": "Embassy of the Republic of the Philippines in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区建国门外秀水北街23号 100600",
+            "address_en": "23 Xiu Shui Bei Jie, Jianguomenwai, Chaoyang District, Beijing 100600",
+            "url": "https://beijingpe.dfa.gov.ph/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -5788,6 +6395,23 @@
         "booking_en": "Eligible applicants submit and pay online at evisa.gov.tr; other categories follow mission appointments and visa-centre procedures, keeping reference numbers, approvals and payment receipts.",
         "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准上的姓名、护照号、有效期和停留期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, validity and stay; avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "土耳其共和国驻华大使馆",
+            "name_en": "Embassy of the Republic of Türkiye in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯东五街9号 100600",
+            "address_en": "No. 9 Dongwujie, Sanlitun, Chaoyang District, Beijing 100600",
+            "url": "https://www.mfa.gov.tr/default.en.mfa"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -6010,6 +6634,23 @@
         "notes_zh": "核对网站是否为官方 e-Visa 门户，检查批准函上的姓名、护照号、入境口岸和有效期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official e-Visa portal and check the approval's name, passport number, entry port and validity; avoid unofficial agents."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "柬埔寨王国驻华大使馆",
+            "name_en": "Royal Embassy of Cambodia in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区东直门外大街9号 100600",
+            "address_en": "No. 9 Dongzhimenwai Dajie, Chaoyang District, Beijing 100600",
+            "url": "https://www.mfaic.gov.kh/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -6230,6 +6871,23 @@
         "booking_en": "Eligible applicants submit and pay online at eta.gov.lk; other categories follow mission appointments and procedures, with study/work/family cases adding documents per school, employer or sponsor guidance, keeping approvals and receipts.",
         "notes_zh": "核对网站是否为官方 ETA 门户，检查批准上的姓名、护照号、有效期、入境口岸和停留期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official ETA portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "斯里兰卡民主社会主义共和国驻华大使馆",
+            "name_en": "Embassy of the Democratic Socialist Republic of Sri Lanka in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区建国门外建华路3号 100600",
+            "address_en": "No. 3 Jianhua Lu, Jianguomenwai, Chaoyang District, Beijing 100600",
+            "url": "https://www.mfa.gov.lk/"
+          }
+        ]
       },
       "tags": [
         "visit",
@@ -6452,6 +7110,23 @@
         "notes_zh": "核对网站是否为官方移民局/IMUGA 域名，检查姓名、护照号、有效期、入境口岸、停留期和酒店/岛屿住宿信息；警惕非官方代办。",
         "notes_en": "Confirm the site is an official Immigration/IMUGA domain and check name, passport number, validity, entry port, stay and hotel/island accommodation; avoid unofficial agents."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "马尔代夫共和国驻华大使馆",
+            "name_en": "Embassy of the Republic of Maldives in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区建外秀水街1号建外外交公寓1-5-31 100600",
+            "address_en": "1-5-31, Jianguomenwai Diplomatic Compound, No. 1 Jianwai Xiushui Street, Chaoyang District, Beijing 100600",
+            "url": "https://cn.mdvmission.gov.mv/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -6673,6 +7348,23 @@
         "notes_zh": "核对网站是否为尼泊尔移民局官方域名，检查签证上的姓名、护照号、有效期、入境次数和停留期；徒步/登山许可与签证分开核对，警惕非官方代办。",
         "notes_en": "Confirm the site is an official Department of Immigration domain and check the visa's name, passport number, validity, entries and stay; check trekking/mountaineering permits separately from the visa and avoid unofficial agents."
       },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "尼泊尔驻华大使馆",
+            "name_en": "Embassy of Nepal in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯路西六街1号 100600",
+            "address_en": "No. 1 Xiliujie, Sanlitun Lu, Chaoyang District, Beijing 100600",
+            "url": "https://www.nepalembassy.org.cn/"
+          }
+        ]
+      },
       "tags": [
         "visit",
         "study",
@@ -6893,6 +7585,23 @@
         "booking_en": "Eligible travellers submit and pay online at laoevisa.gov.la or obtain a visa on arrival at designated ports; other categories follow mission/Immigration appointments and procedures, with study/work/family cases adding documents per school, employer or sponsor guidance, keeping approvals and receipts.",
         "notes_zh": "核对网站是否为老挝官方 e-Visa 门户，检查批准上的姓名、护照号、有效期、入境口岸和停留期；警惕非官方代办。",
         "notes_en": "Confirm the site is the official Lao e-Visa portal and check the approval's name, passport number, validity, entry port and stay; avoid unofficial agents."
+      },
+      "china_offices": {
+        "note_zh": "该国签证通常以在线申请或电子签证为主，一般无需前往使领馆；以下为驻华大使馆地址，仅供领事/签证事项参考，具体要求和办理方式以官方说明为准。",
+        "note_en": "Visas for this destination are usually applied for online or as an e-visa and generally do not require a visit to a mission; the Beijing embassy address is provided for consular/visa matters only. Follow the official instructions for requirements and procedures.",
+        "offices": [
+          {
+            "city_zh": "北京",
+            "city_en": "Beijing",
+            "name_zh": "老挝人民民主共和国驻华大使馆",
+            "name_en": "Embassy of the Lao People's Democratic Republic in Beijing",
+            "type_zh": "大使馆",
+            "type_en": "Embassy",
+            "address_zh": "北京市朝阳区三里屯东四街11号 100600",
+            "address_en": "No. 11 Dongsi Jie, Sanlitun, Chaoyang District, Beijing 100600",
+            "url": "https://mofa.gov.la/"
+          }
+        ]
       },
       "tags": [
         "visit",

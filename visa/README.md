@@ -125,7 +125,10 @@ Rules for adding or updating a guide:
   processing-time notes keep to general rules and link to official sources
   rather than volatile amounts or fixed durations. `appointment` carries
   bilingual `districts_*`, `booking_*` and `notes_*` guidance for consular
-  districts and booking channels.
+  districts and booking channels. Guides with in-person missions/centres in
+  mainland China may also carry `china_offices`: bilingual `note_*` plus
+  `offices[]` with `city_*`, `name_*`, `type_*`, `address_*` and an official
+  `url`; these render as address cards and are included in search and exports.
 - The US guide may carry `administrative_processing` (221(g)/Administrative
   Processing summary, sections and sample answers), `b1b2_purposes` (common
   business/tourism purposes and reminders) and `student_leave_letter`

@@ -112,6 +112,15 @@ class VisaGuideDataTest(unittest.TestCase):
             self.assertTrue(appt, f"{rid}: appointment")
             for key in ("districts_zh", "districts_en", "booking_zh", "booking_en", "notes_zh", "notes_en"):
                 self.assertTrue(appt.get(key), (rid, key))
+            offices = g.get("china_offices")
+            if offices:
+                self.assertTrue(offices.get("note_zh") and offices.get("note_en"), rid)
+                self.assertTrue(offices.get("offices"), rid)
+                for office in offices["offices"]:
+                    for key in ("city_zh", "city_en", "name_zh", "name_en",
+                                "type_zh", "type_en", "address_zh", "address_en", "url"):
+                        self.assertTrue(office.get(key), (rid, key))
+                    self.assertTrue(office["url"].startswith("https://"), (rid, office))
             for item in g["eligibility"] + g["after_arrival"]:
                 self.assertTrue(item.get("zh") and item.get("en"), rid)
             for step in g["steps"]:
@@ -413,6 +422,8 @@ class VisaGuideDataTest(unittest.TestCase):
         self.assertIn("computeTimeline", visa_js)
         self.assertIn("renderPortals", visa_js)
         self.assertIn("renderAppointment", visa_js)
+        self.assertIn("renderChinaOffices", visa_js)
+        self.assertIn("china_offices", visa_js)
         self.assertIn("source_url", visa_js)
         self.assertIn("extended-item", visa_js)
         self.assertIn("buildToc", visa_js)
