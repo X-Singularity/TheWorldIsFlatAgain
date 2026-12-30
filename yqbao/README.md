@@ -15,6 +15,8 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   skilled/talent, exit documents) over all 23 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
   to `#guide/<id>`.
+- **Home start wizard**: choose purpose → destination → optional target date;
+  it opens the guide, adds it to **My apps** and pre-fills the timeline date.
 - **Compare**: Guides cards include a compare checkbox (up to 3) with a
   selection bar; 2–3 guides open a horizontally scrollable comparison table at
   `#compare/ca,uk` (summary, tags, update date, official links, types, steps,
