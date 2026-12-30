@@ -5,6 +5,17 @@
 
   const LANG_KEY = "usaciv.lang";
   const PROFILE_KEY = "twifa.profile.v1";
+  const FAMILY_KEY = "twifa.family.v1";
+  const FAMILY_FIELDS = [
+    { key: "relation", label: { zh: "关系", en: "Relationship" }, type: "select", options: "relation" },
+    { key: "surname", label: { zh: "英文姓（护照）", en: "Surname (passport)" }, type: "text" },
+    { key: "given_name", label: { zh: "英文名（护照）", en: "Given names (passport)" }, type: "text" },
+    { key: "name_zh", label: { zh: "中文姓名", en: "Chinese name" }, type: "text" },
+    { key: "birth_date", label: { zh: "出生日期", en: "Date of birth" }, type: "date" },
+    { key: "nationality", label: { zh: "国籍", en: "Nationality" }, type: "text" },
+    { key: "passport_number", label: { zh: "护照号", en: "Passport number" }, type: "text" },
+    { key: "passport_expiry_date", label: { zh: "护照有效期至", en: "Passport expiry" }, type: "date" },
+  ];
   const qp = new URLSearchParams(location.search);
   const storedLang = localStorage.getItem(LANG_KEY);
   let lang = qp.get("lang") === "zh" || qp.get("lang") === "en"
@@ -70,6 +81,18 @@
     mrzCompositeDigit: { zh: "综合校验位", en: "Composite check digit" },
     mrzIssuingTitle: { zh: "签发国代码", en: "Issuing state code" },
     mrzCheckOk: { zh: "通过", en: "OK" },
+    familyTitle: { zh: "同行家人 / 同行人", en: "Family / travel companions" },
+    familyHint: { zh: "记录同行的配偶、子女、父母或其他成员，方便一起准备材料；资料只保存在本浏览器，不上传。", en: "Keep spouse, children, parents or other travel companions for joint preparation; details stay in this browser and are not uploaded." },
+    familyAdd: { zh: "添加同行人", en: "Add traveller" },
+    familyClear: { zh: "清空同行人", en: "Clear companions" },
+    familyEmpty: { zh: "还没有记录同行人。家庭/团体申请可添加成员。", en: "No companions yet. Add members for family/group applications." },
+    familyRemove: { zh: "删除", en: "Remove" },
+    familyClearConfirm: { zh: "确定清空所有同行人记录吗？此操作不可撤销。", en: "Clear all companion records? This cannot be undone." },
+    familyRelationSpouse: { zh: "配偶", en: "Spouse" },
+    familyRelationChild: { zh: "子女", en: "Child" },
+    familyRelationParent: { zh: "父母", en: "Parent" },
+    familyRelationOther: { zh: "其他同行人", en: "Other companion" },
+    familySummaryTitle: { zh: "同行家人 / 同行人", en: "Family / travel companions" },
   };
 
   const COUNTRY_NAMES = {
@@ -102,6 +125,12 @@
       { value: "male", label: { zh: "男", en: "Male" } },
       { value: "female", label: { zh: "女", en: "Female" } },
       { value: "other", label: { zh: "其他", en: "Other" } },
+    ],
+    relation: [
+      { value: "spouse", label: { zh: "配偶", en: "Spouse" } },
+      { value: "child", label: { zh: "子女", en: "Child" } },
+      { value: "parent", label: { zh: "父母", en: "Parent" } },
+      { value: "other", label: { zh: "其他同行人", en: "Other companion" } },
     ],
     occupation: [
       { value: "employee", label: { zh: "在职受雇", en: "Employed" } },
@@ -192,6 +221,9 @@
   const mrzClearBtn = document.getElementById("mrz-clear");
   const mrzStatusEl = document.getElementById("mrz-status");
   const mrzPreviewEl = document.getElementById("mrz-preview");
+  const familyListEl = document.getElementById("family-list");
+  const familyAddBtn = document.getElementById("family-add");
+  const familyClearBtn = document.getElementById("family-clear");
 
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -242,7 +274,123 @@
     }
   }
 
-  const state = { profile: readProfile(), statusTimer: 0, mrz: null, mrzTimer: 0 };
+  function defaultFamilyMember() {
+    const out = {};
+    for (const field of FAMILY_FIELDS) {
+      out[field.key] = field.key === "relation" ? "spouse" : "";
+    }
+    return out;
+  }
+
+  function normalizeFamilyMember(raw) {
+    const base = defaultFamilyMember();
+    if (!raw || typeof raw !== "object") return base;
+    for (const field of FAMILY_FIELDS) {
+      if (typeof raw[field.key] === "string") {
+        if (field.options) {
+          const opts = OPTIONS[field.options] || [];
+          if (opts.some((o) => o.value === raw[field.key])) base[field.key] = raw[field.key];
+        } else {
+          base[field.key] = raw[field.key];
+        }
+      }
+    }
+    return base;
+  }
+
+  function readFamily() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAMILY_KEY) || "[]");
+      return Array.isArray(raw) ? raw.map(normalizeFamilyMember).slice(0, 20) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeFamily() {
+    try {
+      localStorage.setItem(FAMILY_KEY, JSON.stringify(state.family));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function familyFieldLabel(field) {
+    return pickLabel(field.label);
+  }
+
+  function familyMemberSummary(member) {
+    const rel = (OPTIONS.relation || []).find((item) => item.value === member.relation);
+    const relation = rel ? pickLabel(rel.label) : member.relation;
+    const name = [member.name_zh, member.given_name, member.surname].filter(Boolean).join(" ") || L("missing");
+    const birth = member.birth_date || L("missing");
+    const passport = member.passport_number || L("missing");
+    return `${relation}: ${name} · ${birth} · ${passport}`;
+  }
+
+  function renderFamily() {
+    if (!familyListEl) return;
+    familyListEl.textContent = "";
+    if (!state.family.length) {
+      familyListEl.append(node("p", "form-note", L("familyEmpty")));
+      return;
+    }
+    state.family.forEach((member, index) => {
+      const card = node("article", "family-card");
+      const head = node("div", "family-head");
+      head.append(node("strong", "", `${familyMemberSummary(member)}`));
+      const remove = node("button", "profile-btn danger", L("familyRemove"));
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        state.family.splice(index, 1);
+        writeFamily();
+        renderFamily();
+        renderOutputs();
+      });
+      head.append(remove);
+      const grid = node("div", "family-grid");
+      for (const field of FAMILY_FIELDS) {
+        const wrap = node("div", "field");
+        const id = `family-${index}-${field.key}`;
+        const label = document.createElement("label");
+        label.htmlFor = id;
+        label.textContent = familyFieldLabel(field);
+        let input;
+        if (field.type === "select") {
+          input = document.createElement("select");
+          for (const option of OPTIONS[field.options] || []) {
+            const opt = document.createElement("option");
+            opt.value = option.value;
+            opt.textContent = pickLabel(option.label);
+            if (member[field.key] === option.value) opt.selected = true;
+            input.append(opt);
+          }
+        } else {
+          input = document.createElement("input");
+          input.type = field.type;
+          input.value = member[field.key] || "";
+        }
+        input.id = id;
+        input.addEventListener("input", () => {
+          member[field.key] = input.value;
+          writeFamily();
+          if (printSummaryEl) printSummaryEl.textContent = buildReferenceText("txt");
+        });
+        input.addEventListener("change", () => {
+          member[field.key] = input.value;
+          writeFamily();
+          if (printSummaryEl) printSummaryEl.textContent = buildReferenceText("txt");
+        });
+        wrap.append(label, input);
+        grid.append(wrap);
+      }
+      card.append(head, grid);
+      familyListEl.append(card);
+    });
+  }
+
+  const state = { profile: readProfile(), family: readFamily(), statusTimer: 0, mrz: null, mrzTimer: 0 };
 
   function setStatus(text, autoClear) {
     if (!statusEl) return;
@@ -680,6 +828,13 @@
       }
       lines.push("");
     }
+    if (state.family.length) {
+      lines.push(style === "md" ? `## ${L("familySummaryTitle")}` : `[${L("familySummaryTitle")}]`);
+      for (const member of state.family) {
+        lines.push(`- ${familyMemberSummary(member)}`);
+      }
+      lines.push("");
+    }
     const checks = checkProfile(state.profile);
     lines.push(style === "md" ? `## ${L("checksTitle")}` : `[${L("checksTitle")}]`);
     lines.push(`${checks.filled} / ${checks.total} ${L("coreFilled")}`);
@@ -748,7 +903,7 @@
   }
 
   function exportProfileJson() {
-    const payload = { format: "twifa-local-profile", version: 1, profile: { ...state.profile } };
+    const payload = { format: "twifa-local-profile", version: 1, profile: { ...state.profile }, family: state.family.map((m) => ({ ...m })) };
     downloadFile("visa-profile-local.json", `${JSON.stringify(payload, null, 2)}\n`, "application/json;charset=utf-8");
     setStatus(L("exportedJson"), true);
   }
@@ -764,7 +919,12 @@
       }
       state.profile = next;
       writeProfile();
+      if (Array.isArray(parsed.family)) {
+        state.family = parsed.family.map(normalizeFamilyMember).slice(0, 20);
+        writeFamily();
+      }
       renderFields();
+      renderFamily();
       renderOutputs();
       setStatus(L("importedJson"), true);
     } catch {
@@ -805,6 +965,7 @@
     history.replaceState(null, "", url.toString().replace(location.origin, ""));
     applyStatic();
     renderFields();
+    renderFamily();
     renderOutputs();
     if (mrzInput && mrzInput.value.trim()) {
       const result = parseMrz(mrzInput.value);
@@ -850,8 +1011,29 @@
   if (mrzParseBtn) mrzParseBtn.addEventListener("click", parseMrzAction);
   if (mrzApplyBtn) mrzApplyBtn.addEventListener("click", applyMrz);
   if (mrzClearBtn) mrzClearBtn.addEventListener("click", clearMrz);
+  if (familyAddBtn) {
+    familyAddBtn.addEventListener("click", () => {
+      if (state.family.length >= 20) return;
+      state.family.push(defaultFamilyMember());
+      writeFamily();
+      renderFamily();
+      renderOutputs();
+    });
+  }
+  if (familyClearBtn) {
+    familyClearBtn.addEventListener("click", () => {
+      if (!state.family.length) return;
+      if (!window.confirm(L("familyClearConfirm"))) return;
+      state.family = [];
+      writeFamily();
+      renderFamily();
+      renderOutputs();
+      setStatus(L("cleared"), true);
+    });
+  }
 
   applyStatic();
   renderFields();
+  renderFamily();
   renderOutputs();
 })();
