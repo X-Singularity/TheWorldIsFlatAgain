@@ -87,6 +87,11 @@ class YqbaoAppTest(unittest.TestCase):
             "dest-compare",
             "renderInvitationSection",
             "renderDeepService",
+            "LOCK_KEY",
+            "ensureUnlocked",
+            "showLockScreen",
+            "hashPin",
+            "lock-input",
             "deep_service",
             "deepService",
             "invitationLetters",
@@ -125,13 +130,13 @@ class YqbaoAppTest(unittest.TestCase):
         for needle in ("clearLocalData", "window.confirm", "readChecks", "writeChecks",
                        "readTimeline", "computeTimeline", "toggleMy", "local-first"):
             self.assertIn(needle, script)
-        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", ".invite-status", ".invite-site", ".deep-service", ".sample-box", ".template-box", ".pwa-notices", ".notice-update", ".notice-offline", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
+        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", ".app-lock", ".lock-input", ".invite-status", ".invite-site", ".deep-service", ".sample-box", ".template-box", ".pwa-notices", ".notice-update", ".notice-offline", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
             self.assertIn(needle, css)
 
     def test_service_worker_caches_shell_and_data(self):
         sw = (YQBAO / "sw.js").read_text(encoding="utf-8")
         for needle in (
-            "yqbao-v15",
+            "yqbao-v16",
             "caches.open",
             "./index.html",
             "./app.js",

@@ -6,6 +6,8 @@
   const CHECK_PREFIX = "twifa.checklist.v1.";
   const TIMELINE_PREFIX = "twifa.timeline.v1.";
   const REPO_URL = "https://github.com/X-Singularity/TheWorldIsFlatAgain";
+  const LOCK_KEY = "yqbao.lock.v1";
+  const UNLOCK_SESSION = "yqbao.unlocked";
 
   const TAGS = ["all", "visit", "study", "work", "family", "skilled", "documents"];
   const GUIDE_TAGS = {
@@ -197,6 +199,22 @@
     backupMerged: T("已合并导入本地记录。", "Local records merged."),
     backupReplaced: T("已覆盖导入本地记录。", "Local records replaced."),
     clearLocal: T("清除本地申请数据", "Clear local application data"),
+    lockTitle: T("本机 PIN 锁", "Local PIN lock"),
+    lockLead: T("可选：每次重新打开 App 时输入 4–6 位数字 PIN；只在本机校验，不上传，也不加密本地数据。", "Optional: require a 4–6 digit PIN when reopening the app; checked on this device only, not uploaded, and does not encrypt local data."),
+    lockSet: T("开启 / 更新 PIN", "Enable / update PIN"),
+    lockDisable: T("关闭 PIN 锁", "Disable PIN lock"),
+    lockNow: T("立即锁定", "Lock now"),
+    lockPlaceholder: T("4–6 位数字 PIN", "4–6 digit PIN"),
+    lockInvalid: T("请输入 4–6 位数字 PIN。", "Enter a 4–6 digit PIN."),
+    lockEnabled: T("本机 PIN 锁已开启。", "Local PIN lock is enabled."),
+    lockDisabled: T("本机 PIN 锁未开启。", "Local PIN lock is disabled."),
+    lockDisableConfirm: T("确定关闭本机 PIN 锁吗？", "Disable the local PIN lock?"),
+    lockUnlockTitle: T("易签宝已锁定", "Yiqianbao is locked"),
+    lockUnlockLead: T("输入本机 PIN 解锁；数据仍只保存在本机。", "Enter your local PIN to unlock; data stays on this device."),
+    lockUnlock: T("解锁", "Unlock"),
+    lockWrong: T("PIN 不正确，请重试。", "Incorrect PIN, try again."),
+    lockForgot: T("忘记 PIN？重置会清除本机所有记录和 PIN 锁。", "Forgot PIN? Resetting clears all local records and the PIN lock."),
+    lockResetConfirm: T("确定清除本机所有记录并重置 PIN 锁吗？此操作不可恢复。", "Clear all local records and reset the PIN lock? This cannot be undone."),
     clearConfirm: T("确定清除所有本机收藏、清单勾选和时间线日期吗？此操作不可恢复。", "Clear all saved applications, checklist ticks and timeline dates? This cannot be undone."),
     cleared: T("已清除本机申请数据。", "Local application data cleared."),
     guideNotFound: T("没有找到这个指南。", "Guide not found."),
@@ -1773,6 +1791,129 @@
     renderView();
   }
 
+  function readLockConfig() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCK_KEY) || "null");
+      if (raw && raw.enabled && typeof raw.salt === "string" && typeof raw.hash === "string") return raw;
+    } catch {
+      // Ignore malformed lock data.
+    }
+    return null;
+  }
+
+  function isSessionUnlocked() {
+    try {
+      return sessionStorage.getItem(UNLOCK_SESSION) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function setSessionUnlocked(value) {
+    try {
+      if (value) sessionStorage.setItem(UNLOCK_SESSION, "1");
+      else sessionStorage.removeItem(UNLOCK_SESSION);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  function randomSalt() {
+    const bytes = new Uint8Array(16);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function hashPin(pin, salt) {
+    const text = `${salt}:${pin}`;
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+      try {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      } catch {
+        // Fall back to a lightweight hash if Web Crypto is unavailable.
+      }
+    }
+    let h1 = 0xdeadbeef;
+    let h2 = 0x41c6ce57;
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+  }
+
+  function showLockScreen(config) {
+    return new Promise((resolve) => {
+      const overlay = el("div", "app-lock");
+      const card = el("div", "app-lock-card");
+      card.append(el("h2", "", t("lockUnlockTitle")));
+      card.append(el("p", "muted", t("lockUnlockLead")));
+      const input = document.createElement("input");
+      input.type = "password";
+      input.className = "app-lock-input";
+      input.inputMode = "numeric";
+      input.maxLength = 6;
+      input.autocomplete = "off";
+      input.placeholder = t("lockPlaceholder");
+      const error = el("p", "status-line app-lock-error", "");
+      const actions = el("div", "lock-actions");
+      const unlock = button(t("lockUnlock"), "pill-btn primary", async () => {
+        const pin = String(input.value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          error.textContent = t("lockInvalid");
+          return;
+        }
+        const digest = await hashPin(pin, config.salt);
+        if (digest !== config.hash) {
+          error.textContent = t("lockWrong");
+          input.value = "";
+          input.focus();
+          return;
+        }
+        setSessionUnlocked(true);
+        overlay.remove();
+        resolve(true);
+      });
+      const forgot = button(t("lockForgot"), "pill-btn danger", () => {
+        if (!window.confirm(t("lockResetConfirm"))) return;
+        try {
+          localStorage.clear();
+        } catch {
+          // Ignore storage errors.
+        }
+        setSessionUnlocked(false);
+        overlay.remove();
+        location.reload();
+      });
+      actions.append(unlock);
+      card.append(input, error, actions, forgot);
+      overlay.append(card);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          unlock.click();
+        }
+      });
+      document.body.append(overlay);
+      input.focus();
+    });
+  }
+
+  async function ensureUnlocked() {
+    const config = readLockConfig();
+    if (!config) return true;
+    if (isSessionUnlocked()) return true;
+    return showLockScreen(config);
+  }
+
   function isStandaloneMode() {
     return Boolean(
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
@@ -1864,6 +2005,61 @@
     }
     if (state.pwaStatus) install.append(el("p", "status-line", state.pwaStatus));
     wrap.append(install);
+
+    const lockSec = section(t("lockTitle"));
+    lockSec.append(el("p", "section-sub", t("lockLead")));
+    const lockConfig = readLockConfig();
+    if (lockConfig) {
+      lockSec.append(el("p", "status-line", t("lockEnabled")));
+      const lockActions = el("div", "lock-actions");
+      lockActions.append(button(t("lockNow"), "pill-btn", () => {
+        setSessionUnlocked(false);
+        location.reload();
+      }));
+      lockActions.append(button(t("lockDisable"), "pill-btn danger", () => {
+        if (!window.confirm(t("lockDisableConfirm"))) return;
+        try {
+          localStorage.removeItem(LOCK_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
+        setSessionUnlocked(true);
+        state.moreStatus = t("lockDisabled");
+        renderView();
+      }));
+      lockSec.append(lockActions);
+    } else {
+      const lockInput = document.createElement("input");
+      lockInput.type = "password";
+      lockInput.className = "lock-input";
+      lockInput.inputMode = "numeric";
+      lockInput.maxLength = 6;
+      lockInput.autocomplete = "off";
+      lockInput.placeholder = t("lockPlaceholder");
+      const lockActions = el("div", "lock-actions");
+      lockActions.append(lockInput, button(t("lockSet"), "pill-btn primary", async () => {
+        const pin = String(lockInput.value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          state.moreStatus = t("lockInvalid");
+          renderView();
+          return;
+        }
+        const salt = randomSalt();
+        const hash = await hashPin(pin, salt);
+        try {
+          localStorage.setItem(LOCK_KEY, JSON.stringify({ enabled: true, salt, hash }));
+        } catch {
+          state.moreStatus = t("storageUnavailable") || "";
+          renderView();
+          return;
+        }
+        setSessionUnlocked(true);
+        state.moreStatus = t("lockEnabled");
+        renderView();
+      }));
+      lockSec.append(lockActions);
+    }
+    wrap.append(lockSec);
 
     const links = section(t("moreTitle"));
     const list = el("div", "link-list");
@@ -2033,7 +2229,9 @@
     });
     renderPwaNotices();
     setupServiceWorker();
-    loadData();
+    ensureUnlocked().then((unlocked) => {
+      if (unlocked) loadData();
+    });
   }
 
   init();
