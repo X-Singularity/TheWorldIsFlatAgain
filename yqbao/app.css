@@ -407,6 +407,52 @@ button { cursor: pointer; }
 .office-item strong { font-size: 13px; }
 .office-address { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .office-source { justify-self: start; color: var(--accent); font-size: 11.5px; text-decoration: none; }
+.lock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.lock-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font: inherit;
+}
+.app-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 13, 19, 0.92);
+  backdrop-filter: blur(8px);
+}
+.app-lock-card {
+  width: min(360px, 100%);
+  padding: 22px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 8px;
+}
+.app-lock-card h2 { margin: 0; font-size: 20px; }
+.app-lock-input {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.18em;
+}
+.app-lock-error { min-height: 18px; color: var(--danger); font-size: 12px; }
+.app-lock-card .pill-btn.danger { justify-self: start; background: transparent; }
 .official-chip {
   display: inline-flex;
   align-items: center;
