@@ -5,6 +5,10 @@ Native iOS shell for the `yqbao` PWA. It bundles the app and the required `/visa
 ## Build
 
 ```bash
+# from the repository root: build the latest site, then sync it into www/
+python -m pipeline site build
+python3 mobile/yiqianbao/scripts/sync_web.py
+
 cd mobile/yiqianbao
 npm install
 npx cap sync ios
