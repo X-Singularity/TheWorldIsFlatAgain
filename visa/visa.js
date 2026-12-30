@@ -37,6 +37,8 @@
     appointmentNote: { zh: "注意", en: "Note" },
     chinaOffices: { zh: "中国大陆使领馆/签证申请中心", en: "Embassies, consulates and visa application centres in mainland China" },
     chinaOfficeAddress: { zh: "地址", en: "Address" },
+    chinaOfficesVerified: { zh: "核验日期", en: "Addresses checked" },
+    chinaOfficesReport: { zh: "地址有误？提交反馈", en: "Report an address issue" },
     types: { zh: "常见签证类别", en: "Common visa categories" },
     steps: { zh: "办理步骤", en: "Application steps" },
     documents: { zh: "材料清单", en: "Document checklist" },
@@ -1005,6 +1007,12 @@
     }
   }
 
+  function chinaOfficeReportUrl(g) {
+    const title = encodeURIComponent(`Visa office address feedback: ${guideTitle(g)}`);
+    const body = encodeURIComponent(`Guide: ${g.id}\nPlease describe the incorrect or outdated office address and include the official source if possible:`);
+    return `https://github.com/X-Singularity/TheWorldIsFlatAgain/issues/new?title=${title}&body=${body}`;
+  }
+
   function renderChinaOffices(g) {
     const data = g.china_offices;
     const offices = data && Array.isArray(data.offices) ? data.offices : [];
@@ -1012,6 +1020,9 @@
     guideEl.append(node("h3", "", L("chinaOffices")));
     const note = data[`note_${lang}`] || data[`note_${zh()}`];
     if (note) guideEl.append(node("p", "appointment-note", note));
+    if (data.verified) {
+      guideEl.append(node("p", "appointment-note", `${L("chinaOfficesVerified")}: ${data.verified}`));
+    }
     const grid = node("div", "china-office-grid");
     for (const office of offices) {
       const card = node("div", "china-office-card");
@@ -1035,6 +1046,11 @@
       grid.append(card);
     }
     guideEl.append(grid);
+    const report = node("a", "china-office-report", `${L("chinaOfficesReport")} ↗`);
+    report.href = chinaOfficeReportUrl(g);
+    report.target = "_blank";
+    report.rel = "noopener noreferrer";
+    guideEl.append(report);
   }
 
   function renderPortals(g) {
