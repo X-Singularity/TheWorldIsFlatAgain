@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.5.44 — 2026-12-31
+
+- Extended shared local backup/restore to include profile fields, interview
+  preparation answers and checked questions, letter drafts and per-destination
+  application status records; added a preview/merge/replace backup card to the
+  visa preparation center while keeping the format backward compatible.
+- Updated 易签宝 backup previews with the new tool counts and bumped the Service
+  Worker cache to `yqbao-v17`.
+- Updated GitHub Actions dependencies (`actions/cache` v6,
+  `actions/upload-artifact` v7) and the Python dev dependency `pypinyin` 0.56.0;
+  made the link-check workflow test accept any action major version.
+- Synced the new local backup tools into the 易签宝 iOS Capacitor shell and
+  bumped the iOS build to `1.0.1 (build 3)`.
+
 ## v0.5.43 — 2026-12-30
 
 - Added mainland China office verification dates and a "report an address issue"
