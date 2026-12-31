@@ -164,7 +164,7 @@ def assemble_visa(out: Path = DEFAULT_OUT) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    for name in ("index.html", "plan.html", "form.html", "scan.html", "interview.html", "letters.html", "prepare.html", "status.html", "visa.css", "visa.js", "plan.css", "plan.js", "form.css", "form.js", "scan.css", "scan.js", "interview.css", "interview.js", "letters.css", "letters.js", "prepare.css", "prepare.js", "status.css", "status.js", "local-backup.js", "timeline-ics.js"):
+    for name in ("index.html", "plan.html", "form.html", "scan.html", "interview.html", "letters.html", "prepare.html", "status.html", "visa.css", "visa.js", "plan.css", "plan.js", "form.css", "form.js", "scan.css", "scan.js", "interview.css", "interview.js", "letters.css", "letters.js", "prepare.css", "prepare.js", "status.css", "status.js", "local-backup.js", "timeline-ics.js", "native-share.js"):
         shutil.copy2(VISA / name, dest / name)
     copy_tree(VISA / "data", dest / "data")
     if (VISA / "files").exists():
@@ -179,7 +179,7 @@ def assemble_yqbao(out: Path = DEFAULT_OUT) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js"):
+    for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js", "privacy.html"):
         shutil.copy2(YQBAO / name, dest / name)
     copy_tree(YQBAO / "icons", dest / "icons")
     return dest

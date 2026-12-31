@@ -24,7 +24,9 @@ class PrepareCenterTest(unittest.TestCase):
             'id="prepare-next"', 'id="prepare-overview"', 'id="prepare-progress"',
             'id="prepare-steps"', 'id="prepare-backup-export"', 'id="prepare-backup-import"',
             'id="prepare-backup-file"', 'id="prepare-backup-status"', 'id="prepare-backup-preview"',
-            'src="local-backup.js"', 'id="print-summary"', 'id="lang"',
+            'src="local-backup.js"', 'src="native-share.js"',
+            'id="prepare-identity-intro"', 'id="prepare-identity-list"',
+            'id="prepare-identity-progress"', 'id="print-summary"', 'id="lang"',
             "data-zh", "data-en",
         ):
             self.assertIn(needle, page)
@@ -32,7 +34,8 @@ class PrepareCenterTest(unittest.TestCase):
         for needle in (
             "twifa.prepare.v1", "twifa.profile.v1", "twifa.checklist.v1.",
             "twifa.timeline.v1.", "twifa.interview.v1", "twifa.letters.v1",
-            "twifa.appstatus.v1", "status.html", "overviewStatus",
+            "twifa.appstatus.v1", "twifa.identity.v1", "status.html", "overviewStatus",
+            "identityStats", "renderIdentity", "IDENTITY_ITEMS",
             "usaciv.lang", "fetch(\"data/guides.json\")", "PROFILE_CORE",
             "INTERVIEW_SUPPORTED", "profileStats", "checklistStats",
             "timelineStats", "interviewStats", "lettersStats", "buildSteps",
@@ -44,7 +47,7 @@ class PrepareCenterTest(unittest.TestCase):
             self.assertIn(needle, script)
         for forbidden in ("innerHTML", "XMLHttpRequest", "POST"):
             self.assertNotIn(forbidden, script)
-        for needle in ("@media print", ".prepare-layout", ".overview-card", ".step-card", ".next-step", ".ov-bar", ".step-badge"):
+        for needle in ("@media print", ".prepare-layout", ".overview-card", ".step-card", ".next-step", ".ov-bar", ".step-badge", ".identity-item"):
             self.assertIn(needle, css)
 
     def test_entry_links_and_assembly(self):

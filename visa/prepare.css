@@ -115,6 +115,14 @@ h1 { margin: 0 0 12px; font: 500 clamp(34px, 5vw, 54px)/1.06 var(--serif); lette
 .steps-head h2 { margin: 0; }
 .prepare-count { color: var(--dim); font-size: 12px; }
 .steps { display: grid; gap: 10px; }
+.identity-list { display: grid; gap: 8px; margin-top: 6px; }
+.identity-item {
+  display: flex; align-items: flex-start; gap: 9px;
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px;
+  background: rgba(23, 37, 49, .42); color: var(--ink); font-size: 13px; cursor: pointer;
+}
+.identity-item input { margin-top: 3px; accent-color: var(--gold); flex: none; }
+.identity-item span { display: block; }
 .step-card {
   border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
   background: rgba(23, 37, 49, .42); display: grid; gap: 6px;

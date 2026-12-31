@@ -6,6 +6,8 @@
   const CHECK_PREFIX = "twifa.checklist.v1.";
   const TIMELINE_PREFIX = "twifa.timeline.v1.";
   const REPO_URL = "https://github.com/X-Singularity/TheWorldIsFlatAgain";
+  const LOCK_KEY = "yqbao.lock.v1";
+  const UNLOCK_SESSION = "yqbao.unlocked";
 
   const TAGS = ["all", "visit", "study", "work", "family", "skilled", "documents"];
   const GUIDE_TAGS = {
@@ -55,6 +57,13 @@
     documents: T("出境证件", "Exit documents"),
     homeTitle: T("今天准备去哪里的签证？", "Where are you applying today?"),
     homeLead: T("{n} 个目的地的官方入口、材料清单、时间线与规划工具；所有申请记录只保存在本机。", "Official links, checklists, timelines and planning tools for {n} destinations; your records stay on this device."),
+    startTitle: T("3 步开始", "Start in 3 steps"),
+    startHint: T("选目的、选目的地、填目标日期；会自动加入“我的申请”并预填时间线。", "Pick a purpose, a destination and a target date; it will add the guide to My apps and prefill the timeline."),
+    startPurpose: T("① 主要目的", "1. Purpose"),
+    startDestination: T("② 目的地", "2. Destination"),
+    startDate: T("③ 目标日期（可选）", "3. Target date (optional)"),
+    startChoose: T("请选择", "Choose"),
+    startButton: T("开始准备 →", "Start preparing →"),
     planQuick: T("规划自测", "Plan check"),
     guidesQuick: T("全部指南", "All guides"),
     compareTitle: T("签证指南对比", "Compare visa guides"),
@@ -83,6 +92,7 @@
     myQuick: T("我的申请", "My apps"),
     explore: T("探索目的地", "Explore destinations"),
     guideUpdated: T("指南更新 {date}", "Guide updated {date}"),
+    guideToc: T("本页目录", "On this page"),
     showAll: T("查看全部 {n} 个指南 →", "Show all {n} guides →"),
     noResults: T("没有匹配的指南，换个关键词或筛选试试。", "No matching guides. Try another keyword or filter."),
     resetFilters: T("重置筛选", "Reset filters"),
@@ -97,6 +107,9 @@
     planned: T("计划日期", "Target date"),
     docs: T("材料", "Documents"),
     official: T("官方入口", "Official links"),
+    chinaOffices: T("中国大陆使领馆/签证申请中心", "Embassies, consulates & visa centres in mainland China"),
+    chinaOfficesVerified: T("核验日期", "Addresses checked"),
+    chinaOfficesReport: T("地址有误？提交反馈", "Report an address issue"),
     types: T("常见签证类型", "Visa types"),
     documents: T("材料清单", "Document checklist"),
     timeline: T("办理时间线", "Timeline planner"),
@@ -196,6 +209,22 @@
     backupMerged: T("已合并导入本地记录。", "Local records merged."),
     backupReplaced: T("已覆盖导入本地记录。", "Local records replaced."),
     clearLocal: T("清除本地申请数据", "Clear local application data"),
+    lockTitle: T("本机 PIN 锁", "Local PIN lock"),
+    lockLead: T("可选：每次重新打开 App 时输入 4–6 位数字 PIN；只在本机校验，不上传，也不加密本地数据。", "Optional: require a 4–6 digit PIN when reopening the app; checked on this device only, not uploaded, and does not encrypt local data."),
+    lockSet: T("开启 / 更新 PIN", "Enable / update PIN"),
+    lockDisable: T("关闭 PIN 锁", "Disable PIN lock"),
+    lockNow: T("立即锁定", "Lock now"),
+    lockPlaceholder: T("4–6 位数字 PIN", "4–6 digit PIN"),
+    lockInvalid: T("请输入 4–6 位数字 PIN。", "Enter a 4–6 digit PIN."),
+    lockEnabled: T("本机 PIN 锁已开启。", "Local PIN lock is enabled."),
+    lockDisabled: T("本机 PIN 锁未开启。", "Local PIN lock is disabled."),
+    lockDisableConfirm: T("确定关闭本机 PIN 锁吗？", "Disable the local PIN lock?"),
+    lockUnlockTitle: T("易签宝已锁定", "Yiqianbao is locked"),
+    lockUnlockLead: T("输入本机 PIN 解锁；数据仍只保存在本机。", "Enter your local PIN to unlock; data stays on this device."),
+    lockUnlock: T("解锁", "Unlock"),
+    lockWrong: T("PIN 不正确，请重试。", "Incorrect PIN, try again."),
+    lockForgot: T("忘记 PIN？重置会清除本机所有记录和 PIN 锁。", "Forgot PIN? Resetting clears all local records and the PIN lock."),
+    lockResetConfirm: T("确定清除本机所有记录并重置 PIN 锁吗？此操作不可恢复。", "Clear all local records and reset the PIN lock? This cannot be undone."),
     clearConfirm: T("确定清除所有本机收藏、清单勾选和时间线日期吗？此操作不可恢复。", "Clear all saved applications, checklist ticks and timeline dates? This cannot be undone."),
     cleared: T("已清除本机申请数据。", "Local application data cleared."),
     guideNotFound: T("没有找到这个指南。", "Guide not found."),
@@ -1020,6 +1049,84 @@
     return wrap;
   }
 
+  function startWizardSection() {
+    const sec = el("section", "card-section start-wizard");
+    sec.append(el("h3", "", t("startTitle")));
+    sec.append(el("p", "section-sub", t("startHint")));
+    const grid = el("div", "wizard-grid");
+
+    const purposeField = el("label", "wizard-field");
+    purposeField.append(el("span", "", t("startPurpose")));
+    const purpose = document.createElement("select");
+    purpose.className = "wizard-input";
+    const purposes = [
+      ["visit", t("visit")],
+      ["study", t("study")],
+      ["work", t("work")],
+      ["family", t("family")],
+      ["skilled", t("skilled")],
+      ["documents", state.lang === "zh" ? "出境证件" : "Exit documents"],
+    ];
+    for (const [value, label] of purposes) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      purpose.append(option);
+    }
+    purposeField.append(purpose);
+
+    const destField = el("label", "wizard-field");
+    destField.append(el("span", "", t("startDestination")));
+    const destination = document.createElement("select");
+    destination.className = "wizard-input";
+    destField.append(destination);
+
+    const dateField = el("label", "wizard-field");
+    dateField.append(el("span", "", t("startDate")));
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.className = "wizard-input";
+    dateField.append(dateInput);
+
+    const refreshDestinations = () => {
+      const selectedPurpose = purpose.value;
+      const matches = state.guides.filter((g) => guideTags(g).includes(selectedPurpose));
+      destination.textContent = "";
+      if (!matches.length) {
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = t("startChoose");
+        destination.append(empty);
+        return;
+      }
+      for (const g of matches) {
+        const option = document.createElement("option");
+        option.value = g.id;
+        option.textContent = guideTitle(g);
+        destination.append(option);
+      }
+    };
+    purpose.addEventListener("change", refreshDestinations);
+    refreshDestinations();
+
+    grid.append(purposeField, destField, dateField);
+    sec.append(grid);
+    const action = button(t("startButton"), "pill-btn primary wizard-start", () => {
+      const g = guideById(destination.value);
+      if (!g) return;
+      if (dateInput.value) {
+        const current = readTimeline(g.id);
+        writeTimeline(g.id, { date: dateInput.value, lead: current.lead || 8 });
+      }
+      ensureMy(g.id);
+      state.query = "";
+      state.tag = "all";
+      goGuide(g.id);
+    });
+    sec.append(action);
+    return sec;
+  }
+
   function renderHome() {
     const wrap = el("div", "stack");
     const hero = el("section", "hero-card");
@@ -1032,6 +1139,7 @@
     quick.append(button(`📋 ${t("myQuick")}`, "quick-btn", () => setTab("my")));
     hero.append(quick);
     wrap.append(hero);
+    wrap.append(startWizardSection());
     const overview = progressOverviewSection();
     if (overview) wrap.append(overview);
     wrap.append(el("h3", "list-meta", t("explore")));
@@ -1054,6 +1162,75 @@
     wrap.append(buildBrowser(0, true));
     view.append(wrap);
     renderCompareBar();
+  }
+
+  function renderChinaOffices(guide) {
+    const data = guide.china_offices;
+    const offices = data && Array.isArray(data.offices) ? data.offices : [];
+    if (!offices.length) return null;
+    const sec = section(t("chinaOffices"));
+    const note = pick(data, "note");
+    if (note) sec.append(el("p", "section-sub", note));
+    if (data.verified) sec.append(el("p", "section-sub", `${t("chinaOfficesVerified")}: ${data.verified}`));
+    const list = el("div", "office-list");
+    for (const office of offices) {
+      const card = el("div", "office-item");
+      const top = el("div", "office-top");
+      const city = pick(office, "city");
+      const type = pick(office, "type");
+      if (city) top.append(el("span", "office-city", city));
+      if (type) top.append(el("span", "office-type", type));
+      card.append(top);
+      const name = pick(office, "name");
+      if (name) card.append(el("strong", "", name));
+      const address = pick(office, "address");
+      if (address) card.append(el("p", "office-address", address));
+      if (office.url) {
+        const a = el("a", "office-source", `${t("official")} ↗`);
+        a.href = office.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        card.append(a);
+      }
+      list.append(card);
+    }
+    sec.append(list);
+    const issueTitle = encodeURIComponent(`Visa office address feedback: ${guideTitle(guide)}`);
+    const issueBody = encodeURIComponent(`Guide: ${guide.id}\nPlease describe the incorrect or outdated office address and include the official source if possible:`);
+    const report = el("a", "office-source", `${t("chinaOfficesReport")} ↗`);
+    report.href = `${REPO_URL}/issues/new?title=${issueTitle}&body=${issueBody}`;
+    report.target = "_blank";
+    report.rel = "noopener noreferrer";
+    sec.append(report);
+    return sec;
+  }
+
+  function buildGuideToc(wrap, head) {
+    const sections = [...wrap.querySelectorAll("section.card-section")];
+    const links = [];
+    sections.forEach((sec, index) => {
+      const title = sec.querySelector("h3");
+      if (!title) return;
+      const label = title.textContent.replace(/\s*\d+\s*\/\s*\d+\s*$/, "").trim();
+      if (!label || label === t("guideToc")) return;
+      const id = `guide-sec-${index}`;
+      sec.id = id;
+      links.push({ id, label });
+    });
+    if (links.length < 3) return;
+    const toc = section(t("guideToc"));
+    toc.classList.add("guide-toc");
+    const row = el("div", "toc-links");
+    for (const link of links) {
+      const btn = button(link.label, "toc-link", () => {
+        const target = document.getElementById(link.id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      row.append(btn);
+    }
+    toc.append(row);
+    if (head && head.nextSibling) wrap.insertBefore(toc, head.nextSibling);
+    else wrap.append(toc);
   }
 
   function renderGuide(guideId) {
@@ -1111,6 +1288,9 @@
       sec.append(chips);
       wrap.append(sec);
     }
+
+    const officesSec = renderChinaOffices(guide);
+    if (officesSec) wrap.append(officesSec);
 
     if ((guide.types || []).length) {
       const sec = section(t("types"));
@@ -1192,6 +1372,7 @@
       wrap.append(sec);
     }
 
+    buildGuideToc(wrap, head);
     view.append(wrap);
   }
 
@@ -1665,6 +1846,7 @@
 
   function downloadLocalFile(filename, text, mime) {
     const blob = new Blob([text], { type: mime });
+    if (window.TWIFAShare) { window.TWIFAShare.saveBlob(filename, blob); return; }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -1734,6 +1916,129 @@
     for (const key of keys) localStorage.removeItem(key);
     state.moreStatus = t("cleared");
     renderView();
+  }
+
+  function readLockConfig() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCK_KEY) || "null");
+      if (raw && raw.enabled && typeof raw.salt === "string" && typeof raw.hash === "string") return raw;
+    } catch {
+      // Ignore malformed lock data.
+    }
+    return null;
+  }
+
+  function isSessionUnlocked() {
+    try {
+      return sessionStorage.getItem(UNLOCK_SESSION) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function setSessionUnlocked(value) {
+    try {
+      if (value) sessionStorage.setItem(UNLOCK_SESSION, "1");
+      else sessionStorage.removeItem(UNLOCK_SESSION);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  function randomSalt() {
+    const bytes = new Uint8Array(16);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function hashPin(pin, salt) {
+    const text = `${salt}:${pin}`;
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+      try {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      } catch {
+        // Fall back to a lightweight hash if Web Crypto is unavailable.
+      }
+    }
+    let h1 = 0xdeadbeef;
+    let h2 = 0x41c6ce57;
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+  }
+
+  function showLockScreen(config) {
+    return new Promise((resolve) => {
+      const overlay = el("div", "app-lock");
+      const card = el("div", "app-lock-card");
+      card.append(el("h2", "", t("lockUnlockTitle")));
+      card.append(el("p", "muted", t("lockUnlockLead")));
+      const input = document.createElement("input");
+      input.type = "password";
+      input.className = "app-lock-input";
+      input.inputMode = "numeric";
+      input.maxLength = 6;
+      input.autocomplete = "off";
+      input.placeholder = t("lockPlaceholder");
+      const error = el("p", "status-line app-lock-error", "");
+      const actions = el("div", "lock-actions");
+      const unlock = button(t("lockUnlock"), "pill-btn primary", async () => {
+        const pin = String(input.value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          error.textContent = t("lockInvalid");
+          return;
+        }
+        const digest = await hashPin(pin, config.salt);
+        if (digest !== config.hash) {
+          error.textContent = t("lockWrong");
+          input.value = "";
+          input.focus();
+          return;
+        }
+        setSessionUnlocked(true);
+        overlay.remove();
+        resolve(true);
+      });
+      const forgot = button(t("lockForgot"), "pill-btn danger", () => {
+        if (!window.confirm(t("lockResetConfirm"))) return;
+        try {
+          localStorage.clear();
+        } catch {
+          // Ignore storage errors.
+        }
+        setSessionUnlocked(false);
+        overlay.remove();
+        location.reload();
+      });
+      actions.append(unlock);
+      card.append(input, error, actions, forgot);
+      overlay.append(card);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          unlock.click();
+        }
+      });
+      document.body.append(overlay);
+      input.focus();
+    });
+  }
+
+  async function ensureUnlocked() {
+    const config = readLockConfig();
+    if (!config) return true;
+    if (isSessionUnlocked()) return true;
+    return showLockScreen(config);
   }
 
   function isStandaloneMode() {
@@ -1827,6 +2132,61 @@
     }
     if (state.pwaStatus) install.append(el("p", "status-line", state.pwaStatus));
     wrap.append(install);
+
+    const lockSec = section(t("lockTitle"));
+    lockSec.append(el("p", "section-sub", t("lockLead")));
+    const lockConfig = readLockConfig();
+    if (lockConfig) {
+      lockSec.append(el("p", "status-line", t("lockEnabled")));
+      const lockActions = el("div", "lock-actions");
+      lockActions.append(button(t("lockNow"), "pill-btn", () => {
+        setSessionUnlocked(false);
+        location.reload();
+      }));
+      lockActions.append(button(t("lockDisable"), "pill-btn danger", () => {
+        if (!window.confirm(t("lockDisableConfirm"))) return;
+        try {
+          localStorage.removeItem(LOCK_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
+        setSessionUnlocked(true);
+        state.moreStatus = t("lockDisabled");
+        renderView();
+      }));
+      lockSec.append(lockActions);
+    } else {
+      const lockInput = document.createElement("input");
+      lockInput.type = "password";
+      lockInput.className = "lock-input";
+      lockInput.inputMode = "numeric";
+      lockInput.maxLength = 6;
+      lockInput.autocomplete = "off";
+      lockInput.placeholder = t("lockPlaceholder");
+      const lockActions = el("div", "lock-actions");
+      lockActions.append(lockInput, button(t("lockSet"), "pill-btn primary", async () => {
+        const pin = String(lockInput.value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          state.moreStatus = t("lockInvalid");
+          renderView();
+          return;
+        }
+        const salt = randomSalt();
+        const hash = await hashPin(pin, salt);
+        try {
+          localStorage.setItem(LOCK_KEY, JSON.stringify({ enabled: true, salt, hash }));
+        } catch {
+          state.moreStatus = t("storageUnavailable") || "";
+          renderView();
+          return;
+        }
+        setSessionUnlocked(true);
+        state.moreStatus = t("lockEnabled");
+        renderView();
+      }));
+      lockSec.append(lockActions);
+    }
+    wrap.append(lockSec);
 
     const links = section(t("moreTitle"));
     const list = el("div", "link-list");
@@ -2001,7 +2361,9 @@
     });
     renderPwaNotices();
     setupServiceWorker();
-    loadData();
+    ensureUnlocked().then((unlocked) => {
+      if (unlocked) loadData();
+    });
   }
 
   init();

@@ -15,6 +15,8 @@ guide data (`visa/data/guides.json`, `visa/data/plan.json` and
   skilled/talent, exit documents) over all 23 guides, using the `tags` field in
   `guides.json`; destination cards show the guide review date and link by hash
   to `#guide/<id>`.
+- **Home start wizard**: choose purpose → destination → optional target date;
+  it opens the guide, adds it to **My apps** and pre-fills the timeline date.
 - **Compare**: Guides cards include a compare checkbox (up to 3) with a
   selection bar; 2–3 guides open a horizontally scrollable comparison table at
   `#compare/ca,uk` (summary, tags, update date, official links, types, steps,
@@ -68,7 +70,7 @@ records.
   records remain available while offline.
 - `manifest.webmanifest` — installable standalone app, `start_url: "./"`,
   `scope: "./"`, 192/512 icons under `icons/`.
-- `sw.js` — cache `yqbao-v15`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
+- `sw.js` — cache `yqbao-v17`: app shell plus `../visa/local-backup.js`, `../visa/timeline-ics.js` and `../visa/data/{guides,plan,universities}.json`.
   Serves cached responses first with a background network refresh, and falls back to the
   cached shell for offline navigation.
 - Register the service worker over HTTPS or localhost; GitHub Pages serves it over HTTPS.

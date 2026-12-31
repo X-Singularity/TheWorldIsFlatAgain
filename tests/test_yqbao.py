@@ -87,7 +87,19 @@ class YqbaoAppTest(unittest.TestCase):
             "dest-compare",
             "renderInvitationSection",
             "renderDeepService",
+            "LOCK_KEY",
+            "ensureUnlocked",
+            "showLockScreen",
+            "hashPin",
+            "lock-input",
+            "buildGuideToc",
+            "guide-toc",
+            "toc-link",
             "deep_service",
+            "startWizardSection",
+            "start-wizard",
+            "wizard-start",
+            "startTitle",
             "deepService",
             "invitationLetters",
             "invitationApply",
@@ -125,13 +137,13 @@ class YqbaoAppTest(unittest.TestCase):
         for needle in ("clearLocalData", "window.confirm", "readChecks", "writeChecks",
                        "readTimeline", "computeTimeline", "toggleMy", "local-first"):
             self.assertIn(needle, script)
-        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", ".invite-status", ".invite-site", ".deep-service", ".sample-box", ".template-box", ".pwa-notices", ".notice-update", ".notice-offline", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
+        for needle in ("@media", ".tabbar", ".dest-grid", ".dest-updated", ".import-preview", ".backup-actions", ".timeline-actions", ".progress-bar", ".progress-overview", ".progress-line", ".compare-table", ".compare-bar", ".dest-compare", ".invite-grid", ".invite-card", ".app-lock", ".lock-input", ".guide-toc", ".toc-link", ".invite-status", ".invite-site", ".deep-service", ".sample-box", ".template-box", ".pwa-notices", ".notice-update", ".notice-offline", "prefers-reduced-motion", "env(safe-area-inset-bottom)"):
             self.assertIn(needle, css)
 
     def test_service_worker_caches_shell_and_data(self):
         sw = (YQBAO / "sw.js").read_text(encoding="utf-8")
         for needle in (
-            "yqbao-v15",
+            "yqbao-v17",
             "caches.open",
             "./index.html",
             "./app.js",
@@ -154,7 +166,7 @@ class YqbaoAppTest(unittest.TestCase):
             out = Path(tmp)
             dest = site.assemble_yqbao(out)
             for name in ("index.html", "app.css", "app.js", "manifest.webmanifest", "sw.js",
-                         "icons/icon-192.png", "icons/icon-512.png"):
+                         "privacy.html", "icons/icon-192.png", "icons/icon-512.png"):
                 self.assertTrue((dest / name).is_file(), name)
             # The app fetches sibling data from the assembled /visa/data directory.
             self.assertFalse((dest / "data" / "guides.json").exists())
