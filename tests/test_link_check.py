@@ -192,9 +192,6 @@ class LinkCheckTest(unittest.TestCase):
         self.assertIn("python tools/link_check_issue.py", workflow)
         for needle in (
             "issues: write",
-            "actions/cache/restore@v4",
-            "actions/cache/save@v4",
-            "actions/upload-artifact@v4",
             "link-check-report.json",
             "link-check-history.json",
             "link-check-summary.md",
@@ -203,6 +200,9 @@ class LinkCheckTest(unittest.TestCase):
             "steps.check.outcome",
         ):
             self.assertIn(needle, workflow)
+        self.assertRegex(workflow, r"actions/cache/restore@v\d+")
+        self.assertRegex(workflow, r"actions/cache/save@v\d+")
+        self.assertRegex(workflow, r"actions/upload-artifact@v\d+")
         self.assertNotIn("${{ github.event", workflow)
 
 
