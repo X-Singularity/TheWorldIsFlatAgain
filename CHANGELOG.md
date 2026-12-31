@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.5.43 — 2026-12-30
+
+- Added mainland China office verification dates and a "report an address issue"
+  link in the visa guides and 易签宝.
+- Added the 易签宝 iOS Capacitor shell with a web-asset sync script, on-device
+  share-sheet fallback for exported JSON/PDF/text files, and an in-repo iOS
+  project.
+- Added a three-step start wizard on the 易签宝 home screen (purpose →
+  destination → optional target date) that adds the guide to My apps and
+  prefills the timeline date.
+- Added combined `.ics` export for all recorded application status dates.
+- Added identity-specific document reminders in the visa preparation center
+  (employed, self-employed, student, retired, unemployed) with local checks.
+- Added local family/travel companion profiles to the form reference, including
+  summary/print output and JSON export/import.
+- Added an on-page table of contents to 易签宝 guide details.
+- Added an optional local PIN lock for 易签宝 (hashed on-device PIN, no upload;
+  convenience lock only, not encryption).
+- Service worker cache bumped to `yqbao-v16`.
+
 ## v0.5.42 — 2026-12-26
 
 - Added `/yqbao/privacy.html`: bilingual privacy policy for 易签宝 / Yiqianbao,
