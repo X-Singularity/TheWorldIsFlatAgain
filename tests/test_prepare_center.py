@@ -22,7 +22,10 @@ class PrepareCenterTest(unittest.TestCase):
             'id="prepare-guide-link"', 'id="prepare-copy"', 'id="prepare-export-txt"',
             'id="prepare-export-md"', 'id="prepare-print"', 'id="prepare-status"',
             'id="prepare-next"', 'id="prepare-overview"', 'id="prepare-progress"',
-            'id="prepare-steps"', 'id="prepare-identity-intro"', 'id="prepare-identity-list"',
+            'id="prepare-steps"', 'id="prepare-backup-export"', 'id="prepare-backup-import"',
+            'id="prepare-backup-file"', 'id="prepare-backup-status"', 'id="prepare-backup-preview"',
+            'src="local-backup.js"', 'src="native-share.js"',
+            'id="prepare-identity-intro"', 'id="prepare-identity-list"',
             'id="prepare-identity-progress"', 'id="print-summary"', 'id="lang"',
             "data-zh", "data-en",
         ):
@@ -38,7 +41,8 @@ class PrepareCenterTest(unittest.TestCase):
             "timelineStats", "interviewStats", "lettersStats", "buildSteps",
             "progressSummary", "renderNext", "renderOverview", "renderSteps",
             "buildSummaryText", "exportSummary", "copyText", "destination",
-            "localStorage", "window.print()",
+            "localStorage", "window.print()", "TWIFABackup", "exportBackup",
+            "renderBackupPreview", "applyPendingImport", "handleBackupFile", "backupPreview",
         ):
             self.assertIn(needle, script)
         for forbidden in ("innerHTML", "XMLHttpRequest", "POST"):
